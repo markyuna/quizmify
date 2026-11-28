@@ -42,15 +42,16 @@ export const metadata: Metadata = {
   },
   description: DESCRIPTION,
   applicationName: SITE_NAME,
-  alternates: {
-    canonical: "/",
-  },
+  // No `alternates.canonical` (nor `openGraph.url`) here: every page that
+  // doesn't set its own inherits the root layout's, so a "/" canonical here
+  // told Google that /games, /contact, /quel-animal-es-tu... were duplicates
+  // of the homepage and kept them out of the index. The homepage sets its
+  // own in src/app/page.tsx.
   icons: {
     icon: "/favicon.ico",
   },
   openGraph: {
     type: "website",
-    url: "/",
     siteName: SITE_NAME,
     title: SITE_NAME,
     description: DESCRIPTION,

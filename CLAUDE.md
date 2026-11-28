@@ -6,6 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Working with this repo
 
+- **Language**: always write explanations, reports and replies to the user in Spanish (code, identifiers and code comments stay in English).
 - **Report before code**: for non-trivial changes, describe the investigation/plan and get a go-ahead before editing.
 - **Shared database**: local `npm run dev` and one-off scripts hit the same production Supabase DB — there is no separate dev database. Treat local runs with the same care as production.
 - **Restart after `prisma generate`**: `next dev` caches the old generated client; always restart the dev server after `npx prisma generate` or schema changes won't take effect.
