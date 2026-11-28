@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Flame, Users, TrendingUp, TrendingDown, Sparkles } from "lucide-react";
@@ -9,10 +10,13 @@ import { getOrCreateTodaysChallenge, getDailyChallengeStats } from "@/lib/dailyC
 import { getRequestLocale } from "@/i18n/get-locale";
 import { cn } from "@/lib/utils";
 
-export const metadata = {
-  title: "Daily Challenge",
-  description: "One shared quiz a day -- see how you stack up.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("dailyChallenge.title"),
+    description: t("dailyChallenge.description"),
+  };
+}
 
 export default async function DailyChallengePage() {
   const session = await getAuthSession();

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import "./globals.css";
 
 import Navbar from "@/components/Navbar";
@@ -31,39 +31,44 @@ const inter = Inter({
 });
 
 const SITE_NAME = "Quizmify";
-const DESCRIPTION =
-  "Quizmify is an AI-powered quiz platform that generates quizzes on any topic in seconds, tracks your performance, and turns your mistakes into practice opportunities.";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(getSiteUrl()),
-  title: {
-    default: SITE_NAME,
-    template: "%s | Quizmify",
-  },
-  description: DESCRIPTION,
-  applicationName: SITE_NAME,
-  // No `alternates.canonical` (nor `openGraph.url`) here: every page that
-  // doesn't set its own inherits the root layout's, so a "/" canonical here
-  // told Google that /games, /contact, /quel-animal-es-tu... were duplicates
-  // of the homepage and kept them out of the index. The homepage sets its
-  // own in src/app/page.tsx.
-  icons: {
-    icon: "/favicon.ico",
-  },
-  openGraph: {
-    type: "website",
-    siteName: SITE_NAME,
-    title: SITE_NAME,
-    description: DESCRIPTION,
-    images: [{ url: "/logo.png" }],
-  },
-  twitter: {
-    card: "summary",
-    title: SITE_NAME,
-    description: DESCRIPTION,
-    images: ["/logo.png"],
-  },
-};
+// Localized like every page's own title (`PageMeta` in messages/*.json), so
+// the default description and social cards follow the visitor's locale.
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  const description = t("site.description");
+
+  return {
+    metadataBase: new URL(getSiteUrl()),
+    title: {
+      default: SITE_NAME,
+      template: "%s | Quizmify",
+    },
+    description,
+    applicationName: SITE_NAME,
+    // No `alternates.canonical` (nor `openGraph.url`) here: every page that
+    // doesn't set its own inherits the root layout's, so a "/" canonical here
+    // told Google that /games, /contact, /quel-animal-es-tu... were duplicates
+    // of the homepage and kept them out of the index. The homepage sets its
+    // own in src/app/page.tsx.
+    icons: {
+      icon: "/favicon.ico",
+    },
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      title: SITE_NAME,
+      description,
+      images: [{ url: "/logo.png" }],
+    },
+    twitter: {
+      card: "summary",
+      title: SITE_NAME,
+      description,
+      images: ["/logo.png"],
+    },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#7c3aed",

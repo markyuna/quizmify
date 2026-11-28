@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Users } from "lucide-react";
@@ -7,10 +8,13 @@ import { getFriendsOverview } from "@/lib/friends";
 import { getSiteUrl } from "@/lib/site";
 import FriendsManager from "@/components/FriendsManager";
 
-export const metadata = {
-  title: "Friends",
-  description: "Compare progress with your friends.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("friends.title"),
+    description: t("friends.description"),
+  };
+}
 
 export default async function FriendsPage() {
   const session = await getAuthSession();

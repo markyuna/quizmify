@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import QuizCreation from "@/components/QuizCreation";
 import { getAuthSession } from "@/lib/nextauth";
 import { isUserAtFreeLimit } from "@/lib/paywall";
@@ -7,9 +9,12 @@ import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
-  title: "Create Quiz",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("createQuiz.title"),
+  };
+}
 
 type QuizPageProps = {
   searchParams: Promise<{

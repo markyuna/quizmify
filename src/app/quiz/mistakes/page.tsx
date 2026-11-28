@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 import { prisma } from "@/lib/db";
@@ -5,9 +7,12 @@ import { getAuthSession } from "@/lib/nextauth";
 
 const MAX_QUESTIONS = 10;
 
-export const metadata = {
-  title: "Practice Mistakes",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("mistakes.title"),
+  };
+}
 
 export default async function PracticeMistakesPage() {
   const session = await getAuthSession();

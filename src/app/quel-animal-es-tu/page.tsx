@@ -1,16 +1,19 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import PersonalityTestCard from "@/components/games/PersonalityTestCard";
 import { getAuthSession } from "@/lib/nextauth";
 
-// Metadata title stays static/English, matching every other page in the app
-// (daily-challenge, puzzle-du-jour, statistics all do the same) -- only the
-// on-page heading below is actually localized via next-intl.
-// The root layout's "%s | Quizmify" template appends the suffix itself.
-export const metadata = {
-  title: "What animal are you?",
-  alternates: { canonical: "/quel-animal-es-tu" },
-};
+// Page titles/descriptions live under `PageMeta` in messages/{fr,es,en}.json,
+// like every other page. The root layout's "%s | Quizmify" template appends
+// the suffix itself.
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("quelAnimal.title"),
+    alternates: { canonical: "/quel-animal-es-tu" },
+  };
+}
 
 export default async function QuelAnimalEsTuPage() {
   const session = await getAuthSession();

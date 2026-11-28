@@ -1,11 +1,17 @@
-export const metadata = {
-  // The root layout already applies the "%s | Quizmify" template, so a plain
-  // "Games" here renders as "Games | Quizmify" -- not "Games | Quizmify | Quizmify".
-  title: "Games",
-  // One canonical for every ?game=... variant, so the daily game deep links
-  // consolidate onto the /games index instead of competing with it.
-  alternates: { canonical: "/games" },
-};
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    // The root layout already applies the "%s | Quizmify" template, so a plain
+    // "Games" here renders as "Games | Quizmify" -- not "Games | Quizmify | Quizmify".
+    title: t("games.title"),
+    // One canonical for every ?game=... variant, so the daily game deep links
+    // consolidate onto the /games index instead of competing with it.
+    alternates: { canonical: "/games" },
+  };
+}
 
 // A separate server-component layout purely so `metadata` can be exported --
 // the page itself is "use client" (useState/useSearchParams/useSession),

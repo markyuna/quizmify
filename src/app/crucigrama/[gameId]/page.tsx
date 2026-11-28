@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 import CrucigramaBoard from "@/components/CrucigramaBoard";
@@ -5,7 +7,10 @@ import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { toClientCrossword, type CrosswordLayout } from "@/lib/crucigrama/grid";
 
-export const metadata = { title: "Crucigrama" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return { title: t("crucigrama.title") };
+}
 
 export default async function CrucigramaGamePage({
   params,

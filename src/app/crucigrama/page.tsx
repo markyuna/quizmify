@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 import CrucigramaCreation from "@/components/CrucigramaCreation";
 import { getAuthSession } from "@/lib/nextauth";
 
-export const metadata = { title: "Crucigrama" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return { title: t("crucigrama.title") };
+}
 
 export default async function CrucigramaPage() {
   const session = await getAuthSession();

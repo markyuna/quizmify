@@ -1541,5 +1541,98 @@
     "dataPoint2": "Tracking your performance metrics and progress over time",
     "dataPoint3": "Identifying topics where you need more practice and creating targeted review sessions",
     "dataPoint4": "Improving our AI models to deliver better quiz generation and recommendations"
+  },
+  "PageMeta": {
+    "site": {
+      "description": "Quizmify is an AI-powered quiz platform that generates quizzes on any topic in seconds, tracks your performance, and turns your mistakes into practice opportunities."
+    },
+    "home": {
+      "title": "Quizmify | AI Quiz Generator"
+    },
+    "about": {
+      "title": "About Quizmify | AI Quiz Generator",
+      "description": "Learn about Quizmify, an AI-powered platform that generates personalized quizzes and tracks your learning progress."
+    },
+    "login": {
+      "title": "Login"
+    },
+    "register": {
+      "title": "Create Account"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "description": "Track your activity and start new quizzes."
+    },
+    "createQuiz": {
+      "title": "Create Quiz"
+    },
+    "mistakes": {
+      "title": "Practice Mistakes"
+    },
+    "history": {
+      "title": "History",
+      "description": "Review your quiz history."
+    },
+    "referrals": {
+      "title": "Referrals",
+      "description": "Invite friends and earn free Pro time."
+    },
+    "dailyChallenge": {
+      "title": "Daily Challenge",
+      "description": "One shared quiz a day -- see how you stack up."
+    },
+    "puzzleDuJour": {
+      "title": "Puzzle"
+    },
+    "friends": {
+      "title": "Friends",
+      "description": "Compare progress with your friends."
+    },
+    "addFriend": {
+      "title": "Add Friend"
+    },
+    "statistics": {
+      "title": "Statistics"
+    },
+    "account": {
+      "title": "My Account",
+      "description": "Manage your Quizmify account and data."
+    },
+    "quelAnimal": {
+      "title": "What animal are you?"
+    },
+    "mentionsLegales": {
+      "title": "Legal Notice",
+      "description": "Quizmify legal notice."
+    },
+    "cgu": {
+      "title": "Terms and Conditions"
+    },
+    "confidentialite": {
+      "title": "Privacy Policy",
+      "description": "How Quizmify collects, uses and protects your personal data."
+    },
+    "mcq": {
+      "title": "MCQ Game"
+    },
+    "kahoot": {
+      "title": "Kahoot Mode"
+    },
+    "peintre": {
+      "title": "Who's the painter?"
+    },
+    "crucigrama": {
+      "title": "Crossword"
+    },
+    "contact": {
+      "title": "Contact"
+    },
+    "games": {
+      "title": "Games"
+    },
+    "leaderboard": {
+      "title": "Leaderboard",
+      "description": "See how you stack up against everyone else."
+    }
   }
 }

@@ -1,14 +1,19 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import LegalPage from "@/components/LegalPage";
 import { confidentialiteContent } from "@/content/legal/confidentialite";
 import { getRequestLocale } from "@/i18n/get-locale";
 
-export const metadata = {
-  title: "Politique de confidentialité",
-  description: "Comment Quizmify collecte, utilise et protège vos données personnelles.",
-  alternates: {
-    canonical: "/confidentialite",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("confidentialite.title"),
+    description: t("confidentialite.description"),
+    alternates: {
+      canonical: "/confidentialite",
+    },
+  };
+}
 
 export default async function ConfidentialitePage() {
   const locale = await getRequestLocale();

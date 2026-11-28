@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
@@ -44,10 +45,13 @@ import { getEffectiveStreak, getProtectionsRemaining } from "@/lib/streak";
 import { getNeuronsProgress } from "@/lib/neurons";
 import { cn } from "@/lib/utils";
 
-export const metadata = {
-  title: "Dashboard",
-  description: "Track your activity and start new quizzes.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("dashboard.title"),
+    description: t("dashboard.description"),
+  };
+}
 
 function formatSeconds(seconds: number) {
   if (!seconds || seconds <= 0) return "0s";

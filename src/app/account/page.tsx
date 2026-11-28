@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
@@ -14,10 +15,13 @@ import ProfilePhotoCard from "@/components/ProfilePhotoCard";
 import { QUEL_ANIMAL_ES_TU_IMAGES, isAnimalKey } from "@/lib/personalityTests/quelAnimalEsTu.config";
 import { resolveGoogleImage } from "@/lib/profilePhoto";
 
-export const metadata = {
-  title: "My Account",
-  description: "Manage your Quizmify account and data.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("account.title"),
+    description: t("account.description"),
+  };
+}
 
 export default async function AccountPage() {
   const session = await getAuthSession();

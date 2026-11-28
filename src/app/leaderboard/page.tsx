@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Trophy } from "lucide-react";
@@ -7,10 +8,13 @@ import { getAuthSession } from "@/lib/nextauth";
 import { getGlobalLeaderboardPage, getLeaderboardTopics } from "@/lib/leaderboard";
 import { getFriendsOverview } from "@/lib/friends";
 
-export const metadata = {
-  title: "Leaderboard",
-  description: "See how you stack up against everyone else.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("leaderboard.title"),
+    description: t("leaderboard.description"),
+  };
+}
 
 export default async function LeaderboardPage() {
   const session = await getAuthSession();

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -16,10 +17,13 @@ import { isEffectivelyPro } from "@/lib/paywall";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-export const metadata = {
-  title: "History",
-  description: "Review your quiz history.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("history.title"),
+    description: t("history.description"),
+  };
+}
 
 type PageProps = {
   searchParams: Promise<{ tab?: string; page?: string }>;

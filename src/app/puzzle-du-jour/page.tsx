@@ -1,11 +1,16 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 import PuzzleDuJourCreation from "@/components/PuzzleDuJourCreation";
 import { getAuthSession } from "@/lib/nextauth";
 
-export const metadata = {
-  title: "Puzzle",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("puzzleDuJour.title"),
+  };
+}
 
 export default async function PuzzleDuJourPage() {
   const session = await getAuthSession();

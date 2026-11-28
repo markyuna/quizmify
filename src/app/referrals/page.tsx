@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Gift, Users, Calendar, Crown } from "lucide-react";
@@ -10,10 +11,13 @@ import ReferralLinkCard from "@/components/ReferralLinkCard";
 import InviteToProCard from "@/components/InviteToProCard";
 import { getProOfferCandidates } from "@/lib/proOffers";
 
-export const metadata = {
-  title: "Referrals",
-  description: "Invite friends and earn free Pro time.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("referrals.title"),
+    description: t("referrals.description"),
+  };
+}
 
 function daysRemaining(premiumUntil: Date | null, now: Date): number {
   if (!premiumUntil || premiumUntil <= now) return 0;

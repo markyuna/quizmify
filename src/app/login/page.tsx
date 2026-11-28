@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -9,12 +10,15 @@ import CredentialsLoginForm from "@/components/CredentialsLoginForm";
 import IdleLogoutNotice from "@/components/IdleLogoutNotice";
 import { getAuthSession } from "@/lib/nextauth";
 
-export const metadata = {
-  title: "Login",
-  alternates: {
-    canonical: "/login",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("login.title"),
+    alternates: {
+      canonical: "/login",
+    },
+  };
+}
 
 export default async function LoginPage() {
   const session = await getAuthSession();
