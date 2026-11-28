@@ -15,6 +15,7 @@ import { getRequestLocale } from "@/i18n/get-locale";
 
 export const metadata = {
   title: "Quizmify | AI Quiz Generator",
+  alternates: { canonical: "/" },
 };
 
 export default async function HomePage() {

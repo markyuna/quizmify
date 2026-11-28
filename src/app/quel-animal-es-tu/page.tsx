@@ -6,8 +6,10 @@ import { getAuthSession } from "@/lib/nextauth";
 // Metadata title stays static/English, matching every other page in the app
 // (daily-challenge, puzzle-du-jour, statistics all do the same) -- only the
 // on-page heading below is actually localized via next-intl.
+// The root layout's "%s | Quizmify" template appends the suffix itself.
 export const metadata = {
-  title: "What animal are you? | Quizmify",
+  title: "What animal are you?",
+  alternates: { canonical: "/quel-animal-es-tu" },
 };
 
 export default async function QuelAnimalEsTuPage() {
