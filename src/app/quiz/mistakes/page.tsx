@@ -6,7 +6,7 @@ import { getAuthSession } from "@/lib/nextauth";
 const MAX_QUESTIONS = 10;
 
 export const metadata = {
-  title: "Practice Mistakes | Quizmify",
+  title: "Practice Mistakes",
 };
 
 export default async function PracticeMistakesPage() {

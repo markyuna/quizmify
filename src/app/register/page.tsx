@@ -8,7 +8,7 @@ import LoginButton from "@/components/LoginButton";
 import { getAuthSession } from "@/lib/nextauth";
 
 export const metadata = {
-  title: "Create Account | Quizmify",
+  title: "Create Account",
   alternates: {
     canonical: "/register",
   },

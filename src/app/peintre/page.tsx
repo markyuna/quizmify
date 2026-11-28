@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import PeintreCreation from "@/components/PeintreCreation";
 import { getAuthSession } from "@/lib/nextauth";
 
-export const metadata = { title: "Qui est le peintre ? | Quizmify" };
+export const metadata = { title: "Qui est le peintre ?" };
 
 export default async function PeintrePage() {
   const session = await getAuthSession();

@@ -2,7 +2,9 @@ import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Quizmify | AI Quiz Generator",
+  // `absolute` skips the root layout's "%s | Quizmify" template, since this
+  // title already names the brand.
+  title: { absolute: "About Quizmify | AI Quiz Generator" },
   description: "Learn about Quizmify, an AI-powered platform that generates personalized quizzes and tracks your learning progress.",
   alternates: {
     canonical: "/about",

@@ -10,7 +10,7 @@ import IdleLogoutNotice from "@/components/IdleLogoutNotice";
 import { getAuthSession } from "@/lib/nextauth";
 
 export const metadata = {
-  title: "Login | Quizmify",
+  title: "Login",
   alternates: {
     canonical: "/login",
   },

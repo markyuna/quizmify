@@ -15,7 +15,7 @@ import { QUEL_ANIMAL_ES_TU_IMAGES, isAnimalKey } from "@/lib/personalityTests/qu
 import { resolveGoogleImage } from "@/lib/profilePhoto";
 
 export const metadata = {
-  title: "My Account | Quizmify",
+  title: "My Account",
   description: "Manage your Quizmify account and data.",
 };
 

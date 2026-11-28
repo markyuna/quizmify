@@ -17,7 +17,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata = {
-  title: "History | Quizmify",
+  title: "History",
   description: "Review your quiz history.",
 };
 

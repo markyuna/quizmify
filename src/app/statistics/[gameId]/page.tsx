@@ -20,7 +20,7 @@ type StatisticsPageProps = {
 };
 
 export const metadata = {
-  title: "Statistics | Quizmify",
+  title: "Statistics",
 };
 
 export default async function StatisticsPage({

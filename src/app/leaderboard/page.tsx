@@ -8,7 +8,7 @@ import { getGlobalLeaderboardPage, getLeaderboardTopics } from "@/lib/leaderboar
 import { getFriendsOverview } from "@/lib/friends";
 
 export const metadata = {
-  title: "Leaderboard | Quizmify",
+  title: "Leaderboard",
   description: "See how you stack up against everyone else.",
 };
 

@@ -8,7 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import AddFriendButton from "@/components/AddFriendButton";
 
 export const metadata = {
-  title: "Add Friend | Quizmify",
+  title: "Add Friend",
 };
 
 export default async function AddFriendPage({ params }: { params: Promise<{ userId: string }> }) {

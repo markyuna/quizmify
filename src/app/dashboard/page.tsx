@@ -45,7 +45,7 @@ import { getNeuronsProgress } from "@/lib/neurons";
 import { cn } from "@/lib/utils";
 
 export const metadata = {
-  title: "Dashboard | Quizmify",
+  title: "Dashboard",
   description: "Track your activity and start new quizzes.",
 };
 

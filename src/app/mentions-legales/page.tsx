@@ -3,7 +3,7 @@ import { mentionsLegalesContent } from "@/content/legal/mentions-legales";
 import { getRequestLocale } from "@/i18n/get-locale";
 
 export const metadata = {
-  title: "Mentions légales | Quizmify",
+  title: "Mentions légales",
   description: "Mentions légales de Quizmify.",
   alternates: {
     canonical: "/mentions-legales",

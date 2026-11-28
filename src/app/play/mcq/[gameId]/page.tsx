@@ -14,7 +14,7 @@ type MCQPageProps = {
 };
 
 export const metadata = {
-  title: "MCQ Game | Quizmify",
+  title: "MCQ Game",
 };
 
 export default async function MCQPage({ params }: MCQPageProps) {

@@ -26,13 +26,13 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const category = getCategoryBySlug(slug);
 
   if (!category) {
-    return { title: "Catégorie introuvable | Quizmify" };
+    return { title: "Catégorie introuvable" };
   }
 
   const t = await getTranslations("Categories");
 
   return {
-    title: `${t(`${slug}.name`)} | Quizmify`,
+    title: t(`${slug}.name`),
     description: t(`${slug}.seoDescription`),
     alternates: {
       canonical: `/quiz/categoria/${category.slug}`,
