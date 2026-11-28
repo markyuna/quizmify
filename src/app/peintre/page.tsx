@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 import PeintreCreation from "@/components/PeintreCreation";
 import { getAuthSession } from "@/lib/nextauth";
 
-export const metadata = { title: "Qui est le peintre ?" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return { title: t("peintre.title") };
+}
 
 export default async function PeintrePage() {
   const session = await getAuthSession();

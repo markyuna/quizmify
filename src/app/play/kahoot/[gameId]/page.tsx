@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 import FinishedQuizGuard from "@/components/FinishedQuizGuard";
@@ -11,9 +13,12 @@ type KahootPageProps = {
   }>;
 };
 
-export const metadata = {
-  title: "Kahoot Mode",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("kahoot.title"),
+  };
+}
 
 export default async function KahootPage({ params }: KahootPageProps) {
   const session = await getAuthSession();

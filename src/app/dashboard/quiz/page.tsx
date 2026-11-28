@@ -1,10 +1,15 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import QuizCreation from "@/components/QuizCreation";
 import { getAuthSession } from "@/lib/nextauth";
 
-export const metadata = {
-  title: "Create Quiz",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("createQuiz.title"),
+  };
+}
 
 interface QuizPageProps {
   searchParams: {

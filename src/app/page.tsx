@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
 import { getAuthSession } from "@/lib/nextauth";
@@ -13,10 +15,13 @@ import FinalCtaSection from "@/components/FinalCtaSection";
 import { getPopularTopics } from "@/lib/topics";
 import { getRequestLocale } from "@/i18n/get-locale";
 
-export const metadata = {
-  title: "Quizmify | AI Quiz Generator",
-  alternates: { canonical: "/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("home.title"),
+    alternates: { canonical: "/" },
+  };
+}
 
 export default async function HomePage() {
   const session = await getAuthSession();

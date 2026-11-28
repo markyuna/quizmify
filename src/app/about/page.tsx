@@ -1,15 +1,18 @@
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  // `absolute` skips the root layout's "%s | Quizmify" template, since this
-  // title already names the brand.
-  title: { absolute: "About Quizmify | AI Quiz Generator" },
-  description: "Learn about Quizmify, an AI-powered platform that generates personalized quizzes and tracks your learning progress.",
-  alternates: {
-    canonical: "/about",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    // `absolute` skips the root layout's "%s | Quizmify" template, since this
+    // title already names the brand.
+    title: { absolute: t("about.title") },
+    description: t("about.description"),
+    alternates: {
+      canonical: "/about",
+    },
+  };
+}
 
 export default async function AboutPage() {
   const t = await getTranslations("About");

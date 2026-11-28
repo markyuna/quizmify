@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 import FinishedQuizGuard from "@/components/FinishedQuizGuard";
@@ -13,9 +15,12 @@ type MCQPageProps = {
   }>;
 };
 
-export const metadata = {
-  title: "MCQ Game",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("mcq.title"),
+  };
+}
 
 export default async function MCQPage({ params }: MCQPageProps) {
   const session = await getAuthSession();

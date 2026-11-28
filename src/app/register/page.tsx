@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -7,12 +8,15 @@ import RegisterForm from "@/components/RegisterForm";
 import LoginButton from "@/components/LoginButton";
 import { getAuthSession } from "@/lib/nextauth";
 
-export const metadata = {
-  title: "Create Account",
-  alternates: {
-    canonical: "/register",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("register.title"),
+    alternates: {
+      canonical: "/register",
+    },
+  };
+}
 
 export default async function RegisterPage() {
   const session = await getAuthSession();

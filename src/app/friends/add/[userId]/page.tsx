@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { UserPlus } from "lucide-react";
@@ -7,9 +8,12 @@ import { prisma } from "@/lib/db";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import AddFriendButton from "@/components/AddFriendButton";
 
-export const metadata = {
-  title: "Add Friend",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("addFriend.title"),
+  };
+}
 
 export default async function AddFriendPage({ params }: { params: Promise<{ userId: string }> }) {
   const session = await getAuthSession();

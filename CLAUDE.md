@@ -162,6 +162,8 @@ Transactional/reminder emails (streak reminders, daily challenge nudges, weekly 
 
 **Policy**: all new UI text ships in all three locales (fr/es/en) from day one — never add a key to one catalog and backfill the others later.
 
+**Page metadata**: `<title>`s and meta descriptions are localized too, from the `PageMeta` namespace (`PageMeta.<page>.title` / `.description`), via `generateMetadata()` + `getTranslations("PageMeta")` — never a hardcoded `export const metadata = { title: "…" }`. Don't append `| Quizmify`: the root layout's `"%s | Quizmify"` template adds it (use `title.absolute` for a title that already names the brand). Crawlers send no locale cookie, so they index the `DEFAULT_LOCALE` (fr) version.
+
 ### Frontend patterns
 
 - **UI components**: shadcn/ui primitives in `src/components/ui/`. Custom components in `src/components/` and `src/components/dashboard/`.

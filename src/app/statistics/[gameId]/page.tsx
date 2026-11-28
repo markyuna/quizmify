@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
@@ -19,9 +20,12 @@ type StatisticsPageProps = {
   }>;
 };
 
-export const metadata = {
-  title: "Statistics",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("statistics.title"),
+  };
+}
 
 export default async function StatisticsPage({
   params,

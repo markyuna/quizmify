@@ -1541,5 +1541,98 @@
     "dataPoint2": "Suivre vos métriques de performance et votre progression au fil du temps",
     "dataPoint3": "Identifier les sujets où vous avez besoin de plus de pratique et créer des sessions d'examen ciblées",
     "dataPoint4": "Améliorer nos modèles d'IA pour fournir une meilleure génération de quiz et des recommandations"
+  },
+  "PageMeta": {
+    "site": {
+      "description": "Quizmify est une plateforme de quiz propulsée par l'IA qui génère des quiz sur n'importe quel sujet en quelques secondes, suit tes progrès et transforme tes erreurs en occasions de t'entraîner."
+    },
+    "home": {
+      "title": "Quizmify | Générateur de quiz par IA"
+    },
+    "about": {
+      "title": "À propos de Quizmify | Générateur de quiz par IA",
+      "description": "Découvre Quizmify, une plateforme propulsée par l'IA qui génère des quiz personnalisés et suit ta progression."
+    },
+    "login": {
+      "title": "Connexion"
+    },
+    "register": {
+      "title": "Créer un compte"
+    },
+    "dashboard": {
+      "title": "Tableau de bord",
+      "description": "Suis ton activité et lance de nouveaux quiz."
+    },
+    "createQuiz": {
+      "title": "Créer un quiz"
+    },
+    "mistakes": {
+      "title": "Réviser mes erreurs"
+    },
+    "history": {
+      "title": "Historique",
+      "description": "Revois l'historique de tes quiz."
+    },
+    "referrals": {
+      "title": "Parrainage",
+      "description": "Invite des amis et gagne du temps Pro gratuit."
+    },
+    "dailyChallenge": {
+      "title": "Défi du jour",
+      "description": "Un quiz commun chaque jour : vois comment tu te situes."
+    },
+    "puzzleDuJour": {
+      "title": "Puzzle"
+    },
+    "friends": {
+      "title": "Amis",
+      "description": "Compare ta progression avec celle de tes amis."
+    },
+    "addFriend": {
+      "title": "Ajouter un ami"
+    },
+    "statistics": {
+      "title": "Statistiques"
+    },
+    "account": {
+      "title": "Mon compte",
+      "description": "Gère ton compte Quizmify et tes données."
+    },
+    "quelAnimal": {
+      "title": "Quel animal es-tu ?"
+    },
+    "mentionsLegales": {
+      "title": "Mentions légales",
+      "description": "Mentions légales de Quizmify."
+    },
+    "cgu": {
+      "title": "CGU / CGV"
+    },
+    "confidentialite": {
+      "title": "Politique de confidentialité",
+      "description": "Comment Quizmify collecte, utilise et protège vos données personnelles."
+    },
+    "mcq": {
+      "title": "Quiz QCM"
+    },
+    "kahoot": {
+      "title": "Mode Kahoot"
+    },
+    "peintre": {
+      "title": "Qui est le peintre ?"
+    },
+    "crucigrama": {
+      "title": "Mots croisés"
+    },
+    "contact": {
+      "title": "Contact"
+    },
+    "games": {
+      "title": "Jeux"
+    },
+    "leaderboard": {
+      "title": "Classement",
+      "description": "Vois comment tu te situes face aux autres joueurs."
+    }
   }
 }
