@@ -3,7 +3,7 @@ import { cguCgvContent } from "@/content/legal/cgu-cgv";
 import { getRequestLocale } from "@/i18n/get-locale";
 
 export const metadata = {
-  title: "CGU / CGV | Quizmify",
+  title: "CGU / CGV",
   description:
     "Conditions générales d'utilisation et de vente de Quizmify.",
   alternates: {

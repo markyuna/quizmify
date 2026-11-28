@@ -5,7 +5,7 @@ import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 
 export const metadata = {
-  title: "Puzzle | Quizmify",
+  title: "Puzzle",
 };
 
 export default async function PuzzleDuJourGamePage({

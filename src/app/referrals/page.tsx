@@ -11,7 +11,7 @@ import InviteToProCard from "@/components/InviteToProCard";
 import { getProOfferCandidates } from "@/lib/proOffers";
 
 export const metadata = {
-  title: "Referrals | Quizmify",
+  title: "Referrals",
   description: "Invite friends and earn free Pro time.",
 };
 

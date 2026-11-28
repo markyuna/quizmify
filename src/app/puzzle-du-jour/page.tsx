@@ -4,7 +4,7 @@ import PuzzleDuJourCreation from "@/components/PuzzleDuJourCreation";
 import { getAuthSession } from "@/lib/nextauth";
 
 export const metadata = {
-  title: "Puzzle | Quizmify",
+  title: "Puzzle",
 };
 
 export default async function PuzzleDuJourPage() {

@@ -10,7 +10,7 @@ import { getRequestLocale } from "@/i18n/get-locale";
 import { cn } from "@/lib/utils";
 
 export const metadata = {
-  title: "Daily Challenge | Quizmify",
+  title: "Daily Challenge",
   description: "One shared quiz a day -- see how you stack up.",
 };
 

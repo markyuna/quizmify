@@ -5,7 +5,7 @@ import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { toClientCrossword, type CrosswordLayout } from "@/lib/crucigrama/grid";
 
-export const metadata = { title: "Crucigrama | Quizmify" };
+export const metadata = { title: "Crucigrama" };
 
 export default async function CrucigramaGamePage({
   params,

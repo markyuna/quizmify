@@ -12,7 +12,7 @@ type KahootPageProps = {
 };
 
 export const metadata = {
-  title: "Kahoot Mode | Quizmify",
+  title: "Kahoot Mode",
 };
 
 export default async function KahootPage({ params }: KahootPageProps) {

@@ -4,7 +4,7 @@ import PeintreGameBoard from "@/components/PeintreGameBoard";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 
-export const metadata = { title: "Qui est le peintre ? | Quizmify" };
+export const metadata = { title: "Qui est le peintre ?" };
 
 export default async function PeintreGamePage({
   params,

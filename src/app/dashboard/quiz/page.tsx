@@ -3,7 +3,7 @@ import QuizCreation from "@/components/QuizCreation";
 import { getAuthSession } from "@/lib/nextauth";
 
 export const metadata = {
-  title: "Create Quiz | Quizmify",
+  title: "Create Quiz",
 };
 
 interface QuizPageProps {

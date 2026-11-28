@@ -3,7 +3,7 @@ import { confidentialiteContent } from "@/content/legal/confidentialite";
 import { getRequestLocale } from "@/i18n/get-locale";
 
 export const metadata = {
-  title: "Politique de confidentialité | Quizmify",
+  title: "Politique de confidentialité",
   description: "Comment Quizmify collecte, utilise et protège vos données personnelles.",
   alternates: {
     canonical: "/confidentialite",

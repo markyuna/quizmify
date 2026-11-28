@@ -8,7 +8,7 @@ import { getSiteUrl } from "@/lib/site";
 import FriendsManager from "@/components/FriendsManager";
 
 export const metadata = {
-  title: "Friends | Quizmify",
+  title: "Friends",
   description: "Compare progress with your friends.",
 };
 
