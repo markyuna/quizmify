@@ -137,6 +137,7 @@ model User {
   dailyChallengeAttempts         DailyChallengeAttempt[]
   notificationPreference         NotificationPreference?
   notificationLogs               NotificationLog[]
+  pushSubscriptions              PushSubscription[]
   friendshipsSent                Friendship[]                   @relation("FriendshipRequester")
   friendshipsReceived            Friendship[]                   @relation("FriendshipAddressee")
   notificationsReceived          InAppNotification[]            @relation("InAppNotificationRecipient")
@@ -500,21 +501,44 @@ model DailyChallengeAttempt {
 }
 
 model NotificationPreference {
-  id                  String   @id @default(cuid())
-  userId              String   @unique
-  streakReminderEmail Boolean  @default(true)
-  dailyChallengeEmail Boolean  @default(true)
-  weeklySummaryEmail  Boolean  @default(true)
+  id                   String   @id @default(cuid())
+  userId               String   @unique
+  streakReminderEmail  Boolean  @default(true)
+  dailyChallengeEmail  Boolean  @default(true)
+  weeklySummaryEmail   Boolean  @default(true)
   // "We miss you" nudge after 7 and 21 days without activity (see
   // getWinbackStage in src/lib/notifications.ts) -- two sends per
   // inactivity period, then silence.
-  winbackEmail        Boolean  @default(true)
+  winbackEmail         Boolean  @default(true)
   // Weekly "you have N Neurons left" nudge for free users who can't afford
   // a paid game anymore.
-  neuronsReminderEmail Boolean @default(true)
-  updatedAt           DateTime @updatedAt
+  neuronsReminderEmail Boolean  @default(true)
+  updatedAt            DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// One row per browser/device that granted Web Push permission (see
+// src/lib/push.ts). There is no channel preference column: the existing
+// NotificationPreference toggles decide *whether* a streak/daily-challenge
+// reminder goes out, and having at least one row here decides *how* --
+// push instead of email, falling back to email when no push is delivered.
+// Rows are deleted when the push service reports the subscription gone
+// (404/410) or the user turns push off on that device.
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  // Push-service URL that identifies the subscription; unique so a
+  // re-subscribe from the same browser (or a device that changed hands
+  // between accounts) updates the existing row instead of duplicating it.
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 enum NotificationType {

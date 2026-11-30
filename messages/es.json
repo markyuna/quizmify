@@ -1132,8 +1132,17 @@
     "deleting": "Eliminando…",
     "yesDeleteEverything": "Sí, eliminar todo",
     "cancel": "Cancelar",
-    "notificationsTitle": "Notificaciones por email",
+    "notificationsTitle": "Notificaciones",
     "notificationsSubtitle": "Elegí qué recordatorios querés recibir.",
+    "pushLabel": "Notificaciones en este dispositivo",
+    "pushDesc": "Los recordatorios de racha y del Desafío Diario llegan acá en lugar de por email.",
+    "pushEnabledToast": "Notificaciones activadas en este dispositivo",
+    "pushTest": "Enviar notificación de prueba",
+    "pushTestSent": "Notificación de prueba enviada",
+    "pushTestFailed": "No se pudo enviar la notificación de prueba",
+    "pushIosInstall": "En iPhone, primero agregá Quizmify a tu pantalla de inicio (Compartir → «Agregar a inicio») y abrila desde el ícono.",
+    "pushDenied": "Bloqueaste las notificaciones. Permitilas en los ajustes del navegador para activarlas.",
+    "pushUnsupported": "Este navegador no admite notificaciones. Vas a seguir recibiendo los recordatorios por email.",
     "streakReminderLabel": "Recordatorio de racha",
     "streakReminderDesc": "Un aviso cuando tu racha está por terminar",
     "dailyChallengeReminderLabel": "Recordatorio del Desafío Diario",
@@ -1240,6 +1249,14 @@
     "androidSteps": "Abrí el menú <menu></menu> del navegador y elegí «Instalar app» o «Agregar a la pantalla principal».",
     "dismissLabel": "Ahora no",
     "closeLabel": "Cerrar"
+  },
+  "PushNotifications": {
+    "streakTitle": "🔥 ¡Tu racha de {streak} días está en peligro!",
+    "streakBody": "Jugá un quiz hoy para no perderla.",
+    "dailyChallengeTitle": "🏆 Desafío Diario: {topic}",
+    "dailyChallengeBody": "Todavía no lo jugaste. ¿Te animás?",
+    "testTitle": "Quizmify",
+    "testBody": "Las notificaciones funcionan en este dispositivo 🎉"
   },
   "PuzzleDuJour": {
     "title": "Puzzle",

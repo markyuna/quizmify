@@ -155,6 +155,7 @@ Transactional/reminder emails (streak reminders, daily challenge nudges, weekly 
 - **Win-back** (`winback`): "last active" is `max(lastSeenAt, lastQuizDate, createdAt)` (`getLastActiveAt`) — `lastQuizDate` alone misses non-quiz games. Sent once in the 7–20-day window and once in 21–45 days (`WINBACK_STAGES`), then silence; never to accounts dormant longer, so a deploy can't mass-email old users. Dedupe key `<last-active date>:d7|d21`, so a user who returns and lapses again gets a fresh cycle. On its day it replaces the daily challenge reminder (it mentions the topic).
 - **Daily challenge reminder social proof** (`src/lib/dailyChallengeSocial.ts`, 2 bulk queries per run): names only the recipient's accepted friends who played the same-language challenge (`formatPublicPlayerName`, `showInCommunityFeed` opt-outs dropped entirely); with no such friend, an anonymous player count behind `COMMUNITY_MIN_DISPLAY_COUNT`.
 - **Neurons reminder** (`neurons_reminder`, ISO-week dedupe): free users (`isEffectivelyPro` false) with `neuronsBalance < MIN_NEURON_GAME_COST` (`neurons/costs.ts`, derived from every game price) who were active in the last 6 days. Lowest priority, so it only lands on a day no other engagement email went out.
+- **Web Push** (`src/lib/push.ts`, `public/sw.js`): streak and Daily Challenge reminders go out as a push *instead of* the email to users with a `PushSubscription` row (one per device, toggled in `/account` by `PushNotificationsToggle.tsx` via `/api/push/subscription`; `/api/push/test` sends a test). Email is the fallback when no push is accepted; the `NotificationLog` claim is the same either way, so the daily cap holds. No channel column: the existing `NotificationPreference` toggles decide *whether*, the subscription decides *how*. Subscriptions reported gone (404/410) are deleted; endpoints are allowlisted to the real push services (the cron POSTs to them). `sw.js` has no `fetch` handler — nothing is cached. iOS only allows push in home-screen-installed apps (16.4+). Push copy lives in the `PushNotifications` message namespace. Env: `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` — with any missing, push is off and everything stays on email.
 
 ### Internationalization
 
@@ -209,6 +210,9 @@ RESEND_API_KEY            # Resend API key (notification emails)
 RESEND_FROM_EMAIL         # Verified sender address for Resend
 CONTACT_EMAIL_TO          # Destination inbox for /contact form submissions (distinct from RESEND_FROM_EMAIL)
 CHAT_REPORTS_EMAIL_TO     # (optional) moderation inbox for chat message reports; falls back to CONTACT_EMAIL_TO
+NEXT_PUBLIC_VAPID_PUBLIC_KEY # (optional) Web Push VAPID public key — push is off without all three
+VAPID_PRIVATE_KEY         # (optional) Web Push VAPID private key
+VAPID_SUBJECT             # (optional) Web Push contact, a mailto: or https URL (https://www.quizmify.com)
 ```
 
 `SUPABASE_SERVICE_ROLE_KEY` must be the **secret** key (`sb_secret_…`, or the

@@ -1132,8 +1132,17 @@
     "deleting": "Suppression…",
     "yesDeleteEverything": "Oui, tout supprimer",
     "cancel": "Annuler",
-    "notificationsTitle": "Notifications par email",
+    "notificationsTitle": "Notifications",
     "notificationsSubtitle": "Choisissez les rappels que vous souhaitez recevoir.",
+    "pushLabel": "Notifications sur cet appareil",
+    "pushDesc": "Les rappels de série et du défi du jour arrivent ici au lieu d'un email.",
+    "pushEnabledToast": "Notifications activées sur cet appareil",
+    "pushTest": "Envoyer une notification de test",
+    "pushTestSent": "Notification de test envoyée",
+    "pushTestFailed": "Impossible d'envoyer la notification de test",
+    "pushIosInstall": "Sur iPhone, ajoutez d'abord Quizmify à votre écran d'accueil (Partager → « Sur l'écran d'accueil »), puis ouvrez-la depuis l'icône.",
+    "pushDenied": "Vous avez bloqué les notifications. Autorisez-les dans les réglages du navigateur pour les activer.",
+    "pushUnsupported": "Ce navigateur ne prend pas en charge les notifications. Vous continuerez à recevoir les rappels par email.",
     "streakReminderLabel": "Rappels de série",
     "streakReminderDesc": "Une alerte quand votre série est sur le point de se terminer",
     "dailyChallengeReminderLabel": "Rappels du défi du jour",
@@ -1240,6 +1249,14 @@
     "androidSteps": "Ouvre le menu <menu></menu> du navigateur et choisis « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
     "dismissLabel": "Pas maintenant",
     "closeLabel": "Fermer"
+  },
+  "PushNotifications": {
+    "streakTitle": "🔥 Votre série de {streak} jours est en danger !",
+    "streakBody": "Jouez un quiz aujourd'hui pour ne pas la perdre.",
+    "dailyChallengeTitle": "🏆 Défi du jour : {topic}",
+    "dailyChallengeBody": "Vous ne l'avez pas encore joué. À vous de jouer !",
+    "testTitle": "Quizmify",
+    "testBody": "Les notifications fonctionnent sur cet appareil 🎉"
   },
   "PuzzleDuJour": {
     "title": "Puzzle",

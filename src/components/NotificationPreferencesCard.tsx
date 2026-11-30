@@ -8,6 +8,7 @@ import { Bell, Brain, Flame, HeartHandshake, Trophy } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useToast } from "./ui/use-toast";
+import PushNotificationsToggle from "./PushNotificationsToggle";
 
 type NotificationPreferences = {
   streakReminderEmail: boolean;
@@ -78,6 +79,8 @@ export default function NotificationPreferencesCard() {
       <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{t("notificationsSubtitle")}</p>
 
       <div className="mt-3 space-y-2">
+        <PushNotificationsToggle />
+
         {TOGGLES.map(({ key, icon: Icon, labelKey, descKey }) => {
           const checked = data?.[key] ?? true;
 

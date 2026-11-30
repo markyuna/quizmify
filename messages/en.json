@@ -1132,8 +1132,17 @@
     "deleting": "Deleting…",
     "yesDeleteEverything": "Yes, delete everything",
     "cancel": "Cancel",
-    "notificationsTitle": "Email notifications",
+    "notificationsTitle": "Notifications",
     "notificationsSubtitle": "Choose which reminders you'd like to receive.",
+    "pushLabel": "Notifications on this device",
+    "pushDesc": "Streak and Daily Challenge reminders arrive here instead of by email.",
+    "pushEnabledToast": "Notifications turned on for this device",
+    "pushTest": "Send a test notification",
+    "pushTestSent": "Test notification sent",
+    "pushTestFailed": "Couldn't send the test notification",
+    "pushIosInstall": "On iPhone, first add Quizmify to your Home Screen (Share → “Add to Home Screen”), then open it from the icon.",
+    "pushDenied": "You've blocked notifications. Allow them in your browser settings to turn them on.",
+    "pushUnsupported": "This browser doesn't support notifications. You'll keep getting reminders by email.",
     "streakReminderLabel": "Streak reminders",
     "streakReminderDesc": "A nudge when your streak is about to end",
     "dailyChallengeReminderLabel": "Daily Challenge reminders",
@@ -1240,6 +1249,14 @@
     "androidSteps": "Open the browser menu <menu></menu> and choose “Install app” or “Add to Home screen”.",
     "dismissLabel": "Not now",
     "closeLabel": "Close"
+  },
+  "PushNotifications": {
+    "streakTitle": "🔥 Your {streak}-day streak is at risk!",
+    "streakBody": "Play a quiz today to keep it alive.",
+    "dailyChallengeTitle": "🏆 Daily Challenge: {topic}",
+    "dailyChallengeBody": "You haven't played it yet. Up for it?",
+    "testTitle": "Quizmify",
+    "testBody": "Notifications are working on this device 🎉"
   },
   "PuzzleDuJour": {
     "title": "Puzzle",
