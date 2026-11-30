@@ -130,14 +130,18 @@ export const ENGAGEMENT_NOTIFICATION_TYPES: NotificationType[] = [
   "neurons_reminder",
 ];
 
-// Slightly under 24h so a cron that drifts a few minutes later tomorrow
-// isn't blocked by today's send.
-const ENGAGEMENT_CAP_WINDOW_MS = 20 * 60 * 60 * 1000;
+// The cron runs twice a day (18:00 and 23:00 UTC, see vercel.json), so
+// consecutive runs are 5h and 19h apart. The window must span the 5h gap
+// (a user whose evening covers both runs, e.g. UTC/Portugal, gets one
+// email, not two) but stay under the 19h one, so a user emailed at 23:00
+// UTC isn't blocked by it at tomorrow's 18:00 UTC run. Vercel Hobby may
+// fire each run anywhere within its hour, hence the margin both ways.
+const ENGAGEMENT_CAP_WINDOW_MS = 12 * 60 * 60 * 1000;
 
 /**
  * Users who already got an engagement email in the cap window -- seeds the
- * cron's in-memory cap so a manual re-run the same day can't stack a
- * second, different engagement email on top of the first.
+ * cron's in-memory cap so the second daily run (or a manual re-run) can't
+ * stack a second, different engagement email on top of the first.
  */
 export async function getRecentlyEngagedUserIds(now: Date): Promise<Set<string>> {
   const rows = await prisma.notificationLog.findMany({

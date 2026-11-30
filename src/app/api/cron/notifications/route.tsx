@@ -36,18 +36,21 @@ import { LOCALES, type Locale } from "@/i18n/locales";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-// Vercel Hobby crons run at most once a day (no hourly granularity), so
-// this whole pipeline runs from one fixed-UTC-time invocation. 23:00 UTC
-// lands in the evening for most of this app's Spanish-speaking timezones
-// (20:00 in Argentina, 18:00 in Mexico/Colombia); it's an approximation,
-// not true per-user local time -- isReasonableLocalHour below at least
-// skips users for whom that would be an unreasonable hour (e.g. 4am).
-// Moving to Vercel Pro would allow an hourly cron that targets each user's
-// actual local evening instead.
-const STREAK_REMINDER_HOUR_WINDOW = { min: 17, max: 23 };
-const DAILY_CHALLENGE_HOUR_WINDOW = { min: 10, max: 23 };
-const WINBACK_HOUR_WINDOW = { min: 10, max: 23 };
-const NEURONS_REMINDER_HOUR_WINDOW = { min: 10, max: 23 };
+// Vercel Hobby crons run at most once a day each, so this pipeline runs
+// from two fixed-UTC-time invocations (vercel.json): 18:00 UTC via
+// /api/cron/notifications-eu (19:00-21:00 in France/Spain) and 23:00 UTC
+// here (20:00 in Argentina, 17:00-18:00 in Mexico/Colombia). Every
+// engagement reminder shares one local-evening window, so each user is
+// only reached by the run that lands in their evening -- a single 23:00
+// UTC run used to fall at midnight-1am in Europe and skip it entirely.
+// Users with no stored timezone pass the gate and are reached by the
+// first run. Vercel Pro would allow an hourly cron that targets each
+// user's actual local evening instead.
+const ENGAGEMENT_HOUR_WINDOW = { min: 17, max: 23 };
+const STREAK_REMINDER_HOUR_WINDOW = ENGAGEMENT_HOUR_WINDOW;
+const DAILY_CHALLENGE_HOUR_WINDOW = ENGAGEMENT_HOUR_WINDOW;
+const WINBACK_HOUR_WINDOW = ENGAGEMENT_HOUR_WINDOW;
+const NEURONS_REMINDER_HOUR_WINDOW = ENGAGEMENT_HOUR_WINDOW;
 const WEEKLY_SUMMARY_DAY_OF_WEEK = 0; // Sunday (UTC)
 // Neurons reminders only go to recently active users -- anyone quiet for
 // longer is the win-back email's audience (see getWinbackStage).
