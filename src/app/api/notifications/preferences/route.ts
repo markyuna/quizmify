@@ -10,6 +10,7 @@ const preferencesSchema = z.object({
   weeklySummaryEmail: z.boolean().optional(),
   winbackEmail: z.boolean().optional(),
   neuronsReminderEmail: z.boolean().optional(),
+  chatMessageNotifications: z.boolean().optional(),
 });
 
 const PREFERENCE_SELECT = {
@@ -18,6 +19,7 @@ const PREFERENCE_SELECT = {
   weeklySummaryEmail: true,
   winbackEmail: true,
   neuronsReminderEmail: true,
+  chatMessageNotifications: true,
 } as const;
 
 export async function GET() {
@@ -41,6 +43,7 @@ export async function GET() {
       weeklySummaryEmail: true,
       winbackEmail: true,
       neuronsReminderEmail: true,
+      chatMessageNotifications: true,
     }
   );
 }

@@ -2,6 +2,8 @@
 
 import * as React from "react";
 
+import { CHAT_DEEP_LINK_PARAM } from "@/lib/chatLinks";
+
 // What the header needs to show about the open conversation's friend,
 // captured when it is opened so it doesn't depend on the contacts query
 // cache, which is garbage-collected a few minutes after the list unmounts.
@@ -58,6 +60,23 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
     setActiveUserId(null);
     setActiveContact(null);
   }, []);
+
+  // Deep link from a chat push/email: /?chat=<friendId> opens that
+  // conversation, /?chat=open the list. Read once on load (a notification tap
+  // is always a full navigation), then stripped so a reload or a shared URL
+  // doesn't reopen it. ChatRoot only renders the panel once signed in, and
+  // resets it on sign-out; access is still checked server-side per request.
+  React.useEffect(() => {
+    const url = new URL(window.location.href);
+    const target = url.searchParams.get(CHAT_DEEP_LINK_PARAM);
+    if (!target) return;
+
+    if (target === "open") open();
+    else if (/^[A-Za-z0-9_-]{1,64}$/.test(target)) openConversation(target);
+
+    url.searchParams.delete(CHAT_DEEP_LINK_PARAM);
+    window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+  }, [open, openConversation]);
 
   // Drafts live in a ref: typing must not re-render every context consumer.
   // Memory only -- gone on reload, and cleared on sign-out by ChatRoot.

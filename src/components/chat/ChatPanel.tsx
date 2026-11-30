@@ -14,6 +14,7 @@ import ChatContactsView from "@/components/chat/ChatContactsView";
 import ChatConversationView from "@/components/chat/ChatConversationView";
 import { describePresence } from "@/components/chat/chatFormat";
 import { chatKeys } from "@/hooks/chat/chatKeys";
+import { useChatContacts } from "@/hooks/chat/useChatContacts";
 
 // Below Tailwind's sm: the panel is full screen and behaves as a modal.
 const MOBILE_QUERY = "(max-width: 639px)";
@@ -111,6 +112,11 @@ export default function ChatPanel() {
   const isMobile = useIsMobile();
   const viewportBox = useVisualViewportBox(isMobile);
   const panelRef = React.useRef<HTMLDivElement>(null);
+
+  // A conversation opened from a deep link (?chat=, from a push or email)
+  // has no captured contact and the contacts list never mounted: load page 1
+  // (it holds every friend) so findFriend() below finds the name and photo.
+  useChatContacts("", { enabled: Boolean(activeUserId) && !activeContact });
 
   // Move focus into the panel when it opens.
   React.useEffect(() => {

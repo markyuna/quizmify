@@ -1135,7 +1135,7 @@
     "notificationsTitle": "Notifications",
     "notificationsSubtitle": "Choisissez les rappels que vous souhaitez recevoir.",
     "pushLabel": "Notifications sur cet appareil",
-    "pushDesc": "Les rappels de série et du défi du jour arrivent ici au lieu d'un email.",
+    "pushDesc": "Les rappels et les messages de vos amis arrivent ici au lieu d'un email.",
     "pushEnabledToast": "Notifications activées sur cet appareil",
     "pushTest": "Envoyer une notification de test",
     "pushTestSent": "Notification de test envoyée",
@@ -1153,6 +1153,8 @@
     "winbackDesc": "Un rappel après 7 et 21 jours sans jouer",
     "neuronsReminderLabel": "Rappel de Neurones",
     "neuronsReminderDesc": "Une fois par semaine, quand il vous reste peu de Neurones pour jouer",
+    "chatMessagesLabel": "Messages de vos amis",
+    "chatMessagesDesc": "Une alerte quand un ami vous écrit dans le chat",
     "skinSelectorTitle": "Apparence de l'avatar",
     "skinSelectorSubtitlePro": "Choisissez un style pour votre avatar -- il s'applique à tout niveau.",
     "skinSelectorSubtitleFree": "Les membres Pro peuvent débloquer d'autres styles d'avatar. Les membres gratuits peuvent les prévisualiser ici.",
@@ -1256,7 +1258,8 @@
     "dailyChallengeTitle": "🏆 Défi du jour : {topic}",
     "dailyChallengeBody": "Vous ne l'avez pas encore joué. À vous de jouer !",
     "testTitle": "Quizmify",
-    "testBody": "Les notifications fonctionnent sur cet appareil 🎉"
+    "testBody": "Les notifications fonctionnent sur cet appareil 🎉",
+    "chatFallbackTitle": "Nouveau message d'un ami"
   },
   "PuzzleDuJour": {
     "title": "Puzzle",

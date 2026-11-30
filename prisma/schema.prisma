@@ -501,19 +501,25 @@ model DailyChallengeAttempt {
 }
 
 model NotificationPreference {
-  id                   String   @id @default(cuid())
-  userId               String   @unique
-  streakReminderEmail  Boolean  @default(true)
-  dailyChallengeEmail  Boolean  @default(true)
-  weeklySummaryEmail   Boolean  @default(true)
+  id                       String   @id @default(cuid())
+  userId                   String   @unique
+  streakReminderEmail      Boolean  @default(true)
+  dailyChallengeEmail      Boolean  @default(true)
+  weeklySummaryEmail       Boolean  @default(true)
   // "We miss you" nudge after 7 and 21 days without activity (see
   // getWinbackStage in src/lib/notifications.ts) -- two sends per
   // inactivity period, then silence.
-  winbackEmail         Boolean  @default(true)
+  winbackEmail             Boolean  @default(true)
   // Weekly "you have N Neurons left" nudge for free users who can't afford
   // a paid game anymore.
-  neuronsReminderEmail Boolean  @default(true)
-  updatedAt            DateTime @updatedAt
+  neuronsReminderEmail     Boolean  @default(true)
+  // New friends-chat messages: an immediate Web Push (first unread message
+  // per conversation) for users with a PushSubscription, otherwise an
+  // evening email digest of what's still unread (see
+  // src/lib/chatNotifications.ts). One toggle for both, like the other
+  // reminders: this decides *whether*, the push subscription decides *how*.
+  chatMessageNotifications Boolean  @default(true)
+  updatedAt                DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
@@ -548,6 +554,10 @@ enum NotificationType {
   premium_ending_soon
   winback
   neurons_reminder
+  // Evening digest of unread friends-chat messages; dateKey = recipient's
+  // local date. Outside ENGAGEMENT_NOTIFICATION_TYPES: it relays a person's
+  // messages rather than nudging engagement.
+  chat_unread_digest
 }
 
 model NotificationLog {

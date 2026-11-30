@@ -1,9 +1,10 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { z } from "zod";
 
 import { getAuthSession } from "@/lib/nextauth";
 import { CHAT_MESSAGE_MAX_LENGTH, canChat, listChatMessages, sendChatMessage } from "@/lib/chat";
 import { chatAccessError, chatError, idParamSchema } from "@/lib/chatApi";
+import { notifyNewChatMessage } from "@/lib/chatNotifications";
 
 type Params = { params: Promise<{ userId: string }> };
 
@@ -38,5 +39,8 @@ export async function POST(req: Request, { params }: Params) {
       ? chatError("RATE_LIMITED", 429, { retryAfterMs: result.retryAfterMs })
       : chatAccessError(result.reason);
   }
+  // Push to the friend after the response: never delays or fails the send.
+  const messageId = result.message.id;
+  after(() => notifyNewChatMessage(messageId));
   return NextResponse.json({ message: result.message }, { status: 201 });
 }

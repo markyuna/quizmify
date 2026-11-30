@@ -3804,6 +3804,7 @@ export const NotificationPreferenceScalarFieldEnum = {
   weeklySummaryEmail: 'weeklySummaryEmail',
   winbackEmail: 'winbackEmail',
   neuronsReminderEmail: 'neuronsReminderEmail',
+  chatMessageNotifications: 'chatMessageNotifications',
   updatedAt: 'updatedAt'
 } as const
 
