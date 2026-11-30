@@ -18,6 +18,7 @@ import ChatRoot from "@/components/chat/ChatRoot";
 import TimezoneSync from "@/components/TimezoneSync";
 import ReferralCapture from "@/components/ReferralCapture";
 import GuestRoundClaim from "@/components/GuestRoundClaim";
+import InstallAppBanner from "@/components/InstallAppBanner";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { getThemeInitScript } from "@/lib/themeInitScript";
@@ -51,8 +52,22 @@ export async function generateMetadata(): Promise<Metadata> {
     // told Google that /games, /contact, /quel-animal-es-tu... were duplicates
     // of the homepage and kept them out of the index. The homepage sets its
     // own in src/app/page.tsx.
+    // Setting `icons` here replaces the file-based icons entirely, so the
+    // src/app/apple-icon.png route must be listed by hand -- without it iOS
+    // "Add to Home Screen" falls back to a screenshot of the page.
     icons: {
       icon: "/favicon.ico",
+      apple: "/apple-icon.png",
+    },
+    // iOS ignores most of manifest.ts: these tags make "Add to Home Screen"
+    // open full-screen (no Safari chrome) under the "Quizmify" name. The icon
+    // comes from src/app/apple-icon.png. "default" status bar rather than
+    // "black-translucent", which would draw the page under the clock and
+    // need safe-area padding on the fixed Navbar.
+    appleWebApp: {
+      capable: true,
+      title: SITE_NAME,
+      statusBarStyle: "default",
     },
     openGraph: {
       type: "website",
@@ -117,6 +132,7 @@ export default async function RootLayout({
                       <div className="relative z-10 flex min-h-screen flex-col">
                         <Navbar />
                         <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-10 pt-24 sm:px-6 lg:px-8">
+                          <InstallAppBanner />
                           {children}
                         </main>
                         <Footer />

@@ -1232,6 +1232,15 @@
     "ctaLabel": "Hacer el test",
     "dismissLabel": "Ahora no"
   },
+  "InstallApp": {
+    "title": "Instalá Quizmify en tu celular",
+    "description": "Abrila como una app, a pantalla completa, desde tu pantalla de inicio.",
+    "installButton": "Instalar",
+    "iosSteps": "Tocá <share>Compartir</share> y después «Agregar a inicio».",
+    "androidSteps": "Abrí el menú <menu></menu> del navegador y elegí «Instalar app» o «Agregar a la pantalla principal».",
+    "dismissLabel": "Ahora no",
+    "closeLabel": "Cerrar"
+  },
   "PuzzleDuJour": {
     "title": "Puzzle",
     "headerTitle": "Puzzle",
