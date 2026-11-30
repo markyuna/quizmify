@@ -69,6 +69,16 @@ export const emailStrings: Record<
       body: string;
       cta: string;
     };
+    chatUnreadDigest: {
+      /** senderName is the single sender's name (null if unknown) when senderCount is 1. */
+      subject: (senderName: string | null, total: number, senderCount: number) => string;
+      preview: string;
+      heading: string;
+      body: string;
+      /** One line per friend: name (or the fallback) and how many messages are waiting. */
+      senderLine: (senderName: string | null, count: number) => string;
+      cta: string;
+    };
   }
 > = {
   en: {
@@ -146,6 +156,17 @@ export const emailStrings: Record<
       heading: "Your Pro access ends tomorrow",
       body: "Your free Pro period is about to end. Upgrade now to keep unlimited level progression, PDF exports, and streak protection.",
       cta: "Upgrade to Pro",
+    },
+    chatUnreadDigest: {
+      subject: (name, total, senderCount) =>
+        senderCount === 1
+          ? `${name ?? "A friend"} sent you ${total === 1 ? "a message" : `${total} messages`} on Quizmify`
+          : `You have ${total} unread messages from ${senderCount} friends`,
+      preview: "Open the chat to read and reply.",
+      heading: "You have unread messages",
+      body: "Your friends wrote to you on Quizmify while you were away.",
+      senderLine: (name, count) => `${name ?? "A friend"}: ${count === 1 ? "1 message" : `${count} messages`}`,
+      cta: "Open the chat",
     },
   },
   es: {
@@ -234,6 +255,17 @@ export const emailStrings: Record<
       body: "Tu período Pro gratuito está por terminar. Actualizá ahora para mantener la progresión de nivel ilimitada, exportación a PDF y protección de racha.",
       cta: "Actualizar a Pro",
     },
+    chatUnreadDigest: {
+      subject: (name, total, senderCount) =>
+        senderCount === 1
+          ? `${name ?? "Un amigo"} te escribió ${total === 1 ? "un mensaje" : `${total} mensajes`} en Quizmify`
+          : `Tenés ${total} mensajes sin leer de ${senderCount} amigos`,
+      preview: "Abrí el chat para leerlos y responder.",
+      heading: "Tenés mensajes sin leer",
+      body: "Tus amigos te escribieron en Quizmify mientras no estabas.",
+      senderLine: (name, count) => `${name ?? "Un amigo"}: ${count === 1 ? "1 mensaje" : `${count} mensajes`}`,
+      cta: "Abrir el chat",
+    },
   },
   fr: {
     footerLink: "Gérer les préférences de notification",
@@ -318,6 +350,17 @@ export const emailStrings: Record<
       heading: "Votre accès Pro se termine demain",
       body: "Votre période Pro gratuite touche à sa fin. Passez à Pro maintenant pour garder la progression de niveau illimitée, l'export PDF et la protection de série.",
       cta: "Passer à Pro",
+    },
+    chatUnreadDigest: {
+      subject: (name, total, senderCount) =>
+        senderCount === 1
+          ? `${name ?? "Un ami"} vous a écrit ${total === 1 ? "un message" : `${total} messages`} sur Quizmify`
+          : `Vous avez ${total} messages non lus de ${senderCount} amis`,
+      preview: "Ouvrez le chat pour les lire et répondre.",
+      heading: "Vous avez des messages non lus",
+      body: "Vos amis vous ont écrit sur Quizmify pendant votre absence.",
+      senderLine: (name, count) => `${name ?? "Un ami"} : ${count === 1 ? "1 message" : `${count} messages`}`,
+      cta: "Ouvrir le chat",
     },
   },
 };

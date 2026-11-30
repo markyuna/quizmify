@@ -4,7 +4,7 @@ import * as React from "react";
 import axios from "axios";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { Bell, Brain, Flame, HeartHandshake, Trophy } from "lucide-react";
+import { Bell, Brain, Flame, HeartHandshake, MessageCircle, Trophy } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useToast } from "./ui/use-toast";
@@ -16,6 +16,7 @@ type NotificationPreferences = {
   weeklySummaryEmail: boolean;
   winbackEmail: boolean;
   neuronsReminderEmail: boolean;
+  chatMessageNotifications: boolean;
 };
 
 const TOGGLES: {
@@ -34,6 +35,12 @@ const TOGGLES: {
   { key: "weeklySummaryEmail", icon: Bell, labelKey: "weeklySummaryLabel", descKey: "weeklySummaryDesc" },
   { key: "winbackEmail", icon: HeartHandshake, labelKey: "winbackLabel", descKey: "winbackDesc" },
   { key: "neuronsReminderEmail", icon: Brain, labelKey: "neuronsReminderLabel", descKey: "neuronsReminderDesc" },
+  {
+    key: "chatMessageNotifications",
+    icon: MessageCircle,
+    labelKey: "chatMessagesLabel",
+    descKey: "chatMessagesDesc",
+  },
 ];
 
 export default function NotificationPreferencesCard() {

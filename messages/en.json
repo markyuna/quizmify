@@ -1135,7 +1135,7 @@
     "notificationsTitle": "Notifications",
     "notificationsSubtitle": "Choose which reminders you'd like to receive.",
     "pushLabel": "Notifications on this device",
-    "pushDesc": "Streak and Daily Challenge reminders arrive here instead of by email.",
+    "pushDesc": "Reminders and messages from your friends arrive here instead of by email.",
     "pushEnabledToast": "Notifications turned on for this device",
     "pushTest": "Send a test notification",
     "pushTestSent": "Test notification sent",
@@ -1153,6 +1153,8 @@
     "winbackDesc": "A nudge after 7 and 21 days without playing",
     "neuronsReminderLabel": "Neurons reminder",
     "neuronsReminderDesc": "Weekly, when you're low on Neurons to play",
+    "chatMessagesLabel": "Messages from your friends",
+    "chatMessagesDesc": "A heads-up when a friend messages you in the chat",
     "skinSelectorTitle": "Avatar skin",
     "skinSelectorSubtitlePro": "Pick a look for your avatar -- it applies at any level.",
     "skinSelectorSubtitleFree": "Pro members can unlock alternate avatar looks. Free members can preview them here.",
@@ -1256,7 +1258,8 @@
     "dailyChallengeTitle": "🏆 Daily Challenge: {topic}",
     "dailyChallengeBody": "You haven't played it yet. Up for it?",
     "testTitle": "Quizmify",
-    "testBody": "Notifications are working on this device 🎉"
+    "testBody": "Notifications are working on this device 🎉",
+    "chatFallbackTitle": "New message from a friend"
   },
   "PuzzleDuJour": {
     "title": "Puzzle",

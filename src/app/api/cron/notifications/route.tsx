@@ -24,6 +24,8 @@ import { buildWeeklySummary } from "@/lib/weeklySummary";
 import { TRIAL_EXPIRY_WARNING_HOURS } from "@/lib/premium";
 import { getSiteUrl } from "@/lib/site";
 import { getPushSubscribedUserIds, sendPushToUser } from "@/lib/push";
+import { loadChatDigests } from "@/lib/chatNotifications";
+import { getAcceptedFriendIds } from "@/lib/friends";
 import { emailStrings } from "@/emails/i18n";
 import StreakReminderEmail from "@/emails/StreakReminderEmail";
 import DailyChallengeReminderEmail from "@/emails/DailyChallengeReminderEmail";
@@ -31,6 +33,7 @@ import WeeklySummaryEmail from "@/emails/WeeklySummaryEmail";
 import PremiumEndingSoonEmail from "@/emails/PremiumEndingSoonEmail";
 import WinbackEmail from "@/emails/WinbackEmail";
 import NeuronsReminderEmail from "@/emails/NeuronsReminderEmail";
+import ChatUnreadDigestEmail from "@/emails/ChatUnreadDigestEmail";
 import { LOCALES, type Locale } from "@/i18n/locales";
 
 export const runtime = "nodejs";
@@ -77,6 +80,7 @@ export async function GET(req: Request) {
     winbacks: 0,
     weeklySummaries: 0,
     neuronsReminders: 0,
+    chatDigests: 0,
     premiumEndingSoon: 0,
     errors: 0,
   };
@@ -442,6 +446,77 @@ export async function GET(req: Request) {
       } catch (error) {
         console.error("neurons reminder failed for user", user.id, error);
         results.errors++;
+      }
+    }
+  }
+
+  // --- Unread friends-chat messages (evening email digest) ---
+  // Users with push were told when each conversation got its first unread
+  // message (notifyNewChatMessage), so this only emails users without push.
+  // Outside the engagement cap: it relays people's messages, it isn't a
+  // nudge from the app. loadChatDigests only returns messages no earlier
+  // digest covered, so the same message is never emailed twice.
+  {
+    const digests = await loadChatDigests(now);
+    if (digests.length > 0) {
+      const recipients = await prisma.user.findMany({
+        where: { id: { in: digests.map((digest) => digest.recipientId) }, email: { not: null } },
+        select: {
+          id: true,
+          email: true,
+          timezone: true,
+          notificationPreference: { select: { chatMessageNotifications: true } },
+        },
+      });
+      const recipientById = new Map(recipients.map((user) => [user.id, user]));
+      const senderIds = [...new Set(digests.flatMap((digest) => digest.senders.map((s) => s.senderId)))];
+      const senderNameById = new Map(
+        (await prisma.user.findMany({ where: { id: { in: senderIds } }, select: { id: true, name: true } })).map(
+          (user) => [user.id, user.name?.trim() || null]
+        )
+      );
+
+      for (const digest of digests) {
+        try {
+          const user = recipientById.get(digest.recipientId);
+          if (!user?.email) continue;
+          if (user.notificationPreference?.chatMessageNotifications === false) continue;
+          if (pushUserIds.has(user.id)) continue;
+          if (!isReasonableLocalHour(user.timezone, now, ENGAGEMENT_HOUR_WINDOW.min, ENGAGEMENT_HOUR_WINDOW.max)) {
+            continue;
+          }
+
+          // Current friends only: unfriended or blocked senders drop out
+          // (a block deletes the friendship).
+          const friendIds = new Set(await getAcceptedFriendIds(user.id));
+          const senders = digest.senders
+            .filter((sender) => friendIds.has(sender.senderId))
+            .map((sender) => ({ ...sender, name: senderNameById.get(sender.senderId) ?? null }));
+          if (senders.length === 0) continue;
+          const total = senders.reduce((sum, sender) => sum + sender.count, 0);
+
+          const claimed = await tryLogNotification(
+            user.id,
+            "chat_unread_digest",
+            getUserLocalDateKey(user.timezone, now)
+          );
+          if (!claimed) continue;
+
+          const locale = await getUserPreferredLocale(user.id);
+          const { sent } = await sendEmail({
+            to: user.email,
+            subject: emailStrings[locale].chatUnreadDigest.subject(
+              senders.length === 1 ? senders[0].name : null,
+              total,
+              senders.length
+            ),
+            react: <ChatUnreadDigestEmail locale={locale} appUrl={appUrl} senders={senders} />,
+          });
+          if (sent) results.chatDigests++;
+        } catch (error) {
+          console.error("chat digest failed for user", digest.recipientId, error);
+          results.errors++;
+        }
       }
     }
   }

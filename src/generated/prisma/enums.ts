@@ -39,7 +39,8 @@ export const NotificationType = {
   weekly_summary: 'weekly_summary',
   premium_ending_soon: 'premium_ending_soon',
   winback: 'winback',
-  neurons_reminder: 'neurons_reminder'
+  neurons_reminder: 'neurons_reminder',
+  chat_unread_digest: 'chat_unread_digest'
 } as const
 
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]
