@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { useChat } from "@/components/chat/ChatProvider";
 import ChatFriendRow from "@/components/chat/ChatFriendRow";
 import ChatOtherRow from "@/components/chat/ChatOtherRow";
+import ChatPushBanner from "@/components/chat/ChatPushBanner";
 import { useChatContacts } from "@/hooks/chat/useChatContacts";
 import { parseChatError } from "@/lib/chatErrors";
 
@@ -53,6 +54,8 @@ export default function ChatContactsView() {
           />
         </div>
       </div>
+
+      <ChatPushBanner />
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         {contacts.isPending ? (
