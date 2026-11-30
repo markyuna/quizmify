@@ -132,6 +132,11 @@ export type DailyChallengeAttempt = Prisma.DailyChallengeAttemptModel
  */
 export type NotificationPreference = Prisma.NotificationPreferenceModel
 /**
+ * Model PushSubscription
+ * 
+ */
+export type PushSubscription = Prisma.PushSubscriptionModel
+/**
  * Model NotificationLog
  * 
  */

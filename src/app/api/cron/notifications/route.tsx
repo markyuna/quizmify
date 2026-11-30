@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getTranslations } from "next-intl/server";
 
 import { prisma } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
@@ -22,6 +23,7 @@ import { isEffectivelyPro } from "@/lib/paywall";
 import { buildWeeklySummary } from "@/lib/weeklySummary";
 import { TRIAL_EXPIRY_WARNING_HOURS } from "@/lib/premium";
 import { getSiteUrl } from "@/lib/site";
+import { getPushSubscribedUserIds, sendPushToUser } from "@/lib/push";
 import { emailStrings } from "@/emails/i18n";
 import StreakReminderEmail from "@/emails/StreakReminderEmail";
 import DailyChallengeReminderEmail from "@/emails/DailyChallengeReminderEmail";
@@ -29,7 +31,7 @@ import WeeklySummaryEmail from "@/emails/WeeklySummaryEmail";
 import PremiumEndingSoonEmail from "@/emails/PremiumEndingSoonEmail";
 import WinbackEmail from "@/emails/WinbackEmail";
 import NeuronsReminderEmail from "@/emails/NeuronsReminderEmail";
-import { LOCALES } from "@/i18n/locales";
+import { LOCALES, type Locale } from "@/i18n/locales";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -66,7 +68,9 @@ export async function GET(req: Request) {
   const appUrl = getSiteUrl();
   const results = {
     streakReminders: 0,
+    streakReminderPushes: 0,
     dailyChallengeReminders: 0,
+    dailyChallengeReminderPushes: 0,
     winbacks: 0,
     weeklySummaries: 0,
     neuronsReminders: 0,
@@ -80,6 +84,21 @@ export async function GET(req: Request) {
   // users already in this set and adds the ones it emails. Seeded from the
   // log so a same-day re-run of this cron respects it too.
   const engagedToday = await getRecentlyEngagedUserIds(now);
+
+  // Streak and Daily Challenge reminders go out as a Web Push instead of an
+  // email to users who enabled push on at least one device (src/lib/push.ts);
+  // the email is the fallback when no push is accepted. Same claim in
+  // NotificationLog either way, so the one-reminder-per-day cap holds.
+  const pushUserIds = await getPushSubscribedUserIds();
+  const pushTranslators = new Map<Locale, Awaited<ReturnType<typeof getTranslations<"PushNotifications">>>>();
+  async function getPushStrings(locale: Locale) {
+    let translator = pushTranslators.get(locale);
+    if (!translator) {
+      translator = await getTranslations({ locale, namespace: "PushNotifications" });
+      pushTranslators.set(locale, translator);
+    }
+    return translator;
+  }
 
   // --- Streak-at-risk reminders ---
   const streakCandidates = await prisma.user.findMany({
@@ -119,6 +138,21 @@ export async function GET(req: Request) {
       engagedToday.add(user.id);
 
       const locale = await getUserPreferredLocale(user.id);
+
+      if (pushUserIds.has(user.id)) {
+        const t = await getPushStrings(locale);
+        const delivered = await sendPushToUser(user.id, {
+          title: t("streakTitle", { streak: user.currentStreak }),
+          body: t("streakBody"),
+          url: "/dashboard",
+          tag: "streak-reminder",
+        });
+        if (delivered > 0) {
+          results.streakReminderPushes++;
+          continue;
+        }
+      }
+
       const { sent } = await sendEmail({
         to: user.email,
         subject: emailStrings[locale].streakReminder.subject(user.currentStreak),
@@ -258,13 +292,29 @@ export async function GET(req: Request) {
 
       const strings = emailStrings[locale].dailyChallengeReminder;
       const social = challengeSocial.getSocialProof(challenge.id, user.id);
-      const subject =
+      const friendsLine =
         social?.kind === "friends"
           ? strings.friendsSubject(
               social.topFriendName,
               social.otherFriendsCount + (social.topFriendName ? 1 : 0)
             )
-          : strings.subject;
+          : null;
+      const subject = friendsLine ?? strings.subject;
+
+      if (pushUserIds.has(user.id)) {
+        const t = await getPushStrings(locale);
+        const delivered = await sendPushToUser(user.id, {
+          title: t("dailyChallengeTitle", { topic: challenge.topic }),
+          body: friendsLine ?? t("dailyChallengeBody"),
+          url: "/daily-challenge",
+          tag: "daily-challenge-reminder",
+        });
+        if (delivered > 0) {
+          results.dailyChallengeReminderPushes++;
+          continue;
+        }
+      }
+
       const { sent } = await sendEmail({
         to: user.email,
         subject,

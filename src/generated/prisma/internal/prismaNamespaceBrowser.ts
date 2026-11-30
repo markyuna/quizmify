@@ -69,6 +69,7 @@ export const ModelName = {
   DailyChallengeQuestion: 'DailyChallengeQuestion',
   DailyChallengeAttempt: 'DailyChallengeAttempt',
   NotificationPreference: 'NotificationPreference',
+  PushSubscription: 'PushSubscription',
   NotificationLog: 'NotificationLog',
   Friendship: 'Friendship',
   InAppNotification: 'InAppNotification',
@@ -387,6 +388,18 @@ export const NotificationPreferenceScalarFieldEnum = {
 } as const
 
 export type NotificationPreferenceScalarFieldEnum = (typeof NotificationPreferenceScalarFieldEnum)[keyof typeof NotificationPreferenceScalarFieldEnum]
+
+
+export const PushSubscriptionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  endpoint: 'endpoint',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  createdAt: 'createdAt'
+} as const
+
+export type PushSubscriptionScalarFieldEnum = (typeof PushSubscriptionScalarFieldEnum)[keyof typeof PushSubscriptionScalarFieldEnum]
 
 
 export const NotificationLogScalarFieldEnum = {

@@ -447,6 +447,7 @@ export type UserWhereInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptListRelationFilter
   notificationPreference?: Prisma.XOR<Prisma.NotificationPreferenceNullableScalarRelationFilter, Prisma.NotificationPreferenceWhereInput> | null
   notificationLogs?: Prisma.NotificationLogListRelationFilter
+  pushSubscriptions?: Prisma.PushSubscriptionListRelationFilter
   friendshipsSent?: Prisma.FriendshipListRelationFilter
   friendshipsReceived?: Prisma.FriendshipListRelationFilter
   notificationsReceived?: Prisma.InAppNotificationListRelationFilter
@@ -517,6 +518,7 @@ export type UserOrderByWithRelationInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptOrderByRelationAggregateInput
   notificationPreference?: Prisma.NotificationPreferenceOrderByWithRelationInput
   notificationLogs?: Prisma.NotificationLogOrderByRelationAggregateInput
+  pushSubscriptions?: Prisma.PushSubscriptionOrderByRelationAggregateInput
   friendshipsSent?: Prisma.FriendshipOrderByRelationAggregateInput
   friendshipsReceived?: Prisma.FriendshipOrderByRelationAggregateInput
   notificationsReceived?: Prisma.InAppNotificationOrderByRelationAggregateInput
@@ -590,6 +592,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptListRelationFilter
   notificationPreference?: Prisma.XOR<Prisma.NotificationPreferenceNullableScalarRelationFilter, Prisma.NotificationPreferenceWhereInput> | null
   notificationLogs?: Prisma.NotificationLogListRelationFilter
+  pushSubscriptions?: Prisma.PushSubscriptionListRelationFilter
   friendshipsSent?: Prisma.FriendshipListRelationFilter
   friendshipsReceived?: Prisma.FriendshipListRelationFilter
   notificationsReceived?: Prisma.InAppNotificationListRelationFilter
@@ -734,6 +737,7 @@ export type UserCreateInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -804,6 +808,7 @@ export type UserUncheckedCreateInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -874,6 +879,7 @@ export type UserUpdateInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -944,6 +950,7 @@ export type UserUncheckedUpdateInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -1384,6 +1391,20 @@ export type UserUpdateOneRequiredWithoutNotificationPreferenceNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationPreferenceInput, Prisma.UserUpdateWithoutNotificationPreferenceInput>, Prisma.UserUncheckedUpdateWithoutNotificationPreferenceInput>
 }
 
+export type UserCreateNestedOneWithoutPushSubscriptionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPushSubscriptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPushSubscriptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPushSubscriptionsInput
+  upsert?: Prisma.UserUpsertWithoutPushSubscriptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPushSubscriptionsInput, Prisma.UserUpdateWithoutPushSubscriptionsInput>, Prisma.UserUncheckedUpdateWithoutPushSubscriptionsInput>
+}
+
 export type UserCreateNestedOneWithoutNotificationLogsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationLogsInput, Prisma.UserUncheckedCreateWithoutNotificationLogsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationLogsInput
@@ -1779,6 +1800,7 @@ export type UserCreateWithoutAccountsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -1848,6 +1870,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -1933,6 +1956,7 @@ export type UserUpdateWithoutAccountsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -2002,6 +2026,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -2071,6 +2096,7 @@ export type UserCreateWithoutSessionsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -2140,6 +2166,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -2225,6 +2252,7 @@ export type UserUpdateWithoutSessionsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -2294,6 +2322,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -2363,6 +2392,7 @@ export type UserCreateWithoutGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -2432,6 +2462,7 @@ export type UserUncheckedCreateWithoutGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -2517,6 +2548,7 @@ export type UserUpdateWithoutGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -2586,6 +2618,7 @@ export type UserUncheckedUpdateWithoutGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -2655,6 +2688,7 @@ export type UserCreateWithoutAttemptsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -2724,6 +2758,7 @@ export type UserUncheckedCreateWithoutAttemptsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -2809,6 +2844,7 @@ export type UserUpdateWithoutAttemptsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -2878,6 +2914,7 @@ export type UserUncheckedUpdateWithoutAttemptsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -2948,6 +2985,7 @@ export type UserCreateWithoutCuratedQuizCompletionsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -3017,6 +3055,7 @@ export type UserUncheckedCreateWithoutCuratedQuizCompletionsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -3102,6 +3141,7 @@ export type UserUpdateWithoutCuratedQuizCompletionsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -3171,6 +3211,7 @@ export type UserUncheckedUpdateWithoutCuratedQuizCompletionsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -3239,6 +3280,7 @@ export type UserCreateWithoutCertificatesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -3308,6 +3350,7 @@ export type UserUncheckedCreateWithoutCertificatesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -3393,6 +3436,7 @@ export type UserUpdateWithoutCertificatesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -3462,6 +3506,7 @@ export type UserUncheckedUpdateWithoutCertificatesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -3531,6 +3576,7 @@ export type UserCreateWithoutTopicRecommendationsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -3600,6 +3646,7 @@ export type UserUncheckedCreateWithoutTopicRecommendationsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -3685,6 +3732,7 @@ export type UserUpdateWithoutTopicRecommendationsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -3754,6 +3802,7 @@ export type UserUncheckedUpdateWithoutTopicRecommendationsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -3824,6 +3873,7 @@ export type UserCreateWithoutCategoryRecommendationInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -3893,6 +3943,7 @@ export type UserUncheckedCreateWithoutCategoryRecommendationInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -3978,6 +4029,7 @@ export type UserUpdateWithoutCategoryRecommendationInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -4047,6 +4099,7 @@ export type UserUncheckedUpdateWithoutCategoryRecommendationInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -4115,6 +4168,7 @@ export type UserCreateWithoutTrophiesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -4184,6 +4238,7 @@ export type UserUncheckedCreateWithoutTrophiesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -4269,6 +4324,7 @@ export type UserUpdateWithoutTrophiesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -4338,6 +4394,7 @@ export type UserUncheckedUpdateWithoutTrophiesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -4407,6 +4464,7 @@ export type UserCreateWithoutQuestionProgressInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -4476,6 +4534,7 @@ export type UserUncheckedCreateWithoutQuestionProgressInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -4561,6 +4620,7 @@ export type UserUpdateWithoutQuestionProgressInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -4630,6 +4690,7 @@ export type UserUncheckedUpdateWithoutQuestionProgressInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -4699,6 +4760,7 @@ export type UserCreateWithoutDailyChallengeAttemptsInput = {
   topicRecommendations?: Prisma.TopicRecommendationCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -4768,6 +4830,7 @@ export type UserUncheckedCreateWithoutDailyChallengeAttemptsInput = {
   topicRecommendations?: Prisma.TopicRecommendationUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -4853,6 +4916,7 @@ export type UserUpdateWithoutDailyChallengeAttemptsInput = {
   topicRecommendations?: Prisma.TopicRecommendationUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -4922,6 +4986,7 @@ export type UserUncheckedUpdateWithoutDailyChallengeAttemptsInput = {
   topicRecommendations?: Prisma.TopicRecommendationUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -4991,6 +5056,7 @@ export type UserCreateWithoutNotificationPreferenceInput = {
   topicRecommendations?: Prisma.TopicRecommendationCreateNestedManyWithoutUserInput
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -5060,6 +5126,7 @@ export type UserUncheckedCreateWithoutNotificationPreferenceInput = {
   topicRecommendations?: Prisma.TopicRecommendationUncheckedCreateNestedManyWithoutUserInput
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -5145,6 +5212,7 @@ export type UserUpdateWithoutNotificationPreferenceInput = {
   topicRecommendations?: Prisma.TopicRecommendationUpdateManyWithoutUserNestedInput
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -5213,6 +5281,303 @@ export type UserUncheckedUpdateWithoutNotificationPreferenceInput = {
   certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
   topicRecommendations?: Prisma.TopicRecommendationUncheckedUpdateManyWithoutUserNestedInput
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  notificationsTriggered?: Prisma.InAppNotificationUncheckedUpdateManyWithoutActorNestedInput
+  referralsMade?: Prisma.ReferralUncheckedUpdateManyWithoutReferrerNestedInput
+  referralReceived?: Prisma.ReferralUncheckedUpdateOneWithoutReferredNestedInput
+  guestAttemptsClaimed?: Prisma.GuestAttemptUncheckedUpdateManyWithoutClaimedByNestedInput
+  dailyAttempts?: Prisma.UserDailyAttemptUncheckedUpdateManyWithoutUserNestedInput
+  personalityTestAttemptsClaimed?: Prisma.PersonalityTestAttemptUncheckedUpdateManyWithoutClaimedByNestedInput
+  curatedQuizCompletions?: Prisma.CuratedQuizCompletionUncheckedUpdateManyWithoutUserNestedInput
+  categoryRecommendation?: Prisma.CategoryRecommendationMascotaUncheckedUpdateOneWithoutUserNestedInput
+  puzzleDuJourGames?: Prisma.PuzzleDuJourGameUncheckedUpdateManyWithoutUserNestedInput
+  neuronTransactions?: Prisma.NeuronTransactionUncheckedUpdateManyWithoutUserNestedInput
+  neuronUnlocks?: Prisma.NeuronUnlockUncheckedUpdateManyWithoutUserNestedInput
+  neuronPurchases?: Prisma.NeuronPurchaseUncheckedUpdateManyWithoutUserNestedInput
+  morpionGames?: Prisma.MorpionGameUncheckedUpdateManyWithoutUserNestedInput
+  akinatorGames?: Prisma.AkinatorGameUncheckedUpdateManyWithoutUserNestedInput
+  crucigramaGames?: Prisma.CrucigramaGameUncheckedUpdateManyWithoutUserNestedInput
+  peintreGames?: Prisma.PeintreGameUncheckedUpdateManyWithoutUserNestedInput
+  dailyFreeGames?: Prisma.UserDailyFreeGameUncheckedUpdateManyWithoutUserNestedInput
+  chatConversationsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+}
+
+export type UserCreateWithoutPushSubscriptionsInput = {
+  id?: string
+  name?: string | null
+  email?: string | null
+  emailVerified?: Date | string | null
+  image?: string | null
+  googleImage?: string | null
+  password?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  subscriptionStatus?: string
+  stripeCustomerId?: string | null
+  stripePaymentId?: string | null
+  xp?: number
+  level?: number
+  currentStreak?: number
+  longestStreak?: number
+  lastQuizDate?: Date | string | null
+  streakProtectionsUsed?: number
+  streakProtectionMonth?: string | null
+  timezone?: string | null
+  premiumUntil?: Date | string | null
+  freeTrialUsedAt?: Date | string | null
+  showInCommunityFeed?: boolean
+  chatDiscoverable?: boolean
+  selectedSkinId?: string | null
+  personalityAnimal?: string | null
+  personalityAnimalSetAt?: Date | string | null
+  lastMascotNudgeDismissedAt?: Date | string | null
+  neuronsBalance?: number
+  lastSeenAt?: Date | string | null
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  games?: Prisma.GameCreateNestedManyWithoutUserInput
+  attempts?: Prisma.AttemptCreateNestedManyWithoutUserInput
+  questionProgress?: Prisma.UserQuestionProgressCreateNestedManyWithoutUserInput
+  trophies?: Prisma.TrophyCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  topicRecommendations?: Prisma.TopicRecommendationCreateNestedManyWithoutUserInput
+  dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
+  notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
+  notificationsTriggered?: Prisma.InAppNotificationCreateNestedManyWithoutActorInput
+  referralsMade?: Prisma.ReferralCreateNestedManyWithoutReferrerInput
+  referralReceived?: Prisma.ReferralCreateNestedOneWithoutReferredInput
+  guestAttemptsClaimed?: Prisma.GuestAttemptCreateNestedManyWithoutClaimedByInput
+  dailyAttempts?: Prisma.UserDailyAttemptCreateNestedManyWithoutUserInput
+  personalityTestAttemptsClaimed?: Prisma.PersonalityTestAttemptCreateNestedManyWithoutClaimedByInput
+  curatedQuizCompletions?: Prisma.CuratedQuizCompletionCreateNestedManyWithoutUserInput
+  categoryRecommendation?: Prisma.CategoryRecommendationMascotaCreateNestedOneWithoutUserInput
+  puzzleDuJourGames?: Prisma.PuzzleDuJourGameCreateNestedManyWithoutUserInput
+  neuronTransactions?: Prisma.NeuronTransactionCreateNestedManyWithoutUserInput
+  neuronUnlocks?: Prisma.NeuronUnlockCreateNestedManyWithoutUserInput
+  neuronPurchases?: Prisma.NeuronPurchaseCreateNestedManyWithoutUserInput
+  morpionGames?: Prisma.MorpionGameCreateNestedManyWithoutUserInput
+  akinatorGames?: Prisma.AkinatorGameCreateNestedManyWithoutUserInput
+  crucigramaGames?: Prisma.CrucigramaGameCreateNestedManyWithoutUserInput
+  peintreGames?: Prisma.PeintreGameCreateNestedManyWithoutUserInput
+  dailyFreeGames?: Prisma.UserDailyFreeGameCreateNestedManyWithoutUserInput
+  chatConversationsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+}
+
+export type UserUncheckedCreateWithoutPushSubscriptionsInput = {
+  id?: string
+  name?: string | null
+  email?: string | null
+  emailVerified?: Date | string | null
+  image?: string | null
+  googleImage?: string | null
+  password?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  subscriptionStatus?: string
+  stripeCustomerId?: string | null
+  stripePaymentId?: string | null
+  xp?: number
+  level?: number
+  currentStreak?: number
+  longestStreak?: number
+  lastQuizDate?: Date | string | null
+  streakProtectionsUsed?: number
+  streakProtectionMonth?: string | null
+  timezone?: string | null
+  premiumUntil?: Date | string | null
+  freeTrialUsedAt?: Date | string | null
+  showInCommunityFeed?: boolean
+  chatDiscoverable?: boolean
+  selectedSkinId?: string | null
+  personalityAnimal?: string | null
+  personalityAnimalSetAt?: Date | string | null
+  lastMascotNudgeDismissedAt?: Date | string | null
+  neuronsBalance?: number
+  lastSeenAt?: Date | string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  games?: Prisma.GameUncheckedCreateNestedManyWithoutUserInput
+  attempts?: Prisma.AttemptUncheckedCreateNestedManyWithoutUserInput
+  questionProgress?: Prisma.UserQuestionProgressUncheckedCreateNestedManyWithoutUserInput
+  trophies?: Prisma.TrophyUncheckedCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  topicRecommendations?: Prisma.TopicRecommendationUncheckedCreateNestedManyWithoutUserInput
+  dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
+  notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  notificationsTriggered?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutActorInput
+  referralsMade?: Prisma.ReferralUncheckedCreateNestedManyWithoutReferrerInput
+  referralReceived?: Prisma.ReferralUncheckedCreateNestedOneWithoutReferredInput
+  guestAttemptsClaimed?: Prisma.GuestAttemptUncheckedCreateNestedManyWithoutClaimedByInput
+  dailyAttempts?: Prisma.UserDailyAttemptUncheckedCreateNestedManyWithoutUserInput
+  personalityTestAttemptsClaimed?: Prisma.PersonalityTestAttemptUncheckedCreateNestedManyWithoutClaimedByInput
+  curatedQuizCompletions?: Prisma.CuratedQuizCompletionUncheckedCreateNestedManyWithoutUserInput
+  categoryRecommendation?: Prisma.CategoryRecommendationMascotaUncheckedCreateNestedOneWithoutUserInput
+  puzzleDuJourGames?: Prisma.PuzzleDuJourGameUncheckedCreateNestedManyWithoutUserInput
+  neuronTransactions?: Prisma.NeuronTransactionUncheckedCreateNestedManyWithoutUserInput
+  neuronUnlocks?: Prisma.NeuronUnlockUncheckedCreateNestedManyWithoutUserInput
+  neuronPurchases?: Prisma.NeuronPurchaseUncheckedCreateNestedManyWithoutUserInput
+  morpionGames?: Prisma.MorpionGameUncheckedCreateNestedManyWithoutUserInput
+  akinatorGames?: Prisma.AkinatorGameUncheckedCreateNestedManyWithoutUserInput
+  crucigramaGames?: Prisma.CrucigramaGameUncheckedCreateNestedManyWithoutUserInput
+  peintreGames?: Prisma.PeintreGameUncheckedCreateNestedManyWithoutUserInput
+  dailyFreeGames?: Prisma.UserDailyFreeGameUncheckedCreateNestedManyWithoutUserInput
+  chatConversationsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+}
+
+export type UserCreateOrConnectWithoutPushSubscriptionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+}
+
+export type UserUpsertWithoutPushSubscriptionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPushSubscriptionsInput, Prisma.UserUncheckedUpdateWithoutPushSubscriptionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPushSubscriptionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPushSubscriptionsInput, Prisma.UserUncheckedUpdateWithoutPushSubscriptionsInput>
+}
+
+export type UserUpdateWithoutPushSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subscriptionStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  xp?: Prisma.IntFieldUpdateOperationsInput | number
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastQuizDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  streakProtectionsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  streakProtectionMonth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  freeTrialUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  showInCommunityFeed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  chatDiscoverable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  selectedSkinId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalityAnimal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalityAnimalSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMascotNudgeDismissedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  neuronsBalance?: Prisma.IntFieldUpdateOperationsInput | number
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  games?: Prisma.GameUpdateManyWithoutUserNestedInput
+  attempts?: Prisma.AttemptUpdateManyWithoutUserNestedInput
+  questionProgress?: Prisma.UserQuestionProgressUpdateManyWithoutUserNestedInput
+  trophies?: Prisma.TrophyUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  topicRecommendations?: Prisma.TopicRecommendationUpdateManyWithoutUserNestedInput
+  dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
+  notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
+  notificationsTriggered?: Prisma.InAppNotificationUpdateManyWithoutActorNestedInput
+  referralsMade?: Prisma.ReferralUpdateManyWithoutReferrerNestedInput
+  referralReceived?: Prisma.ReferralUpdateOneWithoutReferredNestedInput
+  guestAttemptsClaimed?: Prisma.GuestAttemptUpdateManyWithoutClaimedByNestedInput
+  dailyAttempts?: Prisma.UserDailyAttemptUpdateManyWithoutUserNestedInput
+  personalityTestAttemptsClaimed?: Prisma.PersonalityTestAttemptUpdateManyWithoutClaimedByNestedInput
+  curatedQuizCompletions?: Prisma.CuratedQuizCompletionUpdateManyWithoutUserNestedInput
+  categoryRecommendation?: Prisma.CategoryRecommendationMascotaUpdateOneWithoutUserNestedInput
+  puzzleDuJourGames?: Prisma.PuzzleDuJourGameUpdateManyWithoutUserNestedInput
+  neuronTransactions?: Prisma.NeuronTransactionUpdateManyWithoutUserNestedInput
+  neuronUnlocks?: Prisma.NeuronUnlockUpdateManyWithoutUserNestedInput
+  neuronPurchases?: Prisma.NeuronPurchaseUpdateManyWithoutUserNestedInput
+  morpionGames?: Prisma.MorpionGameUpdateManyWithoutUserNestedInput
+  akinatorGames?: Prisma.AkinatorGameUpdateManyWithoutUserNestedInput
+  crucigramaGames?: Prisma.CrucigramaGameUpdateManyWithoutUserNestedInput
+  peintreGames?: Prisma.PeintreGameUpdateManyWithoutUserNestedInput
+  dailyFreeGames?: Prisma.UserDailyFreeGameUpdateManyWithoutUserNestedInput
+  chatConversationsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPushSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subscriptionStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  xp?: Prisma.IntFieldUpdateOperationsInput | number
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastQuizDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  streakProtectionsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  streakProtectionMonth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  freeTrialUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  showInCommunityFeed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  chatDiscoverable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  selectedSkinId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalityAnimal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalityAnimalSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMascotNudgeDismissedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  neuronsBalance?: Prisma.IntFieldUpdateOperationsInput | number
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  games?: Prisma.GameUncheckedUpdateManyWithoutUserNestedInput
+  attempts?: Prisma.AttemptUncheckedUpdateManyWithoutUserNestedInput
+  questionProgress?: Prisma.UserQuestionProgressUncheckedUpdateManyWithoutUserNestedInput
+  trophies?: Prisma.TrophyUncheckedUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  topicRecommendations?: Prisma.TopicRecommendationUncheckedUpdateManyWithoutUserNestedInput
+  dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
@@ -5283,6 +5648,7 @@ export type UserCreateWithoutNotificationLogsInput = {
   topicRecommendations?: Prisma.TopicRecommendationCreateNestedManyWithoutUserInput
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -5352,6 +5718,7 @@ export type UserUncheckedCreateWithoutNotificationLogsInput = {
   topicRecommendations?: Prisma.TopicRecommendationUncheckedCreateNestedManyWithoutUserInput
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -5437,6 +5804,7 @@ export type UserUpdateWithoutNotificationLogsInput = {
   topicRecommendations?: Prisma.TopicRecommendationUpdateManyWithoutUserNestedInput
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -5506,6 +5874,7 @@ export type UserUncheckedUpdateWithoutNotificationLogsInput = {
   topicRecommendations?: Prisma.TopicRecommendationUncheckedUpdateManyWithoutUserNestedInput
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -5576,6 +5945,7 @@ export type UserCreateWithoutFriendshipsSentInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
   notificationsTriggered?: Prisma.InAppNotificationCreateNestedManyWithoutActorInput
@@ -5645,6 +6015,7 @@ export type UserUncheckedCreateWithoutFriendshipsSentInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
   notificationsTriggered?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutActorInput
@@ -5719,6 +6090,7 @@ export type UserCreateWithoutFriendshipsReceivedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
   notificationsTriggered?: Prisma.InAppNotificationCreateNestedManyWithoutActorInput
@@ -5788,6 +6160,7 @@ export type UserUncheckedCreateWithoutFriendshipsReceivedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
   notificationsTriggered?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutActorInput
@@ -5873,6 +6246,7 @@ export type UserUpdateWithoutFriendshipsSentInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
   notificationsTriggered?: Prisma.InAppNotificationUpdateManyWithoutActorNestedInput
@@ -5942,6 +6316,7 @@ export type UserUncheckedUpdateWithoutFriendshipsSentInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
   notificationsTriggered?: Prisma.InAppNotificationUncheckedUpdateManyWithoutActorNestedInput
@@ -6022,6 +6397,7 @@ export type UserUpdateWithoutFriendshipsReceivedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
   notificationsTriggered?: Prisma.InAppNotificationUpdateManyWithoutActorNestedInput
@@ -6091,6 +6467,7 @@ export type UserUncheckedUpdateWithoutFriendshipsReceivedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
   notificationsTriggered?: Prisma.InAppNotificationUncheckedUpdateManyWithoutActorNestedInput
@@ -6160,6 +6537,7 @@ export type UserCreateWithoutNotificationsReceivedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsTriggered?: Prisma.InAppNotificationCreateNestedManyWithoutActorInput
@@ -6229,6 +6607,7 @@ export type UserUncheckedCreateWithoutNotificationsReceivedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsTriggered?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutActorInput
@@ -6303,6 +6682,7 @@ export type UserCreateWithoutNotificationsTriggeredInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -6372,6 +6752,7 @@ export type UserUncheckedCreateWithoutNotificationsTriggeredInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -6457,6 +6838,7 @@ export type UserUpdateWithoutNotificationsReceivedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsTriggered?: Prisma.InAppNotificationUpdateManyWithoutActorNestedInput
@@ -6526,6 +6908,7 @@ export type UserUncheckedUpdateWithoutNotificationsReceivedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsTriggered?: Prisma.InAppNotificationUncheckedUpdateManyWithoutActorNestedInput
@@ -6606,6 +6989,7 @@ export type UserUpdateWithoutNotificationsTriggeredInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -6675,6 +7059,7 @@ export type UserUncheckedUpdateWithoutNotificationsTriggeredInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -6744,6 +7129,7 @@ export type UserCreateWithoutReferralsMadeInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -6813,6 +7199,7 @@ export type UserUncheckedCreateWithoutReferralsMadeInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -6887,6 +7274,7 @@ export type UserCreateWithoutReferralReceivedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -6956,6 +7344,7 @@ export type UserUncheckedCreateWithoutReferralReceivedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -7041,6 +7430,7 @@ export type UserUpdateWithoutReferralsMadeInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -7110,6 +7500,7 @@ export type UserUncheckedUpdateWithoutReferralsMadeInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -7190,6 +7581,7 @@ export type UserUpdateWithoutReferralReceivedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -7259,6 +7651,7 @@ export type UserUncheckedUpdateWithoutReferralReceivedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -7328,6 +7721,7 @@ export type UserCreateWithoutChatConversationsAInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -7397,6 +7791,7 @@ export type UserUncheckedCreateWithoutChatConversationsAInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -7471,6 +7866,7 @@ export type UserCreateWithoutChatConversationsBInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -7540,6 +7936,7 @@ export type UserUncheckedCreateWithoutChatConversationsBInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -7625,6 +8022,7 @@ export type UserUpdateWithoutChatConversationsAInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -7694,6 +8092,7 @@ export type UserUncheckedUpdateWithoutChatConversationsAInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -7774,6 +8173,7 @@ export type UserUpdateWithoutChatConversationsBInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -7843,6 +8243,7 @@ export type UserUncheckedUpdateWithoutChatConversationsBInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -7912,6 +8313,7 @@ export type UserCreateWithoutChatMessagesSentInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -7981,6 +8383,7 @@ export type UserUncheckedCreateWithoutChatMessagesSentInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -8066,6 +8469,7 @@ export type UserUpdateWithoutChatMessagesSentInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -8135,6 +8539,7 @@ export type UserUncheckedUpdateWithoutChatMessagesSentInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -8204,6 +8609,7 @@ export type UserCreateWithoutBlocksMadeInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -8273,6 +8679,7 @@ export type UserUncheckedCreateWithoutBlocksMadeInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -8347,6 +8754,7 @@ export type UserCreateWithoutBlocksReceivedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -8416,6 +8824,7 @@ export type UserUncheckedCreateWithoutBlocksReceivedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -8501,6 +8910,7 @@ export type UserUpdateWithoutBlocksMadeInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -8570,6 +8980,7 @@ export type UserUncheckedUpdateWithoutBlocksMadeInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -8650,6 +9061,7 @@ export type UserUpdateWithoutBlocksReceivedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -8719,6 +9131,7 @@ export type UserUncheckedUpdateWithoutBlocksReceivedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -8788,6 +9201,7 @@ export type UserCreateWithoutChatReportsMadeInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -8857,6 +9271,7 @@ export type UserUncheckedCreateWithoutChatReportsMadeInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -8942,6 +9357,7 @@ export type UserUpdateWithoutChatReportsMadeInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -9011,6 +9427,7 @@ export type UserUncheckedUpdateWithoutChatReportsMadeInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -9080,6 +9497,7 @@ export type UserCreateWithoutGuestAttemptsClaimedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -9149,6 +9567,7 @@ export type UserUncheckedCreateWithoutGuestAttemptsClaimedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -9234,6 +9653,7 @@ export type UserUpdateWithoutGuestAttemptsClaimedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -9303,6 +9723,7 @@ export type UserUncheckedUpdateWithoutGuestAttemptsClaimedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -9372,6 +9793,7 @@ export type UserCreateWithoutDailyAttemptsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -9441,6 +9863,7 @@ export type UserUncheckedCreateWithoutDailyAttemptsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -9526,6 +9949,7 @@ export type UserUpdateWithoutDailyAttemptsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -9595,6 +10019,7 @@ export type UserUncheckedUpdateWithoutDailyAttemptsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -9664,6 +10089,7 @@ export type UserCreateWithoutPersonalityTestAttemptsClaimedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -9733,6 +10159,7 @@ export type UserUncheckedCreateWithoutPersonalityTestAttemptsClaimedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -9818,6 +10245,7 @@ export type UserUpdateWithoutPersonalityTestAttemptsClaimedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -9887,6 +10315,7 @@ export type UserUncheckedUpdateWithoutPersonalityTestAttemptsClaimedInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -9956,6 +10385,7 @@ export type UserCreateWithoutPuzzleDuJourGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -10025,6 +10455,7 @@ export type UserUncheckedCreateWithoutPuzzleDuJourGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -10110,6 +10541,7 @@ export type UserUpdateWithoutPuzzleDuJourGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -10179,6 +10611,7 @@ export type UserUncheckedUpdateWithoutPuzzleDuJourGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -10248,6 +10681,7 @@ export type UserCreateWithoutNeuronTransactionsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -10317,6 +10751,7 @@ export type UserUncheckedCreateWithoutNeuronTransactionsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -10402,6 +10837,7 @@ export type UserUpdateWithoutNeuronTransactionsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -10471,6 +10907,7 @@ export type UserUncheckedUpdateWithoutNeuronTransactionsInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -10540,6 +10977,7 @@ export type UserCreateWithoutNeuronPurchasesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -10609,6 +11047,7 @@ export type UserUncheckedCreateWithoutNeuronPurchasesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -10694,6 +11133,7 @@ export type UserUpdateWithoutNeuronPurchasesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -10763,6 +11203,7 @@ export type UserUncheckedUpdateWithoutNeuronPurchasesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -10832,6 +11273,7 @@ export type UserCreateWithoutNeuronUnlocksInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -10901,6 +11343,7 @@ export type UserUncheckedCreateWithoutNeuronUnlocksInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -10986,6 +11429,7 @@ export type UserUpdateWithoutNeuronUnlocksInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -11055,6 +11499,7 @@ export type UserUncheckedUpdateWithoutNeuronUnlocksInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -11124,6 +11569,7 @@ export type UserCreateWithoutMorpionGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -11193,6 +11639,7 @@ export type UserUncheckedCreateWithoutMorpionGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -11278,6 +11725,7 @@ export type UserUpdateWithoutMorpionGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -11347,6 +11795,7 @@ export type UserUncheckedUpdateWithoutMorpionGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -11416,6 +11865,7 @@ export type UserCreateWithoutAkinatorGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -11485,6 +11935,7 @@ export type UserUncheckedCreateWithoutAkinatorGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -11570,6 +12021,7 @@ export type UserUpdateWithoutAkinatorGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -11639,6 +12091,7 @@ export type UserUncheckedUpdateWithoutAkinatorGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -11708,6 +12161,7 @@ export type UserCreateWithoutCrucigramaGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -11777,6 +12231,7 @@ export type UserUncheckedCreateWithoutCrucigramaGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -11862,6 +12317,7 @@ export type UserUpdateWithoutCrucigramaGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -11931,6 +12387,7 @@ export type UserUncheckedUpdateWithoutCrucigramaGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -12000,6 +12457,7 @@ export type UserCreateWithoutPeintreGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -12069,6 +12527,7 @@ export type UserUncheckedCreateWithoutPeintreGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -12154,6 +12613,7 @@ export type UserUpdateWithoutPeintreGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -12223,6 +12683,7 @@ export type UserUncheckedUpdateWithoutPeintreGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -12292,6 +12753,7 @@ export type UserCreateWithoutDailyFreeGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
@@ -12361,6 +12823,7 @@ export type UserUncheckedCreateWithoutDailyFreeGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
   friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
@@ -12446,6 +12909,7 @@ export type UserUpdateWithoutDailyFreeGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
@@ -12515,6 +12979,7 @@ export type UserUncheckedUpdateWithoutDailyFreeGamesInput = {
   dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
   notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
   friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
   notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
@@ -12558,6 +13023,7 @@ export type UserCountOutputType = {
   topicRecommendations: number
   dailyChallengeAttempts: number
   notificationLogs: number
+  pushSubscriptions: number
   friendshipsSent: number
   friendshipsReceived: number
   notificationsReceived: number
@@ -12595,6 +13061,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   topicRecommendations?: boolean | UserCountOutputTypeCountTopicRecommendationsArgs
   dailyChallengeAttempts?: boolean | UserCountOutputTypeCountDailyChallengeAttemptsArgs
   notificationLogs?: boolean | UserCountOutputTypeCountNotificationLogsArgs
+  pushSubscriptions?: boolean | UserCountOutputTypeCountPushSubscriptionsArgs
   friendshipsSent?: boolean | UserCountOutputTypeCountFriendshipsSentArgs
   friendshipsReceived?: boolean | UserCountOutputTypeCountFriendshipsReceivedArgs
   notificationsReceived?: boolean | UserCountOutputTypeCountNotificationsReceivedArgs
@@ -12699,6 +13166,13 @@ export type UserCountOutputTypeCountDailyChallengeAttemptsArgs<ExtArgs extends r
  */
 export type UserCountOutputTypeCountNotificationLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.NotificationLogWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPushSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PushSubscriptionWhereInput
 }
 
 /**
@@ -12912,6 +13386,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   dailyChallengeAttempts?: boolean | Prisma.User$dailyChallengeAttemptsArgs<ExtArgs>
   notificationPreference?: boolean | Prisma.User$notificationPreferenceArgs<ExtArgs>
   notificationLogs?: boolean | Prisma.User$notificationLogsArgs<ExtArgs>
+  pushSubscriptions?: boolean | Prisma.User$pushSubscriptionsArgs<ExtArgs>
   friendshipsSent?: boolean | Prisma.User$friendshipsSentArgs<ExtArgs>
   friendshipsReceived?: boolean | Prisma.User$friendshipsReceivedArgs<ExtArgs>
   notificationsReceived?: boolean | Prisma.User$notificationsReceivedArgs<ExtArgs>
@@ -13053,6 +13528,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   dailyChallengeAttempts?: boolean | Prisma.User$dailyChallengeAttemptsArgs<ExtArgs>
   notificationPreference?: boolean | Prisma.User$notificationPreferenceArgs<ExtArgs>
   notificationLogs?: boolean | Prisma.User$notificationLogsArgs<ExtArgs>
+  pushSubscriptions?: boolean | Prisma.User$pushSubscriptionsArgs<ExtArgs>
   friendshipsSent?: boolean | Prisma.User$friendshipsSentArgs<ExtArgs>
   friendshipsReceived?: boolean | Prisma.User$friendshipsReceivedArgs<ExtArgs>
   notificationsReceived?: boolean | Prisma.User$notificationsReceivedArgs<ExtArgs>
@@ -13098,6 +13574,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     dailyChallengeAttempts: Prisma.$DailyChallengeAttemptPayload<ExtArgs>[]
     notificationPreference: Prisma.$NotificationPreferencePayload<ExtArgs> | null
     notificationLogs: Prisma.$NotificationLogPayload<ExtArgs>[]
+    pushSubscriptions: Prisma.$PushSubscriptionPayload<ExtArgs>[]
     friendshipsSent: Prisma.$FriendshipPayload<ExtArgs>[]
     friendshipsReceived: Prisma.$FriendshipPayload<ExtArgs>[]
     notificationsReceived: Prisma.$InAppNotificationPayload<ExtArgs>[]
@@ -13561,6 +14038,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   dailyChallengeAttempts<T extends Prisma.User$dailyChallengeAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$dailyChallengeAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DailyChallengeAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notificationPreference<T extends Prisma.User$notificationPreferenceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationPreferenceArgs<ExtArgs>>): Prisma.Prisma__NotificationPreferenceClient<runtime.Types.Result.GetResult<Prisma.$NotificationPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   notificationLogs<T extends Prisma.User$notificationLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pushSubscriptions<T extends Prisma.User$pushSubscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pushSubscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PushSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   friendshipsSent<T extends Prisma.User$friendshipsSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$friendshipsSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FriendshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   friendshipsReceived<T extends Prisma.User$friendshipsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$friendshipsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FriendshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notificationsReceived<T extends Prisma.User$notificationsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InAppNotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -14295,6 +14773,30 @@ export type User$notificationLogsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.NotificationLogScalarFieldEnum | Prisma.NotificationLogScalarFieldEnum[]
+}
+
+/**
+ * User.pushSubscriptions
+ */
+export type User$pushSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PushSubscription
+   */
+  select?: Prisma.PushSubscriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PushSubscription
+   */
+  omit?: Prisma.PushSubscriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PushSubscriptionInclude<ExtArgs> | null
+  where?: Prisma.PushSubscriptionWhereInput
+  orderBy?: Prisma.PushSubscriptionOrderByWithRelationInput | Prisma.PushSubscriptionOrderByWithRelationInput[]
+  cursor?: Prisma.PushSubscriptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PushSubscriptionScalarFieldEnum | Prisma.PushSubscriptionScalarFieldEnum[]
 }
 
 /**
