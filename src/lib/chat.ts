@@ -227,14 +227,15 @@ export async function markConversationRead(userId: string, otherId: string): Pro
 
 /**
  * Unread messages per counterpart: messages from the other side, newer than
- * the viewer's read cursor. One grouped query over the viewer's
- * conversations (both userAId/userBId indexes), joined through
- * @@index([conversationId, createdAt]).
+ * the viewer's read cursor, with the newest one's time. One grouped query
+ * over the viewer's conversations (both userAId/userBId indexes), joined
+ * through @@index([conversationId, createdAt]).
  */
-async function getUnreadByOtherUser(userId: string): Promise<Map<string, number>> {
-  const rows = await prisma.$queryRaw<Array<{ otherUserId: string; unread: bigint | number }>>`
+async function getUnreadByOtherUser(userId: string): Promise<Map<string, { count: number; latestAt: Date }>> {
+  const rows = await prisma.$queryRaw<Array<{ otherUserId: string; unread: bigint | number; latestAt: Date }>>`
     SELECT CASE WHEN c."userAId" = ${userId} THEN c."userBId" ELSE c."userAId" END AS "otherUserId",
-           COUNT(m.id) AS unread
+           COUNT(m.id) AS unread,
+           MAX(m."createdAt") AS "latestAt"
     FROM "ChatConversation" c
     JOIN "ChatMessage" m ON m."conversationId" = c.id
     WHERE (c."userAId" = ${userId} OR c."userBId" = ${userId})
@@ -246,17 +247,48 @@ async function getUnreadByOtherUser(userId: string): Promise<Map<string, number>
       )
     GROUP BY 1
   `;
-  return new Map(rows.map((row) => [row.otherUserId, Number(row.unread)]));
+  return new Map(rows.map((row) => [row.otherUserId, { count: Number(row.unread), latestAt: row.latestAt }]));
 }
 
+export type ChatUnreadSummary = {
+  count: number;
+  // The friend behind the newest unread message, so the client can say who
+  // just wrote (the in-app new-message toast). null when nothing is unread.
+  latest: { userId: string; name: string | null; image: string | null; at: string } | null;
+};
+
 /**
- * Total for the chat bubble's badge. Only counts conversations the viewer
- * can still open (current friends) -- an ex-friend's or blocked user's
- * unread messages must not keep the badge lit with nothing to click.
+ * Total for the chat bubble's badge, plus the newest unread sender. Only
+ * counts conversations the viewer can still open (current friends) -- an
+ * ex-friend's or blocked user's unread messages must not keep the badge lit
+ * with nothing to click.
  */
-export async function getChatUnreadCount(userId: string): Promise<number> {
+export async function getChatUnreadSummary(userId: string): Promise<ChatUnreadSummary> {
   const [unread, friendIds] = await Promise.all([getUnreadByOtherUser(userId), getAcceptedFriendIds(userId)]);
-  return friendIds.reduce((sum, friendId) => sum + (unread.get(friendId) ?? 0), 0);
+
+  let count = 0;
+  let latest: { userId: string; at: Date } | null = null;
+  for (const friendId of friendIds) {
+    const entry = unread.get(friendId);
+    if (!entry) continue;
+    count += entry.count;
+    if (!latest || entry.latestAt > latest.at) latest = { userId: friendId, at: entry.latestAt };
+  }
+  if (!latest) return { count, latest: null };
+
+  const sender = await prisma.user.findUnique({
+    where: { id: latest.userId },
+    select: { name: true, image: true },
+  });
+  return {
+    count,
+    latest: {
+      userId: latest.userId,
+      name: sender?.name ?? null,
+      image: sender?.image ?? null,
+      at: latest.at.toISOString(),
+    },
+  };
 }
 
 export type ChatFriendContact = {
@@ -350,7 +382,7 @@ export async function listChatContacts(
         image: friend.image,
         online: isOnline(friend.lastSeenAt, now),
         lastSeenAt: friend.lastSeenAt ? friend.lastSeenAt.toISOString() : null,
-        unread: unread.get(friend.id) ?? 0,
+        unread: unread.get(friend.id)?.count ?? 0,
       }))
       .sort(
         (a, b) =>

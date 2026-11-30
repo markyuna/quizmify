@@ -1403,6 +1403,16 @@
     "ignore": "Ignorer"
   },
   "Chat": {
+    "pushBannerTitle": "Soyez prévenu quand on vous écrit",
+    "pushBannerBody": "Activez les notifications pour recevoir une alerte quand un ami vous écrit, même si Quizmify est fermé.",
+    "pushBannerIosInstall": "Sur iPhone, ajoutez d'abord Quizmify à votre écran d'accueil (Partager → « Sur l'écran d'accueil ») pour recevoir les alertes de messages.",
+    "pushBannerEnable": "Activer",
+    "pushBannerEnabled": "Notifications activées sur cet appareil",
+    "pushBannerError": "Impossible d'activer les notifications",
+    "pushBannerDismiss": "Masquer",
+    "newMessageToastTitle": "{name} vous a écrit",
+    "newMessageToastFallback": "Vous avez un nouveau message",
+    "newMessageToastAction": "Voir",
     "bubbleLabel": "{count, plural, =0 {Ouvrir le chat} one {Ouvrir le chat, # message non lu} other {Ouvrir le chat, # messages non lus}}",
     "title": "Messages",
     "close": "Fermer le chat",

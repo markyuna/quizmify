@@ -7,6 +7,7 @@ import { useQueryClient } from "@tanstack/react-query";
 
 import { useChat } from "@/components/chat/ChatProvider";
 import ChatBubble from "@/components/chat/ChatBubble";
+import ChatNewMessageToast from "@/components/chat/ChatNewMessageToast";
 import { chatKeys } from "@/hooks/chat/chatKeys";
 
 // Only the bubble ships in the initial bundle; the panel (list, rows and
@@ -48,9 +49,14 @@ export default function ChatRoot() {
 
   if (status !== "authenticated") return null;
   // A click outside closes without taking focus back (see ChatProvider.close).
-  return isOpen ? (
-    <ChatPanel />
-  ) : (
-    <ChatBubble restoreFocus={hasOpened && restoreFocusOnClose} onPreload={loadPanel} />
+  return (
+    <>
+      {isOpen ? (
+        <ChatPanel />
+      ) : (
+        <ChatBubble restoreFocus={hasOpened && restoreFocusOnClose} onPreload={loadPanel} />
+      )}
+      <ChatNewMessageToast />
+    </>
   );
 }

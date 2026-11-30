@@ -1403,6 +1403,16 @@
     "ignore": "Ignore"
   },
   "Chat": {
+    "pushBannerTitle": "Know when someone writes to you",
+    "pushBannerBody": "Turn on notifications to get an alert when a friend messages you, even when Quizmify is closed.",
+    "pushBannerIosInstall": "On iPhone, first add Quizmify to your Home Screen (Share → “Add to Home Screen”) to get message alerts.",
+    "pushBannerEnable": "Turn on",
+    "pushBannerEnabled": "Notifications turned on for this device",
+    "pushBannerError": "Couldn't turn on notifications",
+    "pushBannerDismiss": "Hide",
+    "newMessageToastTitle": "{name} sent you a message",
+    "newMessageToastFallback": "You have a new message",
+    "newMessageToastAction": "View",
     "bubbleLabel": "{count, plural, =0 {Open chat} one {Open chat, # unread message} other {Open chat, # unread messages}}",
     "title": "Messages",
     "close": "Close chat",
