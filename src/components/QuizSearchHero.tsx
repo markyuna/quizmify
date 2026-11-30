@@ -214,17 +214,19 @@ export default function QuizSearchHero({ popularTopics = [] }: QuizSearchHeroPro
             <Button
               type="submit"
               disabled={isLoading || !searchTopic.trim()}
-              className="h-12 px-6 bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-700 hover:to-cyan-600"
+              // Icon-only square on phones (the label stays for screen
+              // readers via sr-only); full "Search" label from sm up.
+              className="h-12 w-12 shrink-0 px-0 bg-gradient-to-r from-violet-600 to-cyan-500 hover:from-violet-700 hover:to-cyan-600 sm:w-auto sm:px-6"
             >
               {isLoading ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                  {t("guestSearchSearching")}
+                  <Loader2 className="h-4 w-4 animate-spin sm:mr-2" aria-hidden="true" />
+                  <span className="sr-only sm:not-sr-only">{t("guestSearchSearching")}</span>
                 </>
               ) : (
                 <>
-                  <Search className="h-4 w-4 mr-2" />
-                  {t("quizSearchSearchCta")}
+                  <Search className="h-4 w-4 sm:mr-2" aria-hidden="true" />
+                  <span className="sr-only sm:not-sr-only">{t("quizSearchSearchCta")}</span>
                 </>
               )}
             </Button>
