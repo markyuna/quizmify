@@ -200,7 +200,12 @@ export async function POST(req: Request) {
         await deactivateQuestions(newlyCreatedIds);
         // Storage misconfiguration and a flaky DALL-E call both break the
         // same feature, but only one of them is worth retrying -- keep the
-        // codes distinct so logs and clients can tell them apart.
+        // codes distinct so logs and clients can tell them apart. A topic
+        // blocked by OpenAI's moderation is the player's to change, not a
+        // server failure, hence 422.
+        if (error instanceof PuzzleImageError && error.code === "PUZZLE_TOPIC_BLOCKED") {
+          return jsonError(error.code, 422);
+        }
         return jsonError(
           error instanceof PuzzleImageError
             ? error.code

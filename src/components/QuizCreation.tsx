@@ -329,6 +329,15 @@ export default function QuizCreation({
           return;
         }
 
+        if (errorCode === "PUZZLE_TOPIC_BLOCKED") {
+          toast({
+            title: t("errorTitle"),
+            description: t("errorPuzzleTopicBlocked"),
+            variant: "destructive",
+          });
+          return;
+        }
+
         if (
           errorCode === "PUZZLE_IMAGE_GENERATION_FAILED" ||
           errorCode === "PUZZLE_IMAGE_STORAGE_UNAVAILABLE"

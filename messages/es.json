@@ -717,6 +717,7 @@
     "errorUnableToCreate": "No se pudo crear el quiz.",
     "errorGeneric": "Algo salió mal.",
     "errorPuzzleImageFailed": "No se pudo generar la imagen del rompecabezas. Probá de nuevo.",
+    "errorPuzzleTopicBlocked": "Este tema no permite generar la imagen del rompecabezas. Probá con otro tema o jugá sin el modo rompecabezas.",
     "freeLimitTitle": "Límite gratuito alcanzado",
     "freeLimitDescription": "Llegaste al tope de nivel gratuito. Actualizá a Pro para seguir creando quizzes.",
     "puzzleRequiresProTitle": "Función Pro",

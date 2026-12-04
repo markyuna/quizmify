@@ -15,7 +15,13 @@ export type PuzzleImageErrorCode =
   /** Storage is misconfigured -- an operator has to fix it, retrying won't. */
   | "PUZZLE_IMAGE_STORAGE_UNAVAILABLE"
   /** DALL-E (or the download of its result) failed -- usually transient. */
-  | "PUZZLE_IMAGE_GENERATION_FAILED";
+  | "PUZZLE_IMAGE_GENERATION_FAILED"
+  /**
+   * OpenAI's safety system rejected both the illustrated and the abstract
+   * prompt for this topic. The player has to pick another topic or play
+   * without Puzzle Mode -- retrying the same request won't help.
+   */
+  | "PUZZLE_TOPIC_BLOCKED";
 
 export class PuzzleImageError extends Error {
   readonly code: PuzzleImageErrorCode;
@@ -128,12 +134,52 @@ async function verifyPuzzleBucket(): Promise<void> {
   );
 }
 
-async function renderTopicImage(topic: string): Promise<Buffer> {
+/**
+ * True for OpenAI's moderation rejection on images.generate. Kept as a local
+ * copy of puzzleDuJourImage.ts's helper rather than imported, to keep the two
+ * modules isolated -- change both together.
+ */
+function isContentPolicyViolation(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const err = error as { code?: unknown; status?: unknown; error?: { code?: unknown }; message?: unknown };
+  const code = err.code ?? err.error?.code;
+  if (code === "content_policy_violation" || code === "moderation_blocked") return true;
+  const message = String(err.message ?? "");
+  return err.status === 400 && /content_policy|safety system|moderation/i.test(message);
+}
+
+// Appended to every prompt. Without it, harmless topics trip OpenAI's
+// output moderation: "Œuvres d'art emblématiques" was rejected as sexual
+// because the model reached for famous nudes (Botticelli's Venus...).
+const SAFE_CONTENT_CLAUSE =
+  "Family-friendly and suitable for all ages: no nudity or partial nudity, no suggestive content, " +
+  "any people fully clothed. For art or history topics, evoke the era, style, setting and objects " +
+  "rather than reproducing nude figures from famous works.";
+
+/**
+ * `illustration` is the normal prompt. `abstract` is the fallback after a
+ * moderation rejection: no people at all, which removes what moderation
+ * usually objects to while still reading as the topic.
+ */
+type PromptVariant = "illustration" | "abstract";
+
+function buildPrompt(topic: string, variant: PromptVariant): string {
+  const subject =
+    variant === "illustration"
+      ? `Vibrant, colorful digital illustration representing the topic "${topic}". `
+      : `Vibrant, colorful abstract and symbolic digital illustration evoking the topic "${topic}" ` +
+        "through colors, shapes, objects and scenery only -- no people, no human figures, no body parts. ";
+  return (
+    subject +
+    "No text, no letters, no watermarks -- pure imagery, well suited to a jigsaw puzzle reveal game. " +
+    SAFE_CONTENT_CLAUSE
+  );
+}
+
+async function renderTopicImage(topic: string, variant: PromptVariant): Promise<Buffer> {
   const response = await openai.images.generate({
     model: IMAGE_MODEL,
-    prompt:
-      `Vibrant, colorful digital illustration representing the topic "${topic}". ` +
-      "No text, no letters, no watermarks -- pure imagery, well suited to a jigsaw puzzle reveal game.",
+    prompt: buildPrompt(topic, variant),
     size: "1024x1024",
     n: 1,
   });
@@ -173,9 +219,12 @@ async function renderTopicImage(topic: string): Promise<Buffer> {
  * puzzle game needs its image to keep resolving for as long as the game
  * (and any later replay of the result screen) exists.
  *
+ * A moderation rejection is retried once with an abstract, figure-free
+ * prompt; if that is rejected too, it throws `PUZZLE_TOPIC_BLOCKED`.
+ *
  * Throws {@link PuzzleImageError}; check `.code` to tell a storage
  * misconfiguration (operator has to act) from an image-generation failure
- * (worth retrying).
+ * (worth retrying) and a blocked topic (pick another one).
  */
 export async function generatePuzzleImage(topic: string): Promise<string> {
   // Storage first, on purpose. Generating the image costs real money, so
@@ -184,8 +233,27 @@ export async function generatePuzzleImage(topic: string): Promise<string> {
 
   let imageBuffer: Buffer;
   try {
-    imageBuffer = await renderTopicImage(topic);
+    try {
+      imageBuffer = await renderTopicImage(topic, "illustration");
+    } catch (error) {
+      if (!isContentPolicyViolation(error)) throw error;
+      console.warn(
+        `[puzzleImage] moderation rejected the illustrated prompt for topic "${topic}", ` +
+          "retrying with the abstract prompt:",
+        error instanceof Error ? error.message : error
+      );
+      imageBuffer = await renderTopicImage(topic, "abstract");
+    }
   } catch (error) {
+    if (isContentPolicyViolation(error)) {
+      console.warn(`[puzzleImage] moderation rejected both prompts for topic "${topic}"`);
+      throw new PuzzleImageError(
+        "PUZZLE_TOPIC_BLOCKED",
+        `OpenAI's safety system rejected the puzzle image for topic "${topic}"`,
+        { cause: error }
+      );
+    }
+
     const message = error instanceof Error ? error.message : String(error);
     console.error(`[puzzleImage] image generation failed (model "${IMAGE_MODEL}"):`, error);
 
