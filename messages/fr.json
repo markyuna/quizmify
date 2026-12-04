@@ -717,6 +717,7 @@
     "errorUnableToCreate": "Impossible de créer le quiz.",
     "errorGeneric": "Une erreur est survenue.",
     "errorPuzzleImageFailed": "Impossible de générer l'image du puzzle. Réessayez.",
+    "errorPuzzleTopicBlocked": "Ce thème ne permet pas de générer l'image du puzzle. Essayez un autre thème ou jouez sans le mode puzzle.",
     "freeLimitTitle": "Limite gratuite atteinte",
     "freeLimitDescription": "Vous avez atteint le plafond de niveau gratuit. Passez à Pro pour continuer à créer des quiz.",
     "puzzleRequiresProTitle": "Fonctionnalité Pro",

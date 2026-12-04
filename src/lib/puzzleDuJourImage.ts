@@ -141,12 +141,21 @@ async function verifyPuzzleDuJourBucket(): Promise<void> {
   );
 }
 
+// Appended to the prompt -- see puzzleImage.ts's SAFE_CONTENT_CLAUSE for the
+// false positive it prevents. Duplicated rather than imported to keep this
+// module isolated; change both together.
+const SAFE_CONTENT_CLAUSE =
+  "Family-friendly and suitable for all ages: no nudity or partial nudity, no suggestive content, " +
+  "any people fully clothed. For art or history topics, evoke the era, style, setting and objects " +
+  "rather than reproducing nude figures from famous works.";
+
 async function renderTopicImage(topic: string): Promise<Buffer> {
   const response = await openai.images.generate({
     model: IMAGE_MODEL,
     prompt:
       `Vibrant, colorful digital illustration representing the topic "${topic}". ` +
-      "No text, no letters, no watermarks -- clear, well-lit imagery well suited to a jigsaw puzzle.",
+      "No text, no letters, no watermarks -- clear, well-lit imagery well suited to a jigsaw puzzle. " +
+      SAFE_CONTENT_CLAUSE,
     size: "1024x1024",
     quality: "high",
     n: 1,

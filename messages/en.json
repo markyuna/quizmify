@@ -717,6 +717,7 @@
     "errorUnableToCreate": "Unable to create the quiz.",
     "errorGeneric": "Something went wrong.",
     "errorPuzzleImageFailed": "Couldn't generate the puzzle image. Please try again.",
+    "errorPuzzleTopicBlocked": "This topic can't be turned into a puzzle image. Try another topic or play without Puzzle Mode.",
     "freeLimitTitle": "Free limit reached",
     "freeLimitDescription": "You've hit the free level cap. Upgrade to Pro to keep creating quizzes.",
     "puzzleRequiresProTitle": "Pro feature",
