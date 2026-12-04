@@ -205,7 +205,7 @@ NEXTAUTH_SECRET           # NextAuth secret
 NEXTAUTH_URL              # App base URL
 OPENAI_API_KEY            # OpenAI API key
 OPENAI_MODEL              # (optional) defaults to gpt-4o
-OPENAI_IMAGE_MODEL        # (optional) Puzzle Mode image model, defaults to gpt-image-1
+OPENAI_IMAGE_MODEL        # (optional) Puzzle Mode + Puzzle du Jour image model, defaults to gpt-image-2.6-sunburst (gpt-image-1 was shut down 2026-10-23)
 STRIPE_SECRET_KEY         # Stripe API key
 STRIPE_PRICE_ID           # Stripe Price ID for the Pro subscription
 STRIPE_WEBHOOK_SECRET     # Stripe webhook signing secret
