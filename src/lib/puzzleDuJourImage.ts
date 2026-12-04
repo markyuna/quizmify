@@ -7,9 +7,11 @@ import { getSupabaseAdmin } from "@/lib/supabase-admin";
 // bucket, and keeping this module fully isolated means nothing here can
 // ever regress Puzzle Mode in production.
 const PUZZLE_DU_JOUR_BUCKET = "puzzle-du-jour-images";
-// See puzzleImage.ts's own comment: `dall-e-3` isn't provisioned on newer
-// OpenAI accounts, `gpt-image-1` is the safe baseline across tiers.
-const IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL ?? "gpt-image-1";
+// See puzzleImage.ts's own comment on why the default has to track
+// OpenAI's model retirements. Duplicated rather than imported to keep this
+// module isolated; change both together.
+const DEFAULT_IMAGE_MODEL = "gpt-image-2.6-sunburst";
+const IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL ?? DEFAULT_IMAGE_MODEL;
 
 export type PuzzleDuJourImageErrorCode =
   /** Storage is misconfigured -- an operator has to fix it, retrying won't. */
@@ -214,7 +216,7 @@ export async function generatePuzzleDuJourImage(userId: string, topic: string): 
         `[puzzleDuJourImage] HOW TO FIX: the OpenAI key has no access to image model "${IMAGE_MODEL}". ` +
           "List what the key can actually use with " +
           "`curl https://api.openai.com/v1/models -H \"Authorization: Bearer $OPENAI_API_KEY\"` " +
-          "and set OPENAI_IMAGE_MODEL to one of the image models it returns (e.g. gpt-image-1)."
+          `and set OPENAI_IMAGE_MODEL to one of the image models it returns (e.g. ${DEFAULT_IMAGE_MODEL}).`
       );
     }
 

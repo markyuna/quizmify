@@ -2,12 +2,14 @@ import { openai } from "@/lib/openai";
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 const PUZZLE_BUCKET = "puzzle-images";
-// `dall-e-3` is NOT a safe default: newer OpenAI accounts are provisioned
-// without it and reject it with "The model 'dall-e-3' does not exist",
-// which is what broke Puzzle Mode. `gpt-image-1` is the baseline image
-// model available across account tiers. Override with OPENAI_IMAGE_MODEL
-// (e.g. `gpt-image-2`) where the key has something better.
-const IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL ?? "gpt-image-1";
+// OpenAI retires image models on a schedule, and a retired model answers
+// with "The model '<id>' does not exist" -- that is how `dall-e-3` and
+// later `gpt-image-1` (shut down 2026-10-23) each broke Puzzle Mode. Keep
+// this default on a current model and set OPENAI_IMAGE_MODEL in Vercel so
+// the next retirement can be fixed without a code change. Check OpenAI's
+// deprecations page before the current one's shutdown date.
+const DEFAULT_IMAGE_MODEL = "gpt-image-2.6-sunburst";
+const IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL ?? DEFAULT_IMAGE_MODEL;
 
 export type PuzzleImageErrorCode =
   /** Storage is misconfigured -- an operator has to fix it, retrying won't. */
@@ -192,7 +194,7 @@ export async function generatePuzzleImage(topic: string): Promise<string> {
         `[puzzleImage] HOW TO FIX: the OpenAI key has no access to image model "${IMAGE_MODEL}". ` +
           "List what the key can actually use with " +
           "`curl https://api.openai.com/v1/models -H \"Authorization: Bearer $OPENAI_API_KEY\"` " +
-          "and set OPENAI_IMAGE_MODEL to one of the image models it returns (e.g. gpt-image-1)."
+          `and set OPENAI_IMAGE_MODEL to one of the image models it returns (e.g. ${DEFAULT_IMAGE_MODEL}).`
       );
     }
 
