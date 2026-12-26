@@ -214,6 +214,8 @@ model Game {
   // CategoryTopic row -- deliberately not re-trusted from the client at
   // submit time, so a hidden category selector (see QuizCreation.tsx) can't
   // be worked around by tampering with the submit request.
+  // One value isn't a category: PEINTRE_CHALLENGE_SLUG (peintre/config.ts),
+  // on someone's go at a painter challenge.
   categorySlug         String?
   user                 User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
   questions            Question[]
@@ -229,17 +231,21 @@ model Game {
   @@index([guestId])
 }
 
-// A finished quiz shared by its player so friends can try the same questions
+// A finished quiz, or painter game, shared by its player so friends can try
+// the same questions
 // (/challenge/[id], src/lib/challenge.ts). The id is random because it's the
 // only thing protecting the page. Topic, questions, score and the player's
 // name are read from the game: nothing is copied here, so deleting the row
 // (or the account) takes the shared page down.
 model QuizChallenge {
-  id        String              @id @db.VarChar(16)
-  gameId    String              @unique
-  createdAt DateTime            @default(now())
-  game      Game                @relation(fields: [gameId], references: [id], onDelete: Cascade)
-  plays     QuizChallengePlay[]
+  id            String              @id @db.VarChar(16)
+  // Exactly one of these two is set: what the challenge was made from.
+  gameId        String?             @unique
+  peintreGameId String?             @unique
+  createdAt     DateTime            @default(now())
+  game          Game?               @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  peintreGame   PeintreGame?        @relation(fields: [peintreGameId], references: [id], onDelete: Cascade)
+  plays         QuizChallengePlay[]
 }
 
 // One player's go at a challenge: an ordinary Game holding a copy of the
@@ -1362,7 +1368,9 @@ model PeintreGame {
   completedAt DateTime?
   createdAt   DateTime  @default(now())
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Set when the player shared this game as a challenge.
+  challenge QuizChallenge?
 
   @@index([userId, status])
   @@index([userId, date])

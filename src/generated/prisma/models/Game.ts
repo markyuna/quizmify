@@ -650,14 +650,14 @@ export type GameSumOrderByAggregateInput = {
   plannedQuestionCount?: Prisma.SortOrder
 }
 
-export type GameScalarRelationFilter = {
-  is?: Prisma.GameWhereInput
-  isNot?: Prisma.GameWhereInput
-}
-
 export type GameNullableScalarRelationFilter = {
   is?: Prisma.GameWhereInput | null
   isNot?: Prisma.GameWhereInput | null
+}
+
+export type GameScalarRelationFilter = {
+  is?: Prisma.GameWhereInput
+  isNot?: Prisma.GameWhereInput
 }
 
 export type GameCreateNestedManyWithoutUserInput = {
@@ -712,10 +712,12 @@ export type GameCreateNestedOneWithoutChallengeInput = {
   connect?: Prisma.GameWhereUniqueInput
 }
 
-export type GameUpdateOneRequiredWithoutChallengeNestedInput = {
+export type GameUpdateOneWithoutChallengeNestedInput = {
   create?: Prisma.XOR<Prisma.GameCreateWithoutChallengeInput, Prisma.GameUncheckedCreateWithoutChallengeInput>
   connectOrCreate?: Prisma.GameCreateOrConnectWithoutChallengeInput
   upsert?: Prisma.GameUpsertWithoutChallengeInput
+  disconnect?: Prisma.GameWhereInput | boolean
+  delete?: Prisma.GameWhereInput | boolean
   connect?: Prisma.GameWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.GameUpdateToOneWithWhereWithoutChallengeInput, Prisma.GameUpdateWithoutChallengeInput>, Prisma.GameUncheckedUpdateWithoutChallengeInput>
 }

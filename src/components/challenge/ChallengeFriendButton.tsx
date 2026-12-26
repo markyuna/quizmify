@@ -9,8 +9,11 @@ import ShareActions from "@/components/ShareActions";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/use-toast";
+import type { ChallengeKind } from "@/lib/share";
 
 type ChallengeFriendButtonProps = {
+  /** What gameId is the id of. */
+  kind?: ChallengeKind;
   gameId: string;
   topic: string;
   correct: number;
@@ -18,8 +21,15 @@ type ChallengeFriendButtonProps = {
   className?: string;
 };
 
-/** Turns a finished quiz into a link a friend can play, with or without an account. */
-export default function ChallengeFriendButton({ gameId, topic, correct, total, className }: ChallengeFriendButtonProps) {
+/** Turns a finished game into a link a friend can play, with or without an account. */
+export default function ChallengeFriendButton({
+  kind = "quiz",
+  gameId,
+  topic,
+  correct,
+  total,
+  className,
+}: ChallengeFriendButtonProps) {
   const t = useTranslations("Challenge");
   const { toast } = useToast();
   const [link, setLink] = React.useState<{ url: string; previewPath: string } | null>(null);
@@ -35,7 +45,7 @@ export default function ChallengeFriendButton({ gameId, topic, correct, total, c
       const response = await fetch("/api/challenge", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ gameId }),
+        body: JSON.stringify({ gameId, kind }),
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       setLink(await response.json());

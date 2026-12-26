@@ -6,6 +6,7 @@ import { loadSection } from "@/components/dashboard/loadSection";
 import SectionHeading from "@/components/home/SectionHeading";
 import { getRequestLocale } from "@/i18n/get-locale";
 import { prisma } from "@/lib/db";
+import { PEINTRE_CHALLENGE_SLUG } from "@/lib/peintre/config";
 import { MISTAKES_TOPIC } from "@/lib/share";
 
 const TOPICS_SHOWN = 8;
@@ -18,7 +19,12 @@ export default async function HotTopics() {
   const rows = await loadSection("hot topics", () =>
     prisma.game.groupBy({
       by: ["topic"],
-      where: { topic: { notIn: ["", MISTAKES_TOPIC] }, language },
+      where: {
+        topic: { notIn: ["", MISTAKES_TOPIC] },
+        language,
+        // Painter challenges aren't a topic to generate a quiz about.
+        OR: [{ categorySlug: null }, { categorySlug: { not: PEINTRE_CHALLENGE_SLUG } }],
+      },
       _count: { topic: true },
       orderBy: { _count: { topic: "desc" } },
       // Spares, because the same topic can be in twice with another casing.

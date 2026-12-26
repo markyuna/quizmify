@@ -3994,6 +3994,7 @@ export type GameScalarFieldEnum = (typeof GameScalarFieldEnum)[keyof typeof Game
 export const QuizChallengeScalarFieldEnum = {
   id: 'id',
   gameId: 'gameId',
+  peintreGameId: 'peintreGameId',
   createdAt: 'createdAt'
 } as const
 

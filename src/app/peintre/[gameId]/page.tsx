@@ -25,7 +25,7 @@ export default async function PeintreGamePage({
 
   return (
     <div className="w-full px-4 py-6 sm:py-8">
-      <PeintreGameBoard gameId={game.id} />
+      <PeintreGameBoard gameId={game.id} deckKey={game.deckKey} />
     </div>
   );
 }

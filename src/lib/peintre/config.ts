@@ -19,6 +19,12 @@ export const PEINTRE_XP_BASE = 10;
 // Extra flat XP when the player gets all 10 right. Total possible: 20.
 export const PEINTRE_XP_PERFECT_BONUS = 10;
 
+// Game.categorySlug of someone's go at a painter challenge (a quiz holding the
+// deck's questions, see src/lib/challenge.ts). Not a real category: it's what
+// tells such a quiz from an AI one, so that "play again" and topic lists don't
+// have the AI write a quiz about it.
+export const PEINTRE_CHALLENGE_SLUG = "qui-est-le-peintre";
+
 export type PeintreStatus = "in_progress" | "completed";
 
 export function isPeintreStatus(value: string): value is PeintreStatus {

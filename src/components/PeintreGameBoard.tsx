@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Check, Loader2, X } from "lucide-react";
 
+import ChallengeFriendButton from "@/components/challenge/ChallengeFriendButton";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
@@ -42,9 +43,10 @@ type SubmitResponse = {
 
 type Props = {
   gameId: string;
+  deckKey: string;
 };
 
-export default function PeintreGameBoard({ gameId }: Props) {
+export default function PeintreGameBoard({ gameId, deckKey }: Props) {
   const t = useTranslations("Peintre");
   const router = useRouter();
   const { toast } = useToast();
@@ -170,6 +172,14 @@ export default function PeintreGameBoard({ gameId }: Props) {
               {t("perfectLine", { bonus: PEINTRE_XP_PERFECT_BONUS })}
             </p>
           )}
+          <ChallengeFriendButton
+            kind="peintre"
+            gameId={gameId}
+            topic={`${t("title")} · ${t(`decks.${deckKey}.title`)}`}
+            correct={summary.score}
+            total={summary.rows.length}
+            className="mt-5 h-12 w-full sm:w-auto sm:px-8"
+          />
         </div>
 
         {summary.hitFreeLimit && (

@@ -1,4 +1,5 @@
 import type { Game } from "@/generated/prisma/client";
+import { PEINTRE_CHALLENGE_SLUG } from "@/lib/peintre/config";
 
 /**
  * "Rejouer" link for a finished MCQ game: back to /quiz with the same topic,
@@ -6,12 +7,14 @@ import type { Game } from "@/generated/prisma/client";
  * silently fall back to QuizCreation's defaults (easy, 5 questions, no
  * category scope). The questions themselves are always fresh -- /api/game
  * excludes everything this player already saw on the topic (see
- * getSeenQuestionTexts).
+ * getSeenQuestionTexts). A painter challenge leads to the painter game.
  */
 export function buildQuizReplayHref(
   game: Pick<Game, "topic" | "categorySlug" | "difficulty" | "plannedQuestionCount">,
   servedQuestionCount: number
 ): string {
+  if (game.categorySlug === PEINTRE_CHALLENGE_SLUG) return "/peintre";
+
   const params = new URLSearchParams({ topic: game.topic });
   if (game.categorySlug) params.set("category", game.categorySlug);
   if (game.difficulty) params.set("difficulty", game.difficulty);

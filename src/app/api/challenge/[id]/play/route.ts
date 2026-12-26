@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
+import { getRequestLocale } from "@/i18n/get-locale";
 import { startChallengePlay } from "@/lib/challenge";
 import { reportRouteError } from "@/lib/errors/report";
 import { getGuestIdFromCookie } from "@/lib/guestQuiz";
@@ -32,7 +33,12 @@ export async function POST(req: Request, { params }: RouteContext<"/api/challeng
       return NextResponse.json({ error: "FREE_LIMIT_REACHED" }, { status: 403 });
     }
 
-    const result = await startChallengePlay((await params).id, { userId, guestId }, parsed.data.name || null);
+    const result = await startChallengePlay(
+      (await params).id,
+      { userId, guestId },
+      parsed.data.name || null,
+      await getRequestLocale()
+    );
     if ("error" in result) {
       return NextResponse.json({ error: result.error }, { status: STATUS[result.error] });
     }
