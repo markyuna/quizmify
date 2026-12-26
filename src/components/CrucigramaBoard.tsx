@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "framer-motion";
-import { Loader2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -51,6 +51,19 @@ const CELL_WRONG =
 const CELL_NEUTRAL =
   "border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-200";
 
+type Direction = "across" | "down";
+const otherDirection = (d: Direction): Direction => (d === "across" ? "down" : "across");
+
+// Largest a cell gets on a wide screen; on a phone the grid shrinks to the
+// screen instead of scrolling sideways.
+const maxCellPx = (columns: number) => (columns > 12 ? 36 : columns > 9 ? 40 : 44);
+
+const CLUE_ARROW =
+  "flex min-h-11 w-11 shrink-0 items-center justify-center rounded-xl text-violet-700 transition duration-150 hover:bg-violet-100 active:scale-90 disabled:opacity-40 motion-reduce:transition-none dark:text-violet-200 dark:hover:bg-violet-500/20";
+
+// Keeps the focus (and a phone's keyboard) in the grid while a button is pressed.
+const keepFocus = (e: React.MouseEvent) => e.preventDefault();
+
 export default function CrucigramaBoard({ gameId, topic, initialStatus, xpEarned, puzzle }: Props) {
   const t = useTranslations("CrucigramaPage");
   const { toast } = useToast();
@@ -82,6 +95,7 @@ export default function CrucigramaBoard({ gameId, topic, initialStatus, xpEarned
   const [wrongEntries, setWrongEntries] = React.useState<Set<string>>(new Set());
   const [pulseEntries, setPulseEntries] = React.useState<Set<string>>(new Set());
   const inputRefs = React.useRef<Record<string, HTMLInputElement | null>>({});
+  const clueBarRef = React.useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion() ?? false;
 
   const navTimeout = React.useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -143,10 +157,84 @@ export default function CrucigramaBoard({ gameId, topic, initialStatus, xpEarned
   const resultFor = (n: number, d: "across" | "down") =>
     wordResults.find((w) => w.number === n && w.direction === d)?.correct;
 
+  // Which word(s) each cell belongs to, and the order the clue arrows walk
+  // them in -- the same order as the two lists under the grid.
+  const entriesAt = React.useMemo(() => {
+    const m = new Map<string, Partial<Record<Direction, string>>>();
+    for (const [id, keys] of cellsByEntry) {
+      const dir = id.endsWith("-down") ? "down" : "across";
+      for (const k of keys) m.set(k, { ...m.get(k), [dir]: id });
+    }
+    return m;
+  }, [cellsByEntry]);
+  const entryById = React.useMemo(
+    () => new Map(puzzle.entries.map((e) => [entryIdOf(e.number, e.direction), e])),
+    [puzzle.entries]
+  );
+  const orderedIds = [...across, ...down].map((e) => entryIdOf(e.number, e.direction));
+
+  const activeAt = active ? entriesAt.get(keyOf(active.row, active.col)) : undefined;
+  const activeEntryId = activeAt?.[direction] ?? activeAt?.[otherDirection(direction)] ?? null;
+  const activeEntry = activeEntryId ? entryById.get(activeEntryId) : undefined;
+  const activeWordCells = React.useMemo(
+    () => new Set(activeEntryId ? cellsByEntry.get(activeEntryId) : []),
+    [activeEntryId, cellsByEntry]
+  );
+
   const focusCell = React.useCallback((r: number, c: number) => {
     inputRefs.current[keyOf(r, c)]?.focus();
     setActive({ row: r, col: c });
   }, []);
+
+  // The clue of the word being typed sits right above the grid. When the page
+  // has scrolled it under the site header, bring it back -- but only if the
+  // cell being typed in stays on screen too (a phone's keyboard takes half of it).
+  const showClueBar = React.useCallback((cell: HTMLElement) => {
+    const bar = clueBarRef.current;
+    if (!bar) return;
+    const top = (document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) + 8;
+    const barTop = bar.getBoundingClientRect().top;
+    if (barTop >= top) return;
+    const viewport = window.visualViewport?.height ?? window.innerHeight;
+    if (cell.getBoundingClientRect().bottom - barTop + top > viewport) return;
+    window.scrollBy({ top: barTop - top });
+  }, []);
+
+  function handleFocus(r: number, c: number, cell: HTMLElement) {
+    setActive({ row: r, col: c });
+    // A cell that only belongs to a word in the other direction turns the typing direction.
+    const at = entriesAt.get(keyOf(r, c));
+    if (at && !at[direction]) setDirection(otherDirection(direction));
+    showClueBar(cell);
+    // Once more when a phone's keyboard has finished opening and the page has settled.
+    later(() => {
+      if (document.activeElement === cell) showClueBar(cell);
+    }, 350);
+  }
+
+  /** Moves to a word: its first empty cell, or its first cell still open. */
+  function goToEntry(id: string) {
+    const entry = entryById.get(id);
+    const keys = cellsByEntry.get(id) ?? [];
+    if (!entry || keys.length === 0) return;
+    const target =
+      keys.find((k) => !solvedCells.has(k) && !values[k]) ??
+      keys.find((k) => !solvedCells.has(k)) ??
+      keys[0];
+    const [r, c] = target.split(",").map(Number);
+    setDirection(entry.direction);
+    focusCell(r, c);
+  }
+
+  /** Previous / next word that isn't solved yet, wrapping around. */
+  function moveClue(delta: 1 | -1) {
+    const count = orderedIds.length;
+    const from = activeEntryId ? orderedIds.indexOf(activeEntryId) : delta === 1 ? -1 : 0;
+    for (let i = 1; i <= count; i++) {
+      const id = orderedIds[(((from + delta * i) % count) + count) % count];
+      if (!solvedEntries.has(id)) return goToEntry(id);
+    }
+  }
 
   const inFlightRef = React.useRef<Set<string>>(new Set());
   const prevCompleteRef = React.useRef<Set<string>>(new Set());
@@ -220,23 +308,38 @@ export default function CrucigramaBoard({ gameId, topic, initialStatus, xpEarned
     return dir === "across" ? [r, c + d] : [r + d, c];
   };
 
+  // Next cell along the word that can still be typed in, skipping the locked
+  // letters of words already solved; null at the end of the word.
+  const nextOpenCell = (r: number, c: number, dir: Direction, back = false) => {
+    let [nr, nc] = step(r, c, dir, back);
+    while (cellSet.has(keyOf(nr, nc))) {
+      if (!solvedCells.has(keyOf(nr, nc))) return [nr, nc] as const;
+      [nr, nc] = step(nr, nc, dir, back);
+    }
+    return null;
+  };
+
   function handleChange(r: number, c: number, raw: string) {
-    const ch = raw.slice(-1).toUpperCase();
+    // The input holds up to two characters so that typing over a letter
+    // replaces it: drop the letter that was there and keep the new one.
+    const previous = values[keyOf(r, c)] ?? "";
+    const typed = raw.length > 1 && previous ? raw.toUpperCase().replace(previous, "") || raw : raw;
+    const ch = typed.slice(-1).toUpperCase();
     // Accept A-Z and Ñ only; the grid never shows accents.
     if (ch && ch !== "Ñ" && !(ch.length === 1 && ch >= "A" && ch <= "Z")) return;
     setValues((v) => ({ ...v, [keyOf(r, c)]: ch }));
     if (ch) {
-      const [nr, nc] = step(r, c, direction);
-      if (cellSet.has(keyOf(nr, nc))) focusCell(nr, nc);
+      const next = nextOpenCell(r, c, direction);
+      if (next) focusCell(next[0], next[1]);
     }
   }
 
   function handleKeyDown(e: React.KeyboardEvent, r: number, c: number) {
     if (e.key === "Backspace" && !values[keyOf(r, c)]) {
-      const [pr, pc] = step(r, c, direction, true);
-      if (cellSet.has(keyOf(pr, pc)) && !solvedCells.has(keyOf(pr, pc))) {
-        setValues((v) => ({ ...v, [keyOf(pr, pc)]: "" }));
-        focusCell(pr, pc);
+      const prev = nextOpenCell(r, c, direction, true);
+      if (prev) {
+        setValues((v) => ({ ...v, [keyOf(prev[0], prev[1])]: "" }));
+        focusCell(prev[0], prev[1]);
       }
     } else if (e.key === "ArrowRight" && cellSet.has(keyOf(r, c + 1))) {
       setDirection("across");
@@ -252,8 +355,14 @@ export default function CrucigramaBoard({ gameId, topic, initialStatus, xpEarned
       focusCell(r - 1, c);
     } else if (e.key === " ") {
       e.preventDefault();
-      setDirection((d) => (d === "across" ? "down" : "across"));
+      toggleDirection(r, c);
     }
+  }
+
+  // Only where two words cross: elsewhere there is no other direction to type in.
+  function toggleDirection(r: number, c: number) {
+    const at = entriesAt.get(keyOf(r, c));
+    if (at?.across && at.down) setDirection(otherDirection);
   }
 
   async function handleCheck() {
@@ -319,105 +428,159 @@ export default function CrucigramaBoard({ gameId, topic, initialStatus, xpEarned
 
   const done = status === "completed" || status === "revealed";
   const revealed = status === "revealed";
-  const cellPx = puzzle.width > 12 ? 30 : puzzle.width > 9 ? 36 : 42;
+  const directionLabel = (d: Direction) => (d === "across" ? t("across") : t("down"));
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-baseline justify-between">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{topic}</h1>
-        {status === "completed" && (
-          <span className="text-sm font-semibold text-emerald-600">
-            {t("completedXp", { xp: earnedXp })}
-          </span>
+    <div className="space-y-4">
+      <h1 className="text-xl font-bold text-slate-900 [overflow-wrap:anywhere] dark:text-white sm:text-2xl">
+        {topic}
+      </h1>
+
+      {/* The clue of the word being typed, with arrows to move between words. */}
+      {!done && (
+        <div
+          ref={clueBarRef}
+          className="flex items-center gap-1 rounded-2xl border border-violet-200 bg-violet-50 p-1.5 dark:border-violet-500/30 dark:bg-violet-500/10"
+        >
+          <button
+            type="button"
+            aria-label={t("prevClue")}
+            onMouseDown={keepFocus}
+            onClick={() => moveClue(-1)}
+            className={CLUE_ARROW}
+          >
+            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
+          <div aria-live="polite" className="min-w-0 flex-1 py-1">
+            {activeEntry ? (
+              <>
+                <p className="text-xs font-bold uppercase tracking-wide text-violet-700 dark:text-violet-300">
+                  {activeEntry.number} · {directionLabel(activeEntry.direction)}
+                  <span className="font-semibold normal-case tracking-normal text-slate-500 dark:text-slate-400">
+                    {" "}
+                    ({activeEntry.length})
+                  </span>
+                </p>
+                <p className="text-sm font-semibold leading-5 text-slate-900 [overflow-wrap:anywhere] dark:text-white">
+                  {activeEntry.clue}
+                </p>
+              </>
+            ) : (
+              <p className="text-sm leading-5 text-slate-600 dark:text-slate-300">{t("pickClue")}</p>
+            )}
+          </div>
+          <button
+            type="button"
+            aria-label={t("nextClue")}
+            onMouseDown={keepFocus}
+            onClick={() => moveClue(1)}
+            className={CLUE_ARROW}
+          >
+            <ChevronRight className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
+      {/* The grid takes the width it is given: cells shrink on a phone rather
+          than making the page scroll sideways. Letters stay at 16px, the size
+          below which iOS zooms into a focused field. */}
+      <div
+        className="mx-auto grid w-full"
+        style={{
+          gridTemplateColumns: `repeat(${puzzle.width}, minmax(0, 1fr))`,
+          gridTemplateRows: `repeat(${puzzle.height}, minmax(0, 1fr))`,
+          maxWidth: puzzle.width * maxCellPx(puzzle.width),
+          aspectRatio: `${puzzle.width} / ${puzzle.height}`,
+        }}
+      >
+        {Array.from({ length: puzzle.height }).flatMap((_, r) =>
+          Array.from({ length: puzzle.width }).map((__, c) => {
+            const k = keyOf(r, c);
+            if (!cellSet.has(k)) return <div key={k} />;
+            const num = numberAt.get(k);
+            const isActive = active?.row === r && active?.col === c;
+            const inActiveWord = !done && activeWordCells.has(k);
+            const solved = solvedCells.has(k);
+            const wrong = wrongCells.has(k);
+            const pulse = pulseCells.has(k);
+            const cellAnim = reduceMotion
+              ? undefined
+              : wrong
+                ? { x: [0, -6, 6, -4, 4, 0] }
+                : pulse
+                  ? { scale: [1, 1.08, 0.98, 1.03, 1] }
+                  : undefined;
+            return (
+              <motion.div
+                key={k}
+                className={cn("relative min-w-0", isActive && "z-10")}
+                animate={cellAnim}
+                transition={
+                  cellAnim ? { duration: wrong ? 0.5 : 0.35, ease: "easeInOut" } : undefined
+                }
+              >
+                {num != null && (
+                  <span className="pointer-events-none absolute left-0.5 top-px z-10 text-[7px] leading-none text-slate-500 dark:text-slate-400 min-[420px]:text-[9px]">
+                    {num}
+                  </span>
+                )}
+                <input
+                  ref={(el) => {
+                    inputRefs.current[k] = el;
+                  }}
+                  value={values[k] ?? ""}
+                  disabled={done || solved}
+                  maxLength={2}
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  inputMode="text"
+                  enterKeyHint="next"
+                  aria-label={t("cellAriaLabel", { row: r + 1, col: c + 1 })}
+                  onChange={(e) => handleChange(r, c, e.target.value)}
+                  onKeyDown={(e) => handleKeyDown(e, r, c)}
+                  onFocus={(e) => handleFocus(r, c, e.currentTarget)}
+                  onClick={() => {
+                    if (isActive) toggleDirection(r, c);
+                  }}
+                  className={cn(
+                    // The small top padding keeps the letter clear of the clue number on narrow cells.
+                    "absolute inset-0 h-full w-full min-w-0 rounded-none border p-0 pt-[5px] text-center text-base font-bold uppercase leading-none caret-transparent transition-colors duration-150 focus:outline-none motion-reduce:transition-none min-[420px]:pt-0",
+                    revealed
+                      ? !values[k]
+                        ? CELL_NEUTRAL // empty on a reloaded revealed game
+                        : solved
+                          ? CELL_CORRECT // word the player found
+                          : CELL_WRONG // now-revealed cell the player missed
+                      : solved
+                        ? CELL_CORRECT
+                        : wrong
+                          ? CELL_WRONG
+                          : cn(
+                              "text-slate-900 dark:text-white",
+                              isActive
+                                ? "border-violet-500 bg-violet-300 ring-2 ring-inset ring-violet-500 dark:border-violet-400 dark:bg-violet-500/50 dark:ring-violet-400"
+                                : inActiveWord
+                                  ? "border-violet-300 bg-violet-100 dark:border-violet-500/50 dark:bg-violet-500/20"
+                                  : "border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-800"
+                            )
+                  )}
+                />
+              </motion.div>
+            );
+          })
         )}
       </div>
 
-      <div className="overflow-x-auto">
-        <div
-          className="mx-auto"
-          style={{
-            display: "grid",
-            gridTemplateColumns: `repeat(${puzzle.width}, ${cellPx}px)`,
-            gridTemplateRows: `repeat(${puzzle.height}, ${cellPx}px)`,
-            width: puzzle.width * cellPx,
-          }}
-        >
-          {Array.from({ length: puzzle.height }).flatMap((_, r) =>
-            Array.from({ length: puzzle.width }).map((__, c) => {
-              const k = keyOf(r, c);
-              if (!cellSet.has(k)) return <div key={k} />;
-              const num = numberAt.get(k);
-              const isActive = active?.row === r && active?.col === c;
-              const solved = solvedCells.has(k);
-              const wrong = wrongCells.has(k);
-              const pulse = pulseCells.has(k);
-              const cellAnim = reduceMotion
-                ? undefined
-                : wrong
-                  ? { x: [0, -6, 6, -4, 4, 0] }
-                  : pulse
-                    ? { scale: [1, 1.08, 0.98, 1.03, 1] }
-                    : undefined;
-              return (
-                <motion.div
-                  key={k}
-                  className="relative"
-                  animate={cellAnim}
-                  transition={
-                    cellAnim ? { duration: wrong ? 0.5 : 0.35, ease: "easeInOut" } : undefined
-                  }
-                >
-                  {num != null && (
-                    <span className="pointer-events-none absolute left-0.5 top-0 z-10 text-[9px] leading-none text-slate-500">
-                      {num}
-                    </span>
-                  )}
-                  <input
-                    ref={(el) => {
-                      inputRefs.current[k] = el;
-                    }}
-                    value={values[k] ?? ""}
-                    disabled={done || solved}
-                    maxLength={1}
-                    autoComplete="off"
-                    inputMode="text"
-                    aria-label={t("cellAriaLabel", { row: r + 1, col: c + 1 })}
-                    onChange={(e) => handleChange(r, c, e.target.value)}
-                    onKeyDown={(e) => handleKeyDown(e, r, c)}
-                    onFocus={() => setActive({ row: r, col: c })}
-                    onClick={() => {
-                      if (isActive) setDirection((d) => (d === "across" ? "down" : "across"));
-                    }}
-                    className={cn(
-                      "h-full w-full border text-center text-sm font-bold uppercase caret-transparent focus:outline-none",
-                      revealed
-                        ? !values[k]
-                          ? CELL_NEUTRAL // empty on a reloaded revealed game
-                          : solved
-                            ? CELL_CORRECT // word the player found
-                            : CELL_WRONG // now-revealed cell the player missed
-                        : solved
-                          ? CELL_CORRECT
-                          : wrong
-                            ? CELL_WRONG
-                            : cn(
-                                "border-slate-300 text-slate-900 dark:border-slate-600 dark:text-white",
-                                isActive
-                                  ? "bg-violet-200 dark:bg-violet-500/40"
-                                  : "bg-white dark:bg-slate-800"
-                              )
-                    )}
-                  />
-                </motion.div>
-              );
-            })
-          )}
-        </div>
-      </div>
-
       {!done && (
-        <div className="space-y-2">
-          <Button onClick={handleCheck} disabled={checking || revealing} className="w-full">
+        <div className="space-y-1">
+          <Button
+            onClick={handleCheck}
+            disabled={checking || revealing}
+            size="lg"
+            className="h-12 w-full transition active:scale-[0.98] motion-reduce:transition-none"
+          >
             {checking && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             {t("checkButton")}
           </Button>
@@ -425,8 +588,7 @@ export default function CrucigramaBoard({ gameId, topic, initialStatus, xpEarned
             onClick={() => setShowRevealConfirm(true)}
             disabled={checking || revealing}
             variant="ghost"
-            size="sm"
-            className="w-full text-slate-500 dark:text-slate-400"
+            className="h-11 w-full text-slate-500 dark:text-slate-400"
           >
             {t("revealButton")}
           </Button>
@@ -453,40 +615,53 @@ export default function CrucigramaBoard({ gameId, topic, initialStatus, xpEarned
         />
       )}
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         {([
           ["across", across],
           ["down", down],
         ] as const).map(([dir, list]) => (
           <div key={dir}>
-            <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-500">
-              {dir === "across" ? t("across") : t("down")}
+            <h2 className="mb-1.5 text-sm font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              {directionLabel(dir)}
             </h2>
-            <ul className="space-y-1.5">
+            <ul className="space-y-0.5">
               {list.map((e) => {
+                const id = entryIdOf(e.number, e.direction);
                 // On a revealed grid every clue resolves: green if the
                 // player had solved that word, red otherwise.
-                const ok = solvedEntries.has(entryIdOf(e.number, e.direction))
-                  ? true
-                  : revealed
-                    ? false
-                    : resultFor(e.number, e.direction);
-                return (
-                  <li
-                    key={`${e.number}-${e.direction}`}
-                    onClick={() => {
-                      setDirection(e.direction);
-                      focusCell(e.row, e.col);
-                    }}
-                    className={cn(
-                      "cursor-pointer rounded-lg px-2 py-1 text-sm",
-                      ok === true && "text-emerald-600",
-                      ok === false && "text-rose-500",
-                      ok === undefined && "text-slate-700 dark:text-slate-300"
-                    )}
-                  >
+                const ok = solvedEntries.has(id) ? true : revealed ? false : resultFor(e.number, e.direction);
+                const tone = cn(
+                  ok === true && "text-emerald-600 dark:text-emerald-400",
+                  ok === false && "text-rose-500 dark:text-rose-400",
+                  ok === undefined && "text-slate-700 dark:text-slate-300"
+                );
+                const text = (
+                  <>
                     <span className="font-bold">{e.number}.</span> {e.clue}{" "}
-                    <span className="text-xs text-slate-400">({e.length})</span>
+                    <span className="text-xs text-slate-500 dark:text-slate-400">({e.length})</span>
+                  </>
+                );
+                return (
+                  <li key={id}>
+                    {done ? (
+                      <p className={cn("px-2 py-1.5 text-sm leading-5 [overflow-wrap:anywhere]", tone)}>
+                        {text}
+                      </p>
+                    ) : (
+                      <button
+                        type="button"
+                        aria-current={id === activeEntryId ? "true" : undefined}
+                        onClick={() => goToEntry(id)}
+                        className={cn(
+                          "min-h-9 w-full rounded-lg px-2 py-1.5 text-left text-sm leading-5 transition-colors duration-150 [overflow-wrap:anywhere] hover:bg-slate-100 motion-reduce:transition-none dark:hover:bg-white/10",
+                          tone,
+                          id === activeEntryId &&
+                            "bg-violet-100 hover:bg-violet-100 dark:bg-violet-500/20 dark:hover:bg-violet-500/20"
+                        )}
+                      >
+                        {text}
+                      </button>
+                    )}
                   </li>
                 );
               })}

@@ -80,7 +80,10 @@
     "playAgain": "Rejouer",
     "backHome": "Retour à l'accueil",
     "scoreYou": "Toi",
-    "scoreAi": "IA"
+    "scoreAi": "IA",
+    "yourTurn": "À toi de jouer",
+    "aiThinking": "L'IA réfléchit…",
+    "cellLabel": "Case {position}"
   },
   "MorpionStats": {
     "title": "Tes statistiques",
@@ -140,10 +143,12 @@
     "checkTitle": "Pas encore",
     "checkKeepGoing": "Certaines réponses manquent ou sont fausses — continuez !",
     "completedTitle": "Grille résolue !",
-    "completedXp": "+{xp} XP gagnés",
     "cellAriaLabel": "Ligne {row}, colonne {col}",
     "across": "Horizontal",
     "down": "Vertical",
+    "prevClue": "Définition précédente",
+    "nextClue": "Définition suivante",
+    "pickClue": "Touchez une case ou une définition pour commencer.",
     "playAgain": "Nouvelle grille",
     "backHome": "← Retour à l'accueil",
     "revealButton": "Révéler les réponses",
@@ -165,6 +170,8 @@
     "verdictYes": "Oui",
     "verdictNo": "Non",
     "verdictPartial": "En partie",
+    "thinking": "Akinator réfléchit…",
+    "historyTitle": "Tes questions",
     "guessModalTitle": "Qui est-ce ?",
     "guessPlaceholder": "Nom du personnage",
     "guessCancel": "Annuler",
@@ -317,6 +324,7 @@
     "mathTarget": {
       "targetLabel": "Objectif",
       "useThis": "Valider ce nombre",
+      "submitValue": "Valider {value}",
       "invalidOperation": "Opération non autorisée (pas de résultat négatif ou décimal)",
       "submitting": "Vérification de votre résultat...",
       "comeBackTomorrow": "Vous avez déjà joué aujourd'hui — revenez demain !",

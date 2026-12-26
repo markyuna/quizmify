@@ -449,6 +449,42 @@ body {
   animation: result-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
+/* Game boards: a mark or a piece landing in its cell, and the winning line. */
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-14deg);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes piece-snap {
+  from {
+    opacity: 0.4;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes win-pulse {
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.animate-mark-in {
+  animation: mark-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-piece-snap {
+  animation: piece-snap 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-win-pulse {
+  animation: win-pulse 0.8s ease-in-out 2;
+}
+
 /* Progress bars fill up from the left when they first render. */
 @keyframes bar-grow {
   from {
@@ -512,6 +548,9 @@ body {
   .animate-answer-pop,
   .animate-answer-shake,
   .animate-result-in,
+  .animate-mark-in,
+  .animate-piece-snap,
+  .animate-win-pulse,
   .animate-bar-grow {
     animation: none;
   }

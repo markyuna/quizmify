@@ -80,7 +80,10 @@
     "playAgain": "Play again",
     "backHome": "Back home",
     "scoreYou": "You",
-    "scoreAi": "AI"
+    "scoreAi": "AI",
+    "yourTurn": "Your turn",
+    "aiThinking": "The AI is thinking…",
+    "cellLabel": "Square {position}"
   },
   "MorpionStats": {
     "title": "Your stats",
@@ -140,10 +143,12 @@
     "checkTitle": "Not quite yet",
     "checkKeepGoing": "Some answers are still missing or wrong — keep going!",
     "completedTitle": "Crossword solved!",
-    "completedXp": "+{xp} XP earned",
     "cellAriaLabel": "Row {row}, column {col}",
     "across": "Across",
     "down": "Down",
+    "prevClue": "Previous clue",
+    "nextClue": "Next clue",
+    "pickClue": "Tap a cell or a clue to start.",
     "playAgain": "New crossword",
     "backHome": "← Back home",
     "revealButton": "Reveal answers",
@@ -165,6 +170,8 @@
     "verdictYes": "Yes",
     "verdictNo": "No",
     "verdictPartial": "Partly",
+    "thinking": "Akinator is thinking…",
+    "historyTitle": "Your questions",
     "guessModalTitle": "Who is it?",
     "guessPlaceholder": "Character name",
     "guessCancel": "Cancel",
@@ -317,6 +324,7 @@
     "mathTarget": {
       "targetLabel": "Target",
       "useThis": "Use this",
+      "submitValue": "Use {value}",
       "invalidOperation": "That operation isn't allowed (no negative or fractional results)",
       "submitting": "Checking your result...",
       "comeBackTomorrow": "You already played today — come back tomorrow!",
