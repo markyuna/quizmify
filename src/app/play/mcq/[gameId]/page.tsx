@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 
 import FinishedQuizGuard from "@/components/FinishedQuizGuard";
 import MCQ from "@/components/MCQ";
+import { getChallengeIdOfGame } from "@/lib/challenge";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { getGuestIdFromCookie } from "@/lib/guestQuiz";
@@ -75,6 +76,8 @@ export default async function MCQPage({ params }: MCQPageProps) {
     redirect(`/statistics/${game.id}`);
   }
 
+  const challengeId = await getChallengeIdOfGame(game.id);
+
   // How far the user already was toward their next 50-Neuron batch *before*
   // this quiz -- the starting point for MCQ's live in-quiz Neurons badge.
   // Only meaningful for a signed-in user on a medium/hard game (easy games
@@ -90,6 +93,7 @@ export default async function MCQPage({ params }: MCQPageProps) {
         game={game}
         isGuest={!userId}
         initialNeuronsCorrectTowardNext={initialNeuronsCorrectTowardNext}
+        challengeId={challengeId}
       />
     </FinishedQuizGuard>
   );

@@ -219,10 +219,43 @@ model Game {
   questions            Question[]
   attempts             Attempt[]
   trophies             Trophy[]
+  // Set when the player shared this game as a challenge.
+  challenge            QuizChallenge?
+  // Set when this game is someone's go at a challenge.
+  challengePlay        QuizChallengePlay?
 
   @@index([userId])
   @@index([userId, timeStarted])
   @@index([guestId])
+}
+
+// A finished quiz shared by its player so friends can try the same questions
+// (/challenge/[id], src/lib/challenge.ts). The id is random because it's the
+// only thing protecting the page. Topic, questions, score and the player's
+// name are read from the game: nothing is copied here, so deleting the row
+// (or the account) takes the shared page down.
+model QuizChallenge {
+  id        String              @id @db.VarChar(16)
+  gameId    String              @unique
+  createdAt DateTime            @default(now())
+  game      Game                @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  plays     QuizChallengePlay[]
+}
+
+// One player's go at a challenge: an ordinary Game holding a copy of the
+// questions. Kept out of Game itself so a quiz never depends on this table.
+model QuizChallengePlay {
+  gameId      String        @id
+  challengeId String        @db.VarChar(16)
+  // The account id, or the guest id for someone without one. Only there for
+  // the unique constraint, which is what stops a double tap from creating two
+  // games; who owns the game is always read from Game.
+  player      String        @db.VarChar(64)
+  createdAt   DateTime      @default(now())
+  game        Game          @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  challenge   QuizChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+
+  @@unique([challengeId, player])
 }
 
 model McqQuestion {

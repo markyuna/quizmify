@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useGuestId, useGuestChallenge, useSubmitGuestAnswer } from "@/hooks/useGuestRound";
 import { usePersonalityAnimalStatus } from "@/hooks/usePersonalityTest";
+import ShareLinkButton from "@/components/ShareLinkButton";
 import ConversionModal from "./ConversionModal";
 import MascotDiscoveryNudge from "./MascotDiscoveryNudge";
 
@@ -53,6 +54,7 @@ type MathTargetCardProps = {
 
 export default function MathTargetCard({ isAuthenticated }: MathTargetCardProps) {
   const t = useTranslations("GuestGames.mathTarget");
+  const tShare = useTranslations("ShareLink");
   const guestId = useGuestId();
   const { data: challengeData, isLoading: isChallengeLoading } = useGuestChallenge("math_target", guestId);
 
@@ -161,6 +163,12 @@ export default function MathTargetCard({ isAuthenticated }: MathTargetCardProps)
             {t("seeResultCta")}
           </Button>
         )}
+        <ShareLinkButton
+          path="/games?game=math-target"
+          campaign="math-target"
+          text={tShare("mathPlayed")}
+          className="mt-3 w-full"
+        />
         <ConversionModal open={showModal} onOpenChange={setShowModal} />
       </div>
     );
@@ -177,6 +185,12 @@ export default function MathTargetCard({ isAuthenticated }: MathTargetCardProps)
         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
           {t("xpAwarded", { xp: revealedResult.xpAwarded })}
         </p>
+        <ShareLinkButton
+          path="/games?game=math-target"
+          campaign="math-target"
+          text={revealedResult.isCorrect ? tShare("mathWon") : tShare("mathLost")}
+          className="mt-3 w-full"
+        />
         <MascotDiscoveryNudge
           isAuthenticated={isAuthenticated}
           hasMascot={!!animalStatus.data?.hasAnimal}

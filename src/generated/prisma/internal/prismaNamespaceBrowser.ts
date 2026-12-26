@@ -55,6 +55,8 @@ export const ModelName = {
   Session: 'Session',
   User: 'User',
   Game: 'Game',
+  QuizChallenge: 'QuizChallenge',
+  QuizChallengePlay: 'QuizChallengePlay',
   McqQuestion: 'McqQuestion',
   Question: 'Question',
   Attempt: 'Attempt',
@@ -197,6 +199,25 @@ export const GameScalarFieldEnum = {
 } as const
 
 export type GameScalarFieldEnum = (typeof GameScalarFieldEnum)[keyof typeof GameScalarFieldEnum]
+
+
+export const QuizChallengeScalarFieldEnum = {
+  id: 'id',
+  gameId: 'gameId',
+  createdAt: 'createdAt'
+} as const
+
+export type QuizChallengeScalarFieldEnum = (typeof QuizChallengeScalarFieldEnum)[keyof typeof QuizChallengeScalarFieldEnum]
+
+
+export const QuizChallengePlayScalarFieldEnum = {
+  gameId: 'gameId',
+  challengeId: 'challengeId',
+  player: 'player',
+  createdAt: 'createdAt'
+} as const
+
+export type QuizChallengePlayScalarFieldEnum = (typeof QuizChallengePlayScalarFieldEnum)[keyof typeof QuizChallengePlayScalarFieldEnum]
 
 
 export const McqQuestionScalarFieldEnum = {

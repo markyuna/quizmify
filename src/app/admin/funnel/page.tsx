@@ -16,6 +16,7 @@ import {
   type FunnelStep,
 } from "@/lib/adminStats/funnel";
 import { getAdminTimeZone, parseAdminRange } from "@/lib/adminStats/range";
+import { isShareCampaign } from "@/lib/share";
 import { isMissingAdminTable } from "@/lib/traffic/report";
 import { TRAFFIC_NONE } from "@/lib/traffic/types";
 
@@ -90,7 +91,7 @@ export default async function AdminFunnelPage({ searchParams }: PageProps<"/admi
             title={t("campaignsTitle")}
             column={t("campaign")}
             rows={report.campaigns}
-            label={(key) => key}
+            label={(key) => (isShareCampaign(key) ? t(`shareLinks.${key}`) : key)}
             empty={t("noCampaigns")}
           />
         </>

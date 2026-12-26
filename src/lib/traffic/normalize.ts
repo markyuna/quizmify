@@ -11,6 +11,7 @@ const ID_ROUTES = [
   "/morpion",
   "/akinator",
   "/friends/add",
+  "/challenge",
 ];
 
 /** cuid, UUID, long hex or plain number: an id wherever it shows up. */

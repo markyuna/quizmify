@@ -401,6 +401,8 @@ export const ModelName = {
   Session: 'Session',
   User: 'User',
   Game: 'Game',
+  QuizChallenge: 'QuizChallenge',
+  QuizChallengePlay: 'QuizChallengePlay',
   McqQuestion: 'McqQuestion',
   Question: 'Question',
   Attempt: 'Attempt',
@@ -456,7 +458,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "account" | "session" | "user" | "game" | "mcqQuestion" | "question" | "attempt" | "attemptAnswer" | "curatedQuizCompletion" | "certificate" | "topicRecommendation" | "categoryRecommendationMascota" | "trophy" | "userQuestionProgress" | "dailyChallenge" | "dailyChallengeQuestion" | "dailyChallengeAttempt" | "notificationPreference" | "pushSubscription" | "notificationLog" | "friendship" | "inAppNotification" | "referral" | "chatConversation" | "chatMessage" | "userBlock" | "chatMessageReport" | "dailyGameChallenge" | "guestAttempt" | "userDailyAttempt" | "personalityTestAttempt" | "categoryTopic" | "puzzleDuJourGame" | "neuronTransaction" | "neuronPurchase" | "neuronUnlock" | "morpionGame" | "akinatorGame" | "crucigramaGame" | "peintreGame" | "userDailyFreeGame" | "trafficPageView" | "trafficEvent" | "appError"
+    modelProps: "account" | "session" | "user" | "game" | "quizChallenge" | "quizChallengePlay" | "mcqQuestion" | "question" | "attempt" | "attemptAnswer" | "curatedQuizCompletion" | "certificate" | "topicRecommendation" | "categoryRecommendationMascota" | "trophy" | "userQuestionProgress" | "dailyChallenge" | "dailyChallengeQuestion" | "dailyChallengeAttempt" | "notificationPreference" | "pushSubscription" | "notificationLog" | "friendship" | "inAppNotification" | "referral" | "chatConversation" | "chatMessage" | "userBlock" | "chatMessageReport" | "dailyGameChallenge" | "guestAttempt" | "userDailyAttempt" | "personalityTestAttempt" | "categoryTopic" | "puzzleDuJourGame" | "neuronTransaction" | "neuronPurchase" | "neuronUnlock" | "morpionGame" | "akinatorGame" | "crucigramaGame" | "peintreGame" | "userDailyFreeGame" | "trafficPageView" | "trafficEvent" | "appError"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -753,6 +755,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.GameCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.GameCountAggregateOutputType> | number
+        }
+      }
+    }
+    QuizChallenge: {
+      payload: Prisma.$QuizChallengePayload<ExtArgs>
+      fields: Prisma.QuizChallengeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.QuizChallengeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.QuizChallengeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePayload>
+        }
+        findFirst: {
+          args: Prisma.QuizChallengeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.QuizChallengeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePayload>
+        }
+        findMany: {
+          args: Prisma.QuizChallengeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePayload>[]
+        }
+        create: {
+          args: Prisma.QuizChallengeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePayload>
+        }
+        createMany: {
+          args: Prisma.QuizChallengeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.QuizChallengeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePayload>[]
+        }
+        delete: {
+          args: Prisma.QuizChallengeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePayload>
+        }
+        update: {
+          args: Prisma.QuizChallengeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePayload>
+        }
+        deleteMany: {
+          args: Prisma.QuizChallengeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.QuizChallengeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.QuizChallengeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePayload>[]
+        }
+        upsert: {
+          args: Prisma.QuizChallengeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePayload>
+        }
+        aggregate: {
+          args: Prisma.QuizChallengeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateQuizChallenge>
+        }
+        groupBy: {
+          args: Prisma.QuizChallengeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuizChallengeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.QuizChallengeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuizChallengeCountAggregateOutputType> | number
+        }
+      }
+    }
+    QuizChallengePlay: {
+      payload: Prisma.$QuizChallengePlayPayload<ExtArgs>
+      fields: Prisma.QuizChallengePlayFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.QuizChallengePlayFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePlayPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.QuizChallengePlayFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePlayPayload>
+        }
+        findFirst: {
+          args: Prisma.QuizChallengePlayFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePlayPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.QuizChallengePlayFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePlayPayload>
+        }
+        findMany: {
+          args: Prisma.QuizChallengePlayFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePlayPayload>[]
+        }
+        create: {
+          args: Prisma.QuizChallengePlayCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePlayPayload>
+        }
+        createMany: {
+          args: Prisma.QuizChallengePlayCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.QuizChallengePlayCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePlayPayload>[]
+        }
+        delete: {
+          args: Prisma.QuizChallengePlayDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePlayPayload>
+        }
+        update: {
+          args: Prisma.QuizChallengePlayUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePlayPayload>
+        }
+        deleteMany: {
+          args: Prisma.QuizChallengePlayDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.QuizChallengePlayUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.QuizChallengePlayUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePlayPayload>[]
+        }
+        upsert: {
+          args: Prisma.QuizChallengePlayUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizChallengePlayPayload>
+        }
+        aggregate: {
+          args: Prisma.QuizChallengePlayAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateQuizChallengePlay>
+        }
+        groupBy: {
+          args: Prisma.QuizChallengePlayGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuizChallengePlayGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.QuizChallengePlayCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuizChallengePlayCountAggregateOutputType> | number
         }
       }
     }
@@ -3841,6 +3991,25 @@ export const GameScalarFieldEnum = {
 export type GameScalarFieldEnum = (typeof GameScalarFieldEnum)[keyof typeof GameScalarFieldEnum]
 
 
+export const QuizChallengeScalarFieldEnum = {
+  id: 'id',
+  gameId: 'gameId',
+  createdAt: 'createdAt'
+} as const
+
+export type QuizChallengeScalarFieldEnum = (typeof QuizChallengeScalarFieldEnum)[keyof typeof QuizChallengeScalarFieldEnum]
+
+
+export const QuizChallengePlayScalarFieldEnum = {
+  gameId: 'gameId',
+  challengeId: 'challengeId',
+  player: 'player',
+  createdAt: 'createdAt'
+} as const
+
+export type QuizChallengePlayScalarFieldEnum = (typeof QuizChallengePlayScalarFieldEnum)[keyof typeof QuizChallengePlayScalarFieldEnum]
+
+
 export const McqQuestionScalarFieldEnum = {
   id: 'id',
   topic: 'topic',
@@ -4923,6 +5092,8 @@ export type GlobalOmitConfig = {
   session?: Prisma.SessionOmit
   user?: Prisma.UserOmit
   game?: Prisma.GameOmit
+  quizChallenge?: Prisma.QuizChallengeOmit
+  quizChallengePlay?: Prisma.QuizChallengePlayOmit
   mcqQuestion?: Prisma.McqQuestionOmit
   question?: Prisma.QuestionOmit
   attempt?: Prisma.AttemptOmit

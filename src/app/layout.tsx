@@ -75,13 +75,11 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: SITE_NAME,
       title: SITE_NAME,
       description,
-      images: [{ url: "/logo.png" }],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: SITE_NAME,
       description,
-      images: ["/logo.png"],
     },
   };
 }

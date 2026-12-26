@@ -7,9 +7,14 @@ import { ImageDown, Share2, Loader2 } from "lucide-react";
 import { Button } from "./ui/button";
 import { useToast } from "./ui/use-toast";
 import { Tooltip, TooltipTrigger, TooltipContent } from "./ui/tooltip";
+import { buildShareUrl } from "@/lib/share";
 import ShareResultCard, { type ShareResultCardProps } from "./ShareResultCard";
 
-type ShareResultButtonProps = ShareResultCardProps & { compact?: boolean };
+type ShareResultButtonProps = ShareResultCardProps & {
+  compact?: boolean;
+  /** Path of this site sent along with the image, where a friend can play the topic. */
+  linkPath: string;
+};
 
 /**
  * Renders the shareable result card off-screen and rasterizes it with
@@ -19,7 +24,7 @@ type ShareResultButtonProps = ShareResultCardProps & { compact?: boolean };
  * this stack (see PDF export, which is the one thing we do generate
  * server-side, for contrast: that one needs a real document layout engine).
  */
-export default function ShareResultButton({ compact = false, ...props }: ShareResultButtonProps) {
+export default function ShareResultButton({ compact = false, linkPath, ...props }: ShareResultButtonProps) {
   const { toast } = useToast();
   const t = useTranslations("ShareResult");
   const cardRef = React.useRef<HTMLDivElement>(null);
@@ -74,7 +79,8 @@ export default function ShareResultButton({ compact = false, ...props }: ShareRe
       await navigator.share({
         files: [file],
         title: "Quizmify",
-        text: t("shareText", { score: props.score, topic: props.topic }),
+        // In the text rather than `url`, which several apps drop next to a file.
+        text: `${t("shareText", { score: props.score, topic: props.topic })}\n${buildShareUrl(window.location.origin, linkPath, "quiz-result")}`,
       });
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") return;

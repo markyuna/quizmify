@@ -113,7 +113,8 @@ export async function POST(req: Request) {
       // Abuse brake: one guest-played quiz per guestId, enforced here (not
       // just in the UI) since the cookie is client-controlled.
       const existingGuestGames = await prisma.game.count({
-        where: { guestId, userId: null },
+        // A friend's challenge generates nothing, so it doesn't use up the quiz.
+        where: { guestId, userId: null, challengePlay: { is: null } },
       });
       if (existingGuestGames >= 1) {
         return jsonError("GUEST_LIMIT_REACHED", 403);

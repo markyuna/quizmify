@@ -62,6 +62,16 @@ export type User = Prisma.UserModel
  */
 export type Game = Prisma.GameModel
 /**
+ * Model QuizChallenge
+ * 
+ */
+export type QuizChallenge = Prisma.QuizChallengeModel
+/**
+ * Model QuizChallengePlay
+ * 
+ */
+export type QuizChallengePlay = Prisma.QuizChallengePlayModel
+/**
  * Model McqQuestion
  * 
  */

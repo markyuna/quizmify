@@ -316,6 +316,8 @@ export type GameWhereInput = {
   questions?: Prisma.QuestionListRelationFilter
   attempts?: Prisma.AttemptListRelationFilter
   trophies?: Prisma.TrophyListRelationFilter
+  challenge?: Prisma.XOR<Prisma.QuizChallengeNullableScalarRelationFilter, Prisma.QuizChallengeWhereInput> | null
+  challengePlay?: Prisma.XOR<Prisma.QuizChallengePlayNullableScalarRelationFilter, Prisma.QuizChallengePlayWhereInput> | null
 }
 
 export type GameOrderByWithRelationInput = {
@@ -339,6 +341,8 @@ export type GameOrderByWithRelationInput = {
   questions?: Prisma.QuestionOrderByRelationAggregateInput
   attempts?: Prisma.AttemptOrderByRelationAggregateInput
   trophies?: Prisma.TrophyOrderByRelationAggregateInput
+  challenge?: Prisma.QuizChallengeOrderByWithRelationInput
+  challengePlay?: Prisma.QuizChallengePlayOrderByWithRelationInput
 }
 
 export type GameWhereUniqueInput = Prisma.AtLeast<{
@@ -365,6 +369,8 @@ export type GameWhereUniqueInput = Prisma.AtLeast<{
   questions?: Prisma.QuestionListRelationFilter
   attempts?: Prisma.AttemptListRelationFilter
   trophies?: Prisma.TrophyListRelationFilter
+  challenge?: Prisma.XOR<Prisma.QuizChallengeNullableScalarRelationFilter, Prisma.QuizChallengeWhereInput> | null
+  challengePlay?: Prisma.XOR<Prisma.QuizChallengePlayNullableScalarRelationFilter, Prisma.QuizChallengePlayWhereInput> | null
 }, "id">
 
 export type GameOrderByWithAggregationInput = {
@@ -433,6 +439,8 @@ export type GameCreateInput = {
   questions?: Prisma.QuestionCreateNestedManyWithoutGameInput
   attempts?: Prisma.AttemptCreateNestedManyWithoutGameInput
   trophies?: Prisma.TrophyCreateNestedManyWithoutGameInput
+  challenge?: Prisma.QuizChallengeCreateNestedOneWithoutGameInput
+  challengePlay?: Prisma.QuizChallengePlayCreateNestedOneWithoutGameInput
 }
 
 export type GameUncheckedCreateInput = {
@@ -455,6 +463,8 @@ export type GameUncheckedCreateInput = {
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutGameInput
   attempts?: Prisma.AttemptUncheckedCreateNestedManyWithoutGameInput
   trophies?: Prisma.TrophyUncheckedCreateNestedManyWithoutGameInput
+  challenge?: Prisma.QuizChallengeUncheckedCreateNestedOneWithoutGameInput
+  challengePlay?: Prisma.QuizChallengePlayUncheckedCreateNestedOneWithoutGameInput
 }
 
 export type GameUpdateInput = {
@@ -477,6 +487,8 @@ export type GameUpdateInput = {
   questions?: Prisma.QuestionUpdateManyWithoutGameNestedInput
   attempts?: Prisma.AttemptUpdateManyWithoutGameNestedInput
   trophies?: Prisma.TrophyUpdateManyWithoutGameNestedInput
+  challenge?: Prisma.QuizChallengeUpdateOneWithoutGameNestedInput
+  challengePlay?: Prisma.QuizChallengePlayUpdateOneWithoutGameNestedInput
 }
 
 export type GameUncheckedUpdateInput = {
@@ -499,6 +511,8 @@ export type GameUncheckedUpdateInput = {
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutGameNestedInput
   attempts?: Prisma.AttemptUncheckedUpdateManyWithoutGameNestedInput
   trophies?: Prisma.TrophyUncheckedUpdateManyWithoutGameNestedInput
+  challenge?: Prisma.QuizChallengeUncheckedUpdateOneWithoutGameNestedInput
+  challengePlay?: Prisma.QuizChallengePlayUncheckedUpdateOneWithoutGameNestedInput
 }
 
 export type GameCreateManyInput = {
@@ -692,6 +706,34 @@ export type EnumGameTypeFieldUpdateOperationsInput = {
   set?: $Enums.GameType
 }
 
+export type GameCreateNestedOneWithoutChallengeInput = {
+  create?: Prisma.XOR<Prisma.GameCreateWithoutChallengeInput, Prisma.GameUncheckedCreateWithoutChallengeInput>
+  connectOrCreate?: Prisma.GameCreateOrConnectWithoutChallengeInput
+  connect?: Prisma.GameWhereUniqueInput
+}
+
+export type GameUpdateOneRequiredWithoutChallengeNestedInput = {
+  create?: Prisma.XOR<Prisma.GameCreateWithoutChallengeInput, Prisma.GameUncheckedCreateWithoutChallengeInput>
+  connectOrCreate?: Prisma.GameCreateOrConnectWithoutChallengeInput
+  upsert?: Prisma.GameUpsertWithoutChallengeInput
+  connect?: Prisma.GameWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GameUpdateToOneWithWhereWithoutChallengeInput, Prisma.GameUpdateWithoutChallengeInput>, Prisma.GameUncheckedUpdateWithoutChallengeInput>
+}
+
+export type GameCreateNestedOneWithoutChallengePlayInput = {
+  create?: Prisma.XOR<Prisma.GameCreateWithoutChallengePlayInput, Prisma.GameUncheckedCreateWithoutChallengePlayInput>
+  connectOrCreate?: Prisma.GameCreateOrConnectWithoutChallengePlayInput
+  connect?: Prisma.GameWhereUniqueInput
+}
+
+export type GameUpdateOneRequiredWithoutChallengePlayNestedInput = {
+  create?: Prisma.XOR<Prisma.GameCreateWithoutChallengePlayInput, Prisma.GameUncheckedCreateWithoutChallengePlayInput>
+  connectOrCreate?: Prisma.GameCreateOrConnectWithoutChallengePlayInput
+  upsert?: Prisma.GameUpsertWithoutChallengePlayInput
+  connect?: Prisma.GameWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GameUpdateToOneWithWhereWithoutChallengePlayInput, Prisma.GameUpdateWithoutChallengePlayInput>, Prisma.GameUncheckedUpdateWithoutChallengePlayInput>
+}
+
 export type GameCreateNestedOneWithoutQuestionsInput = {
   create?: Prisma.XOR<Prisma.GameCreateWithoutQuestionsInput, Prisma.GameUncheckedCreateWithoutQuestionsInput>
   connectOrCreate?: Prisma.GameCreateOrConnectWithoutQuestionsInput
@@ -755,6 +797,8 @@ export type GameCreateWithoutUserInput = {
   questions?: Prisma.QuestionCreateNestedManyWithoutGameInput
   attempts?: Prisma.AttemptCreateNestedManyWithoutGameInput
   trophies?: Prisma.TrophyCreateNestedManyWithoutGameInput
+  challenge?: Prisma.QuizChallengeCreateNestedOneWithoutGameInput
+  challengePlay?: Prisma.QuizChallengePlayCreateNestedOneWithoutGameInput
 }
 
 export type GameUncheckedCreateWithoutUserInput = {
@@ -776,6 +820,8 @@ export type GameUncheckedCreateWithoutUserInput = {
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutGameInput
   attempts?: Prisma.AttemptUncheckedCreateNestedManyWithoutGameInput
   trophies?: Prisma.TrophyUncheckedCreateNestedManyWithoutGameInput
+  challenge?: Prisma.QuizChallengeUncheckedCreateNestedOneWithoutGameInput
+  challengePlay?: Prisma.QuizChallengePlayUncheckedCreateNestedOneWithoutGameInput
 }
 
 export type GameCreateOrConnectWithoutUserInput = {
@@ -826,6 +872,222 @@ export type GameScalarWhereInput = {
   categorySlug?: Prisma.StringNullableFilter<"Game"> | string | null
 }
 
+export type GameCreateWithoutChallengeInput = {
+  id?: string
+  gameType: $Enums.GameType
+  timeStarted?: Date | string
+  timeEnded?: Date | string | null
+  topic: string
+  difficulty?: string | null
+  language?: string
+  guestId?: string | null
+  claimedAt?: Date | string | null
+  score?: number
+  isTimed?: boolean
+  timePerQuestionSec?: number | null
+  plannedQuestionCount?: number | null
+  puzzleImageUrl?: string | null
+  categorySlug?: string | null
+  user?: Prisma.UserCreateNestedOneWithoutGamesInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutGameInput
+  attempts?: Prisma.AttemptCreateNestedManyWithoutGameInput
+  trophies?: Prisma.TrophyCreateNestedManyWithoutGameInput
+  challengePlay?: Prisma.QuizChallengePlayCreateNestedOneWithoutGameInput
+}
+
+export type GameUncheckedCreateWithoutChallengeInput = {
+  id?: string
+  gameType: $Enums.GameType
+  timeStarted?: Date | string
+  timeEnded?: Date | string | null
+  topic: string
+  difficulty?: string | null
+  language?: string
+  userId?: string | null
+  guestId?: string | null
+  claimedAt?: Date | string | null
+  score?: number
+  isTimed?: boolean
+  timePerQuestionSec?: number | null
+  plannedQuestionCount?: number | null
+  puzzleImageUrl?: string | null
+  categorySlug?: string | null
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutGameInput
+  attempts?: Prisma.AttemptUncheckedCreateNestedManyWithoutGameInput
+  trophies?: Prisma.TrophyUncheckedCreateNestedManyWithoutGameInput
+  challengePlay?: Prisma.QuizChallengePlayUncheckedCreateNestedOneWithoutGameInput
+}
+
+export type GameCreateOrConnectWithoutChallengeInput = {
+  where: Prisma.GameWhereUniqueInput
+  create: Prisma.XOR<Prisma.GameCreateWithoutChallengeInput, Prisma.GameUncheckedCreateWithoutChallengeInput>
+}
+
+export type GameUpsertWithoutChallengeInput = {
+  update: Prisma.XOR<Prisma.GameUpdateWithoutChallengeInput, Prisma.GameUncheckedUpdateWithoutChallengeInput>
+  create: Prisma.XOR<Prisma.GameCreateWithoutChallengeInput, Prisma.GameUncheckedCreateWithoutChallengeInput>
+  where?: Prisma.GameWhereInput
+}
+
+export type GameUpdateToOneWithWhereWithoutChallengeInput = {
+  where?: Prisma.GameWhereInput
+  data: Prisma.XOR<Prisma.GameUpdateWithoutChallengeInput, Prisma.GameUncheckedUpdateWithoutChallengeInput>
+}
+
+export type GameUpdateWithoutChallengeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  gameType?: Prisma.EnumGameTypeFieldUpdateOperationsInput | $Enums.GameType
+  timeStarted?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timeEnded?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  topic?: Prisma.StringFieldUpdateOperationsInput | string
+  difficulty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  guestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  score?: Prisma.IntFieldUpdateOperationsInput | number
+  isTimed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timePerQuestionSec?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  plannedQuestionCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  puzzleImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categorySlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.UserUpdateOneWithoutGamesNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutGameNestedInput
+  attempts?: Prisma.AttemptUpdateManyWithoutGameNestedInput
+  trophies?: Prisma.TrophyUpdateManyWithoutGameNestedInput
+  challengePlay?: Prisma.QuizChallengePlayUpdateOneWithoutGameNestedInput
+}
+
+export type GameUncheckedUpdateWithoutChallengeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  gameType?: Prisma.EnumGameTypeFieldUpdateOperationsInput | $Enums.GameType
+  timeStarted?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timeEnded?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  topic?: Prisma.StringFieldUpdateOperationsInput | string
+  difficulty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  score?: Prisma.IntFieldUpdateOperationsInput | number
+  isTimed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timePerQuestionSec?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  plannedQuestionCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  puzzleImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categorySlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutGameNestedInput
+  attempts?: Prisma.AttemptUncheckedUpdateManyWithoutGameNestedInput
+  trophies?: Prisma.TrophyUncheckedUpdateManyWithoutGameNestedInput
+  challengePlay?: Prisma.QuizChallengePlayUncheckedUpdateOneWithoutGameNestedInput
+}
+
+export type GameCreateWithoutChallengePlayInput = {
+  id?: string
+  gameType: $Enums.GameType
+  timeStarted?: Date | string
+  timeEnded?: Date | string | null
+  topic: string
+  difficulty?: string | null
+  language?: string
+  guestId?: string | null
+  claimedAt?: Date | string | null
+  score?: number
+  isTimed?: boolean
+  timePerQuestionSec?: number | null
+  plannedQuestionCount?: number | null
+  puzzleImageUrl?: string | null
+  categorySlug?: string | null
+  user?: Prisma.UserCreateNestedOneWithoutGamesInput
+  questions?: Prisma.QuestionCreateNestedManyWithoutGameInput
+  attempts?: Prisma.AttemptCreateNestedManyWithoutGameInput
+  trophies?: Prisma.TrophyCreateNestedManyWithoutGameInput
+  challenge?: Prisma.QuizChallengeCreateNestedOneWithoutGameInput
+}
+
+export type GameUncheckedCreateWithoutChallengePlayInput = {
+  id?: string
+  gameType: $Enums.GameType
+  timeStarted?: Date | string
+  timeEnded?: Date | string | null
+  topic: string
+  difficulty?: string | null
+  language?: string
+  userId?: string | null
+  guestId?: string | null
+  claimedAt?: Date | string | null
+  score?: number
+  isTimed?: boolean
+  timePerQuestionSec?: number | null
+  plannedQuestionCount?: number | null
+  puzzleImageUrl?: string | null
+  categorySlug?: string | null
+  questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutGameInput
+  attempts?: Prisma.AttemptUncheckedCreateNestedManyWithoutGameInput
+  trophies?: Prisma.TrophyUncheckedCreateNestedManyWithoutGameInput
+  challenge?: Prisma.QuizChallengeUncheckedCreateNestedOneWithoutGameInput
+}
+
+export type GameCreateOrConnectWithoutChallengePlayInput = {
+  where: Prisma.GameWhereUniqueInput
+  create: Prisma.XOR<Prisma.GameCreateWithoutChallengePlayInput, Prisma.GameUncheckedCreateWithoutChallengePlayInput>
+}
+
+export type GameUpsertWithoutChallengePlayInput = {
+  update: Prisma.XOR<Prisma.GameUpdateWithoutChallengePlayInput, Prisma.GameUncheckedUpdateWithoutChallengePlayInput>
+  create: Prisma.XOR<Prisma.GameCreateWithoutChallengePlayInput, Prisma.GameUncheckedCreateWithoutChallengePlayInput>
+  where?: Prisma.GameWhereInput
+}
+
+export type GameUpdateToOneWithWhereWithoutChallengePlayInput = {
+  where?: Prisma.GameWhereInput
+  data: Prisma.XOR<Prisma.GameUpdateWithoutChallengePlayInput, Prisma.GameUncheckedUpdateWithoutChallengePlayInput>
+}
+
+export type GameUpdateWithoutChallengePlayInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  gameType?: Prisma.EnumGameTypeFieldUpdateOperationsInput | $Enums.GameType
+  timeStarted?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timeEnded?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  topic?: Prisma.StringFieldUpdateOperationsInput | string
+  difficulty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  guestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  score?: Prisma.IntFieldUpdateOperationsInput | number
+  isTimed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timePerQuestionSec?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  plannedQuestionCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  puzzleImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categorySlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.UserUpdateOneWithoutGamesNestedInput
+  questions?: Prisma.QuestionUpdateManyWithoutGameNestedInput
+  attempts?: Prisma.AttemptUpdateManyWithoutGameNestedInput
+  trophies?: Prisma.TrophyUpdateManyWithoutGameNestedInput
+  challenge?: Prisma.QuizChallengeUpdateOneWithoutGameNestedInput
+}
+
+export type GameUncheckedUpdateWithoutChallengePlayInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  gameType?: Prisma.EnumGameTypeFieldUpdateOperationsInput | $Enums.GameType
+  timeStarted?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timeEnded?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  topic?: Prisma.StringFieldUpdateOperationsInput | string
+  difficulty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  guestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  claimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  score?: Prisma.IntFieldUpdateOperationsInput | number
+  isTimed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  timePerQuestionSec?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  plannedQuestionCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  puzzleImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  categorySlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  questions?: Prisma.QuestionUncheckedUpdateManyWithoutGameNestedInput
+  attempts?: Prisma.AttemptUncheckedUpdateManyWithoutGameNestedInput
+  trophies?: Prisma.TrophyUncheckedUpdateManyWithoutGameNestedInput
+  challenge?: Prisma.QuizChallengeUncheckedUpdateOneWithoutGameNestedInput
+}
+
 export type GameCreateWithoutQuestionsInput = {
   id?: string
   gameType: $Enums.GameType
@@ -845,6 +1107,8 @@ export type GameCreateWithoutQuestionsInput = {
   user?: Prisma.UserCreateNestedOneWithoutGamesInput
   attempts?: Prisma.AttemptCreateNestedManyWithoutGameInput
   trophies?: Prisma.TrophyCreateNestedManyWithoutGameInput
+  challenge?: Prisma.QuizChallengeCreateNestedOneWithoutGameInput
+  challengePlay?: Prisma.QuizChallengePlayCreateNestedOneWithoutGameInput
 }
 
 export type GameUncheckedCreateWithoutQuestionsInput = {
@@ -866,6 +1130,8 @@ export type GameUncheckedCreateWithoutQuestionsInput = {
   categorySlug?: string | null
   attempts?: Prisma.AttemptUncheckedCreateNestedManyWithoutGameInput
   trophies?: Prisma.TrophyUncheckedCreateNestedManyWithoutGameInput
+  challenge?: Prisma.QuizChallengeUncheckedCreateNestedOneWithoutGameInput
+  challengePlay?: Prisma.QuizChallengePlayUncheckedCreateNestedOneWithoutGameInput
 }
 
 export type GameCreateOrConnectWithoutQuestionsInput = {
@@ -903,6 +1169,8 @@ export type GameUpdateWithoutQuestionsInput = {
   user?: Prisma.UserUpdateOneWithoutGamesNestedInput
   attempts?: Prisma.AttemptUpdateManyWithoutGameNestedInput
   trophies?: Prisma.TrophyUpdateManyWithoutGameNestedInput
+  challenge?: Prisma.QuizChallengeUpdateOneWithoutGameNestedInput
+  challengePlay?: Prisma.QuizChallengePlayUpdateOneWithoutGameNestedInput
 }
 
 export type GameUncheckedUpdateWithoutQuestionsInput = {
@@ -924,6 +1192,8 @@ export type GameUncheckedUpdateWithoutQuestionsInput = {
   categorySlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   attempts?: Prisma.AttemptUncheckedUpdateManyWithoutGameNestedInput
   trophies?: Prisma.TrophyUncheckedUpdateManyWithoutGameNestedInput
+  challenge?: Prisma.QuizChallengeUncheckedUpdateOneWithoutGameNestedInput
+  challengePlay?: Prisma.QuizChallengePlayUncheckedUpdateOneWithoutGameNestedInput
 }
 
 export type GameCreateWithoutAttemptsInput = {
@@ -945,6 +1215,8 @@ export type GameCreateWithoutAttemptsInput = {
   user?: Prisma.UserCreateNestedOneWithoutGamesInput
   questions?: Prisma.QuestionCreateNestedManyWithoutGameInput
   trophies?: Prisma.TrophyCreateNestedManyWithoutGameInput
+  challenge?: Prisma.QuizChallengeCreateNestedOneWithoutGameInput
+  challengePlay?: Prisma.QuizChallengePlayCreateNestedOneWithoutGameInput
 }
 
 export type GameUncheckedCreateWithoutAttemptsInput = {
@@ -966,6 +1238,8 @@ export type GameUncheckedCreateWithoutAttemptsInput = {
   categorySlug?: string | null
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutGameInput
   trophies?: Prisma.TrophyUncheckedCreateNestedManyWithoutGameInput
+  challenge?: Prisma.QuizChallengeUncheckedCreateNestedOneWithoutGameInput
+  challengePlay?: Prisma.QuizChallengePlayUncheckedCreateNestedOneWithoutGameInput
 }
 
 export type GameCreateOrConnectWithoutAttemptsInput = {
@@ -1003,6 +1277,8 @@ export type GameUpdateWithoutAttemptsInput = {
   user?: Prisma.UserUpdateOneWithoutGamesNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutGameNestedInput
   trophies?: Prisma.TrophyUpdateManyWithoutGameNestedInput
+  challenge?: Prisma.QuizChallengeUpdateOneWithoutGameNestedInput
+  challengePlay?: Prisma.QuizChallengePlayUpdateOneWithoutGameNestedInput
 }
 
 export type GameUncheckedUpdateWithoutAttemptsInput = {
@@ -1024,6 +1300,8 @@ export type GameUncheckedUpdateWithoutAttemptsInput = {
   categorySlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutGameNestedInput
   trophies?: Prisma.TrophyUncheckedUpdateManyWithoutGameNestedInput
+  challenge?: Prisma.QuizChallengeUncheckedUpdateOneWithoutGameNestedInput
+  challengePlay?: Prisma.QuizChallengePlayUncheckedUpdateOneWithoutGameNestedInput
 }
 
 export type GameCreateWithoutTrophiesInput = {
@@ -1045,6 +1323,8 @@ export type GameCreateWithoutTrophiesInput = {
   user?: Prisma.UserCreateNestedOneWithoutGamesInput
   questions?: Prisma.QuestionCreateNestedManyWithoutGameInput
   attempts?: Prisma.AttemptCreateNestedManyWithoutGameInput
+  challenge?: Prisma.QuizChallengeCreateNestedOneWithoutGameInput
+  challengePlay?: Prisma.QuizChallengePlayCreateNestedOneWithoutGameInput
 }
 
 export type GameUncheckedCreateWithoutTrophiesInput = {
@@ -1066,6 +1346,8 @@ export type GameUncheckedCreateWithoutTrophiesInput = {
   categorySlug?: string | null
   questions?: Prisma.QuestionUncheckedCreateNestedManyWithoutGameInput
   attempts?: Prisma.AttemptUncheckedCreateNestedManyWithoutGameInput
+  challenge?: Prisma.QuizChallengeUncheckedCreateNestedOneWithoutGameInput
+  challengePlay?: Prisma.QuizChallengePlayUncheckedCreateNestedOneWithoutGameInput
 }
 
 export type GameCreateOrConnectWithoutTrophiesInput = {
@@ -1103,6 +1385,8 @@ export type GameUpdateWithoutTrophiesInput = {
   user?: Prisma.UserUpdateOneWithoutGamesNestedInput
   questions?: Prisma.QuestionUpdateManyWithoutGameNestedInput
   attempts?: Prisma.AttemptUpdateManyWithoutGameNestedInput
+  challenge?: Prisma.QuizChallengeUpdateOneWithoutGameNestedInput
+  challengePlay?: Prisma.QuizChallengePlayUpdateOneWithoutGameNestedInput
 }
 
 export type GameUncheckedUpdateWithoutTrophiesInput = {
@@ -1124,6 +1408,8 @@ export type GameUncheckedUpdateWithoutTrophiesInput = {
   categorySlug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutGameNestedInput
   attempts?: Prisma.AttemptUncheckedUpdateManyWithoutGameNestedInput
+  challenge?: Prisma.QuizChallengeUncheckedUpdateOneWithoutGameNestedInput
+  challengePlay?: Prisma.QuizChallengePlayUncheckedUpdateOneWithoutGameNestedInput
 }
 
 export type GameCreateManyUserInput = {
@@ -1163,6 +1449,8 @@ export type GameUpdateWithoutUserInput = {
   questions?: Prisma.QuestionUpdateManyWithoutGameNestedInput
   attempts?: Prisma.AttemptUpdateManyWithoutGameNestedInput
   trophies?: Prisma.TrophyUpdateManyWithoutGameNestedInput
+  challenge?: Prisma.QuizChallengeUpdateOneWithoutGameNestedInput
+  challengePlay?: Prisma.QuizChallengePlayUpdateOneWithoutGameNestedInput
 }
 
 export type GameUncheckedUpdateWithoutUserInput = {
@@ -1184,6 +1472,8 @@ export type GameUncheckedUpdateWithoutUserInput = {
   questions?: Prisma.QuestionUncheckedUpdateManyWithoutGameNestedInput
   attempts?: Prisma.AttemptUncheckedUpdateManyWithoutGameNestedInput
   trophies?: Prisma.TrophyUncheckedUpdateManyWithoutGameNestedInput
+  challenge?: Prisma.QuizChallengeUncheckedUpdateOneWithoutGameNestedInput
+  challengePlay?: Prisma.QuizChallengePlayUncheckedUpdateOneWithoutGameNestedInput
 }
 
 export type GameUncheckedUpdateManyWithoutUserInput = {
@@ -1274,6 +1564,8 @@ export type GameSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   questions?: boolean | Prisma.Game$questionsArgs<ExtArgs>
   attempts?: boolean | Prisma.Game$attemptsArgs<ExtArgs>
   trophies?: boolean | Prisma.Game$trophiesArgs<ExtArgs>
+  challenge?: boolean | Prisma.Game$challengeArgs<ExtArgs>
+  challengePlay?: boolean | Prisma.Game$challengePlayArgs<ExtArgs>
   _count?: boolean | Prisma.GameCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["game"]>
 
@@ -1342,6 +1634,8 @@ export type GameInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   questions?: boolean | Prisma.Game$questionsArgs<ExtArgs>
   attempts?: boolean | Prisma.Game$attemptsArgs<ExtArgs>
   trophies?: boolean | Prisma.Game$trophiesArgs<ExtArgs>
+  challenge?: boolean | Prisma.Game$challengeArgs<ExtArgs>
+  challengePlay?: boolean | Prisma.Game$challengePlayArgs<ExtArgs>
   _count?: boolean | Prisma.GameCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GameIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1358,6 +1652,8 @@ export type $GamePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     questions: Prisma.$QuestionPayload<ExtArgs>[]
     attempts: Prisma.$AttemptPayload<ExtArgs>[]
     trophies: Prisma.$TrophyPayload<ExtArgs>[]
+    challenge: Prisma.$QuizChallengePayload<ExtArgs> | null
+    challengePlay: Prisma.$QuizChallengePlayPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1774,6 +2070,8 @@ export interface Prisma__GameClient<T, Null = never, ExtArgs extends runtime.Typ
   questions<T extends Prisma.Game$questionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Game$questionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuestionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attempts<T extends Prisma.Game$attemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Game$attemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   trophies<T extends Prisma.Game$trophiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Game$trophiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TrophyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  challenge<T extends Prisma.Game$challengeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Game$challengeArgs<ExtArgs>>): Prisma.Prisma__QuizChallengeClient<runtime.Types.Result.GetResult<Prisma.$QuizChallengePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  challengePlay<T extends Prisma.Game$challengePlayArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Game$challengePlayArgs<ExtArgs>>): Prisma.Prisma__QuizChallengePlayClient<runtime.Types.Result.GetResult<Prisma.$QuizChallengePlayPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2308,6 +2606,44 @@ export type Game$trophiesArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.TrophyScalarFieldEnum | Prisma.TrophyScalarFieldEnum[]
+}
+
+/**
+ * Game.challenge
+ */
+export type Game$challengeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the QuizChallenge
+   */
+  select?: Prisma.QuizChallengeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the QuizChallenge
+   */
+  omit?: Prisma.QuizChallengeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuizChallengeInclude<ExtArgs> | null
+  where?: Prisma.QuizChallengeWhereInput
+}
+
+/**
+ * Game.challengePlay
+ */
+export type Game$challengePlayArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the QuizChallengePlay
+   */
+  select?: Prisma.QuizChallengePlaySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the QuizChallengePlay
+   */
+  omit?: Prisma.QuizChallengePlayOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuizChallengePlayInclude<ExtArgs> | null
+  where?: Prisma.QuizChallengePlayWhereInput
 }
 
 /**

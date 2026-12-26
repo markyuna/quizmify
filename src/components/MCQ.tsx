@@ -21,6 +21,7 @@ import {
   Zap,
   Lock,
   LayoutDashboard,
+  Swords,
   Plus,
 } from "lucide-react";
 import { Game, Question } from "@/generated/prisma/client";
@@ -32,6 +33,7 @@ import { normalizeTopic } from "@/lib/topicUtils";
 import MCQCounter from "./MCQCounter";
 import ExportPdfButton from "./ExportPdfButton";
 import ShareResultButton from "./ShareResultButton";
+import ChallengeFriendButton from "./challenge/ChallengeFriendButton";
 import IconActionLink from "./IconActionLink";
 import TrialOfferButton from "./TrialOfferButton";
 import TrophyModal from "./trophy/TrophyModal";
@@ -48,6 +50,7 @@ import { TIMEOUT_ANSWER_SENTINEL } from "@/lib/timedMode";
 import { FREE_TRIAL_DAYS } from "@/lib/premium";
 import type { TrophyReason } from "@/app/api/quiz/submit/route";
 import { buildQuizReplayHref } from "@/lib/quizReplay";
+import { isChallengeableTopic } from "@/lib/share";
 import { markQuizFinished } from "@/lib/finishedQuizMarker";
 
 type QuestionWithOptions = Pick<
@@ -92,6 +95,9 @@ type MCQProps = {
   // calls the backend; the authoritative credit still happens in
   // /api/quiz/submit.
   initialNeuronsCorrectTowardNext: number | null;
+  // Set when this is someone's go at a friend's challenge: /challenge/[id]
+  // is where they see who won, guests included (instead of ConversionModal).
+  challengeId: string | null;
 };
 
 const CORRECT_ANSWERS_PER_NEURON_BATCH = 10;
@@ -136,12 +142,13 @@ type SubmitQuizResponse = {
   neuronsProgress: { neuronsEarned: number; correctTowardNext: number; neededForNext: number } | null;
 };
 
-const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext }: MCQProps) => {
+const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MCQProps) => {
   const router = useRouter();
   const { toast } = useToast();
   const t = useTranslations("MCQ");
   const tTrial = useTranslations("Trial");
   const tRoot = useTranslations();
+  const tChallenge = useTranslations("Challenge");
 
   // Curated quizzes (see src/lib/curatedQuizzes) always follow the LIVE UI
   // locale for title/question/explanation -- switching the language
@@ -430,6 +437,7 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext }: MCQProps) => {
     // registration.
     if (isGuest) {
       setQuizFinished(true);
+      if (challengeId) router.replace(`/challenge/${challengeId}`);
       return;
     }
 
@@ -482,7 +490,11 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext }: MCQProps) => {
   if (quizFinished && isGuest) {
     return (
       <div className="flex min-h-[70vh] items-center justify-center px-4">
-        <ConversionModal open onOpenChange={() => {}} />
+        {challengeId ? (
+          <Loader2 className="h-8 w-8 animate-spin text-slate-400" aria-hidden="true" />
+        ) : (
+          <ConversionModal open onOpenChange={() => {}} />
+        )}
       </div>
     );
   }
@@ -696,13 +708,28 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext }: MCQProps) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
         >
-          <Button
-            onClick={handlePlayAgain}
-            className="h-12 w-full rounded-2xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-lg shadow-violet-500/20 hover:opacity-95"
-          >
-            <RotateCcw className="mr-2 h-4 w-4" />
-            {t("playAgain")}
-          </Button>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            {challengeId ? (
+              <Link href={`/challenge/${challengeId}`} className={buttonVariants({ className: "h-12 sm:flex-1" })}>
+                <Swords className="mr-2 h-4 w-4" aria-hidden="true" />
+                {tChallenge("seeWhoWon")}
+              </Link>
+            ) : (
+              isChallengeableTopic(game.topic) && (
+                <ChallengeFriendButton
+                  gameId={game.id}
+                  topic={game.topic}
+                  correct={correctA}
+                  total={totalQ}
+                  className="h-12 sm:flex-1"
+                />
+              )
+            )}
+            <Button onClick={handlePlayAgain} variant="outline" className="h-12 sm:flex-1">
+              <RotateCcw className="mr-2 h-4 w-4" />
+              {t("playAgain")}
+            </Button>
+          </div>
 
           {/* Secondary actions: icon-only row, tooltip on hover (desktop),
               aria-label carries the accessible name since there's no visible
@@ -721,6 +748,7 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext }: MCQProps) => {
             <ShareResultButton
               compact
               topic={game.topic}
+              linkPath={buildQuizReplayHref(game, game.questions.length)}
               score={finalScore}
               correctAnswers={correctA}
               totalQuestions={totalQ}

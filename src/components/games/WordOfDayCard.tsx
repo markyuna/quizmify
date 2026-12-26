@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { useGuestId, useGuestChallenge, useSubmitGuestAnswer } from "@/hooks/useGuestRound";
 import { usePersonalityAnimalStatus } from "@/hooks/usePersonalityTest";
+import ShareLinkButton from "@/components/ShareLinkButton";
 import ConversionModal from "./ConversionModal";
 import MascotDiscoveryNudge from "./MascotDiscoveryNudge";
 
@@ -24,12 +25,20 @@ export const TILE_CLASSES: Record<LetterStatus, string> = {
   absent: "bg-slate-300 border-slate-300 text-white dark:bg-slate-600 dark:border-slate-600",
 };
 
+const EMOJI: Record<LetterStatus, string> = { correct: "🟩", present: "🟨", absent: "⬜" };
+
+/** The guesses as coloured squares: how it went, without giving the word away. */
+function toEmojiGrid(guesses: GuessRow[]): string {
+  return guesses.map((guess) => guess.feedback.map((status) => EMOJI[status]).join("")).join("\n");
+}
+
 type WordOfDayCardProps = {
   isAuthenticated: boolean;
 };
 
 export default function WordOfDayCard({ isAuthenticated }: WordOfDayCardProps) {
   const t = useTranslations("GuestGames.wordOfDay");
+  const tShare = useTranslations("ShareLink");
   const guestId = useGuestId();
   const { data: challengeData, isLoading: isChallengeLoading } = useGuestChallenge("word_of_day", guestId);
 
@@ -138,6 +147,12 @@ export default function WordOfDayCard({ isAuthenticated }: WordOfDayCardProps) {
             {t("seeResultCta")}
           </Button>
         )}
+        <ShareLinkButton
+          path="/games?game=word-of-day"
+          campaign="word-of-day"
+          text={tShare("wordPlayed")}
+          className="mt-3 w-full"
+        />
         <ConversionModal open={showModal} onOpenChange={setShowModal} />
       </div>
     );
@@ -152,6 +167,16 @@ export default function WordOfDayCard({ isAuthenticated }: WordOfDayCardProps) {
         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
           {t("xpAwarded", { xp: revealedResult.xpAwarded })}
         </p>
+        <ShareLinkButton
+          path="/games?game=word-of-day"
+          campaign="word-of-day"
+          text={`${
+            revealedResult.isCorrect
+              ? tShare("wordWon", { count: guesses.length })
+              : tShare("wordLost")
+          }\n${toEmojiGrid(guesses)}`}
+          className="mt-3 w-full"
+        />
         <MascotDiscoveryNudge
           isAuthenticated={isAuthenticated}
           hasMascot={!!animalStatus.data?.hasAnimal}
@@ -213,6 +238,15 @@ export default function WordOfDayCard({ isAuthenticated }: WordOfDayCardProps) {
             {t("guessesLeft", { count: Math.max(0, maxGuesses - guesses.length) })}
           </p>
         )
+      )}
+
+      {(roundOver || outOfGuesses) && !submitAnswer.isPending && (
+        <ShareLinkButton
+          path="/games?game=word-of-day"
+          campaign="word-of-day"
+          text={`${roundOver ? tShare("wordWon", { count: guesses.length }) : tShare("wordLost")}\n${toEmojiGrid(guesses)}`}
+          className="mt-3 w-full"
+        />
       )}
 
       <ConversionModal open={showModal} onOpenChange={setShowModal} />

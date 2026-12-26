@@ -98,6 +98,15 @@ A "20 questions" game: the AI holds a secret character and the player asks yes/n
 - `AkinatorGame.conversation` is a JSON `AkinatorTurn[]` (`{ question, verdict, explanation }`); `src/lib/akinator/ai.ts` replays it into OpenAI chat messages on every `/question` call (chat completions are stateless). `answerQuestion` uses JSON mode + `temperature: 0.2` and the system prompt forbids leaking the name. `validateGuess` does a local normalise-and-compare against the character's aliases first, then one cheap OpenAI call for nicknames/spellings.
 - `MAX_QUESTIONS = 20`, `AKINATOR_WIN_XP = 15` (`src/lib/akinator/config.ts`). A correct guess flips the game to `won` via a conditional `updateMany` (so a double-submit can't double-credit XP) and awards XP with the same "xp accrues, level capped for free users" block as `/api/morpion/[gameId]/move`. `score = 20 - questionsAsked`.
 
+### Challenges and share links
+
+A finished quiz can be shared as a challenge ("Challenge a friend", on the MCQ result screen and `/statistics/[gameId]`): a friend plays the same questions at `/challenge/[id]`, with or without an account, and sees who won. Logic in `src/lib/challenge.ts`, routes under `/api/challenge/*`.
+
+- `QuizChallenge` (one per game) and `QuizChallengePlay` (one per player) are created by hand from `prisma/sql/quiz-challenge.sql`. Nothing is copied into the challenge: topic, name and score are read from the creator's game. A play is an ordinary `Game` with its own copy of the questions, so scoring, XP, the free limit and the guest claim work as for any quiz; it doesn't use up a guest's one free quiz (`challengePlay: { is: null }` in `/api/game`).
+- **Names**: the creator's is public to whoever has the link (`formatPublicPlayerName`). Players' names are shown only to the creator, and never for someone who played as a guest, even after they sign up — `/challenge/[id]` tells them so before they start.
+- The page is `noindex` (free-text topics) and its metadata and preview image are in the language of the questions, since apps fetch previews without a locale. Preview images: `renderShareImage()` (`src/lib/shareImage.tsx`); no emoji in them (`next/og` would download the glyphs).
+- **Every link the app offers to share** goes through `buildShareUrl()` (`src/lib/share.ts`), which tags it with a `SHARE_CAMPAIGNS` value; `/admin/funnel` breaks down visits and sign-ups by it. A new campaign needs its label in `AdminFunnel.shareLinks`.
+
 ### Personality test — "Quel animal es-tu ?"
 
 Config in `src/lib/personalityTests/quelAnimalEsTu.config.ts`; routes under `/api/personality-tests/[testKey]/*` (`submit`, `confirm`, `retry`, `status`) plus `claim` (migrate a guest attempt onto a real account, mirroring `GuestAttempt.claimedByUserId`) and `mascot-nudge-dismiss`.
