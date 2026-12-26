@@ -14,7 +14,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-No test suite. `npm run dev` / `build` / `lint` are the standard `next` / `eslint` scripts; Prisma via `npx prisma generate` / `db push` / `studio`.
+`npm run dev` / `build` / `lint` are the standard `next` / `eslint` scripts; Prisma via `npx prisma generate` / `db push` / `studio`. `npm test` runs `tests/*.test.mjs` with Node's built-in runner (no framework) — only modules without `@/` imports can be tested this way.
 
 Migrations/`db push` run against `DIRECT_URL` (see `prisma.config.ts`), while the app itself connects via `DATABASE_URL` through a `pg.Pool` + `PrismaPg` driver adapter (`src/lib/db.ts`) — Prisma 7 with `relationMode = "prisma"`, no native FKs.
 
@@ -53,6 +53,8 @@ All routes live in `src/app/api/` — `ls` it for the map. Request/response Zod 
 ### AI question generation
 
 `src/lib/questionGeneration.ts` builds prompts and calls OpenAI (`src/lib/openai.ts`, direct client with `response_format: { type: "json_object" }`) to generate/dedupe/shuffle MCQ batches. `src/lib/gpt.ts` exports `strict_output`, a separate lower-level wrapper that retries JSON parsing up to 3 times — not on the active `/api/game` path but available for other structured-output needs. Default model for MCQ generation: `process.env.OPENAI_MODEL ?? "gpt-4o"`. A handful of lighter-weight call sites (`strict_output`'s own default, `categoryTopics.ts`, `recommendations.ts`) hardcode `gpt-4.1-mini` instead — that's independent of `OPENAI_MODEL` and only applies to topic suggestions/recommendations, not the main quiz-generation path.
+
+**Known-fact guard**: `src/lib/questionCorrections.ts` holds the prompt's accuracy rules and a list of facts the model has got wrong before; `sourceQuestions()` drops any cached or generated question that breaks one, before it is saved or served. A newly reported factual error gets a rule there and a case in `tests/questionCorrections.test.mjs`, besides the fix to the stored rows.
 
 **AI prompt scoping**: every generation prompt gets a `CRITICAL SCOPE CONSTRAINT` block injected (`questionGeneration.ts`, built from `categoryName`/`countryScope`) so a topic stays pinned to its category — e.g. "Les fleuves" under "La France" can't drift into rivers worldwide. `categorySlug` is persisted on `Game` at creation time; the `next-batch` route re-derives `categoryName`/`countryScope` from that stored value rather than doing a fresh lookup, so the second half of an adaptive-difficulty quiz gets the exact same scope constraint as the first half.
 
