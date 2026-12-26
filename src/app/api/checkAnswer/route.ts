@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 
+import { recordChallengeFinish } from "@/lib/challengeNotifications";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { getGuestIdFromCookie } from "@/lib/guestQuiz";
@@ -86,7 +87,10 @@ export async function POST(req: Request) {
         .count({ where: { gameId: question.gameId, userAnswer: null } })
         // The answer is already saved: a failed count must not fail it.
         .catch(() => null);
-      if (unanswered === 0) await trackFunnelEvent("guest_finish");
+      if (unanswered === 0) {
+        after(() => recordChallengeFinish(question.gameId));
+        await trackFunnelEvent("guest_finish");
+      }
     }
 
     // UserQuestionProgress requires a real userId -- a guest (no session

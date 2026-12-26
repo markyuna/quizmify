@@ -12,8 +12,8 @@ import { isChallengeableTopic, type ChallengeKind } from "@/lib/share";
 /** Each play copies the questions, and guests are only told apart by a cookie. */
 const MAX_PLAYS = 200;
 
-/** Plays listed to the person who created the challenge. */
-const MAX_LISTED_PLAYS = 50;
+/** Challenges listed to the person who created them. */
+const MAX_OWN_CHALLENGES = 30;
 
 /** Someone looking at a challenge: an account, else a guest cookie, else neither. */
 export type Viewer = { userId: string | null; guestId: string | null };
@@ -82,33 +82,27 @@ async function findSharablePeintreGame(gameId: string, userId: string) {
   return game && findPeintreDeck(game.deckKey) ? game : null;
 }
 
-/**
- * `viewerLocale` only matters for a painter game, whose questions exist in
- * every language. Leave it out for link previews: the apps that fetch them
- * have no language, so they get the creator's.
- */
-export async function getChallenge(id: string, viewerLocale?: Locale): Promise<Challenge | null> {
-  const challenge = await prisma.quizChallenge.findUnique({
-    where: { id },
+const CHALLENGE_SOURCE = {
+  id: true,
+  game: {
     select: {
-      game: {
-        select: {
-          userId: true,
-          topic: true,
-          language: true,
-          isTimed: true,
-          user: { select: { name: true } },
-          questions: { select: { isCorrect: true } },
-        },
-      },
-      peintreGame: {
-        select: { userId: true, deckKey: true, language: true, score: true, user: { select: { name: true } } },
-      },
+      userId: true,
+      topic: true,
+      language: true,
+      isTimed: true,
+      user: { select: { name: true } },
+      questions: { select: { isCorrect: true } },
     },
-  });
-  if (!challenge) return null;
+  },
+  peintreGame: {
+    select: { userId: true, deckKey: true, language: true, score: true, user: { select: { name: true } } },
+  },
+} satisfies Prisma.QuizChallengeSelect;
 
-  const { game, peintreGame } = challenge;
+async function toChallenge(
+  { id, game, peintreGame }: Prisma.QuizChallengeGetPayload<{ select: typeof CHALLENGE_SOURCE }>,
+  viewerLocale?: Locale
+): Promise<Challenge | null> {
   if (peintreGame) {
     const deck = findPeintreDeck(peintreGame.deckKey);
     if (!deck) return null;
@@ -138,10 +132,24 @@ export async function getChallenge(id: string, viewerLocale?: Locale): Promise<C
   };
 }
 
+/**
+ * `viewerLocale` only matters for a painter game, whose questions exist in
+ * every language. Leave it out for link previews: the apps that fetch them
+ * have no language, so they get the creator's.
+ */
+export async function getChallenge(id: string, viewerLocale?: Locale): Promise<Challenge | null> {
+  const challenge = await prisma.quizChallenge.findUnique({ where: { id }, select: CHALLENGE_SOURCE });
+  return challenge && toChallenge(challenge, viewerLocale);
+}
+
+function ownedBy(userId: string): Prisma.QuizChallengeWhereInput {
+  return { OR: [{ game: { userId } }, { peintreGame: { userId } }] };
+}
+
 /** Deleting it takes the page down; the games already played stay with their players. */
 export async function deleteChallenge(id: string, userId: string): Promise<boolean> {
   const owned = await prisma.quizChallenge.findFirst({
-    where: { id, OR: [{ game: { userId } }, { peintreGame: { userId } }] },
+    where: { id, ...ownedBy(userId) },
     select: { id: true },
   });
   if (!owned) return false;
@@ -183,6 +191,12 @@ export async function getOwnPlay(challengeId: string, viewer: Viewer): Promise<C
   return play && summarizePlay(play.gameId, play.game);
 }
 
+/** The challenge its player made from a quiz, if any. */
+export async function getChallengeIdMadeFrom(gameId: string): Promise<string | null> {
+  const challenge = await prisma.quizChallenge.findUnique({ where: { gameId }, select: { id: true } });
+  return challenge?.id ?? null;
+}
+
 /** The challenge a game was played for, if any. */
 export async function getChallengeIdOfGame(gameId: string): Promise<string | null> {
   const play = await prisma.quizChallengePlay.findUnique({ where: { gameId }, select: { challengeId: true } });
@@ -197,15 +211,16 @@ export type FinishedPlay = {
   correct: number;
 };
 
-/** Finished plays, best first. Only for the person who created the challenge. */
-export async function listFinishedPlays(challengeId: string): Promise<FinishedPlay[]> {
-  const plays = await prisma.quizChallengePlay.findMany({
-    where: { challengeId },
-    select: { gameId: true, guestName: true, game: { select: { ...PLAYED_GAME, user: { select: { name: true } } } } },
-    orderBy: { createdAt: "asc" },
-    take: MAX_PLAYS,
-  });
+const LISTED_PLAY = {
+  gameId: true,
+  guestName: true,
+  game: { select: { ...PLAYED_GAME, user: { select: { name: true } } } },
+} satisfies Prisma.QuizChallengePlaySelect;
 
+/** Finished plays, best first. */
+function toFinishedPlays(
+  plays: Prisma.QuizChallengePlayGetPayload<{ select: typeof LISTED_PLAY }>[]
+): FinishedPlay[] {
   return plays
     .map(({ gameId, guestName, game }) => ({
       ...summarizePlay(gameId, game),
@@ -216,8 +231,58 @@ export async function listFinishedPlays(challengeId: string): Promise<FinishedPl
     }))
     .filter((play) => play.finished)
     .sort((a, b) => b.correct - a.correct)
-    .slice(0, MAX_LISTED_PLAYS)
     .map(({ gameId, playerName, isGuest, correct }) => ({ gameId, playerName, isGuest, correct }));
+}
+
+/** Finished plays, best first. Only for the person who created the challenge. */
+export async function listFinishedPlays(challengeId: string): Promise<FinishedPlay[]> {
+  const plays = await prisma.quizChallengePlay.findMany({
+    where: { challengeId },
+    select: LISTED_PLAY,
+    orderBy: { createdAt: "asc" },
+    take: MAX_PLAYS,
+  });
+  return toFinishedPlays(plays);
+}
+
+export type OwnChallenge = Challenge & {
+  plays: FinishedPlay[];
+  /** Results that arrived since they last opened the challenge. */
+  newCount: number;
+};
+
+/** The challenges someone created and who played them, latest news first. */
+export async function listOwnChallenges(userId: string, locale: Locale): Promise<OwnChallenge[]> {
+  const rows = await prisma.quizChallenge.findMany({
+    where: ownedBy(userId),
+    orderBy: { createdAt: "desc" },
+    take: MAX_OWN_CHALLENGES,
+    select: {
+      ...CHALLENGE_SOURCE,
+      createdAt: true,
+      resultsSeenAt: true,
+      plays: { select: { ...LISTED_PLAY, finishedAt: true }, orderBy: { createdAt: "asc" }, take: MAX_PLAYS },
+    },
+  });
+
+  const challenges = await Promise.all(
+    rows.map(async (row) => {
+      const challenge = await toChallenge(row, locale);
+      const finishedAt = row.plays.flatMap((play) => play.finishedAt?.getTime() ?? []);
+      const seenAt = row.resultsSeenAt?.getTime() ?? 0;
+      const newCount = finishedAt.filter((time) => time > seenAt).length;
+      return {
+        challenge: challenge && { ...challenge, plays: toFinishedPlays(row.plays), newCount },
+        latest: Math.max(row.createdAt.getTime(), ...finishedAt),
+      };
+    })
+  );
+  return challenges.sort((a, b) => b.latest - a.latest).flatMap(({ challenge }) => challenge ?? []);
+}
+
+/** Call it with the time the results were read, once their creator has them on screen. */
+export async function markResultsSeen(challengeId: string, seenAt: Date): Promise<void> {
+  await prisma.quizChallenge.updateMany({ where: { id: challengeId }, data: { resultsSeenAt: seenAt } });
 }
 
 /** The quiz to play for a challenge. Null when what it was made from is gone. */

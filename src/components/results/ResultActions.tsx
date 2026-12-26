@@ -16,8 +16,10 @@ import { cn } from "@/lib/utils";
 type ResultActionsProps = {
   gameId: string;
   topic: string;
-  /** Set when a challenge already exists for this game. */
+  /** The challenge this game was played for. */
   challengeId: string | null;
+  /** The challenge the player already made from this game. */
+  ownChallengeId?: string | null;
   score: number;
   correct: number;
   total: number;
@@ -43,6 +45,7 @@ export default function ResultActions({
   gameId,
   topic,
   challengeId,
+  ownChallengeId = null,
   score,
   correct,
   total,
@@ -57,17 +60,19 @@ export default function ResultActions({
   // A "practice your mistakes" game has no topic of its own to challenge a
   // friend on, nor to generate a new quiz about.
   const hasOwnTopic = isChallengeableTopic(topic);
-  const hasChallenge = challengeId !== null || (hasOwnTopic && total > 0);
+  const challengeToOpen = challengeId ?? ownChallengeId;
+  const hasChallenge = challengeToOpen !== null || (hasOwnTopic && total > 0);
   const primary = cn(ACTION_CLASS, "col-span-2 @lg:col-span-1");
   const secondary = cn(buttonVariants({ variant: "outline" }), ACTION_CLASS);
 
   return (
     <>
       <div className={cn("grid grid-cols-2 gap-2", hasChallenge && "@lg:grid-cols-3")}>
-        {challengeId ? (
-          <Link href={`/challenge/${challengeId}`} className={cn(buttonVariants(), primary)}>
+        {challengeToOpen ? (
+          // prefetch={false}: opening their own challenge marks its results as seen.
+          <Link href={`/challenge/${challengeToOpen}`} prefetch={false} className={cn(buttonVariants(), primary)}>
             <Swords className="mr-2 h-4 w-4 shrink-0" aria-hidden="true" />
-            {tChallenge("seeWhoWon")}
+            {tChallenge(challengeId ? "seeWhoWon" : "seeYourChallenge")}
           </Link>
         ) : (
           hasChallenge && (

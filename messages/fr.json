@@ -1009,7 +1009,16 @@
     "communityTitle": "Communauté",
     "seeAll": "Tout voir",
     "showAll": "Tout afficher ({count})",
-    "showLess": "Réduire"
+    "showLess": "Réduire",
+    "challengesTitle": "Mes défis",
+    "challengeNobodyYet": "Personne n'a encore terminé ce défi",
+    "challengeNew": "{count, plural, one {# nouveau} other {# nouveaux}}",
+    "challengeOne": {
+      "won": "{name} : {correct}/{total} · Vous avez gagné !",
+      "lost": "{name} : {correct}/{total} · Vous a battu",
+      "tied": "{name} : {correct}/{total} · Égalité"
+    },
+    "challengeMany": "{count} joueurs · {beat, plural, =0 {personne ne vous a battu} one {# vous a battu} other {# vous ont battu}}"
   },
   "NeuronHistory": {
     "earnMore": "Gagner plus de Neurones",
@@ -1148,7 +1157,7 @@
     "notificationsTitle": "Notifications",
     "notificationsSubtitle": "Choisissez les rappels que vous souhaitez recevoir.",
     "pushLabel": "Notifications sur cet appareil",
-    "pushDesc": "Les rappels et les messages de vos amis arrivent ici au lieu d'un email.",
+    "pushDesc": "Les rappels, les messages de vos amis et les résultats de vos défis arrivent ici au lieu d'un email.",
     "pushEnabledToast": "Notifications activées sur cet appareil",
     "pushTest": "Envoyer une notification de test",
     "pushTestSent": "Notification de test envoyée",
@@ -1172,7 +1181,9 @@
     "skinSelectorSubtitlePro": "Choisissez un style pour votre avatar -- il s'applique à tout niveau.",
     "skinSelectorSubtitleFree": "Les membres Pro peuvent débloquer d'autres styles d'avatar. Les membres gratuits peuvent les prévisualiser ici.",
     "skinDefault": "Par défaut",
-    "skinUnlockCta": "Passez à Pro pour débloquer les styles d'avatar"
+    "skinUnlockCta": "Passez à Pro pour débloquer les styles d'avatar",
+    "challengeResultsLabel": "Résultats de vos défis",
+    "challengeResultsDesc": "Une alerte quand quelqu'un termine l'un de vos défis"
   },
   "ExportPdf": {
     "exportToPdf": "Exporter en PDF",
@@ -1338,7 +1349,7 @@
     "challengeFriend": "Défier un ami",
     "createFailed": "Impossible de créer le défi. Réessayez.",
     "dialogTitle": "Votre défi est prêt",
-    "dialogBody": "Votre ami joue les mêmes questions, sans avoir besoin d'un compte. Toute personne disposant du lien verra votre prénom et l'initiale de votre nom, le thème et votre score.",
+    "dialogBody": "Votre ami joue les mêmes questions, sans avoir besoin d'un compte. Toute personne disposant du lien verra votre prénom et l'initiale de votre nom, le thème et votre score. Vous verrez les résultats dans votre tableau de bord.",
     "shareText": "J'ai fait {correct}/{total} sur « {topic} ». Tu peux me battre ?",
     "title": "{name} vous lance un défi",
     "titleNoName": "On vous lance un défi",
@@ -1399,7 +1410,16 @@
     "stopFailed": "Impossible d'arrêter le partage. Réessayez.",
     "goneTitle": "Ce défi n'est plus disponible",
     "goneBody": "La personne qui l'a créé a cessé de le partager, ou le lien est incomplet.",
-    "playAnother": "Jouer un autre quiz"
+    "playAnother": "Jouer un autre quiz",
+    "seeYourChallenge": "Voir votre défi",
+    "notice": {
+      "title": "{name} a relevé votre défi",
+      "titleNoName": "Quelqu'un a relevé votre défi",
+      "won": "Vous avez gagné ! {theirs}/{total} contre {yours}/{total} pour vous, sur « {topic} ».",
+      "lost": "Vous avez perdu : {theirs}/{total} contre {yours}/{total} pour vous, sur « {topic} ».",
+      "tied": "Égalité ! {yours}/{total} chacun sur « {topic} ».",
+      "cta": "Voir le résultat"
+    }
   },
   "ShareLink": {
     "share": "Partager",

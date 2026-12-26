@@ -1009,7 +1009,16 @@
     "communityTitle": "Comunidad",
     "seeAll": "Ver todo",
     "showAll": "Mostrar todo ({count})",
-    "showLess": "Mostrar menos"
+    "showLess": "Mostrar menos",
+    "challengesTitle": "Mis retos",
+    "challengeNobodyYet": "Todavía nadie terminó este reto",
+    "challengeNew": "{count, plural, one {# nuevo} other {# nuevos}}",
+    "challengeOne": {
+      "won": "{name}: {correct}/{total} · ¡Ganaste!",
+      "lost": "{name}: {correct}/{total} · Te ganó",
+      "tied": "{name}: {correct}/{total} · Empate"
+    },
+    "challengeMany": "Jugaron {count} · {beat, plural, =0 {nadie te ganó} one {# te ganó} other {# te ganaron}}"
   },
   "NeuronHistory": {
     "earnMore": "Ganar más Neuronas",
@@ -1148,7 +1157,7 @@
     "notificationsTitle": "Notificaciones",
     "notificationsSubtitle": "Elegí qué recordatorios querés recibir.",
     "pushLabel": "Notificaciones en este dispositivo",
-    "pushDesc": "Los recordatorios y los mensajes de tus amigos llegan acá en lugar de por email.",
+    "pushDesc": "Los recordatorios, los mensajes de tus amigos y los resultados de tus retos llegan acá en lugar de por email.",
     "pushEnabledToast": "Notificaciones activadas en este dispositivo",
     "pushTest": "Enviar notificación de prueba",
     "pushTestSent": "Notificación de prueba enviada",
@@ -1172,7 +1181,9 @@
     "skinSelectorSubtitlePro": "Elegí un look para tu avatar -- se aplica en cualquier nivel.",
     "skinSelectorSubtitleFree": "Los miembros Pro pueden desbloquear looks alternativos para el avatar. Los miembros gratis pueden previsualizarlos acá.",
     "skinDefault": "Predeterminado",
-    "skinUnlockCta": "Actualizá para desbloquear skins de avatar"
+    "skinUnlockCta": "Actualizá para desbloquear skins de avatar",
+    "challengeResultsLabel": "Resultados de tus retos",
+    "challengeResultsDesc": "Un aviso cuando alguien termina un reto tuyo"
   },
   "ExportPdf": {
     "exportToPdf": "Exportar a PDF",
@@ -1338,7 +1349,7 @@
     "challengeFriend": "Desafiá a un amigo",
     "createFailed": "No se pudo crear el reto. Probá de nuevo.",
     "dialogTitle": "Tu reto está listo",
-    "dialogBody": "Tu amigo juega las mismas preguntas, sin necesidad de cuenta. Quien tenga el enlace verá tu nombre con la inicial del apellido, el tema y tu puntuación.",
+    "dialogBody": "Tu amigo juega las mismas preguntas, sin necesidad de cuenta. Quien tenga el enlace verá tu nombre con la inicial del apellido, el tema y tu puntuación. Vas a ver los resultados en tu panel.",
     "shareText": "Saqué {correct}/{total} en «{topic}». ¿Me ganás?",
     "title": "{name} te desafía",
     "titleNoName": "Te desafían a un quiz",
@@ -1399,7 +1410,16 @@
     "stopFailed": "No se pudo dejar de compartir. Probá de nuevo.",
     "goneTitle": "Este reto ya no está disponible",
     "goneBody": "Quien lo creó dejó de compartirlo, o el enlace está incompleto.",
-    "playAnother": "Jugar otro quiz"
+    "playAnother": "Jugar otro quiz",
+    "seeYourChallenge": "Ver tu reto",
+    "notice": {
+      "title": "{name} jugó tu reto",
+      "titleNoName": "Alguien jugó tu reto",
+      "won": "¡Ganaste! Hizo {theirs}/{total} y vos {yours}/{total} en «{topic}».",
+      "lost": "Te ganó: hizo {theirs}/{total} y vos {yours}/{total} en «{topic}».",
+      "tied": "¡Empate! Los dos hicieron {yours}/{total} en «{topic}».",
+      "cta": "Ver el resultado"
+    }
   },
   "ShareLink": {
     "share": "Compartir",

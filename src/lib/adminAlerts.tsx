@@ -1,7 +1,7 @@
 import { after } from "next/server";
 
 import { adminStrings } from "@/emails/adminStrings";
-import AdminAlertEmail from "@/emails/AdminAlertEmail";
+import AlertEmail from "@/emails/AlertEmail";
 import { getAdminUserIds } from "@/lib/adminIds";
 import { formatPublicPlayerName } from "@/lib/community";
 import { prisma } from "@/lib/db";
@@ -42,7 +42,7 @@ async function alertAdmins(
         to: email,
         subject: title,
         react: (
-          <AdminAlertEmail
+          <AlertEmail
             locale={locale}
             title={title}
             body={body}

@@ -33,6 +33,7 @@ export type NotificationPreferenceMinAggregateOutputType = {
   winbackEmail: boolean | null
   neuronsReminderEmail: boolean | null
   chatMessageNotifications: boolean | null
+  challengeResultNotifications: boolean | null
   updatedAt: Date | null
 }
 
@@ -45,6 +46,7 @@ export type NotificationPreferenceMaxAggregateOutputType = {
   winbackEmail: boolean | null
   neuronsReminderEmail: boolean | null
   chatMessageNotifications: boolean | null
+  challengeResultNotifications: boolean | null
   updatedAt: Date | null
 }
 
@@ -57,6 +59,7 @@ export type NotificationPreferenceCountAggregateOutputType = {
   winbackEmail: number
   neuronsReminderEmail: number
   chatMessageNotifications: number
+  challengeResultNotifications: number
   updatedAt: number
   _all: number
 }
@@ -71,6 +74,7 @@ export type NotificationPreferenceMinAggregateInputType = {
   winbackEmail?: true
   neuronsReminderEmail?: true
   chatMessageNotifications?: true
+  challengeResultNotifications?: true
   updatedAt?: true
 }
 
@@ -83,6 +87,7 @@ export type NotificationPreferenceMaxAggregateInputType = {
   winbackEmail?: true
   neuronsReminderEmail?: true
   chatMessageNotifications?: true
+  challengeResultNotifications?: true
   updatedAt?: true
 }
 
@@ -95,6 +100,7 @@ export type NotificationPreferenceCountAggregateInputType = {
   winbackEmail?: true
   neuronsReminderEmail?: true
   chatMessageNotifications?: true
+  challengeResultNotifications?: true
   updatedAt?: true
   _all?: true
 }
@@ -180,6 +186,7 @@ export type NotificationPreferenceGroupByOutputType = {
   winbackEmail: boolean
   neuronsReminderEmail: boolean
   chatMessageNotifications: boolean
+  challengeResultNotifications: boolean
   updatedAt: Date
   _count: NotificationPreferenceCountAggregateOutputType | null
   _min: NotificationPreferenceMinAggregateOutputType | null
@@ -213,6 +220,7 @@ export type NotificationPreferenceWhereInput = {
   winbackEmail?: Prisma.BoolFilter<"NotificationPreference"> | boolean
   neuronsReminderEmail?: Prisma.BoolFilter<"NotificationPreference"> | boolean
   chatMessageNotifications?: Prisma.BoolFilter<"NotificationPreference"> | boolean
+  challengeResultNotifications?: Prisma.BoolFilter<"NotificationPreference"> | boolean
   updatedAt?: Prisma.DateTimeFilter<"NotificationPreference"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
@@ -226,6 +234,7 @@ export type NotificationPreferenceOrderByWithRelationInput = {
   winbackEmail?: Prisma.SortOrder
   neuronsReminderEmail?: Prisma.SortOrder
   chatMessageNotifications?: Prisma.SortOrder
+  challengeResultNotifications?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
 }
@@ -242,6 +251,7 @@ export type NotificationPreferenceWhereUniqueInput = Prisma.AtLeast<{
   winbackEmail?: Prisma.BoolFilter<"NotificationPreference"> | boolean
   neuronsReminderEmail?: Prisma.BoolFilter<"NotificationPreference"> | boolean
   chatMessageNotifications?: Prisma.BoolFilter<"NotificationPreference"> | boolean
+  challengeResultNotifications?: Prisma.BoolFilter<"NotificationPreference"> | boolean
   updatedAt?: Prisma.DateTimeFilter<"NotificationPreference"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "userId">
@@ -255,6 +265,7 @@ export type NotificationPreferenceOrderByWithAggregationInput = {
   winbackEmail?: Prisma.SortOrder
   neuronsReminderEmail?: Prisma.SortOrder
   chatMessageNotifications?: Prisma.SortOrder
+  challengeResultNotifications?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.NotificationPreferenceCountOrderByAggregateInput
   _max?: Prisma.NotificationPreferenceMaxOrderByAggregateInput
@@ -273,6 +284,7 @@ export type NotificationPreferenceScalarWhereWithAggregatesInput = {
   winbackEmail?: Prisma.BoolWithAggregatesFilter<"NotificationPreference"> | boolean
   neuronsReminderEmail?: Prisma.BoolWithAggregatesFilter<"NotificationPreference"> | boolean
   chatMessageNotifications?: Prisma.BoolWithAggregatesFilter<"NotificationPreference"> | boolean
+  challengeResultNotifications?: Prisma.BoolWithAggregatesFilter<"NotificationPreference"> | boolean
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"NotificationPreference"> | Date | string
 }
 
@@ -284,6 +296,7 @@ export type NotificationPreferenceCreateInput = {
   winbackEmail?: boolean
   neuronsReminderEmail?: boolean
   chatMessageNotifications?: boolean
+  challengeResultNotifications?: boolean
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutNotificationPreferenceInput
 }
@@ -297,6 +310,7 @@ export type NotificationPreferenceUncheckedCreateInput = {
   winbackEmail?: boolean
   neuronsReminderEmail?: boolean
   chatMessageNotifications?: boolean
+  challengeResultNotifications?: boolean
   updatedAt?: Date | string
 }
 
@@ -308,6 +322,7 @@ export type NotificationPreferenceUpdateInput = {
   winbackEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   neuronsReminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   chatMessageNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  challengeResultNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutNotificationPreferenceNestedInput
 }
@@ -321,6 +336,7 @@ export type NotificationPreferenceUncheckedUpdateInput = {
   winbackEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   neuronsReminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   chatMessageNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  challengeResultNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -333,6 +349,7 @@ export type NotificationPreferenceCreateManyInput = {
   winbackEmail?: boolean
   neuronsReminderEmail?: boolean
   chatMessageNotifications?: boolean
+  challengeResultNotifications?: boolean
   updatedAt?: Date | string
 }
 
@@ -344,6 +361,7 @@ export type NotificationPreferenceUpdateManyMutationInput = {
   winbackEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   neuronsReminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   chatMessageNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  challengeResultNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -356,6 +374,7 @@ export type NotificationPreferenceUncheckedUpdateManyInput = {
   winbackEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   neuronsReminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   chatMessageNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  challengeResultNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -373,6 +392,7 @@ export type NotificationPreferenceCountOrderByAggregateInput = {
   winbackEmail?: Prisma.SortOrder
   neuronsReminderEmail?: Prisma.SortOrder
   chatMessageNotifications?: Prisma.SortOrder
+  challengeResultNotifications?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -385,6 +405,7 @@ export type NotificationPreferenceMaxOrderByAggregateInput = {
   winbackEmail?: Prisma.SortOrder
   neuronsReminderEmail?: Prisma.SortOrder
   chatMessageNotifications?: Prisma.SortOrder
+  challengeResultNotifications?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -397,6 +418,7 @@ export type NotificationPreferenceMinOrderByAggregateInput = {
   winbackEmail?: Prisma.SortOrder
   neuronsReminderEmail?: Prisma.SortOrder
   chatMessageNotifications?: Prisma.SortOrder
+  challengeResultNotifications?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -440,6 +462,7 @@ export type NotificationPreferenceCreateWithoutUserInput = {
   winbackEmail?: boolean
   neuronsReminderEmail?: boolean
   chatMessageNotifications?: boolean
+  challengeResultNotifications?: boolean
   updatedAt?: Date | string
 }
 
@@ -451,6 +474,7 @@ export type NotificationPreferenceUncheckedCreateWithoutUserInput = {
   winbackEmail?: boolean
   neuronsReminderEmail?: boolean
   chatMessageNotifications?: boolean
+  challengeResultNotifications?: boolean
   updatedAt?: Date | string
 }
 
@@ -478,6 +502,7 @@ export type NotificationPreferenceUpdateWithoutUserInput = {
   winbackEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   neuronsReminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   chatMessageNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  challengeResultNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -489,6 +514,7 @@ export type NotificationPreferenceUncheckedUpdateWithoutUserInput = {
   winbackEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   neuronsReminderEmail?: Prisma.BoolFieldUpdateOperationsInput | boolean
   chatMessageNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  challengeResultNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -503,6 +529,7 @@ export type NotificationPreferenceSelect<ExtArgs extends runtime.Types.Extension
   winbackEmail?: boolean
   neuronsReminderEmail?: boolean
   chatMessageNotifications?: boolean
+  challengeResultNotifications?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["notificationPreference"]>
@@ -516,6 +543,7 @@ export type NotificationPreferenceSelectCreateManyAndReturn<ExtArgs extends runt
   winbackEmail?: boolean
   neuronsReminderEmail?: boolean
   chatMessageNotifications?: boolean
+  challengeResultNotifications?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["notificationPreference"]>
@@ -529,6 +557,7 @@ export type NotificationPreferenceSelectUpdateManyAndReturn<ExtArgs extends runt
   winbackEmail?: boolean
   neuronsReminderEmail?: boolean
   chatMessageNotifications?: boolean
+  challengeResultNotifications?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["notificationPreference"]>
@@ -542,10 +571,11 @@ export type NotificationPreferenceSelectScalar = {
   winbackEmail?: boolean
   neuronsReminderEmail?: boolean
   chatMessageNotifications?: boolean
+  challengeResultNotifications?: boolean
   updatedAt?: boolean
 }
 
-export type NotificationPreferenceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "streakReminderEmail" | "dailyChallengeEmail" | "weeklySummaryEmail" | "winbackEmail" | "neuronsReminderEmail" | "chatMessageNotifications" | "updatedAt", ExtArgs["result"]["notificationPreference"]>
+export type NotificationPreferenceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "streakReminderEmail" | "dailyChallengeEmail" | "weeklySummaryEmail" | "winbackEmail" | "neuronsReminderEmail" | "chatMessageNotifications" | "challengeResultNotifications" | "updatedAt", ExtArgs["result"]["notificationPreference"]>
 export type NotificationPreferenceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -570,6 +600,7 @@ export type $NotificationPreferencePayload<ExtArgs extends runtime.Types.Extensi
     winbackEmail: boolean
     neuronsReminderEmail: boolean
     chatMessageNotifications: boolean
+    challengeResultNotifications: boolean
     updatedAt: Date
   }, ExtArgs["result"]["notificationPreference"]>
   composites: {}
@@ -1003,6 +1034,7 @@ export interface NotificationPreferenceFieldRefs {
   readonly winbackEmail: Prisma.FieldRef<"NotificationPreference", 'Boolean'>
   readonly neuronsReminderEmail: Prisma.FieldRef<"NotificationPreference", 'Boolean'>
   readonly chatMessageNotifications: Prisma.FieldRef<"NotificationPreference", 'Boolean'>
+  readonly challengeResultNotifications: Prisma.FieldRef<"NotificationPreference", 'Boolean'>
   readonly updatedAt: Prisma.FieldRef<"NotificationPreference", 'DateTime'>
 }
     
