@@ -146,6 +146,14 @@ Every game has a public, localized page (`GAME_PAGES`, `src/lib/games/gamePages.
 - `/games` lists all of them. **A new game needs** an `ALL_GAMES` entry, a `GAME_PAGES` entry with its texts, and its path in `LOCALIZED_PATHS`.
 - Photo of the Day shows country names in the player's language (`src/lib/countryNames.ts`) but sends and grades the English one.
 
+### Game start and end screens
+
+The five per-play games (Morpion, Akinator, Crucigrama, Painter, Puzzle du Jour) share one start screen and one ending, in `src/components/games/`.
+
+- **Start** (`GameStart.tsx`): `GameStartShell` → the game's `<XHeader>` (a bouncing drawing and the title in brand colours, all built on `GameStartHeader`) → one `GAME_START_CARD` of options (`DifficultyPicker`, `TopicInput`) → the play button. `useGameAccess()` (`src/hooks/`) reads the game's `/eligibility` route once and `NeuronGameCta` shows it: the price on the button with the balance under it, "free today" for a Pro's first game, a placeholder while loading. **A player short of Neurons gets `InsufficientNeuronsCta` in place of the button, never a disabled button.** Puzzle du Jour has its own access states, so it composes `GameStartCta` + `GamePlayButton` itself.
+- **End** (`GameResult.tsx`): what happened, the XP counting up, "play again" and three other games (`getSuggestedGames()`: two per-play games, then a free daily one). Pass `reveal={false}` for a game reopened already finished, so the page doesn't scroll to it. A new game ends with this panel, not with its own card or dialog.
+- These pages add no padding, min-height or background of their own: the root layout's `<main>` pads the page.
+
 ### Quiz screens
 
 Creation (`/quiz`, `QuizCreation.tsx`), play and result (`/play/mcq/[gameId]`, `MCQ.tsx`) and statistics (`/statistics/[gameId]`). Party mode (`/play/kahoot/[gameId]`, `src/components/quiz-game/`) has its own screens.

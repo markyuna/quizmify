@@ -62,18 +62,13 @@
       "medium": "Media",
       "hard": "Difícil"
     },
-    "neuronsBalance": "Neuronas disponibles",
     "winRate": "Tasa de victoria",
-    "costLabel": "Costo",
-    "freeToday": "Gratis hoy",
     "playButton": "Jugar ahora",
     "creating": "Creando...",
     "error": "Error al crear la partida",
-    "insufficientNeurons": "Neuronas insuficientes. Necesitas 50 Neuronas para jugar.",
     "costPerGame": "{cost} por partida",
     "howToPlayButton": "Cómo jugar",
-    "statsButton": "Mis estadísticas",
-    "backHome": "Volver a inicio"
+    "statsButton": "Mis estadísticas"
   },
   "MorpionGame": {
     "title": "Morpión",
@@ -85,8 +80,7 @@
     "playAgain": "Jugar de nuevo",
     "backHome": "Volver a inicio",
     "scoreYou": "Vos",
-    "scoreAi": "IA",
-    "xpLine": "+{xp} XP"
+    "scoreAi": "IA"
   },
   "MorpionStats": {
     "title": "Tus estadísticas",
@@ -115,7 +109,7 @@
   },
   "AkinatorPage": {
     "title": "Akinator",
-    "subtitle": "El Juego del Pensamiento",
+    "description": "Pienso en un personaje famoso. Hacé hasta {questions} preguntas de sí o no y adiviná quién es.",
     "howItWorks": "¿Cómo funciona?",
     "step1": "Vos Preguntás",
     "step1desc": "Hacé preguntas de sí o no",
@@ -125,13 +119,7 @@
     "step3desc": "Descubrí quién es",
     "startGame": "Comenzar partida",
     "starting": "Iniciando...",
-    "freeToday": "Tu primera partida del día es gratis",
-    "backHome": "← Volver a inicio",
-    "insufficientNeurons": "Neuronas insuficientes",
-    "buyNeuronsToPlay": "Necesitás 50⚛ para jugar. Comprá Neuronas.",
-    "error": "Error",
-    "failedToStart": "No pudimos iniciar la partida. Probá de nuevo.",
-    "unlockButton": "Desbloquear <icon></icon> {cost}"
+    "failedToStart": "No pudimos iniciar la partida. Probá de nuevo."
   },
   "CrucigramaPage": {
     "title": "Crucigrama",
@@ -142,8 +130,6 @@
     "difficulty": { "easy": "Fácil", "medium": "Medio", "hard": "Difícil" },
     "wordCount": { "easy": "5 a 7 palabras", "medium": "8 a 10 palabras", "hard": "11 a 13 palabras" },
     "generateCta": "Crear crucigrama",
-    "unlockButton": "Jugar por <icon></icon> {cost}",
-    "freeToday": "Tu primer crucigrama del día es gratis",
     "loadingTexts": ["Eligiendo las palabras", "Redactando las pistas", "Entrelazando la cuadrícula", "Casi listo"],
     "loadingSecondaryLine": "Esto tarda unos segundos…",
     "errorTitle": "Error",
@@ -184,8 +170,7 @@
     "guessCancel": "Cancelar",
     "guessSubmit": "Adivinar",
     "wonTitle": "¡Adivinaste! 🎉",
-    "wonToast": "+{xp} XP",
-    "wonSummary": "Lo adivinaste en {questions} preguntas · {score} puntos · +{xp} XP",
+    "wonDetail": "Lo adivinaste en {questions} preguntas · {score} puntos",
     "lostTitle": "Se acabó",
     "lostSummary": "El personaje era: {character}",
     "playAgain": "Jugar de nuevo",
@@ -860,8 +845,6 @@
     "deckLabel": "Elige un mazo de pintores",
     "deckQuestionCount": "{count} obras",
     "generateCta": "Jugar",
-    "unlockButton": "Jugar por <icon></icon> {cost}",
-    "freeToday": "Tu primera partida del día es gratis",
     "loadingSecondaryLine": "Preparando los lienzos…",
     "loadingTexts": ["Colgando los cuadros", "Mezclando las opciones", "Casi listo"],
     "progress": "Obra {current}/{total}",
@@ -869,7 +852,6 @@
     "seeResultButton": "Ver el resultado",
     "resultTitle": "Resultado",
     "scoreLine": "{score} / 10",
-    "xpLine": "+{xp} XP",
     "perfectLine": "¡Sin fallos! +{bonus} XP extra",
     "yourAnswer": "Tu respuesta: {answer}",
     "hitFreeLimit": "Alcanzaste el límite de XP del plan gratuito.",
@@ -1310,8 +1292,7 @@
     "dragPieceHint": "Arrastrá cada pieza a su lugar",
     "selectPieceHint": "Tocá una pieza y después su lugar",
     "completedTitle": "¡Puzzle resuelto!",
-    "completedXp": "+{xp} XP ganados",
-    "alreadyCompletedMessage": "Ya resolviste este puzzle (+{xp} XP ganados)."
+    "playAgain": "Nuevo puzzle"
   },
   "DailyChallenge": {
     "badge": "Desafío diario",
@@ -1914,10 +1895,22 @@
     "signIn": "Iniciar sesión",
     "home": "Ir al inicio"
   },
+  "GameStart": {
+    "playFor": "Jugar por <icon></icon> {cost}",
+    "freeToday": "Tu primera partida del día es gratis",
+    "balance": "{balance, plural, =0 {No tenés Neuronas} one {Tenés # Neurona} other {Tenés # Neuronas}}",
+    "checking": "Comprobando tu acceso…",
+    "loading": "Cargando la partida…",
+    "errorTitle": "Error",
+    "insufficientTitle": "Neuronas insuficientes",
+    "insufficientBody": "Necesitás {cost} Neuronas para jugar.",
+    "topicLabel": "Tema"
+  },
   "GamePage": {
     "howToPlay": "Cómo se juega",
     "faq": "Preguntas frecuentes",
     "moreGames": "Más juegos",
+    "allGames": "Todos los juegos",
     "createAccount": "Crear cuenta gratis",
     "haveAccount": "Ya tengo cuenta",
     "freeTitle": "Para jugar ya, sin cuenta",

@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { Check, Loader2, X } from "lucide-react";
 
 import ChallengeFriendButton from "@/components/challenge/ChallengeFriendButton";
+import GameResult from "@/components/games/GameResult";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
@@ -58,6 +59,8 @@ export default function PeintreGameBoard({ gameId, deckKey }: Props) {
   const [step, setStep] = React.useState(0);
   const [picks, setPicks] = React.useState<Record<number, string>>({});
   const [submitting, setSubmitting] = React.useState(false);
+  // True when the game ended on this screen, false when it was reopened finished.
+  const [endedHere, setEndedHere] = React.useState(false);
 
   const [summary, setSummary] = React.useState<{
     score: number;
@@ -123,6 +126,7 @@ export default function PeintreGameBoard({ gameId, deckKey }: Props) {
         imageUrl: byIndex.get(r.index)?.imageUrl ?? "",
         questionText: byIndex.get(r.index)?.questionText ?? "",
       }));
+      setEndedHere(true);
       setSummary({
         score: data.score,
         xpEarned: data.xpEarned,
@@ -156,85 +160,76 @@ export default function PeintreGameBoard({ gameId, deckKey }: Props) {
 
   if (summary) {
     return (
-      <div className="mx-auto max-w-3xl space-y-6">
-        <div className="rounded-2xl border border-violet-200 bg-violet-50 p-6 text-center dark:border-violet-500/30 dark:bg-violet-500/10">
-          <p className="text-sm font-bold uppercase tracking-widest text-violet-500 dark:text-violet-300">
-            {t("resultTitle")}
-          </p>
-          <p className="mt-1 text-3xl font-black text-slate-900 dark:text-white">
-            {t("scoreLine", { score: summary.score })}
-          </p>
-          <p className="mt-2 text-sm font-semibold text-emerald-600">
-            {t("xpLine", { xp: summary.xpEarned })}
-          </p>
-          {summary.perfect && (
-            <p className="text-xs font-semibold text-amber-600 dark:text-amber-400">
-              {t("perfectLine", { bonus: PEINTRE_XP_PERFECT_BONUS })}
-            </p>
-          )}
-          <ChallengeFriendButton
-            kind="peintre"
-            gameId={gameId}
-            topic={`${t("title")} · ${t(`decks.${deckKey}.title`)}`}
-            correct={summary.score}
-            total={summary.rows.length}
-            className="mt-5 h-12 w-full sm:w-auto sm:px-8"
-          />
-        </div>
-
-        {summary.hitFreeLimit && (
-          <p className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-center text-xs font-semibold text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
-            {t("hitFreeLimit")}
-          </p>
-        )}
-
-        <ul className="space-y-3">
-          {summary.rows.map((r) => (
-            <li
-              key={r.index}
-              className="flex gap-3 rounded-xl border border-slate-200 bg-white p-3 dark:border-white/10 dark:bg-white/5"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element -- natural aspect ratio */}
-              <img
-                src={r.imageUrl}
-                alt=""
-                className="h-16 w-16 shrink-0 rounded-md object-cover"
-              />
-              <div className="min-w-0 flex-1">
-                <p className="flex items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-white">
-                  {r.correct ? (
-                    <Check className="h-4 w-4 shrink-0 text-emerald-500" />
-                  ) : (
-                    <X className="h-4 w-4 shrink-0 text-rose-500" />
-                  )}
-                  <span className="truncate">{r.questionText}</span>
+      <GameResult
+        className="mx-auto max-w-3xl"
+        gameKey="qui-est-le-peintre"
+        tone={summary.perfect ? "win" : "neutral"}
+        eyebrow={t("resultTitle")}
+        title={t("scoreLine", { score: summary.score })}
+        xp={summary.xpEarned}
+        notes={
+          summary.perfect || summary.hitFreeLimit ? (
+            <>
+              {summary.perfect && (
+                <p className="text-amber-600 dark:text-amber-400">
+                  {t("perfectLine", { bonus: PEINTRE_XP_PERFECT_BONUS })}
                 </p>
-                {!r.correct && (
-                  <p className="mt-0.5 text-xs text-rose-500">
-                    {t("yourAnswer", { answer: r.selected || "—" })}
+              )}
+              {summary.hitFreeLimit && <p>{t("hitFreeLimit")}</p>}
+            </>
+          ) : undefined
+        }
+        playAgainHref="/peintre"
+        playAgainLabel={t("playAgain")}
+        reveal={endedHere}
+        review={
+          <ul className="space-y-3">
+            {summary.rows.map((r) => (
+              <li
+                key={r.index}
+                className="flex gap-3 rounded-xl border border-slate-200 bg-white p-3 dark:border-white/10 dark:bg-white/5"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- natural aspect ratio */}
+                <img
+                  src={r.imageUrl}
+                  alt=""
+                  className="h-16 w-16 shrink-0 rounded-md object-cover"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="flex items-start gap-1.5 text-sm font-bold leading-5 text-slate-900 dark:text-white">
+                    {r.correct ? (
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                    ) : (
+                      <X className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
+                    )}
+                    <span className="min-w-0">{r.questionText}</span>
                   </p>
-                )}
-                <p className="mt-0.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
-                  {r.correctAnswer}
-                </p>
-                <p className="mt-1 text-xs leading-4 text-slate-500 dark:text-slate-400">
-                  {r.explanation}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex flex-col gap-2">
-          <Button onClick={() => router.push("/peintre")}>{t("playAgain")}</Button>
-          <Link
-            href="/"
-            className="block text-center text-sm text-slate-500 hover:text-slate-900 dark:hover:text-white"
-          >
-            {t("backHome")}
-          </Link>
-        </div>
-      </div>
+                  {!r.correct && (
+                    <p className="mt-0.5 text-xs text-rose-500">
+                      {t("yourAnswer", { answer: r.selected || "—" })}
+                    </p>
+                  )}
+                  <p className="mt-0.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+                    {r.correctAnswer}
+                  </p>
+                  <p className="mt-1 text-xs leading-4 text-slate-500 dark:text-slate-400">
+                    {r.explanation}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        }
+      >
+        <ChallengeFriendButton
+          kind="peintre"
+          gameId={gameId}
+          topic={`${t("title")} · ${t(`decks.${deckKey}.title`)}`}
+          correct={summary.score}
+          total={summary.rows.length}
+          className="h-12 w-full"
+        />
+      </GameResult>
     );
   }
 

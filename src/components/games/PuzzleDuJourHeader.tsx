@@ -1,16 +1,11 @@
 import { useTranslations } from "next-intl";
 
-/**
- * Header for the Puzzle du Jour creation screen: the word "Puzzle" with each
- * letter in a Quizmify brand colour, next to a bouncing jigsaw-piece SVG,
- * centred over the page background. Presentational only (no "use client",
- * no state) so it renders in both Server and Client trees.
- */
+import GameStartHeader, { GAME_ICON_CLASS } from "./GameStartHeader";
 
-// One colour per letter of t("headerTitle") ("Puzzle" = 6). Wraps if a
-// locale ever makes the word longer. Shared with CrucigramaHeader so both
-// game headers use the exact same brand palette.
-export const LETTER_COLORS = ["#8b5cf6", "#06b6d4", "#ff6b6b", "#ec4899", "#10b981", "#f59e0b"];
+/**
+ * Header of the Puzzle du Jour start screen: the word "Puzzle" with each
+ * letter in a Quizmify brand colour, next to a bouncing jigsaw piece.
+ */
 
 function PuzzlePieceIcon() {
   return (
@@ -18,7 +13,7 @@ function PuzzlePieceIcon() {
       viewBox="0 0 24 24"
       role="presentation"
       aria-hidden="true"
-      className="animate-puzzle-bounce h-14 w-14 shrink-0 drop-shadow-sm sm:h-20 sm:w-20"
+      className={GAME_ICON_CLASS}
     >
       <defs>
         <linearGradient id="pdj-header-piece" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
@@ -37,26 +32,5 @@ function PuzzlePieceIcon() {
 
 export default function PuzzleDuJourHeader() {
   const t = useTranslations("PuzzleDuJour");
-  const title = t("headerTitle");
-
-  return (
-    <header className="px-4 pb-2 text-center">
-      <div className="flex items-center justify-center gap-4">
-        <PuzzlePieceIcon />
-        <h1 className="text-4xl font-black tracking-tight sm:text-6xl">
-          <span className="sr-only">{title}</span>
-          {[...title].map((char, index) => (
-            <span
-              key={`${char}-${index}`}
-              aria-hidden="true"
-              style={{ color: LETTER_COLORS[index % LETTER_COLORS.length] }}
-            >
-              {char}
-            </span>
-          ))}
-        </h1>
-      </div>
-      <p className="mx-auto mt-3 max-w-md text-sm text-slate-500 dark:text-slate-400 sm:text-base">{t("description")}</p>
-    </header>
-  );
+  return <GameStartHeader icon={<PuzzlePieceIcon />} title={t("headerTitle")} description={t("description")} />;
 }

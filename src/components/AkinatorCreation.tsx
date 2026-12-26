@@ -1,281 +1,83 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
-import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
-import { Loader2 } from "lucide-react";
+import { Brain, Crown, HelpCircle, type LucideIcon } from "lucide-react";
 
 import { useToast } from "@/components/ui/use-toast";
-import InsufficientNeuronsCta from "@/components/games/InsufficientNeuronsCta";
+import AkinatorHeader from "@/components/games/AkinatorHeader";
+import { GAME_START_CARD, GameStartShell, NeuronGameCta, OptionLabel } from "@/components/games/GameStart";
+import { useGameAccess } from "@/hooks/useGameAccess";
 import { AKINATOR_COST_PER_GAME } from "@/lib/neurons/costs";
+import { cn } from "@/lib/utils";
+
+const STEPS: { key: "step1" | "step2" | "step3"; icon: LucideIcon; tone: string }[] = [
+  { key: "step1", icon: HelpCircle, tone: "bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-200" },
+  { key: "step2", icon: Brain, tone: "bg-cyan-100 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-200" },
+  { key: "step3", icon: Crown, tone: "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-200" },
+];
 
 export default function AkinatorCreation() {
   const t = useTranslations("AkinatorPage");
+  const tStart = useTranslations("GameStart");
   const router = useRouter();
-  const { data: session, status } = useSession();
   const { toast } = useToast();
-  const [loading, setLoading] = useState(false);
-  const [canPlay, setCanPlay] = useState(true);
-  const [missingNeurons, setMissingNeurons] = useState(0);
-  const [freeToday, setFreeToday] = useState(false);
-  const [cost, setCost] = useState(AKINATOR_COST_PER_GAME);
-  const [checkingEligibility, setCheckingEligibility] = useState(true);
-
-  useEffect(() => {
-    if (!session?.user?.id) {
-      if (status !== "loading") setCheckingEligibility(false);
-      return;
-    }
-    let cancelled = false;
-    (async () => {
-      try {
-        const res = await fetch("/api/akinator/eligibility");
-        if (!res.ok) throw new Error("Failed to check eligibility");
-        const data = (await res.json()) as {
-          isPro: boolean;
-          neuronsBalance: number;
-          cost: number;
-          freeGameAvailableToday: boolean;
-        };
-        if (!cancelled) {
-          // A Pro with a free game left today can always play; a Pro who
-          // already used it falls back to the Neuron check like a free user.
-          setCanPlay(data.freeGameAvailableToday || data.neuronsBalance >= data.cost);
-          setMissingNeurons(Math.max(0, data.cost - data.neuronsBalance));
-          setFreeToday(data.freeGameAvailableToday);
-          setCost(data.cost);
-        }
-      } catch (error) {
-        console.error("Eligibility check error:", error);
-        if (!cancelled) setCanPlay(true); // fail open — the POST still enforces the debit
-      } finally {
-        if (!cancelled) setCheckingEligibility(false);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [session?.user?.id, status]);
+  const access = useGameAccess("/api/akinator/eligibility", AKINATOR_COST_PER_GAME);
+  const [starting, setStarting] = useState(false);
 
   const handleStartGame = async () => {
-    setLoading(true);
+    setStarting(true);
     try {
       const res = await fetch("/api/akinator", { method: "POST" });
-
       if (res.status === 402) {
         toast({
-          title: t("insufficientNeurons"),
-          description: t("buyNeuronsToPlay"),
+          title: tStart("insufficientTitle"),
+          description: tStart("insufficientBody", { cost: access.cost }),
           variant: "destructive",
         });
+        setStarting(false);
         return;
       }
-
       if (!res.ok) throw new Error("Failed to start game");
-
       const data = (await res.json()) as { gameId: string };
+      // Stays busy until the game has replaced this screen.
       router.push(`/akinator/${data.gameId}`);
     } catch (error) {
-      console.error(error);
-      toast({
-        title: t("error"),
-        description: t("failedToStart"),
-        variant: "destructive",
-      });
-    } finally {
-      setLoading(false);
+      console.error("Error starting game:", error);
+      toast({ title: tStart("errorTitle"), description: t("failedToStart"), variant: "destructive" });
+      setStarting(false);
     }
   };
 
-  const ctaDisabled = loading || checkingEligibility || !canPlay;
-
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        color: "var(--foreground)",
-        padding: "2rem 1rem",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <div style={{ maxWidth: "720px", width: "100%", textAlign: "center" }}>
-        {/* Title con gradient */}
-        <div style={{ marginBottom: "2rem", paddingTop: "2rem" }}>
-          <h1
-            style={{
-              fontSize: "clamp(44px, 12vw, 64px)",
-              fontWeight: 700,
-              margin: 0,
-              background: "linear-gradient(135deg, #ffd700 0%, #ffb300 50%, #ff8c00 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-              // dark outline keeps the gold legible on the light-mode surface
-              WebkitTextStroke: "1px rgba(80, 50, 0, 0.28)",
-              filter: "drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28))",
-              fontFamily: "Georgia, 'Times New Roman', serif",
-              letterSpacing: "2px",
-            }}
-          >
-            AKINATOR
-          </h1>
-          <p
-            style={{
-              fontSize: "16px",
-              color: "var(--muted-foreground)",
-              margin: "1rem 0 0",
-              letterSpacing: "1px",
-              textTransform: "uppercase",
-            }}
-          >
-            {t("subtitle")}
-          </p>
-        </div>
+    <GameStartShell>
+      <AkinatorHeader />
 
-        {/* How it works */}
-        <div
-          style={{
-            marginBottom: "2rem",
-          }}
-        >
-          <h2
-            style={{
-              fontSize: "18px",
-              color: "var(--muted-foreground)",
-              margin: "0 0 1.5rem",
-              textTransform: "uppercase",
-              letterSpacing: "1px",
-            }}
-          >
-            {t("howItWorks")}
-          </h2>
-
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-            {[
-              { emoji: "❓", gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)", title: t("step1"), desc: t("step1desc") },
-              { emoji: "🧠", gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)", title: t("step2"), desc: t("step2desc") },
-              { emoji: "👑", gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)", title: t("step3"), desc: t("step3desc") },
-            ].map((step) => (
-              <div key={step.title} style={{ textAlign: "center" }}>
-                <div
-                  style={{
-                    width: "clamp(40px, 12vw, 56px)",
-                    height: "clamp(40px, 12vw, 56px)",
-                    background: step.gradient,
-                    borderRadius: "50%",
-                    margin: "0 auto 1rem",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <span style={{ fontSize: "clamp(18px, 6vw, 28px)" }}>{step.emoji}</span>
-                </div>
-                <p style={{ fontSize: "14px", fontWeight: 500, color: "var(--foreground)", margin: "0 0 0.5rem" }}>
-                  {step.title}
-                </p>
-                <p style={{ fontSize: "12px", color: "var(--muted-foreground)", margin: 0 }}>{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* CTA */}
-        <div style={{ marginBottom: "2rem" }}>
-          <button
-            type="button"
-            onClick={handleStartGame}
-            disabled={ctaDisabled}
-            style={{
-              width: "100%",
-              padding: "1.25rem",
-              fontSize: "clamp(14px, 4vw, 18px)",
-              fontWeight: 600,
-              background: ctaDisabled
-                ? "linear-gradient(135deg, #ccaa00 0%, #998800 100%)"
-                : "linear-gradient(135deg, #ffd700 0%, #ffb300 100%)",
-              color: "#1a1a2e",
-              border: "none",
-              borderRadius: "12px",
-              cursor: ctaDisabled ? "not-allowed" : "pointer",
-              transition: "transform 0.2s, box-shadow 0.2s",
-              boxShadow: "0 8px 24px rgba(255, 215, 0, 0.3)",
-              letterSpacing: "1px",
-              textTransform: "uppercase",
-              opacity: ctaDisabled ? 0.8 : 1,
-            }}
-            onMouseOver={(e) => {
-              if (ctaDisabled) return;
-              e.currentTarget.style.transform = "translateY(-2px)";
-              e.currentTarget.style.boxShadow = "0 12px 32px rgba(255, 215, 0, 0.4)";
-            }}
-            onMouseOut={(e) => {
-              e.currentTarget.style.transform = "translateY(0)";
-              e.currentTarget.style.boxShadow = "0 8px 24px rgba(255, 215, 0, 0.3)";
-            }}
-          >
-            {loading ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" style={{ display: "inline" }} />
-                {t("starting")}
-              </>
-            ) : !checkingEligibility && canPlay && !freeToday ? (
-              <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "6px" }}>
-                {t.rich("unlockButton", {
-                  icon: () => (
-                    <Image
-                      src="/icono-neurona/neurona-hex-48.png"
-                      alt=""
-                      width={18}
-                      height={18}
-                      style={{ display: "inline-block", verticalAlign: "middle" }}
-                    />
-                  ),
-                  cost,
-                })}
+      <div className={GAME_START_CARD}>
+        <OptionLabel>{t("howItWorks")}</OptionLabel>
+        <ol className="space-y-3 sm:grid sm:grid-cols-3 sm:gap-3 sm:space-y-0">
+          {STEPS.map(({ key, icon: Icon, tone }) => (
+            <li key={key} className="flex items-center gap-3 sm:flex-col sm:gap-2 sm:text-center">
+              <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl", tone)}>
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
-            ) : (
-              t("startGame")
-            )}
-          </button>
-          {!checkingEligibility && !canPlay && (
-            <div style={{ marginTop: "1rem" }}>
-              <InsufficientNeuronsCta missing={missingNeurons} />
-            </div>
-          )}
-          {!checkingEligibility && freeToday && (
-            <p
-              style={{
-                marginTop: "0.75rem",
-                fontSize: "13px",
-                fontWeight: 600,
-                color: "#16a34a",
-              }}
-            >
-              {t("freeToday")}
-            </p>
-          )}
-          <button
-            type="button"
-            onClick={() => router.push("/")}
-            style={{
-              background: "none",
-              border: "none",
-              fontSize: "13px",
-              color: "var(--muted-foreground)",
-              margin: "1rem auto 0",
-              cursor: "pointer",
-            }}
-          >
-            {t("backHome")}
-          </button>
-        </div>
+              <span className="min-w-0">
+                <span className="block text-sm font-bold leading-5 text-slate-900 dark:text-white">{t(key)}</span>
+                <span className="block text-sm leading-5 text-slate-600 dark:text-slate-300">{t(`${key}desc`)}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
       </div>
-    </div>
+
+      <NeuronGameCta
+        access={access}
+        label={t("startGame")}
+        busy={starting}
+        busyLabel={t("starting")}
+        onClick={handleStartGame}
+      />
+    </GameStartShell>
   );
 }

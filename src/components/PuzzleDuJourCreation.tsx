@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import axios from "axios";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Sparkles } from "lucide-react";
@@ -11,7 +10,15 @@ import { cn } from "@/lib/utils";
 import { useToast } from "./ui/use-toast";
 import LoadingQuestions from "./LoadingQuestions";
 import PuzzleDuJourUnlockModal from "./PuzzleDuJourUnlockModal";
-import InsufficientNeuronsCta from "./games/InsufficientNeuronsCta";
+import {
+  DifficultyPicker,
+  GAME_START_CARD,
+  GamePlayButton,
+  GameStartCta,
+  GameStartShell,
+  NeuronIcon,
+  TopicInput,
+} from "./games/GameStart";
 import PuzzleDuJourHeader from "./games/PuzzleDuJourHeader";
 import PopularThemesCarousel from "./games/PopularThemesCarousel";
 import type { PuzzleDuJourDifficulty } from "@/lib/puzzleDuJour";
@@ -19,15 +26,6 @@ import { NEURON_UNLOCK_COSTS } from "@/lib/neurons/costs";
 import { resolvePuzzleDuJourAccess } from "@/lib/neurons/access";
 
 const DIFFICULTIES: PuzzleDuJourDifficulty[] = ["easy", "medium", "hard"];
-
-// Selected-state colour per difficulty -- same "border + translucent bg +
-// text" chip pattern used elsewhere in the app. The unselected state is
-// shared across all three (see the button below).
-const DIFFICULTY_SELECTED_STYLES: Record<PuzzleDuJourDifficulty, string> = {
-  easy: "border-emerald-400 bg-emerald-50 text-emerald-700 dark:border-emerald-500/50 dark:bg-emerald-500/15 dark:text-emerald-300",
-  medium: "border-amber-400 bg-amber-50 text-amber-700 dark:border-amber-500/50 dark:bg-amber-500/15 dark:text-amber-300",
-  hard: "border-rose-400 bg-rose-50 text-rose-700 dark:border-rose-500/50 dark:bg-rose-500/15 dark:text-rose-300",
-};
 
 type TopicSuggestion = { topic: string; topicNormalized: string };
 
@@ -40,7 +38,7 @@ type EligibilityResponse = {
 
 export default function PuzzleDuJourCreation() {
   const t = useTranslations("PuzzleDuJour");
-  const tRoot = useTranslations();
+  const tStart = useTranslations("GameStart");
   const router = useRouter();
   const { toast } = useToast();
 
@@ -75,6 +73,8 @@ export default function PuzzleDuJourCreation() {
     try {
       const res = await axios.get<EligibilityResponse>("/api/puzzle-du-jour/eligibility");
       if (mountedRef.current) setEligibility(res.data);
+    } catch {
+      // Access stays unknown: the screen falls back to its locked state.
     } finally {
       if (mountedRef.current) setChecking(false);
     }
@@ -122,11 +122,12 @@ export default function PuzzleDuJourCreation() {
   // Locked = the form (topic/suggestions/difficulty) stays disabled --
   // true unless Pro or already holding a ticket, matching the 2 states
   // that behave exactly like a normal, unrestricted creation.
-  const locked = accessState.kind !== "pro" && accessState.kind !== "ticket_available";
+  const locked = !checking && accessState.kind !== "pro" && accessState.kind !== "ticket_available";
   const atLimit = isPro && eligibility?.remainingToday === 0;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (checking) return;
     if (accessState.kind === "can_purchase") {
       setShowUnlockModal(true);
       return;
@@ -167,102 +168,87 @@ export default function PuzzleDuJourCreation() {
     );
   }
 
-  if (checking) return null;
-
   return (
-    <form onSubmit={handleSubmit} className="mx-auto w-full max-w-lg space-y-4">
-      <PuzzleDuJourHeader />
-      <div
-        className={cn(
-          "rounded-2xl border p-4",
-          locked
-            ? "border-slate-200 bg-slate-50/60 opacity-70 dark:border-white/10 dark:bg-white/5"
-            : "border-slate-200 bg-white/60 dark:border-white/10 dark:bg-white/5"
-        )}
-      >
-        {/* Title + tagline live in <PuzzleDuJourHeader /> above. */}
-        <input
-          value={topic}
-          onChange={(e) => setTopic(e.target.value)}
-          disabled={locked}
-          placeholder={t("topicPlaceholder")}
-          maxLength={200}
-          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus-visible:border-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/30 disabled:opacity-60 dark:border-white/10 dark:bg-white/5 dark:text-slate-100"
-        />
+    <GameStartShell>
+      <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+        <PuzzleDuJourHeader />
 
-        {/* Nudges picks toward already-cached topics (see the
-            topicNormalized+language cache lookup in POST /api/puzzle-du-jour)
-            -- clicking only fills the input, it never submits on its own.
-            The carousel renders nothing on its own when there are <2 themes
-            and we're not loading; the wrapper mirrors that so no vertical
-            gap is reserved for an absent section. */}
-        {(loadingThemes || suggestedThemes.length >= 2) && (
-          <div className="mt-3">
-            <PopularThemesCarousel
-              themes={suggestedThemes}
-              isLoading={loadingThemes}
-              onThemeSelect={(theme) => setTopic(theme)}
-              currentTheme={topic}
+        <div className={cn(GAME_START_CARD, "space-y-4", locked && "opacity-70")}>
+          <div>
+            <TopicInput
+              id="puzzle-topic"
+              label={tStart("topicLabel")}
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
               disabled={locked}
+              placeholder={t("topicPlaceholder")}
+              maxLength={200}
             />
-          </div>
-        )}
 
-        <div className="mt-3">
-          <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-            {t("difficultyLabel")}
-          </p>
-          <div className="grid grid-cols-3 gap-2">
-            {DIFFICULTIES.map((d) => (
-              <button
-                key={d}
-                type="button"
-                disabled={locked}
-                onClick={() => setDifficulty(d)}
-                className={cn(
-                  "rounded-xl border px-3 py-2 text-xs font-semibold transition-colors",
-                  difficulty === d
-                    ? DIFFICULTY_SELECTED_STYLES[d]
-                    : "border-slate-200 text-slate-600 dark:border-white/10 dark:text-slate-300"
-                )}
-              >
-                {t(`difficulty.${d}`)}
-              </button>
-            ))}
+            {/* Nudges picks toward already-cached topics (see the
+                topicNormalized+language cache lookup in POST /api/puzzle-du-jour)
+                -- clicking only fills the input, it never submits on its own.
+                The carousel renders nothing on its own when there are <2 themes
+                and we're not loading; the wrapper mirrors that so no vertical
+                gap is reserved for an absent section. */}
+            {(loadingThemes || suggestedThemes.length >= 2) && (
+              <div className="mt-3">
+                <PopularThemesCarousel
+                  themes={suggestedThemes}
+                  isLoading={loadingThemes}
+                  onThemeSelect={(theme) => setTopic(theme)}
+                  currentTheme={topic}
+                  disabled={locked}
+                />
+              </div>
+            )}
           </div>
+
+          <DifficultyPicker
+            label={t("difficultyLabel")}
+            options={DIFFICULTIES}
+            value={difficulty}
+            onChange={setDifficulty}
+            getLabel={(level) => t(`difficulty.${level}`)}
+            disabled={locked}
+          />
         </div>
 
-        {isPro && eligibility?.remainingToday != null && (
-          <p className="mt-2 text-xs text-slate-400">{t("remainingToday", { count: eligibility.remainingToday })}</p>
-        )}
-      </div>
-
-      <button
-        type="submit"
-        disabled={atLimit || accessState.kind === "insufficient_balance"}
-        className="relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition-all duration-200 hover:-translate-y-0.5 hover:opacity-95 hover:shadow-xl hover:shadow-cyan-500/20 disabled:opacity-50"
-      >
-        <span
-          aria-hidden
-          className="animate-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-white/25 motion-reduce:hidden"
-        />
-        {accessState.kind === "can_purchase" || accessState.kind === "insufficient_balance" ? (
-          <Image src="/icono-neurona/neurona-hex-48.png" alt="" width={16} height={16} />
-        ) : (
-          <Sparkles className="h-4 w-4" />
-        )}
-        {accessState.kind === "can_purchase"
-          ? t("unlockForCost", { cost: NEURON_UNLOCK_COSTS.puzzleDuJour })
-          : accessState.kind === "insufficient_balance"
-            ? tRoot("MorpionPage.costPerGame", { cost: NEURON_UNLOCK_COSTS.puzzleDuJour })
-            : t("generateCta")}
-      </button>
-
-      {accessState.kind === "insufficient_balance" && (
-        <div className="mt-3">
-          <InsufficientNeuronsCta missing={accessState.missing} />
-        </div>
-      )}
+        <GameStartCta
+          loading={checking}
+          missing={accessState.kind === "insufficient_balance" ? accessState.missing : 0}
+        >
+          <GamePlayButton type="submit" disabled={atLimit || (!locked && !topic.trim())}>
+            {accessState.kind === "can_purchase" ? (
+              <>
+                <NeuronIcon />
+                {t("unlockForCost", { cost: NEURON_UNLOCK_COSTS.puzzleDuJour })}
+              </>
+            ) : (
+              <>
+                <Sparkles className="h-5 w-5 shrink-0" aria-hidden="true" />
+                {t("generateCta")}
+              </>
+            )}
+          </GamePlayButton>
+          {isPro && eligibility?.remainingToday != null && (
+            <p className="text-center text-sm text-slate-500 dark:text-slate-400">
+              {t("remainingToday", { count: eligibility.remainingToday })}
+            </p>
+          )}
+          {accessState.kind === "ticket_available" && (
+            <p className="text-center text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+              {t("ticketAvailableBadge")}
+            </p>
+          )}
+          {accessState.kind === "can_purchase" && (
+            <p className="flex items-center justify-center gap-1.5 text-center text-sm text-slate-500 dark:text-slate-400">
+              <NeuronIcon size={16} />
+              {tStart("balance", { balance: eligibility?.neuronsBalance ?? 0 })}
+            </p>
+          )}
+        </GameStartCta>
+      </form>
 
       <PuzzleDuJourUnlockModal
         open={showUnlockModal}
@@ -270,6 +256,6 @@ export default function PuzzleDuJourCreation() {
         neuronsBalance={eligibility?.neuronsBalance ?? 0}
         onUnlocked={fetchEligibility}
       />
-    </form>
+    </GameStartShell>
   );
 }
