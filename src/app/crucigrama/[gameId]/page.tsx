@@ -25,7 +25,7 @@ export default async function CrucigramaGamePage({
   if (!game || game.userId !== session.user.id) redirect("/crucigrama");
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:py-8">
+    <div className="mx-auto w-full max-w-3xl sm:py-4">
       <CrucigramaBoard
         gameId={game.id}
         topic={game.topic}

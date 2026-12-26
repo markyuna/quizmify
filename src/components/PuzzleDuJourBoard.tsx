@@ -3,9 +3,9 @@
 import * as React from "react";
 import axios from "axios";
 import { useTranslations } from "next-intl";
-import { Sparkles, Check } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import GameResult from "@/components/games/GameResult";
 import { buildPuzzlePieces, shufflePieceOrder, type PuzzlePiece } from "@/lib/puzzleDuJourPieces";
 
 type Difficulty = "easy" | "medium" | "hard";
@@ -101,16 +101,22 @@ export default function PuzzleDuJourBoard({
   // app rather than introducing a second way to render the same thing.
   if (initialStatus === "completed") {
     return (
-      <div className="space-y-4 text-center">
-        <h1 className="text-xl font-black text-slate-900 dark:text-white">{topic}</h1>
+      <div className="space-y-5 text-center">
+        <h1 className="text-balance text-xl font-black text-slate-900 dark:text-white">{topic}</h1>
         <div
           className="mx-auto aspect-square w-full max-w-md overflow-hidden rounded-2xl"
           style={{ backgroundImage: `url(${imageUrl})`, backgroundSize: "cover", backgroundPosition: "center" }}
         />
-        <div className="inline-flex items-center gap-2 rounded-2xl bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
-          <Check className="h-4 w-4" />
-          {t("alreadyCompletedMessage", { xp: xpEarned })}
-        </div>
+        <GameResult
+          className="text-left"
+          gameKey="puzzle-du-jour"
+          tone="win"
+          title={t("completedTitle")}
+          xp={xpEarned}
+          playAgainHref="/puzzle-du-jour"
+          playAgainLabel={t("playAgain")}
+          reveal={false}
+        />
       </div>
     );
   }
@@ -171,10 +177,12 @@ export default function PuzzleDuJourBoard({
       <p className="text-center text-sm font-semibold text-slate-600 dark:text-slate-300">
         {t("piecesPlaced", { placed: placedIds.size, total: totalPieces })}
       </p>
-      <p className="text-center text-xs text-slate-400">
-        <span className="hidden sm:inline">{t("dragPieceHint")}</span>
-        <span className="sm:hidden">{t("selectPieceHint")}</span>
-      </p>
+      {!completedResult && (
+        <p className="text-center text-xs text-slate-400">
+          <span className="hidden sm:inline">{t("dragPieceHint")}</span>
+          <span className="sm:hidden">{t("selectPieceHint")}</span>
+        </p>
+      )}
 
       {/* Carousel of unplaced pieces -- same single-tree rationale as the
           grid cells above: draggable + onClick coexist on one tile. */}
@@ -201,15 +209,14 @@ export default function PuzzleDuJourBoard({
       {completing && <p className="text-center text-xs text-slate-400">{t("generating")}</p>}
 
       {completedResult && (
-        <div className="flex flex-col items-center gap-2 rounded-2xl bg-gradient-to-r from-violet-500/10 to-cyan-500/10 p-4 text-center">
-          <p className="flex items-center gap-1.5 text-sm font-bold text-slate-800 dark:text-slate-100">
-            <Sparkles className="h-4 w-4 text-amber-500" />
-            {t("completedTitle")}
-          </p>
-          <p className="text-lg font-black text-emerald-600 dark:text-emerald-300">
-            {t("completedXp", { xp: completedResult.xpEarned })}
-          </p>
-        </div>
+        <GameResult
+          gameKey="puzzle-du-jour"
+          tone="win"
+          title={t("completedTitle")}
+          xp={completedResult.xpEarned}
+          playAgainHref="/puzzle-du-jour"
+          playAgainLabel={t("playAgain")}
+        />
       )}
     </div>
   );

@@ -142,3 +142,18 @@ export const ALL_GAMES: AllGamesEntry[] = [
 export function getGameByKey(key: string): AllGamesEntry | undefined {
   return ALL_GAMES.find((game) => game.key === key);
 }
+
+/**
+ * Three games to offer once `currentKey` is over: the next two per-play games
+ * in catalogue order, then a free daily one, so there is always something
+ * to play without Neurons. Stable for a given game -- nothing is random.
+ */
+export function getSuggestedGames(currentKey: string): AllGamesEntry[] {
+  const position = Math.max(0, ALL_GAMES.findIndex((game) => game.key === currentKey));
+  const after = [...ALL_GAMES.slice(position + 1), ...ALL_GAMES.slice(0, position)].filter(
+    (game) => game.key !== currentKey
+  );
+  const paid = after.filter((game) => game.kind !== "guest").slice(0, 2);
+  const free = after.filter((game) => game.kind === "guest");
+  return [...paid, ...free.slice(0, 3 - paid.length)];
+}

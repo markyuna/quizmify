@@ -34,7 +34,7 @@ export default async function DailyChallengePage() {
   ]);
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-6 sm:py-8">
+    <div className="mx-auto w-full max-w-2xl sm:py-4">
       <div className="mb-6 text-center">
         <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-4 py-1.5 text-sm font-medium text-amber-700 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-300">
           <Flame className="h-3.5 w-3.5" />

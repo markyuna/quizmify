@@ -24,7 +24,7 @@ export default async function PeintreGamePage({
   if (!game || game.userId !== session.user.id) redirect("/peintre");
 
   return (
-    <div className="w-full px-4 py-6 sm:py-8">
+    <div className="w-full sm:py-4">
       <PeintreGameBoard gameId={game.id} deckKey={game.deckKey} />
     </div>
   );

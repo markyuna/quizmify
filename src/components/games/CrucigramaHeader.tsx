@@ -1,13 +1,10 @@
 import { useTranslations } from "next-intl";
 
-import { LETTER_COLORS } from "./PuzzleDuJourHeader";
+import GameStartHeader, { GAME_ICON_CLASS } from "./GameStartHeader";
 
 /**
- * Header for the Crucigrama creation screen: the word "Crucigrama" with each
- * letter in a Quizmify brand colour, next to a bouncing mini crossword-grid
- * SVG, centred over the page background. Mirror of PuzzleDuJourHeader --
- * presentational only (no "use client", no state) so it renders in both
- * Server and Client trees.
+ * Header of the Crucigrama start screen: the title in Quizmify brand colours
+ * next to a bouncing mini crossword grid.
  */
 
 // 3x3 grid; three cells filled with the same three stops as the CTA button's
@@ -31,7 +28,7 @@ function CrosswordGridIcon() {
       viewBox="0 0 24 24"
       role="presentation"
       aria-hidden="true"
-      className="animate-puzzle-bounce h-14 w-14 shrink-0 drop-shadow-sm sm:h-20 sm:w-20"
+      className={GAME_ICON_CLASS}
     >
       {GRID_CELLS.map(({ row, col }) => {
         const fill = FILLED_CELLS[`${row},${col}`];
@@ -54,28 +51,5 @@ function CrosswordGridIcon() {
 
 export default function CrucigramaHeader() {
   const t = useTranslations("CrucigramaPage");
-  const title = t("title");
-
-  return (
-    <header className="px-4 pb-2 text-center">
-      <div className="flex items-center justify-center gap-4">
-        <CrosswordGridIcon />
-        <h1 className="text-4xl font-black tracking-tight sm:text-6xl">
-          <span className="sr-only">{title}</span>
-          {[...title].map((char, index) => (
-            <span
-              key={`${char}-${index}`}
-              aria-hidden="true"
-              style={{ color: LETTER_COLORS[index % LETTER_COLORS.length] }}
-            >
-              {char}
-            </span>
-          ))}
-        </h1>
-      </div>
-      <p className="mx-auto mt-3 max-w-md text-sm text-slate-500 dark:text-slate-400 sm:text-base">
-        {t("description")}
-      </p>
-    </header>
-  );
+  return <GameStartHeader icon={<CrosswordGridIcon />} title={t("title")} description={t("description")} />;
 }

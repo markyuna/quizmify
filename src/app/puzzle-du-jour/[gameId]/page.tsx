@@ -29,7 +29,7 @@ export default async function PuzzleDuJourGamePage({
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-6 sm:py-8">
+    <div className="mx-auto w-full max-w-2xl sm:py-4">
       <PuzzleDuJourBoard
         gameId={game.id}
         topic={game.topic}

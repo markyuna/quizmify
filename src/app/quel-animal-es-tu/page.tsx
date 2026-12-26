@@ -22,7 +22,7 @@ export default async function QuelAnimalEsTuPage() {
   const t = await getTranslations("PersonalityTests.quelAnimalEsTu");
 
   return (
-    <div className="mx-auto w-full max-w-lg px-4 py-6 sm:py-8">
+    <div className="mx-auto w-full max-w-lg sm:py-4">
       <h1 className="mb-6 text-center text-2xl font-black text-slate-900 dark:text-white sm:text-3xl">
         {t("pageTitle")}
       </h1>

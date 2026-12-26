@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "framer-motion";
 import { Loader2 } from "lucide-react";
@@ -17,6 +16,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/use-toast";
+import GameResult from "@/components/games/GameResult";
 import { entryCellKeys, type ClientCrossword } from "@/lib/crucigrama/grid";
 
 type WordResult = { number: number; direction: "across" | "down"; correct: boolean };
@@ -53,7 +53,6 @@ const CELL_NEUTRAL =
 
 export default function CrucigramaBoard({ gameId, topic, initialStatus, xpEarned, puzzle }: Props) {
   const t = useTranslations("CrucigramaPage");
-  const router = useRouter();
   const { toast } = useToast();
 
   const cellSet = React.useMemo(
@@ -275,7 +274,6 @@ export default function CrucigramaBoard({ gameId, topic, initialStatus, xpEarned
       if (data.completed) {
         setStatus("completed");
         setEarnedXp(data.xpEarned ?? earnedXp);
-        toast({ title: t("completedTitle"), description: t("completedXp", { xp: data.xpEarned ?? 0 }) });
       } else {
         toast({ title: t("checkTitle"), description: t("checkKeepGoing") });
       }
@@ -435,6 +433,26 @@ export default function CrucigramaBoard({ gameId, topic, initialStatus, xpEarned
         </div>
       )}
 
+      {done && (
+        <GameResult
+          gameKey="crucigrama"
+          tone={revealed ? "neutral" : "win"}
+          title={revealed ? t("revealedTitle") : t("completedTitle")}
+          detail={
+            revealed ? (
+              <>
+                <p>{t("revealedStats", { found: solvedEntries.size, total: puzzle.entries.length })}</p>
+                <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{t("revealedSubtitle")}</p>
+              </>
+            ) : undefined
+          }
+          xp={revealed ? 0 : earnedXp}
+          playAgainHref="/crucigrama"
+          playAgainLabel={t("playAgain")}
+          reveal={initialStatus === "in_progress"}
+        />
+      )}
+
       <div className="grid gap-6 sm:grid-cols-2">
         {([
           ["across", across],
@@ -477,41 +495,14 @@ export default function CrucigramaBoard({ gameId, topic, initialStatus, xpEarned
         ))}
       </div>
 
-      {status === "completed" && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center dark:border-emerald-500/30 dark:bg-emerald-500/10">
-          <p className="text-lg font-bold text-emerald-600">{t("completedTitle")}</p>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-            {t("completedXp", { xp: earnedXp })}
-          </p>
-          <Button onClick={() => router.push("/crucigrama")} className="mt-4">
-            {t("playAgain")}
-          </Button>
-        </div>
+      {!done && (
+        <Link
+          href="/"
+          className="block text-center text-sm text-slate-500 hover:text-slate-900 dark:hover:text-white"
+        >
+          {t("backHome")}
+        </Link>
       )}
-
-      {revealed && (
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center dark:border-slate-700 dark:bg-slate-800/40">
-          <p className="text-lg font-bold text-slate-700 dark:text-slate-200">
-            {t("revealedTitle")}
-          </p>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-            {t("revealedStats", { found: solvedEntries.size, total: puzzle.entries.length })}
-          </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            {t("revealedSubtitle")}
-          </p>
-          <Button onClick={() => router.push("/crucigrama")} className="mt-4">
-            {t("playAgain")}
-          </Button>
-        </div>
-      )}
-
-      <Link
-        href="/"
-        className="block text-center text-sm text-slate-500 hover:text-slate-900 dark:hover:text-white"
-      >
-        {t("backHome")}
-      </Link>
 
       <Dialog
         open={showRevealConfirm}

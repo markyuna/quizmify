@@ -52,7 +52,7 @@ export default function CrucigramaExampleTopics({ onSelect }: CrucigramaExampleT
                 tabIndex={isClone ? -1 : undefined}
                 onClick={() => onSelect(topic)}
                 className={cn(
-                  "truncate rounded-xl border bg-slate-50 px-2.5 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700 dark:bg-white/5 dark:text-slate-300 dark:hover:border-violet-500/30 dark:hover:bg-violet-500/10 dark:hover:text-violet-300",
+                  "min-h-9 truncate rounded-xl border bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700 dark:bg-white/5 dark:text-slate-300 dark:hover:border-violet-500/30 dark:hover:bg-violet-500/10 dark:hover:text-violet-300",
                   TOPIC_BORDER_ROTATION[i % TOPIC_BORDER_ROTATION.length]
                 )}
               >

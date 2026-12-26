@@ -62,18 +62,13 @@
       "medium": "Medium",
       "hard": "Hard"
     },
-    "neuronsBalance": "Neurons available",
     "winRate": "Win rate",
-    "costLabel": "Cost",
-    "freeToday": "Free today",
     "playButton": "Play now",
     "creating": "Creating...",
     "error": "Error creating game",
-    "insufficientNeurons": "Insufficient neurons. You need 50 neurons to play.",
     "costPerGame": "{cost} per game",
     "howToPlayButton": "How to play",
-    "statsButton": "My stats",
-    "backHome": "Back home"
+    "statsButton": "My stats"
   },
   "MorpionGame": {
     "title": "Tic-Tac-Toe",
@@ -85,8 +80,7 @@
     "playAgain": "Play again",
     "backHome": "Back home",
     "scoreYou": "You",
-    "scoreAi": "AI",
-    "xpLine": "+{xp} XP"
+    "scoreAi": "AI"
   },
   "MorpionStats": {
     "title": "Your stats",
@@ -115,7 +109,7 @@
   },
   "AkinatorPage": {
     "title": "Akinator",
-    "subtitle": "The Game of Thought",
+    "description": "I'm thinking of a famous character. Ask up to {questions} yes-or-no questions and guess who it is.",
     "howItWorks": "How it works?",
     "step1": "You Ask",
     "step1desc": "Ask yes or no questions",
@@ -125,13 +119,7 @@
     "step3desc": "Discover who it is",
     "startGame": "Start Game",
     "starting": "Starting...",
-    "freeToday": "Your first game today is free",
-    "backHome": "← Back home",
-    "insufficientNeurons": "Insufficient neurons",
-    "buyNeuronsToPlay": "You need 50⚛ to play. Buy Neurons.",
-    "error": "Error",
-    "failedToStart": "We couldn't start the game. Try again.",
-    "unlockButton": "Unlock <icon></icon> {cost}"
+    "failedToStart": "We couldn't start the game. Try again."
   },
   "CrucigramaPage": {
     "title": "Crossword",
@@ -142,8 +130,6 @@
     "difficulty": { "easy": "Easy", "medium": "Medium", "hard": "Hard" },
     "wordCount": { "easy": "5–7 words", "medium": "8–10 words", "hard": "11–13 words" },
     "generateCta": "Create crossword",
-    "unlockButton": "Play for <icon></icon> {cost}",
-    "freeToday": "Your first crossword today is free",
     "loadingTexts": ["Choosing the words", "Writing the clues", "Interlocking the grid", "Almost ready"],
     "loadingSecondaryLine": "This takes a few seconds…",
     "errorTitle": "Error",
@@ -184,8 +170,7 @@
     "guessCancel": "Cancel",
     "guessSubmit": "Guess",
     "wonTitle": "Got it! 🎉",
-    "wonToast": "+{xp} XP",
-    "wonSummary": "Guessed in {questions} questions · {score} points · +{xp} XP",
+    "wonDetail": "Guessed in {questions} questions · {score} points",
     "lostTitle": "Game over",
     "lostSummary": "The character was: {character}",
     "playAgain": "Play again",
@@ -860,8 +845,6 @@
     "deckLabel": "Pick a deck of painters",
     "deckQuestionCount": "{count} works",
     "generateCta": "Play",
-    "unlockButton": "Play for <icon></icon> {cost}",
-    "freeToday": "Your first game of the day is free",
     "loadingSecondaryLine": "Prepping the canvases…",
     "loadingTexts": ["Hanging the paintings", "Shuffling the choices", "Almost ready"],
     "progress": "Work {current}/{total}",
@@ -869,7 +852,6 @@
     "seeResultButton": "See result",
     "resultTitle": "Result",
     "scoreLine": "{score} / 10",
-    "xpLine": "+{xp} XP",
     "perfectLine": "Flawless! +{bonus} bonus XP",
     "yourAnswer": "Your answer: {answer}",
     "hitFreeLimit": "You've hit the free plan's XP limit.",
@@ -1321,8 +1303,7 @@
     "dragPieceHint": "Drag each piece to its spot",
     "selectPieceHint": "Tap a piece, then tap its spot",
     "completedTitle": "Puzzle solved!",
-    "completedXp": "+{xp} XP earned",
-    "alreadyCompletedMessage": "You already solved this puzzle (+{xp} XP earned)."
+    "playAgain": "New puzzle"
   },
   "DailyChallenge": {
     "badge": "Daily challenge",
@@ -1934,10 +1915,22 @@
     "signIn": "Sign in",
     "home": "Go to homepage"
   },
+  "GameStart": {
+    "playFor": "Play for <icon></icon> {cost}",
+    "freeToday": "Your first game today is free",
+    "balance": "{balance, plural, =0 {You have no Neurons} one {You have # Neuron} other {You have # Neurons}}",
+    "checking": "Checking your access…",
+    "loading": "Loading the game…",
+    "errorTitle": "Error",
+    "insufficientTitle": "Not enough Neurons",
+    "insufficientBody": "You need {cost} Neurons to play.",
+    "topicLabel": "Topic"
+  },
   "GamePage": {
     "howToPlay": "How to play",
     "faq": "Frequently asked questions",
     "moreGames": "More games",
+    "allGames": "All games",
     "createAccount": "Create a free account",
     "haveAccount": "I already have an account",
     "freeTitle": "Play right away, no account needed",
