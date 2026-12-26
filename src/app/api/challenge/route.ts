@@ -4,7 +4,7 @@ import { z } from "zod";
 import { getOrCreateChallenge } from "@/lib/challenge";
 import { reportRouteError } from "@/lib/errors/report";
 import { getAuthSession } from "@/lib/nextauth";
-import { buildShareUrl } from "@/lib/share";
+import { buildShareUrl, challengePreviewPath } from "@/lib/share";
 import { getSiteUrl } from "@/lib/site";
 
 const createChallengeSchema = z.object({ gameId: z.string().min(1).max(64) });
@@ -18,7 +18,10 @@ export async function POST(req: Request) {
     const { gameId } = createChallengeSchema.parse(await req.json());
     const id = await getOrCreateChallenge(gameId, session.user.id);
     if (!id) return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
-    return NextResponse.json({ url: buildShareUrl(getSiteUrl(), `/challenge/${id}`, "challenge") });
+    return NextResponse.json({
+      url: buildShareUrl(getSiteUrl(), `/challenge/${id}`, "challenge"),
+      previewPath: challengePreviewPath(id),
+    });
   } catch (error) {
     if (error instanceof z.ZodError || error instanceof SyntaxError) {
       return NextResponse.json({ error: "INVALID_REQUEST" }, { status: 400 });

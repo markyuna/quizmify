@@ -31,8 +31,10 @@ export function renderShareImage({ overline, headline, score }: ShareImageProps,
           justifyContent: "space-between",
           padding: 72,
           color: "#ffffff",
-          backgroundColor: "#0b0b12",
-          backgroundImage: "linear-gradient(120deg, #5b21b6 0%, #a21caf 55%, #0e7490 100%)",
+          // Flat colours: a gradient makes the PNG several times heavier, and
+          // chat apps skip images that are slow to arrive.
+          backgroundColor: "#5b21b6",
+          borderBottom: "24px solid #22d3ee",
         }}
       >
         <div style={{ display: "flex", fontSize: 40, letterSpacing: -1 }}>Quizmify</div>
@@ -73,6 +75,6 @@ export function renderShareImage({ overline, headline, score }: ShareImageProps,
       </div>
     ),
     // ImageResponse's default is to be cached for a year.
-    { ...SHARE_IMAGE_SIZE, headers: { "Cache-Control": `public, max-age=${maxAgeSeconds}` } }
+    { ...SHARE_IMAGE_SIZE, headers: { "Cache-Control": `public, max-age=${maxAgeSeconds}, s-maxage=${maxAgeSeconds}` } }
   );
 }
