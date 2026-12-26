@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { ChartNoAxesCombined, Filter, Gamepad2, Users } from "lucide-react";
+import { ChartNoAxesCombined, Filter, Gamepad2, TriangleAlert, Users } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -13,6 +13,7 @@ const SECTIONS = [
   { href: "/admin/funnel", labelKey: "funnel", icon: Filter },
   { href: "/admin/games", labelKey: "games", icon: Gamepad2 },
   { href: "/admin/users", labelKey: "users", icon: Users },
+  { href: "/admin/errors", labelKey: "errors", icon: TriangleAlert },
 ] as const;
 
 export default function AdminNav() {

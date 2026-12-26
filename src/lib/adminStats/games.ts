@@ -2,7 +2,7 @@ import { Prisma } from "@/generated/prisma/client";
 import { getAdminUserIds } from "@/lib/adminIds";
 import { prisma } from "@/lib/db";
 import { GAME_ACTIVITY, GAME_KINDS, type GameKind } from "./activity";
-import { rangeStartSql, type AdminRange } from "./range";
+import type { Period } from "./range";
 
 export type GameStats = {
   kind: GameKind;
@@ -15,8 +15,7 @@ export type GameStats = {
 
 /** Every kind of game, most played first; the ones nobody played included. */
 export async function getGameStats(params: {
-  range: AdminRange;
-  timeZone: string;
+  period: Period;
   includeAdmins: boolean;
 }): Promise<GameStats[]> {
   const notAdmin = params.includeAdmins
@@ -29,7 +28,7 @@ export async function getGameStats(params: {
       COUNT(DISTINCT player)::int AS players,
       MAX("playedAt") AS "lastPlayedAt"
     FROM (${GAME_ACTIVITY}) activity
-    WHERE "playedAt" >= ${rangeStartSql(params.range, params.timeZone)} AND ${notAdmin}
+    WHERE "playedAt" >= ${params.period.start} AND "playedAt" < ${params.period.end} AND ${notAdmin}
     GROUP BY kind
   `;
 

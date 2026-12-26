@@ -12,6 +12,7 @@ import {
   resolveGoogleImage,
   uploadAvatar,
 } from "@/lib/profilePhoto";
+import { reportRouteError } from "@/lib/errors/report";
 
 // Profile photo (User.image), open to every user -- see src/lib/profilePhoto.ts.
 //   POST   multipart `file`              -> upload a custom photo
@@ -82,7 +83,7 @@ export async function POST(req: Request) {
   try {
     url = await uploadAvatar(session.user.id, bytes, type);
   } catch (error) {
-    console.error(error);
+    reportRouteError("POST /api/user/avatar", error);
     return NextResponse.json({ error: "Upload failed" }, { status: 500 });
   }
 

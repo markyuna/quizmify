@@ -4,6 +4,7 @@ import { z } from "zod";
 import { getAuthSession } from "@/lib/nextauth";
 import { claimPersonalityTestAttempts } from "@/lib/personalityTests/attempts";
 import { claimPersonalityTestAttemptsSchema } from "@/schemas/form/personalityTest";
+import { reportRouteError } from "@/lib/errors/report";
 
 export async function POST(req: Request) {
   try {
@@ -27,7 +28,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid data", details: error.flatten() }, { status: 400 });
     }
 
-    console.error("POST /api/personality-tests/claim error:", error);
+    reportRouteError("POST /api/personality-tests/claim", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

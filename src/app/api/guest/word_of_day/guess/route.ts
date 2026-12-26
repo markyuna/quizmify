@@ -4,6 +4,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { GuestGameKey } from "@/lib/guestPlay";
 import { scoreGuess, normalizeWord, MAX_WORD_GUESSES } from "@/lib/games/wordOfDay";
+import { reportRouteError } from "@/lib/errors/report";
 
 const guessRequestSchema = z.object({
   challengeId: z.string().min(1),
@@ -50,7 +51,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid data" }, { status: 400 });
     }
 
-    console.error("POST /api/guest/word_of_day/guess error:", error);
+    reportRouteError("POST /api/guest/word_of_day/guess", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import type { ReactElement } from "react";
+import { reportError } from "@/lib/errors/report";
 
 const FROM_ADDRESS = process.env.RESEND_FROM_EMAIL ?? "Quizmify <onboarding@resend.dev>";
 
@@ -41,7 +42,7 @@ export async function sendEmail({
   });
 
   if (error) {
-    console.error(`Resend send error for "${subject}" to ${to}:`, error);
+    reportError("Email", new Error(`${error.name}: ${error.message}`), `"${subject}" to ${to}`);
     return { sent: false, error: error.message };
   }
 

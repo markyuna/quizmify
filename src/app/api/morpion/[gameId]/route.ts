@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { getAuthSession } from "@/lib/nextauth";
 import { prisma } from "@/lib/db";
+import { reportRouteError } from "@/lib/errors/report";
 
 type Params = { params: Promise<{ gameId: string }> };
 
@@ -35,7 +36,7 @@ export async function GET(_request: Request, { params }: Params) {
       playerSymbol: game.playerSymbol,
     });
   } catch (error) {
-    console.error("Get game error:", error);
+    reportRouteError("GET /api/morpion/[gameId]", error);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }

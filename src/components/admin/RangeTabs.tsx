@@ -8,18 +8,20 @@ import { cn } from "@/lib/utils";
 export default async function RangeTabs({
   value,
   hrefFor,
+  ranges = ADMIN_RANGES,
 }: {
   value: AdminRange;
   hrefFor: (range: AdminRange) => string;
+  ranges?: readonly AdminRange[];
 }) {
   const t = await getTranslations("Admin");
 
   return (
     <nav
       aria-label={t("rangeLabel")}
-      className="flex max-w-full overflow-x-auto rounded-xl border border-slate-200/80 bg-white p-1 dark:border-white/10 dark:bg-white/5"
+      className="flex w-fit max-w-full overflow-x-auto rounded-xl border border-slate-200/80 bg-white p-1 dark:border-white/10 dark:bg-white/5"
     >
-      {ADMIN_RANGES.map((range) => (
+      {ranges.map((range) => (
         <Link
           key={range}
           href={hrefFor(range)}

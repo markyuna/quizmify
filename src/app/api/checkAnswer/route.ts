@@ -5,6 +5,7 @@ import { getAuthSession } from "@/lib/nextauth";
 import { getGuestIdFromCookie } from "@/lib/guestQuiz";
 import { trackFunnelEvent } from "@/lib/traffic/events";
 import { checkAnswerSchema } from "@/schemas/form/quiz";
+import { reportRouteError } from "@/lib/errors/report";
 
 export async function POST(req: Request) {
   try {
@@ -158,7 +159,7 @@ export async function POST(req: Request) {
       { status: 200 }
     );
   } catch (error) {
-    console.error("POST /api/checkAnswer error:", error);
+    reportRouteError("POST /api/checkAnswer", error);
 
     return NextResponse.json(
       { error: "Error al comprobar la respuesta" },

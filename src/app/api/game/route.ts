@@ -24,6 +24,7 @@ import { MIN_QUESTIONS_FOR_ADAPTIVE_DIFFICULTY, splitIntoBatches } from "@/lib/a
 import { generatePuzzleImage, PuzzleImageError } from "@/lib/puzzleImage";
 import { getGuestIdFromCookie } from "@/lib/guestQuiz";
 import { trackFunnelEvent } from "@/lib/traffic/events";
+import { reportError, reportRouteError } from "@/lib/errors/report";
 
 // CuratedQuizQuestion.titleKey resolved into actual sentences (see the
 // curated branch below) -- the rest of this route (createMany, the
@@ -189,6 +190,7 @@ export async function POST(req: Request) {
     }
 
     if (sourced.length === 0) {
+      reportError("POST /api/game", new Error("No question could be fetched or generated"));
       return jsonError("Could not fetch or generate questions.", 500);
     }
 
@@ -197,7 +199,6 @@ export async function POST(req: Request) {
       try {
         puzzleImageUrl = await generatePuzzleImage(topic);
       } catch (error) {
-        console.error("generatePuzzleImage failed:", error);
         await deactivateQuestions(newlyCreatedIds);
         // Storage misconfiguration and a flaky DALL-E call both break the
         // same feature, but only one of them is worth retrying -- keep the
@@ -207,6 +208,7 @@ export async function POST(req: Request) {
         if (error instanceof PuzzleImageError && error.code === "PUZZLE_TOPIC_BLOCKED") {
           return jsonError(error.code, 422);
         }
+        reportError("Puzzle Mode image", error);
         return jsonError(
           error instanceof PuzzleImageError
             ? error.code
@@ -276,7 +278,7 @@ export async function POST(req: Request) {
       { status: 200 }
     );
   } catch (error) {
-    console.error("POST /api/game error:", error);
+    reportRouteError("POST /api/game", error);
 
     if (!gameCreated) {
       await deactivateQuestions(newlyCreatedIds);

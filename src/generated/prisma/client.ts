@@ -256,3 +256,8 @@ export type TrafficPageView = Prisma.TrafficPageViewModel
  * 
  */
 export type TrafficEvent = Prisma.TrafficEventModel
+/**
+ * Model AppError
+ * 
+ */
+export type AppError = Prisma.AppErrorModel

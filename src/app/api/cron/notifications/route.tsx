@@ -35,6 +35,7 @@ import WinbackEmail from "@/emails/WinbackEmail";
 import NeuronsReminderEmail from "@/emails/NeuronsReminderEmail";
 import ChatUnreadDigestEmail from "@/emails/ChatUnreadDigestEmail";
 import { LOCALES, type Locale } from "@/i18n/locales";
+import { reportError } from "@/lib/errors/report";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -167,7 +168,7 @@ export async function GET(req: Request) {
       });
       if (sent) results.streakReminders++;
     } catch (error) {
-      console.error("streak reminder failed for user", user.id, error);
+      reportError("Cron: streak reminder", error, user.id);
       results.errors++;
     }
   }
@@ -254,7 +255,7 @@ export async function GET(req: Request) {
         });
         if (sent) results.winbacks++;
       } catch (error) {
-        console.error("winback email failed for user", user.id, error);
+        reportError("Cron: winback email", error, user.id);
         results.errors++;
       }
     }
@@ -331,7 +332,7 @@ export async function GET(req: Request) {
       });
       if (sent) results.dailyChallengeReminders++;
     } catch (error) {
-      console.error("daily challenge reminder failed for user", user.id, error);
+      reportError("Cron: daily challenge reminder", error, user.id);
       results.errors++;
     }
   }
@@ -367,7 +368,7 @@ export async function GET(req: Request) {
         });
         if (sent) results.weeklySummaries++;
       } catch (error) {
-        console.error("weekly summary failed for user", user.id, error);
+        reportError("Cron: weekly summary", error, user.id);
         results.errors++;
       }
     }
@@ -444,7 +445,7 @@ export async function GET(req: Request) {
         });
         if (sent) results.neuronsReminders++;
       } catch (error) {
-        console.error("neurons reminder failed for user", user.id, error);
+        reportError("Cron: neurons reminder", error, user.id);
         results.errors++;
       }
     }
@@ -514,7 +515,7 @@ export async function GET(req: Request) {
           });
           if (sent) results.chatDigests++;
         } catch (error) {
-          console.error("chat digest failed for user", digest.recipientId, error);
+          reportError("Cron: chat digest", error, digest.recipientId);
           results.errors++;
         }
       }
@@ -555,7 +556,7 @@ export async function GET(req: Request) {
         });
         if (sent) results.premiumEndingSoon++;
       } catch (error) {
-        console.error("premium ending soon notice failed for user", user.id, error);
+        reportError("Cron: premium ending soon notice", error, user.id);
         results.errors++;
       }
     }

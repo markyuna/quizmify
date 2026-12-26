@@ -12,6 +12,7 @@ import { getRecommendedCategorySlugs } from "@/lib/personalityTests/recommendati
 import type { CategorySlug } from "@/lib/personalityTests/quelAnimalEsTu.config";
 import { personalityTestKeySchema, submitPersonalityTestSchema } from "@/schemas/form/personalityTest";
 import { getAuthSession } from "@/lib/nextauth";
+import { reportRouteError } from "@/lib/errors/report";
 
 export async function POST(req: Request, { params }: { params: Promise<{ testKey: string }> }) {
   try {
@@ -64,7 +65,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ testKey
       return NextResponse.json({ error: "personality_animal_already_assigned" }, { status: 409 });
     }
 
-    console.error("POST /api/personality-tests/[testKey]/submit error:", error);
+    reportRouteError("POST /api/personality-tests/[testKey]/submit", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

@@ -9,6 +9,7 @@ import { submitDailyChallengeSchema } from "@/schemas/form/dailyChallenge";
 import { calculateDailyChallengeXp, calculateLevel } from "@/lib/xp";
 import { FREE_XP_CAP, FREE_LEVEL_CAP } from "@/lib/stripe";
 import { isEffectivelyPro } from "@/lib/paywall";
+import { reportRouteError } from "@/lib/errors/report";
 
 export async function POST(req: Request) {
   try {
@@ -173,8 +174,6 @@ export async function POST(req: Request) {
       hitFreeLimit: result.hitFreeLimit,
     });
   } catch (error) {
-    console.error("POST /api/daily-challenge/submit error:", error);
-
     if (error instanceof z.ZodError) {
       return NextResponse.json(
         { error: "Invalid data", details: error.flatten() },
@@ -196,6 +195,7 @@ export async function POST(req: Request) {
       );
     }
 
+    reportRouteError("POST /api/daily-challenge/submit", error);
     return NextResponse.json(
       {
         error: "Internal server error",

@@ -11,6 +11,7 @@ import { checkWinner, checkDraw, applyMove } from "@/lib/morpion/logic";
 import { getComputerMove } from "@/lib/morpion/ai";
 import { MORPION_XP } from "@/lib/morpion/config";
 import type { Board, MorpionGameStatus } from "@/lib/morpion/logic";
+import { reportRouteError } from "@/lib/errors/report";
 
 type Params = { params: Promise<{ gameId: string }> };
 
@@ -184,7 +185,7 @@ export async function POST(request: Request, { params }: Params) {
 
     return NextResponse.json(result);
   } catch (error) {
-    console.error("Move error:", error);
+    reportRouteError("POST /api/morpion/[gameId]/move", error);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }

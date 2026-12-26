@@ -93,7 +93,8 @@ export const ModelName = {
   PeintreGame: 'PeintreGame',
   UserDailyFreeGame: 'UserDailyFreeGame',
   TrafficPageView: 'TrafficPageView',
-  TrafficEvent: 'TrafficEvent'
+  TrafficEvent: 'TrafficEvent',
+  AppError: 'AppError'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -754,6 +755,21 @@ export const TrafficEventScalarFieldEnum = {
 } as const
 
 export type TrafficEventScalarFieldEnum = (typeof TrafficEventScalarFieldEnum)[keyof typeof TrafficEventScalarFieldEnum]
+
+
+export const AppErrorScalarFieldEnum = {
+  fingerprint: 'fingerprint',
+  day: 'day',
+  source: 'source',
+  scope: 'scope',
+  name: 'name',
+  message: 'message',
+  count: 'count',
+  firstSeenAt: 'firstSeenAt',
+  lastSeenAt: 'lastSeenAt'
+} as const
+
+export type AppErrorScalarFieldEnum = (typeof AppErrorScalarFieldEnum)[keyof typeof AppErrorScalarFieldEnum]
 
 
 export const SortOrder = {

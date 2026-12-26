@@ -4,6 +4,7 @@ import { z } from "zod";
 import { getAuthSession } from "@/lib/nextauth";
 import { claimGuestAttempts } from "@/lib/guestPlay";
 import { claimGuestAttemptsSchema } from "@/schemas/form/guestGame";
+import { reportRouteError } from "@/lib/errors/report";
 
 export async function POST(req: Request) {
   try {
@@ -29,7 +30,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid data", details: error.flatten() }, { status: 400 });
     }
 
-    console.error("POST /api/guest/claim error:", error);
+    reportRouteError("POST /api/guest/claim", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

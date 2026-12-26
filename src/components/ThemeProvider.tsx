@@ -76,8 +76,12 @@ export default function ThemeProvider({
     }
 
     const initial: Theme = stored === "light" || stored === "dark" || stored === "system" ? stored : defaultTheme;
+    const resolved = resolve(initial);
     setThemeState(initial);
-    setResolvedTheme(resolve(initial));
+    setResolvedTheme(resolved);
+    // Already applied by the inline script, except when the server failed to
+    // render the page: the browser then builds it whole, without that script.
+    applyResolvedTheme(resolved);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

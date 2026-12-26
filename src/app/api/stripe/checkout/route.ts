@@ -5,6 +5,7 @@ import { getAuthSession } from "@/lib/nextauth";
 import { trackFunnelEvent } from "@/lib/traffic/events";
 import { getStripe } from "@/lib/stripe";
 import { getSiteUrl } from "@/lib/site";
+import { reportRouteError } from "@/lib/errors/report";
 
 export async function POST(request: Request) {
   try {
@@ -83,7 +84,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ url: checkoutSession.url });
   } catch (error) {
-    console.error("POST /api/stripe/checkout error:", error);
+    reportRouteError("POST /api/stripe/checkout", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

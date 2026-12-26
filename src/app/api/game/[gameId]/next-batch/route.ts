@@ -9,6 +9,7 @@ import { normalizeDifficulty, type Difficulty } from "@/lib/questionGeneration";
 import { sourceQuestions, incrementUsageCount, getSeenQuestionTexts } from "@/lib/questionSourcing";
 import { adjustDifficulty } from "@/lib/adaptiveDifficulty";
 import type { Locale } from "@/i18n/locales";
+import { reportRouteError } from "@/lib/errors/report";
 
 function jsonError(message: string, status: number) {
   return NextResponse.json({ error: message }, { status });
@@ -150,7 +151,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ gameId:
       questions: createdQuestions,
     });
   } catch (error) {
-    console.error("POST /api/game/[gameId]/next-batch error:", error);
+    reportRouteError("POST /api/game/[gameId]/next-batch", error);
     return jsonError("Internal server error", 500);
   }
 }

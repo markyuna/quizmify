@@ -4,6 +4,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { grantPremiumDays, REFERRAL_REWARD_DAYS } from "@/lib/premium";
+import { reportRouteError } from "@/lib/errors/report";
 
 // Only a signup within this window of "now" counts as "fresh" -- an
 // existing user revisiting an old referral link later shouldn't be able to
@@ -67,7 +68,7 @@ export async function POST(req: Request) {
     ) {
       return NextResponse.json({ claimed: false, reason: "already_claimed" });
     }
-    console.error("referral claim failed:", error);
+    reportRouteError("POST /api/referrals/claim", error);
     return NextResponse.json({ claimed: false, reason: "error" }, { status: 500 });
   }
 

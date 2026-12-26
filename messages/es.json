@@ -1594,6 +1594,8 @@
     "funnel": "Embudo",
     "games": "Juegos",
     "users": "Usuarios",
+    "errors": "Errores",
+    "exportCsv": "Exportar CSV",
     "rangeLabel": "Periodo",
     "ranges": {
       "7d": "7 días",
@@ -1603,7 +1605,30 @@
       "all": "Todo"
     }
   },
+  "ErrorPage": {
+    "title": "Algo salió mal",
+    "body": "No pudimos mostrar esta página. Probá de nuevo; si sigue fallando, volvé en unos minutos.",
+    "retry": "Reintentar",
+    "home": "Ir al inicio"
+  },
+  "AdminErrors": {
+    "title": "{count, plural, one {# error distinto} other {# errores distintos}}",
+    "times": "{count, plural, one {# vez} other {# veces}}",
+    "sources": {
+      "server": "Servidor",
+      "browser": "Navegador"
+    },
+    "lastSeen": "última vez: {date}",
+    "firstSeen": "primera: {date}",
+    "empty": "Ningún error en este periodo.",
+    "methodNote": "Cada error nuevo del día te llega como notificación, o por correo si no tenés ningún dispositivo con notificaciones activadas. Los datos personales se quitan del mensaje y los errores se borran a los {days} días. Si falla la base de datos, el error solo queda en los registros de Vercel.",
+    "tableMissingTitle": "Falta crear la tabla de errores",
+    "tableMissingBody": "Aplicá prisma/sql/app-error.sql en la base de datos y recargá esta página."
+  },
   "AdminFunnel": {
+    "csvType": "Tipo",
+    "csvValue": "Valor",
+    "csvTotal": "Total",
     "acquisitionTitle": "De la visita a la primera partida",
     "upgradeTitle": "De la visita a Pro",
     "sourcesTitle": "Por fuente",
@@ -1639,6 +1664,12 @@
     "tableMissingBody": "Aplicá prisma/sql/traffic-event.sql en la base de datos y recargá esta página."
   },
   "AdminGames": {
+    "csv": {
+      "game": "Juego",
+      "started": "Empezadas",
+      "players": "Jugadores",
+      "lastPlayed": "Última partida"
+    },
     "title": "{count, plural, one {# partida} other {# partidas}}",
     "finished": "Terminadas",
     "unfinished": "Sin terminar",
@@ -1694,6 +1725,13 @@
     "methodNote": "Tu cuenta de administrador no se incluye. «Activo» significa que entró en la web con su cuenta o jugó."
   },
   "AdminTraffic": {
+    "csv": {
+      "type": "Tipo",
+      "value": "Valor",
+      "total": "Total",
+      "date": "Fecha",
+      "engagedSeconds": "Tiempo activo medio (s)"
+    },
     "rangeLabel": "Periodo",
     "segmentLabel": "Tipo de tráfico",
     "ranges": {
@@ -1794,6 +1832,9 @@
     },
     "adminUsers": {
       "title": "Usuarios · Admin"
+    },
+    "adminErrors": {
+      "title": "Errores · Admin"
     },
     "site": {
       "description": "Quizmify es una plataforma de quizzes con IA que genera quizzes sobre cualquier tema en segundos, sigue tu progreso y convierte tus errores en oportunidades para practicar."

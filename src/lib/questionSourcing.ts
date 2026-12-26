@@ -10,6 +10,7 @@ import {
   shuffleArray,
 } from "@/lib/questionGeneration";
 import type { Locale } from "@/i18n/locales";
+import { reportError } from "@/lib/errors/report";
 
 export type SupabaseMCQQuestion = {
   id: string;
@@ -132,7 +133,7 @@ export async function deactivateQuestions(ids: string[]) {
     .in("id", ids);
 
   if (error) {
-    console.error("Supabase deactivate error:", error);
+    reportError("Question cache deactivation", error);
   }
 }
 
@@ -253,7 +254,7 @@ export async function sourceQuestions(params: {
       amount: poolTarget + excludeKeys.size,
     });
   } catch (error) {
-    console.error("Supabase cache read error:", error);
+    reportError("Question cache read", error);
     cachedQuestions = [];
   }
 
@@ -276,6 +277,11 @@ export async function sourceQuestions(params: {
       categoryName,
       countryScope,
       existingQuestions: [...excludeTexts, ...pool.map((q) => q.question)],
+    }).catch((error) => {
+      // Reported here because routes take a ZodError or SyntaxError for a
+      // malformed request, and an unusable AI answer throws the same ones.
+      reportError("AI question generation", error);
+      throw error;
     });
 
     // Drop AI questions that already exist in the cache BEFORE saving, so
@@ -297,7 +303,7 @@ export async function sourceQuestions(params: {
           questions: newAIQuestions,
         });
       } catch (error) {
-        console.error("Supabase cache write error:", error);
+        reportError("Question cache write", error);
       }
 
       pool = [...pool, ...newAIQuestions];

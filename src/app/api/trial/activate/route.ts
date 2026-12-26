@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { grantPremiumDays, FREE_TRIAL_DAYS } from "@/lib/premium";
+import { reportRouteError } from "@/lib/errors/report";
 
 export async function POST() {
   const session = await getAuthSession();
@@ -36,7 +37,7 @@ export async function POST() {
     if (error instanceof Error && error.message === "TRIAL_ALREADY_USED") {
       return NextResponse.json({ error: "Trial already used" }, { status: 409 });
     }
-    console.error("trial activation failed:", error);
+    reportRouteError("POST /api/trial/activate", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

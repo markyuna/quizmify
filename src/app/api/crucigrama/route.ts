@@ -12,6 +12,7 @@ import { CRUCIGRAMA_COST_PER_GAME } from "@/lib/neurons/costs";
 import { CRUCIGRAMA_GAME_KEY } from "@/lib/crucigrama";
 import { crucigramaCreateSchema } from "@/schemas/form/crucigrama";
 import { buildCrosswordPuzzle } from "@/lib/crucigrama/generate";
+import { reportRouteError } from "@/lib/errors/report";
 
 function jsonError(error: string, status: number) {
   return NextResponse.json({ error }, { status });
@@ -143,7 +144,7 @@ export async function POST(req: Request) {
       return jsonError("INSUFFICIENT_NEURONS", 402);
     }
     if (error instanceof z.ZodError) return jsonError("Invalid data", 400);
-    console.error("POST /api/crucigrama error:", error);
+    reportRouteError("POST /api/crucigrama", error);
     return jsonError("Failed to create game", 500);
   }
 }

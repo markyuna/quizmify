@@ -48,7 +48,7 @@ function planOf(user: RawUser): AdminUserRow["plan"] {
 }
 
 /** Account figures without the admins' own accounts. */
-export async function getUserStats(timeZone: string): Promise<UserStats> {
+export async function getUserStats(timeZone: string, maxUsers = MAX_USERS): Promise<UserStats> {
   const adminIds = getAdminUserIds();
 
   const [accounts, weeks] = await Promise.all([
@@ -108,7 +108,7 @@ export async function getUserStats(timeZone: string): Promise<UserStats> {
       );
       return { day, eligible: eligible.length, returned: returned.length };
     }),
-    users: accounts.slice(0, MAX_USERS).map((user) => ({
+    users: accounts.slice(0, maxUsers).map((user) => ({
       id: user.id,
       name: user.name,
       createdAt: user.createdAt,
