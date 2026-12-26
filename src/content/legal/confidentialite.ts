@@ -4,7 +4,7 @@ import type { LegalContent } from "@/components/LegalPage";
 export const confidentialiteContent: Record<Locale, LegalContent> = {
   fr: {
     title: "Politique de confidentialité",
-    updated: "Dernière mise à jour : 30 novembre 2026",
+    updated: "Dernière mise à jour : 26 décembre 2026",
     sections: [
       {
         heading: "1. Responsable du traitement",
@@ -21,6 +21,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
           "Données d'utilisation : thèmes de quiz, réponses, scores, points d'expérience (XP), niveau, Neurones, historique des parties, questions posées dans le jeu Akinator",
           "Amis et messagerie : liste d'amis, demandes d'amitié, blocages et messages échangés avec vos amis. Si vous signalez un message, une copie de ce message est conservée et transmise pour modération",
           "Données techniques : fuseau horaire (pour envoyer les rappels à une heure raisonnable) et date de votre dernière activité (pour indiquer à vos amis si vous êtes en ligne)",
+          "Mesure d'audience : page consultée, site ou campagne d'origine, pays, langue, type d'appareil, navigateur et système, temps d'utilisation de la page et présence ou non d'une interaction, associés à un identifiant technique qui change chaque jour (voir section 6)",
           "Mini-jeux sans compte : un identifiant de visiteur aléatoire, sans lien avec votre identité, et vos résultats, rattachés à votre compte si vous vous inscrivez ensuite",
           "Formulaire de contact : nom, adresse email et message, transmis par email et non enregistrés dans notre base de données",
           "Données de paiement : identifiant client Stripe et identifiant de session de paiement — Quizmify ne stocke jamais vos coordonnées bancaires, qui sont traitées directement par Stripe",
@@ -58,13 +59,16 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
         paragraphs: [
           "Le Site utilise uniquement des cookies nécessaires à son fonctionnement : la session d'authentification (gérée par NextAuth), la langue choisie (1 an), l'identifiant de visiteur des mini-jeux sans compte (30 jours) et, si vous arrivez par un lien d'invitation, le code de parrainage (24 heures).",
           "Le Site enregistre également dans le stockage local de votre navigateur quelques préférences techniques : le thème clair ou sombre, l'heure de votre dernière activité (pour la déconnexion automatique après inactivité) et la fermeture de certains bandeaux.",
-          "La mesure d'audience et de performance (Vercel Web Analytics et Speed Insights) fonctionne sans cookie et ne produit que des statistiques agrégées (pages consultées, temps de chargement), sans profil individuel. Aucun cookie publicitaire ni traceur à des fins publicitaires n'est déposé.",
+          "La mesure d'audience et de performance fonctionne sans cookie, au moyen de Vercel Web Analytics et Speed Insights et d'un outil propre à Quizmify, dont les données sont enregistrées dans notre base de données et ne servent qu'à établir des statistiques de fréquentation. Aucun cookie publicitaire ni traceur à des fins publicitaires n'est déposé.",
+          "Pour compter les visiteurs, notre outil calcule un identifiant technique à partir de votre adresse IP, de votre navigateur et de la date du jour, à l'aide d'une clé secrète. Cet identifiant change chaque jour et ne permet donc pas de vous suivre d'un jour à l'autre. Votre adresse IP n'est pas enregistrée par cet outil, et ces données ne sont pas reliées à votre compte.",
+          "Vous pouvez vous opposer à cette mesure à tout moment avec l'interrupteur en bas de cette page. Votre choix est enregistré dans le stockage local de votre navigateur. Les signaux « Do Not Track » et « Global Privacy Control » de votre navigateur sont également respectés. Cet interrupteur concerne notre outil, et non Vercel Web Analytics.",
         ],
       },
       {
         heading: "7. Durée de conservation",
         paragraphs: [
           "Vos données sont conservées tant que votre compte est actif. Vous pouvez demander leur suppression à tout moment depuis la page Mon compte ou en écrivant à marcossuarezr88@gmail.com.",
+          "Les données de notre outil de mesure d'audience sont supprimées au bout de 25 mois.",
         ],
       },
       {
@@ -83,7 +87,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
   },
   en: {
     title: "Privacy Policy",
-    updated: "Last updated: November 30, 2026",
+    updated: "Last updated: December 26, 2026",
     sections: [
       {
         heading: "1. Data controller",
@@ -100,6 +104,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
           "Usage data: quiz topics, answers, scores, experience points (XP), level, Neurons, game history, questions asked in the Akinator game",
           "Friends and messaging: friends list, friend requests, blocks and messages exchanged with your friends. If you report a message, a copy of it is kept and passed on for moderation",
           "Technical data: time zone (to send reminders at a reasonable hour) and the time of your last activity (to show your friends whether you are online)",
+          "Audience measurement: page viewed, referring site or campaign, country, language, device type, browser and operating system, time the page was in use and whether there was any interaction, linked to a technical identifier that changes every day (see section 6)",
           "Mini-games without an account: a random visitor ID, not linked to your identity, and your results, which are attached to your account if you sign up later",
           "Contact form: name, email address and message, forwarded by email and not stored in our database",
           "Payment data: Stripe customer ID and checkout session ID — Quizmify never stores your card details, which are processed directly by Stripe",
@@ -137,13 +142,16 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
         paragraphs: [
           "The Site only uses cookies needed for it to work: the authentication session (managed by NextAuth), your chosen language (1 year), the visitor ID for mini-games played without an account (30 days) and, if you arrive through an invitation link, the referral code (24 hours).",
           "The Site also saves a few technical preferences in your browser's local storage: light or dark theme, the time of your last activity (for automatic sign-out after inactivity) and which banners you have closed.",
-          "Audience and performance measurement (Vercel Web Analytics and Speed Insights) works without cookies and only produces aggregated statistics (pages viewed, loading times), with no individual profile. No advertising cookies or advertising trackers are used.",
+          "Audience and performance measurement works without cookies, using Vercel Web Analytics and Speed Insights and Quizmify's own tool, whose data is stored in our database and used only to produce traffic statistics. No advertising cookies or advertising trackers are used.",
+          "To count visitors, our tool computes a technical identifier from your IP address, your browser and the current date, using a secret key. This identifier changes every day, so it cannot be used to follow you from one day to the next. Your IP address is not stored by this tool, and this data is not linked to your account.",
+          "You can object to this measurement at any time with the switch at the bottom of this page. Your choice is saved in your browser's local storage. Your browser's “Do Not Track” and “Global Privacy Control” signals are also respected. This switch applies to our own tool, not to Vercel Web Analytics.",
         ],
       },
       {
         heading: "7. Retention period",
         paragraphs: [
           "Your data is kept as long as your account is active. You can request its deletion at any time from the My Account page or by writing to marcossuarezr88@gmail.com.",
+          "Data from our own audience measurement tool is deleted after 25 months.",
         ],
       },
       {
@@ -162,7 +170,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
   },
   es: {
     title: "Política de privacidad",
-    updated: "Última actualización: 30 de noviembre de 2026",
+    updated: "Última actualización: 26 de diciembre de 2026",
     sections: [
       {
         heading: "1. Responsable del tratamiento",
@@ -179,6 +187,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
           "Datos de uso: temas de quiz, respuestas, puntajes, puntos de experiencia (XP), nivel, Neuronas, historial de partidas, preguntas hechas en el juego Akinator",
           "Amigos y mensajería: lista de amigos, solicitudes de amistad, bloqueos y mensajes intercambiados con tus amigos. Si denunciás un mensaje, se guarda una copia y se envía para moderación",
           "Datos técnicos: zona horaria (para enviar los recordatorios a una hora razonable) y momento de tu última actividad (para mostrarles a tus amigos si estás en línea)",
+          "Medición de audiencia: página vista, sitio o campaña de origen, país, idioma, tipo de dispositivo, navegador y sistema, tiempo de uso de la página y si hubo o no interacción, asociados a un identificador técnico que cambia cada día (ver sección 6)",
           "Minijuegos sin cuenta: un identificador de visitante aleatorio, sin relación con tu identidad, y tus resultados, que se vinculan a tu cuenta si te registrás después",
           "Formulario de contacto: nombre, dirección de email y mensaje, que se reenvían por email y no se guardan en nuestra base de datos",
           "Datos de pago: ID de cliente de Stripe e ID de sesión de pago — Quizmify nunca almacena tus datos bancarios, que son procesados directamente por Stripe",
@@ -216,13 +225,16 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
         paragraphs: [
           "El Sitio solo utiliza cookies necesarias para su funcionamiento: la sesión de autenticación (gestionada por NextAuth), el idioma elegido (1 año), el identificador de visitante de los minijuegos sin cuenta (30 días) y, si llegás por un enlace de invitación, el código de referido (24 horas).",
           "El Sitio también guarda en el almacenamiento local de tu navegador algunas preferencias técnicas: el tema claro u oscuro, el momento de tu última actividad (para el cierre de sesión automático por inactividad) y qué avisos cerraste.",
-          "La medición de audiencia y rendimiento (Vercel Web Analytics y Speed Insights) funciona sin cookies y solo genera estadísticas agregadas (páginas vistas, tiempos de carga), sin perfiles individuales. No se utilizan cookies publicitarias ni rastreadores con fines publicitarios.",
+          "La medición de audiencia y rendimiento funciona sin cookies, mediante Vercel Web Analytics y Speed Insights y una herramienta propia de Quizmify, cuyos datos se guardan en nuestra base de datos y solo sirven para elaborar estadísticas de tráfico. No se utilizan cookies publicitarias ni rastreadores con fines publicitarios.",
+          "Para contar visitantes, nuestra herramienta calcula un identificador técnico a partir de tu dirección IP, tu navegador y la fecha del día, con una clave secreta. Ese identificador cambia cada día, por lo que no permite seguirte de un día a otro. Esta herramienta no guarda tu dirección IP, y estos datos no se vinculan a tu cuenta.",
+          "Podés oponerte a esta medición en cualquier momento con el interruptor que está al final de esta página. Tu elección se guarda en el almacenamiento local de tu navegador. También se respetan las señales «Do Not Track» y «Global Privacy Control» de tu navegador. Este interruptor se aplica a nuestra herramienta, no a Vercel Web Analytics.",
         ],
       },
       {
         heading: "7. Período de conservación",
         paragraphs: [
           "Tus datos se conservan mientras tu cuenta esté activa. Podés solicitar su eliminación en cualquier momento desde la página Mi cuenta o escribiendo a marcossuarezr88@gmail.com.",
+          "Los datos de nuestra herramienta de medición de audiencia se eliminan a los 25 meses.",
         ],
       },
       {

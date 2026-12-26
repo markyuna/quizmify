@@ -22,7 +22,8 @@
     "leaderboard": "Ranking",
     "myAccount": "Mi cuenta",
     "signOut": "Cerrar sesión",
-    "openMenu": "Abrir menú de usuario"
+    "openMenu": "Abrir menú de usuario",
+    "admin": "Administración"
   },
   "Footer": {
     "rights": "Quizmify — Marcos Suarez Romero (EI)",
@@ -1582,7 +1583,101 @@
     "dataPoint3": "Identificar temas donde necesitas más práctica y crear sesiones de revisión específicas",
     "dataPoint4": "Mejorar nuestros modelos de IA para proporcionar una mejor generación de preguntas y recomendaciones"
   },
+  "TrafficOptOut": {
+    "label": "Medición de audiencia en este navegador",
+    "on": "Activada. Desactivala si no querés que tus visitas se incluyan en las estadísticas.",
+    "off": "Desactivada. Tus visitas desde este navegador no se miden."
+  },
+  "Admin": {
+    "title": "Administración",
+    "traffic": "Tráfico"
+  },
+  "AdminTraffic": {
+    "rangeLabel": "Periodo",
+    "segmentLabel": "Tipo de tráfico",
+    "ranges": {
+      "today": "Hoy",
+      "7d": "7 días",
+      "30d": "30 días",
+      "90d": "90 días",
+      "12m": "12 meses"
+    },
+    "segments": {
+      "human": "Personas",
+      "suspect": "Sospechoso",
+      "bot": "Bots",
+      "all": "Todo"
+    },
+    "segmentHints": {
+      "human": "Movieron el ratón, tocaron o escribieron en alguna página.",
+      "suspect": "Navegador normal, pero sin ninguna interacción. Casi siempre son bots.",
+      "bot": "Se identifican como bots o usan un navegador automatizado.",
+      "all": "Todas las visitas registradas."
+    },
+    "metrics": {
+      "visitors": "Visitantes",
+      "visits": "Visitas",
+      "pageviews": "Páginas vistas",
+      "bounceRate": "Rebote",
+      "avgEngagedMs": "Tiempo activo medio"
+    },
+    "metricHints": {
+      "visitors": "Visitantes únicos por día. Quien vuelve otro día cuenta de nuevo.",
+      "visits": "Una visita termina tras 30 minutos sin actividad.",
+      "pageviews": "Total de páginas abiertas en esas visitas.",
+      "bounceRate": "Visitas de una sola página con menos de 10 segundos de uso.",
+      "avgEngagedMs": "Tiempo medio por visita con la página visible y en uso."
+    },
+    "dimensions": {
+      "page": "Páginas",
+      "entry": "Entrada",
+      "exit": "Salida",
+      "source": "Fuentes",
+      "campaign": "Campañas",
+      "country": "Países",
+      "language": "Idiomas",
+      "device": "Dispositivos",
+      "browser": "Navegadores",
+      "os": "Sistemas"
+    },
+    "devices": {
+      "desktop": "Ordenador",
+      "mobile": "Móvil",
+      "tablet": "Tableta",
+      "other": "Otro"
+    },
+    "direct": "Directo",
+    "unknown": "Desconocido",
+    "onlineNow": "en línea ahora",
+    "last30Minutes": "Páginas vistas, últimos 30 min",
+    "last30MinutesTotal": "{count, plural, one {# página vista} other {# páginas vistas}} en los últimos 30 minutos",
+    "minuteTitle": "Hace {minutes} min: {count}",
+    "activePages": "Páginas activas",
+    "nobodyOnline": "Nadie ahora mismo",
+    "currentPeriod": "Periodo actual",
+    "previousPeriod": "Periodo anterior",
+    "chartLabel": "Evolución: {metric}",
+    "showTable": "Ver como tabla",
+    "date": "Fecha",
+    "noComparison": "Sin datos previos",
+    "points": "{amount} pts",
+    "noRows": "Sin datos en este periodo",
+    "rowTitle": "{label}: {visitors} visitantes, {views} páginas vistas",
+    "showAll": "Ver los {count}",
+    "showLess": "Ver menos",
+    "removeFilter": "Quitar filtro: {name}",
+    "empty": "Todavía no hay visitas en este periodo.",
+    "qualityTitle": "Calidad del tráfico",
+    "methodNote": "Medición propia, sin cookies. Tus visitas como administrador no se cuentan. Los filtros seleccionan visitas completas: al filtrar por una página ves todo lo que hicieron las visitas que pasaron por ella.",
+    "tableMissingTitle": "Falta crear la tabla de tráfico",
+    "tableMissingBody": "Aplicá prisma/sql/traffic-page-view.sql en la base de datos y recargá esta página.",
+    "errorTitle": "No se pudieron cargar los datos",
+    "errorBody": "Recargá la página. Si el problema sigue, revisá los logs del servidor."
+  },
   "PageMeta": {
+    "adminTraffic": {
+      "title": "Tráfico · Admin"
+    },
     "site": {
       "description": "Quizmify es una plataforma de quizzes con IA que genera quizzes sobre cualquier tema en segundos, sigue tu progreso y convierte tus errores en oportunidades para practicar."
     },

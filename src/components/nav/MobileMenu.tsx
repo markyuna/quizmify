@@ -11,7 +11,7 @@ import { ChevronDown, LayoutGrid, LogOut, Menu, PawPrint, Sparkles, X } from "lu
 import { cn } from "@/lib/utils";
 import { getCategoriesGroupedByGroup } from "@/lib/categories";
 import { ALL_GAMES } from "@/lib/games/allGames";
-import { ACCOUNT_LINKS } from "./accountLinks";
+import { ACCOUNT_LINKS, ADMIN_LINK } from "./accountLinks";
 import GameCard from "@/components/games/GameCard";
 import UserAvatar from "@/components/UserAvatar";
 import {
@@ -35,6 +35,7 @@ const DESKTOP_QUERY = "(min-width: 1024px)";
 
 type MobileMenuProps = {
   isPro: boolean;
+  isAdmin: boolean;
   isLoggedIn: boolean;
   user: Pick<User, "name" | "image"> | null;
 };
@@ -88,7 +89,7 @@ function DisclosureItem({
  * route change, crossing the md breakpoint) starts the next open fully
  * collapsed, without a reset effect.
  */
-function MobileMenuBody({ isPro, isLoggedIn, user }: MobileMenuProps) {
+function MobileMenuBody({ isPro, isAdmin, isLoggedIn, user }: MobileMenuProps) {
   const tNavbar = useTranslations("Navbar");
   const tGroups = useTranslations("CategoryGroups");
   const tCategories = useTranslations("Categories");
@@ -181,7 +182,7 @@ function MobileMenuBody({ isPro, isLoggedIn, user }: MobileMenuProps) {
 
       {isLoggedIn ? (
         <>
-          {MOBILE_ACCOUNT_LINKS.map((link) => (
+          {(isAdmin ? [...MOBILE_ACCOUNT_LINKS, ADMIN_LINK] : MOBILE_ACCOUNT_LINKS).map((link) => (
             <DropdownMenuItem key={link.href} asChild className={itemClass}>
               <Link href={link.href} className="flex items-center gap-2.5">
                 <link.icon className="h-4 w-4" />

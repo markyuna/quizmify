@@ -1,6 +1,7 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 
 import { getOrCreateTodaysChallenge } from "@/lib/dailyChallenge";
+import { purgeOldTraffic } from "@/lib/traffic/collect";
 import { LOCALES } from "@/i18n/locales";
 
 export const runtime = "nodejs";
@@ -14,6 +15,10 @@ export const maxDuration = 60;
  * via vercel.json's `crons` entry; Vercel signs its own cron requests with
  * `Authorization: Bearer $CRON_SECRET` when that env var is set, so this
  * checks it when present.
+ *
+ * Also the daily slot for deleting traffic data past its retention period
+ * (unrelated, but it saves a cron entry). Runs in after() so neither job can
+ * fail the other.
  */
 export async function GET(req: Request) {
   const cronSecret = process.env.CRON_SECRET;
@@ -24,6 +29,15 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
   }
+
+  after(async () => {
+    try {
+      const purged = await purgeOldTraffic();
+      if (purged > 0) console.log(`[traffic] purged ${purged} expired page views`);
+    } catch (error) {
+      console.error("[traffic] purge failed", error);
+    }
+  });
 
   const challenges = await Promise.all(
     LOCALES.map((locale) => getOrCreateTodaysChallenge(locale))

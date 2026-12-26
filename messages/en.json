@@ -22,7 +22,8 @@
     "leaderboard": "Leaderboard",
     "myAccount": "My Account",
     "signOut": "Sign out",
-    "openMenu": "Open user menu"
+    "openMenu": "Open user menu",
+    "admin": "Admin"
   },
   "Footer": {
     "rights": "Quizmify — Marcos Suarez Romero (EI)",
@@ -1582,7 +1583,101 @@
     "dataPoint3": "Identifying topics where you need more practice and creating targeted review sessions",
     "dataPoint4": "Improving our AI models to deliver better quiz generation and recommendations"
   },
+  "TrafficOptOut": {
+    "label": "Audience measurement in this browser",
+    "on": "On. Turn it off if you don't want your visits included in the statistics.",
+    "off": "Off. Your visits from this browser are not measured."
+  },
+  "Admin": {
+    "title": "Admin",
+    "traffic": "Traffic"
+  },
+  "AdminTraffic": {
+    "rangeLabel": "Period",
+    "segmentLabel": "Traffic type",
+    "ranges": {
+      "today": "Today",
+      "7d": "7 days",
+      "30d": "30 days",
+      "90d": "90 days",
+      "12m": "12 months"
+    },
+    "segments": {
+      "human": "People",
+      "suspect": "Suspicious",
+      "bot": "Bots",
+      "all": "All"
+    },
+    "segmentHints": {
+      "human": "Moved the mouse, tapped or typed on at least one page.",
+      "suspect": "Ordinary browser, but no interaction at all. Almost always bots.",
+      "bot": "Identify themselves as bots or use an automated browser.",
+      "all": "Every recorded visit."
+    },
+    "metrics": {
+      "visitors": "Visitors",
+      "visits": "Visits",
+      "pageviews": "Page views",
+      "bounceRate": "Bounce rate",
+      "avgEngagedMs": "Average active time"
+    },
+    "metricHints": {
+      "visitors": "Unique visitors per day. Someone who returns another day is counted again.",
+      "visits": "A visit ends after 30 minutes without activity.",
+      "pageviews": "All pages opened during those visits.",
+      "bounceRate": "Single-page visits with under 10 seconds of use.",
+      "avgEngagedMs": "Average time per visit with the page visible and in use."
+    },
+    "dimensions": {
+      "page": "Pages",
+      "entry": "Entry",
+      "exit": "Exit",
+      "source": "Sources",
+      "campaign": "Campaigns",
+      "country": "Countries",
+      "language": "Languages",
+      "device": "Devices",
+      "browser": "Browsers",
+      "os": "Systems"
+    },
+    "devices": {
+      "desktop": "Desktop",
+      "mobile": "Mobile",
+      "tablet": "Tablet",
+      "other": "Other"
+    },
+    "direct": "Direct",
+    "unknown": "Unknown",
+    "onlineNow": "online now",
+    "last30Minutes": "Page views, last 30 min",
+    "last30MinutesTotal": "{count, plural, one {# page view} other {# page views}} in the last 30 minutes",
+    "minuteTitle": "{minutes} min ago: {count}",
+    "activePages": "Active pages",
+    "nobodyOnline": "Nobody right now",
+    "currentPeriod": "Current period",
+    "previousPeriod": "Previous period",
+    "chartLabel": "Trend: {metric}",
+    "showTable": "View as table",
+    "date": "Date",
+    "noComparison": "No earlier data",
+    "points": "{amount} pts",
+    "noRows": "No data in this period",
+    "rowTitle": "{label}: {visitors} visitors, {views} page views",
+    "showAll": "View all {count}",
+    "showLess": "View less",
+    "removeFilter": "Remove filter: {name}",
+    "empty": "No visits in this period yet.",
+    "qualityTitle": "Traffic quality",
+    "methodNote": "First-party measurement, no cookies. Your visits as an admin are not counted. Filters select whole visits: filtering on a page shows everything done by the visits that went through it.",
+    "tableMissingTitle": "The traffic table doesn't exist yet",
+    "tableMissingBody": "Apply prisma/sql/traffic-page-view.sql to the database, then reload this page.",
+    "errorTitle": "Couldn't load the data",
+    "errorBody": "Reload the page. If the problem continues, check the server logs."
+  },
   "PageMeta": {
+    "adminTraffic": {
+      "title": "Traffic · Admin"
+    },
     "site": {
       "description": "Quizmify is an AI-powered quiz platform that generates quizzes on any topic in seconds, tracks your performance, and turns your mistakes into practice opportunities."
     },

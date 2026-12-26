@@ -16,6 +16,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ChatProvider } from "@/components/chat/ChatProvider";
 import ChatRoot from "@/components/chat/ChatRoot";
 import TimezoneSync from "@/components/TimezoneSync";
+import TrafficTracker from "@/components/TrafficTracker";
 import ReferralCapture from "@/components/ReferralCapture";
 import GuestRoundClaim from "@/components/GuestRoundClaim";
 import InstallAppBanner from "@/components/InstallAppBanner";
@@ -142,6 +143,7 @@ export default async function RootLayout({
                       <ChatRoot />
                       <SpeedInsights />
                       <Analytics />
+                      <TrafficTracker />
                       <TimezoneSync />
                       <ReferralCapture />
                       <GuestRoundClaim />

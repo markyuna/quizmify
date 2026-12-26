@@ -1365,3 +1365,47 @@ model UserDailyFreeGame {
   @@unique([userId, gameKey, date])
   @@index([userId])
 }
+
+// One row per page view, for the /admin/traffic dashboard (src/lib/traffic/).
+// First-party and cookieless: no userId, no IP and no raw user agent is ever
+// stored. visitorHash is a keyed hash of day + IP + user agent, so it groups
+// one visitor's pages within a UTC day and can't follow them to the next --
+// which is why "visitors" over several days is a sum of daily visitors.
+//
+// id is minted by the browser (UUID) so follow-up pings can update the same
+// row. path never contains record ids (see normalizePath), and `source` is
+// the resolved traffic source ("google", "newsletter"...), null for direct.
+//
+// interacted (the visitor scrolled, tapped, typed or moved the mouse) and
+// isBot (declared or automated browser) are kept apart: a page view with
+// neither is what the dashboard calls "suspicious", since most scrapers run a
+// real browser with an ordinary user agent.
+//
+// Purged after TRAFFIC_RETENTION_MONTHS by the daily-challenge cron.
+model TrafficPageView {
+  id           String   @id @db.Uuid
+  createdAt    DateTime @default(now())
+  // Last ping from the open page: drives "online now" and keeps a long game
+  // on a single page from being split into two visits.
+  lastSeenAt   DateTime @default(now())
+  visitorHash  String   @db.VarChar(32)
+  path         String   @db.VarChar(200)
+  referrerHost String?  @db.VarChar(120)
+  source       String?  @db.VarChar(80)
+  utmMedium    String?  @db.VarChar(80)
+  utmCampaign  String?  @db.VarChar(120)
+  // ISO 3166-1 alpha-2, from Vercel's geolocation header.
+  country      String?  @db.VarChar(2)
+  // desktop | mobile | tablet | other
+  device       String   @db.VarChar(10)
+  browser      String?  @db.VarChar(40)
+  os           String?  @db.VarChar(40)
+  language     String?  @db.VarChar(3)
+  // Time the page was visible and in use, not merely open.
+  engagedMs    Int      @default(0)
+  interacted   Boolean  @default(false)
+  isBot        Boolean  @default(false)
+
+  @@index([createdAt])
+  @@index([visitorHash, createdAt])
+}

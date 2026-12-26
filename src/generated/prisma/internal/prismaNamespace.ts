@@ -437,7 +437,8 @@ export const ModelName = {
   AkinatorGame: 'AkinatorGame',
   CrucigramaGame: 'CrucigramaGame',
   PeintreGame: 'PeintreGame',
-  UserDailyFreeGame: 'UserDailyFreeGame'
+  UserDailyFreeGame: 'UserDailyFreeGame',
+  TrafficPageView: 'TrafficPageView'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -453,7 +454,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "account" | "session" | "user" | "game" | "mcqQuestion" | "question" | "attempt" | "attemptAnswer" | "curatedQuizCompletion" | "certificate" | "topicRecommendation" | "categoryRecommendationMascota" | "trophy" | "userQuestionProgress" | "dailyChallenge" | "dailyChallengeQuestion" | "dailyChallengeAttempt" | "notificationPreference" | "pushSubscription" | "notificationLog" | "friendship" | "inAppNotification" | "referral" | "chatConversation" | "chatMessage" | "userBlock" | "chatMessageReport" | "dailyGameChallenge" | "guestAttempt" | "userDailyAttempt" | "personalityTestAttempt" | "categoryTopic" | "puzzleDuJourGame" | "neuronTransaction" | "neuronPurchase" | "neuronUnlock" | "morpionGame" | "akinatorGame" | "crucigramaGame" | "peintreGame" | "userDailyFreeGame"
+    modelProps: "account" | "session" | "user" | "game" | "mcqQuestion" | "question" | "attempt" | "attemptAnswer" | "curatedQuizCompletion" | "certificate" | "topicRecommendation" | "categoryRecommendationMascota" | "trophy" | "userQuestionProgress" | "dailyChallenge" | "dailyChallengeQuestion" | "dailyChallengeAttempt" | "notificationPreference" | "pushSubscription" | "notificationLog" | "friendship" | "inAppNotification" | "referral" | "chatConversation" | "chatMessage" | "userBlock" | "chatMessageReport" | "dailyGameChallenge" | "guestAttempt" | "userDailyAttempt" | "personalityTestAttempt" | "categoryTopic" | "puzzleDuJourGame" | "neuronTransaction" | "neuronPurchase" | "neuronUnlock" | "morpionGame" | "akinatorGame" | "crucigramaGame" | "peintreGame" | "userDailyFreeGame" | "trafficPageView"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3491,6 +3492,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TrafficPageView: {
+      payload: Prisma.$TrafficPageViewPayload<ExtArgs>
+      fields: Prisma.TrafficPageViewFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TrafficPageViewFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficPageViewPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TrafficPageViewFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficPageViewPayload>
+        }
+        findFirst: {
+          args: Prisma.TrafficPageViewFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficPageViewPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TrafficPageViewFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficPageViewPayload>
+        }
+        findMany: {
+          args: Prisma.TrafficPageViewFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficPageViewPayload>[]
+        }
+        create: {
+          args: Prisma.TrafficPageViewCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficPageViewPayload>
+        }
+        createMany: {
+          args: Prisma.TrafficPageViewCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TrafficPageViewCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficPageViewPayload>[]
+        }
+        delete: {
+          args: Prisma.TrafficPageViewDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficPageViewPayload>
+        }
+        update: {
+          args: Prisma.TrafficPageViewUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficPageViewPayload>
+        }
+        deleteMany: {
+          args: Prisma.TrafficPageViewDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TrafficPageViewUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TrafficPageViewUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficPageViewPayload>[]
+        }
+        upsert: {
+          args: Prisma.TrafficPageViewUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficPageViewPayload>
+        }
+        aggregate: {
+          args: Prisma.TrafficPageViewAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTrafficPageView>
+        }
+        groupBy: {
+          args: Prisma.TrafficPageViewGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrafficPageViewGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TrafficPageViewCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrafficPageViewCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -4142,6 +4217,29 @@ export const UserDailyFreeGameScalarFieldEnum = {
 export type UserDailyFreeGameScalarFieldEnum = (typeof UserDailyFreeGameScalarFieldEnum)[keyof typeof UserDailyFreeGameScalarFieldEnum]
 
 
+export const TrafficPageViewScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  lastSeenAt: 'lastSeenAt',
+  visitorHash: 'visitorHash',
+  path: 'path',
+  referrerHost: 'referrerHost',
+  source: 'source',
+  utmMedium: 'utmMedium',
+  utmCampaign: 'utmCampaign',
+  country: 'country',
+  device: 'device',
+  browser: 'browser',
+  os: 'os',
+  language: 'language',
+  engagedMs: 'engagedMs',
+  interacted: 'interacted',
+  isBot: 'isBot'
+} as const
+
+export type TrafficPageViewScalarFieldEnum = (typeof TrafficPageViewScalarFieldEnum)[keyof typeof TrafficPageViewScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -4688,6 +4786,7 @@ export type GlobalOmitConfig = {
   crucigramaGame?: Prisma.CrucigramaGameOmit
   peintreGame?: Prisma.PeintreGameOmit
   userDailyFreeGame?: Prisma.UserDailyFreeGameOmit
+  trafficPageView?: Prisma.TrafficPageViewOmit
 }
 
 /* Types for Logging */

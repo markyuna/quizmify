@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export type LegalSection = {
@@ -20,7 +22,7 @@ function renderParagraph(paragraph: string) {
   ));
 }
 
-export default function LegalPage({ content }: { content: LegalContent }) {
+export default function LegalPage({ content, children }: { content: LegalContent; children?: ReactNode }) {
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
       <Card>
@@ -43,6 +45,8 @@ export default function LegalPage({ content }: { content: LegalContent }) {
               ))}
             </section>
           ))}
+
+          {children}
         </CardContent>
       </Card>
     </main>
