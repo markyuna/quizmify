@@ -1379,7 +1379,10 @@
     "startFailed": "No se pudo empezar la partida. Probá de nuevo.",
     "full": "Este reto ya llegó al máximo de partidas.",
     "privacySignedIn": "Quien creó el reto verá tu puntuación y tu nombre con la inicial del apellido.",
-    "privacyGuest": "Quien creó el reto verá tu puntuación, sin tu nombre.",
+    "privacyGuest": "Quien creó el reto verá tu puntuación y, si lo escribís, tu nombre o apodo.",
+    "privacyGuestResume": "Solo quien creó el reto verá tu puntuación.",
+    "nameLabel": "Tu nombre o apodo (opcional)",
+    "nameInvalid": "Escribí un nombre o apodo, no un email.",
     "outcome": {
       "won": "¡Ganaste! 🎉",
       "lost": "Esta vez perdiste",
@@ -1390,7 +1393,21 @@
     "seeWhoWon": "Ver quién ganó",
     "returnTitle": "Devolvé el reto",
     "returnBody": "Jugá un quiz del tema que quieras y mandáselo.",
-    "returnBodyGuest": "Creá tu cuenta gratis: guardás este resultado y podés mandar tus propios retos.",
+    "yourRival": "tu rival",
+    "signUp": {
+      "won": {
+        "title": "Guardá tu victoria contra {name}",
+        "body": "Creá tu cuenta gratis: tu victoria queda guardada y podés mandarle un reto a {name} con el tema que quieras."
+      },
+      "lost": {
+        "title": "Pedile la revancha a {name}",
+        "body": "Creá tu cuenta gratis y mandale a {name} un quiz del tema que mejor conozcas."
+      },
+      "tied": {
+        "title": "Desempatá con {name}",
+        "body": "Creá tu cuenta gratis, jugá un quiz del tema que quieras y mandáselo a {name} para desempatar."
+      }
+    },
     "chooseTopic": "Elegir un tema",
     "register": "Crear cuenta con email",
     "passOn": "Pasale el reto a alguien más",
@@ -1399,6 +1416,7 @@
     "whoPlayed": "Quién jugó",
     "nobodyYet": "Todavía nadie terminó tu reto. Mandá el enlace a tus amigos.",
     "guestPlayer": "Jugador sin cuenta",
+    "noAccount": "sin cuenta",
     "beatYou": "te ganó",
     "stop": "Dejar de compartir",
     "stopTitle": "¿Dejar de compartir este reto?",

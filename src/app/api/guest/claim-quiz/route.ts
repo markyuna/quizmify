@@ -39,11 +39,11 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { guestId } = claimQuizSchema.parse(body);
 
-    // A guest is limited to one quiz per guestId (see POST /api/game), so
-    // this is realistically 0 or 1 rows -- findMany rather than findFirst
-    // just so a future relaxation of that cap doesn't silently drop games.
+    // One quiz per guestId (see POST /api/game), plus any challenges they
+    // played. Latest first: it's the one the player is taken to afterwards.
     const games = await prisma.game.findMany({
       where: { guestId, userId: null, claimedAt: null, gameType: "mcq" },
+      orderBy: { timeStarted: "desc" },
       include: {
         questions: {
           select: {

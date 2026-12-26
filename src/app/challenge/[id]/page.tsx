@@ -124,11 +124,11 @@ async function InviteView({
             {t("resume")}
           </Link>
         ) : (
-          <PlayChallengeButton challengeId={challenge.id} />
+          <PlayChallengeButton challengeId={challenge.id} askName={!signedIn} />
         )}
       </div>
       <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-        {signedIn ? t("privacySignedIn") : t("privacyGuest")}
+        {t(signedIn ? "privacySignedIn" : resumeGameId ? "privacyGuestResume" : "privacyGuest")}
       </p>
     </>
   );
@@ -145,6 +145,7 @@ async function ResultView({
 }) {
   const t = await getTranslations("Challenge");
   const { id, topic, total, creatorName } = challenge;
+  const name = creatorName ?? t("yourRival");
   const outcome = correct > challenge.correct ? "won" : correct < challenge.correct ? "lost" : "tied";
 
   return (
@@ -158,9 +159,11 @@ async function ResultView({
       </div>
 
       <div className="mt-6 border-t border-slate-200 pt-6 dark:border-white/10">
-        <h2 className="font-bold text-slate-900 dark:text-white">{t("returnTitle")}</h2>
-        <p className="mb-4 mt-1 text-sm text-slate-600 dark:text-slate-300">
-          {signedIn ? t("returnBody") : t("returnBodyGuest")}
+        <h2 className="text-balance text-lg font-bold text-slate-900 dark:text-white">
+          {signedIn ? t("returnTitle") : t(`signUp.${outcome}.title`, { name })}
+        </h2>
+        <p className="mb-4 mt-1 text-pretty text-sm text-slate-600 dark:text-slate-300">
+          {signedIn ? t("returnBody") : t(`signUp.${outcome}.body`, { name })}
         </p>
         {signedIn ? (
           <Link href="/quiz" className={buttonVariants({ size: "lg", className: "h-12 w-full" })}>
@@ -208,8 +211,11 @@ async function CreatorView({ challenge }: { challenge: Challenge }) {
           <ol className="divide-y divide-slate-200 dark:divide-white/10">
             {plays.map((play) => (
               <li key={play.gameId} className="flex items-center justify-between gap-3 py-2.5 text-sm">
-                <span className="min-w-0 truncate text-slate-700 dark:text-slate-200">
-                  {play.playerName ?? t("guestPlayer")}
+                <span className="min-w-0 text-slate-700 dark:text-slate-200">
+                  <span className="block truncate">{play.playerName ?? t("guestPlayer")}</span>
+                  {play.isGuest && play.playerName && (
+                    <span className="block text-xs text-slate-500 dark:text-slate-400">{t("noAccount")}</span>
+                  )}
                 </span>
                 <span
                   className={cn(
