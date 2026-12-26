@@ -132,6 +132,10 @@ A standalone game (`src/lib/peintre/`, routes `src/app/api/peintre/*`, pages `sr
 - `PeintreGame` model (`deckKey`/`status` validated Strings, `answers` JSON). Grading is server-side only in `[gameId]/submit` (correct answers never reach the client mid-game); the `in_progress`→`completed` flip is a conditional `updateMany` so a double-submit can't double-credit.
 - Listed in `ALL_GAMES` as `kind: "pro-neuron"`, `href: "/peintre"`, `neuronCost: PEINTRE_COST_PER_GAME`.
 
+### Category pages
+
+`/quiz/categoria/[slug]`: `Categories.<slug>.seoTitle` is both the `<title>` and the `<h1>` (what people search for, ≤49 characters because the template adds the brand); `name` stays the short label used everywhere else and in AI prompts. `CategorySampleQuestions.tsx` shows ten questions with answers for the categories listed in `src/content/categoryQuestions/`. They are written and checked by hand in all three languages: never fill them from the AI question cache. Only promise "questions and answers" in the title of a category that has them.
+
 ### Homepage layout
 
 `src/app/page.tsx`, in order: Hero (with the topic search) → daily challenge + community → games → categories → topics → why Quizmify → mascot CTA.
