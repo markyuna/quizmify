@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { motion, MotionConfig, type Variants } from "framer-motion";
 import {
   ArrowRight,

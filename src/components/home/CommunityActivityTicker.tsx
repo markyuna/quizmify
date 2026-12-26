@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Brain, CalendarCheck, Gamepad2 } from "lucide-react";
 

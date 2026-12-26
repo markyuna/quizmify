@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 
 import PersonalityTestCard from "@/components/games/PersonalityTestCard";
 import { getAuthSession } from "@/lib/nextauth";
+import { localizedAlternates } from "@/i18n/alternates";
 
 // Page titles/descriptions live under `PageMeta` in messages/{fr,es,en}.json,
 // like every other page. The root layout's "%s | Quizmify" template appends
@@ -11,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("PageMeta");
   return {
     title: t("quelAnimal.title"),
-    alternates: { canonical: "/quel-animal-es-tu" },
+    alternates: await localizedAlternates("/quel-animal-es-tu"),
   };
 }
 

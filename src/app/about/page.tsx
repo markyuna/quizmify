@@ -1,6 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 
+import { localizedAlternates } from "@/i18n/alternates";
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("PageMeta");
   return {
@@ -8,9 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     // title already names the brand.
     title: { absolute: t("about.title") },
     description: t("about.description"),
-    alternates: {
-      canonical: "/about",
-    },
+    alternates: await localizedAlternates("/about"),
   };
 }
 

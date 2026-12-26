@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ArrowRight, type LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";

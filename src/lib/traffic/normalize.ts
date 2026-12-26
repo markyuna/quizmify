@@ -1,5 +1,7 @@
 import { createHmac } from "node:crypto";
 
+import { splitLocale } from "@/i18n/localized-paths";
+
 /** Routes whose next segment is a record id (a game, or a user to add). */
 const ID_ROUTES = [
   "/play/mcq",
@@ -18,13 +20,15 @@ const ID_ROUTES = [
 const ID_SEGMENT = /^(c[a-z0-9]{20,}|[0-9a-f]{8}-[0-9a-f-]{27}|[0-9a-f]{16,}|\d+)$/i;
 
 /**
- * Path as stored: no query string, no trailing slash, and ids replaced by
+ * Path as stored: no query string, trailing slash or language prefix (one
+ * page in three languages is still one page), and ids replaced by
  * "[id]" -- both to group every game under one page and because
  * /friends/add/<userId> would otherwise put a user id in the table.
  */
 export function normalizePath(pathname: string): string {
   let path = pathname.split(/[?#]/)[0].replace(/\/{2,}/g, "/");
   if (path.length > 1) path = path.replace(/\/$/, "");
+  path = splitLocale(path).pathname;
 
   const idRoute = ID_ROUTES.find((route) => path.startsWith(`${route}/`));
   if (idRoute) return `${idRoute}/[id]`;

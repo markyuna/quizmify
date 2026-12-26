@@ -196,11 +196,15 @@ Transactional/reminder emails (streak reminders, daily challenge nudges, weekly 
 
 ### Internationalization
 
-`next-intl` with **cookie-based** locale selection (`src/i18n/get-locale.ts`) — no `[locale]` URL routing or `middleware.ts`. Locale is read from a cookie, falling back to `Accept-Language`, falling back to `DEFAULT_LOCALE` (`src/i18n/locales.ts`). Message catalogs are `messages/{en,es,fr}.json`. Server code that needs the current locale outside of a React tree (e.g. `/api/game`) calls `getRequestLocale()` directly rather than a next-intl hook.
+`next-intl` with **cookie-based** locale selection (`src/i18n/get-locale.ts`) — no `[locale]` route segment. Locale is read from the address on localized pages (below), else from a cookie, falling back to `Accept-Language`, falling back to `DEFAULT_LOCALE` (`src/i18n/locales.ts`). Message catalogs are `messages/{en,es,fr}.json`.
+
+**Localized addresses** (`src/i18n/localized-paths.ts`): the public pages in `LOCALIZED_PATHS`, plus the category pages, also exist at `/es/…` and `/en/…` so search engines can index each language (crawlers send no cookie). French keeps the bare address, which still follows the visitor's cookie. `src/proxy.ts` rewrites the prefixed address to the same page, passes the language in a request header and saves it in the cookie; a prefixed address of any other page redirects to the bare one. To add a page: list it there and set `alternates: await localizedAlternates("/path")`; the sitemap follows by itself. Link to these pages with `LocaleLink` (`src/components/LocaleLink.tsx`), not `next/link`, and pass `usePathname()` through `splitLocale()` before comparing it.
+
+Server code that needs the current locale outside of a React tree (e.g. `/api/game`) calls `getRequestLocale()` directly rather than a next-intl hook.
 
 **Policy**: all new UI text ships in all three locales (fr/es/en) from day one — never add a key to one catalog and backfill the others later.
 
-**Page metadata**: `<title>`s and meta descriptions are localized too, from the `PageMeta` namespace (`PageMeta.<page>.title` / `.description`), via `generateMetadata()` + `getTranslations("PageMeta")` — never a hardcoded `export const metadata = { title: "…" }`. Don't append `| Quizmify`: the root layout's `"%s | Quizmify"` template adds it (use `title.absolute` for a title that already names the brand). Crawlers send no locale cookie, so they index the `DEFAULT_LOCALE` (fr) version.
+**Page metadata**: `<title>`s and meta descriptions are localized too, from the `PageMeta` namespace (`PageMeta.<page>.title` / `.description`), via `generateMetadata()` + `getTranslations("PageMeta")` — never a hardcoded `export const metadata = { title: "…" }`. Don't append `| Quizmify`: the root layout's `"%s | Quizmify"` template adds it (use `title.absolute` for a title that already names the brand). Crawlers send no locale cookie, so outside the localized addresses above they index the `DEFAULT_LOCALE` (fr) version.
 
 ### Frontend patterns
 

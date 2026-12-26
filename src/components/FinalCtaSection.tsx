@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { motion, MotionConfig } from "framer-motion";
 import { ArrowRight, PawPrint } from "lucide-react";
 import { useTranslations } from "next-intl";
