@@ -297,8 +297,8 @@ export async function getTrafficLive(segment: TrafficSegment): Promise<TrafficLi
   return row.live;
 }
 
-/** True when the table hasn't been created in this database yet. */
+/** True when a traffic table hasn't been created in this database yet. */
 export function isMissingTrafficTable(error: unknown): boolean {
   const text = error instanceof Error ? `${error.message} ${JSON.stringify(error)}` : "";
-  return text.includes("TrafficPageView") && /42P01|does not exist/.test(text);
+  return /Traffic(PageView|Event)/.test(text) && /42P01|does not exist/.test(text);
 }

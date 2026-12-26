@@ -3,12 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { ChartNoAxesCombined } from "lucide-react";
+import { ChartNoAxesCombined, Filter, Gamepad2, Users } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
 /** One entry per admin section -- add new ones here. */
-const SECTIONS = [{ href: "/admin/traffic", labelKey: "traffic", icon: ChartNoAxesCombined }] as const;
+const SECTIONS = [
+  { href: "/admin/traffic", labelKey: "traffic", icon: ChartNoAxesCombined },
+  { href: "/admin/funnel", labelKey: "funnel", icon: Filter },
+  { href: "/admin/games", labelKey: "games", icon: Gamepad2 },
+  { href: "/admin/users", labelKey: "users", icon: Users },
+] as const;
 
 export default function AdminNav() {
   const t = useTranslations("Admin");

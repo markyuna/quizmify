@@ -16,16 +16,18 @@ function isValidTimeZone(timeZone: string): boolean {
   }
 }
 
+// Region/City or UTC only: Intl also accepts "+02:00"-style offsets, whose
+// sign Postgres reads the other way round.
+export const timeZoneSchema = z
+  .string()
+  .regex(/^[A-Za-z][\w+-]*(\/[\w+-]+)*$/)
+  .refine(isValidTimeZone)
+  .catch("UTC");
+
 const querySchema = z.object({
   range: z.enum(TRAFFIC_RANGES).catch("7d"),
   segment: z.enum(TRAFFIC_SEGMENTS).catch("human"),
-  // Region/City or UTC only: Intl also accepts "+02:00"-style offsets, whose
-  // sign Postgres reads the other way round.
-  tz: z
-    .string()
-    .regex(/^[A-Za-z][\w+-]*(\/[\w+-]+)*$/)
-    .refine(isValidTimeZone)
-    .catch("UTC"),
+  tz: timeZoneSchema,
 });
 
 /** Lenient on purpose: the URL is hand-editable, bad values mean defaults. */

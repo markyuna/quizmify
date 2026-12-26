@@ -57,6 +57,10 @@ const SOURCE_NAMES: Record<string, string> = {
   youtube: "YouTube",
 };
 
+export function sourceName(key: string): string {
+  return SOURCE_NAMES[key] ?? key;
+}
+
 function displayName(type: "region" | "language", code: string, locale: string): string {
   try {
     const name = new Intl.DisplayNames([locale], { type }).of(code) ?? code;
@@ -83,7 +87,7 @@ export function rowLabel(dimension: TrafficDimension, key: string, locale: strin
   if (key === TRAFFIC_NONE) return dimension === "source" ? labels.direct : labels.unknown;
   switch (dimension) {
     case "source":
-      return SOURCE_NAMES[key] ?? key;
+      return sourceName(key);
     case "country":
       return displayName("region", key, locale);
     case "language":

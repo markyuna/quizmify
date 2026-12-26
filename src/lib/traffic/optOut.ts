@@ -19,6 +19,10 @@ export function hasBrowserPrivacySignal(): boolean {
 }
 
 export function setTrafficOptOut(optedOut: boolean): void {
+  // Opting out also erases what was already recorded today.
+  if (optedOut && !hasTrafficOptOut()) {
+    void fetch("/api/traffic", { method: "DELETE", keepalive: true }).catch(() => {});
+  }
   try {
     if (optedOut) localStorage.setItem(TRAFFIC_OPT_OUT_KEY, "1");
     else localStorage.removeItem(TRAFFIC_OPT_OUT_KEY);

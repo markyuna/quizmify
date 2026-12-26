@@ -92,7 +92,8 @@ export const ModelName = {
   CrucigramaGame: 'CrucigramaGame',
   PeintreGame: 'PeintreGame',
   UserDailyFreeGame: 'UserDailyFreeGame',
-  TrafficPageView: 'TrafficPageView'
+  TrafficPageView: 'TrafficPageView',
+  TrafficEvent: 'TrafficEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -744,6 +745,15 @@ export const TrafficPageViewScalarFieldEnum = {
 } as const
 
 export type TrafficPageViewScalarFieldEnum = (typeof TrafficPageViewScalarFieldEnum)[keyof typeof TrafficPageViewScalarFieldEnum]
+
+
+export const TrafficEventScalarFieldEnum = {
+  visitorHash: 'visitorHash',
+  name: 'name',
+  createdAt: 'createdAt'
+} as const
+
+export type TrafficEventScalarFieldEnum = (typeof TrafficEventScalarFieldEnum)[keyof typeof TrafficEventScalarFieldEnum]
 
 
 export const SortOrder = {

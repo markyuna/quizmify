@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
+import { trackFunnelEvent } from "@/lib/traffic/events";
 import { getDailyChallengeStats } from "@/lib/dailyChallenge";
 import { submitDailyChallengeSchema } from "@/schemas/form/dailyChallenge";
 import { calculateDailyChallengeXp, calculateLevel } from "@/lib/xp";
@@ -153,6 +154,8 @@ export async function POST(req: Request) {
     });
 
     const stats = await getDailyChallengeStats(challenge.id);
+
+    await trackFunnelEvent("account_game", userId);
 
     return NextResponse.json({
       success: true,

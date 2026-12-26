@@ -6,6 +6,7 @@ import { submitGuestAttempt, claimGuestAttempts, isGuestGameImplemented, type Gu
 import { guestGameKeySchema, submitGuestAttemptSchema } from "@/schemas/form/guestGame";
 import { getRequestLocale } from "@/i18n/get-locale";
 import { getAuthSession } from "@/lib/nextauth";
+import { trackFunnelEvent } from "@/lib/traffic/events";
 
 export async function POST(req: Request, { params }: { params: Promise<{ gameKey: string }> }) {
   try {
@@ -47,6 +48,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ gameKey
     }
 
     const { attempt, alreadyPlayed } = result;
+
+    if (!alreadyPlayed) {
+      await trackFunnelEvent(userId ? "account_game" : "guest_finish", userId);
+    }
 
     // If the browser is already signed in (e.g. they played this "guest"
     // round without realizing they're logged in, or on a device where

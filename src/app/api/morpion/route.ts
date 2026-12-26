@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { getAuthSession } from "@/lib/nextauth";
+import { trackFunnelEvent } from "@/lib/traffic/events";
 import { prisma } from "@/lib/db";
 import { isEffectivelyPro } from "@/lib/paywall";
 import { getTodayDateKey } from "@/lib/guestPlay";
@@ -125,6 +126,8 @@ export async function POST(request: Request) {
         },
       });
     });
+
+    await trackFunnelEvent("account_game", session.user.id);
 
     return NextResponse.json({
       gameId: game.id,

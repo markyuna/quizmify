@@ -64,17 +64,22 @@ function deviceType(type: string | undefined): string {
   return type === "mobile" || type === "tablet" ? type : "other";
 }
 
-export async function recordPageView(req: Request, input: z.infer<typeof pageViewSchema>): Promise<void> {
+/** Null when the key isn't configured, in which case nothing is recorded. */
+export function visitorHashFrom(headers: Headers, now: Date): string | null {
   const secret = process.env.NEXTAUTH_SECRET;
-  if (!secret) return;
-
-  const now = new Date();
-  const { headers } = req;
-  const agent = userAgent(req);
+  if (!secret) return null;
   // Vercel overwrites x-forwarded-for, so a client can't choose its value.
   // Used for the hash only, never stored or logged.
   const ip = headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
-  const visitorHash = hashVisitor({ ip, ua: agent.ua, now, secret });
+  return hashVisitor({ ip, ua: headers.get("user-agent") ?? "", now, secret });
+}
+
+export async function recordPageView(req: Request, input: z.infer<typeof pageViewSchema>): Promise<void> {
+  const now = new Date();
+  const { headers } = req;
+  const agent = userAgent(req);
+  const visitorHash = visitorHashFrom(headers, now);
+  if (!visitorHash) return;
 
   const recentViews = await prisma.trafficPageView.count({
     where: { visitorHash, createdAt: { gte: new Date(now.getTime() - 60_000) } },
@@ -125,10 +130,23 @@ export async function recordPing(input: z.infer<typeof pingSchema>): Promise<voi
   `;
 }
 
-/** Deletes page views past the retention period announced to visitors. */
+/**
+ * Deletes what was recorded today for this visitor, when they opt out.
+ * Earlier days can't be found: their hash was different.
+ */
+export async function forgetVisitor(headers: Headers): Promise<void> {
+  const visitorHash = visitorHashFrom(headers, new Date());
+  if (!visitorHash) return;
+  await prisma.trafficPageView.deleteMany({ where: { visitorHash } });
+  await prisma.trafficEvent.deleteMany({ where: { visitorHash } });
+}
+
+/** Deletes traffic data past the retention period announced to visitors. */
 export async function purgeOldTraffic(now = new Date()): Promise<number> {
   const cutoff = new Date(now);
   cutoff.setUTCMonth(cutoff.getUTCMonth() - TRAFFIC_RETENTION_MONTHS);
-  const { count } = await prisma.trafficPageView.deleteMany({ where: { createdAt: { lt: cutoff } } });
-  return count;
+  const where = { createdAt: { lt: cutoff } };
+  const views = await prisma.trafficPageView.deleteMany({ where });
+  const events = await prisma.trafficEvent.deleteMany({ where });
+  return views.count + events.count;
 }
