@@ -22,11 +22,15 @@ import type { AllGamesEntry } from "@/lib/games/allGames";
 const NEURON_ICON_SRC = "/icono-neurona/neurona-hex-48.png";
 
 export const GRID_CARD_CLASS =
-  "relative flex flex-col items-center gap-1.5 rounded-xl border border-slate-200 bg-white p-3 text-center transition dark:border-white/10 dark:bg-white/5";
+  "card-lift group relative flex h-full flex-col items-center gap-1.5 rounded-xl border border-slate-200 bg-white p-3 text-center dark:border-white/10 dark:bg-white/5";
 export const GRID_CARD_HOVER_CLASS =
   "hover:border-violet-300 hover:bg-violet-50 dark:hover:border-violet-500/30 dark:hover:bg-violet-500/10";
 
-export type GameCardVariant = "grid" | "list" | "dropdown";
+/** Homepage tile: full-width square art, then a centred title and badge row. */
+export const TILE_CARD_CLASS =
+  "card-lift sheen group flex h-full min-w-0 flex-col rounded-2xl border border-slate-200/80 bg-white/80 text-center shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5";
+
+export type GameCardVariant = "grid" | "tile" | "list" | "dropdown";
 
 type GameCardProps = {
   game: AllGamesEntry;
@@ -39,11 +43,25 @@ type GameCardProps = {
   className?: string;
 };
 
-export function GameImage({ game, className }: { game: AllGamesEntry; className: string }) {
+export function GameImage({
+  game,
+  className,
+  sizes = "56px",
+}: {
+  game: AllGamesEntry;
+  className: string;
+  sizes?: string;
+}) {
   return (
     <div className={cn("relative shrink-0 overflow-hidden rounded-lg", className)}>
       {game.image ? (
-        <Image src={game.image} alt="" fill className="object-cover" sizes="56px" />
+        <Image
+          src={game.image}
+          alt=""
+          fill
+          className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-110"
+          sizes={sizes}
+        />
       ) : game.icon ? (
         <div className="flex h-full w-full items-center justify-center text-violet-600 dark:text-violet-400">
           <game.icon className="h-5 w-5" />
@@ -60,7 +78,7 @@ export function GameCardBadge({
   children,
 }: {
   variant: GameCardVariant;
-  tone: "pro" | "neuron";
+  tone: "pro" | "neuron" | "free";
   children: ReactNode;
 }) {
   return (
@@ -68,9 +86,10 @@ export function GameCardBadge({
       className={cn(
         variant === "grid" && "absolute -top-1.5 -right-1.5",
         "flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-bold",
-        tone === "pro"
-          ? "bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300"
-          : "bg-cyan-100 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-300"
+        variant === "tile" && "max-w-full text-[10px] leading-3",
+        tone === "pro" && "bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300",
+        tone === "neuron" && "bg-cyan-100 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-300",
+        tone === "free" && "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"
       )}
     >
       {children}
@@ -124,6 +143,34 @@ export function GameCardGridBody({
   );
 }
 
+/** Inner body of a homepage tile. The badge row keeps its height when empty,
+    so titles line up across a row whatever each game's badge is. */
+export function GameCardTileBody({
+  game,
+  title,
+  badge,
+}: {
+  game: AllGamesEntry;
+  title: string;
+  badge?: ReactNode;
+}) {
+  return (
+    <>
+      <GameImage
+        game={game}
+        className="aspect-square w-full rounded-none"
+        sizes="(min-width: 1024px) 150px, (min-width: 768px) 25vw, 35vw"
+      />
+      <span className="flex w-full flex-1 flex-col items-center gap-1.5 px-1.5 py-2">
+        <span className="flex min-h-8 max-w-full items-center">
+          <span className="line-clamp-2 text-xs font-semibold leading-4 text-slate-900 dark:text-white">{title}</span>
+        </span>
+        <span className="mt-auto flex min-h-4 max-w-full items-center justify-center">{badge}</span>
+      </span>
+    </>
+  );
+}
+
 function DefaultBadge({
   game,
   isPro,
@@ -134,6 +181,14 @@ function DefaultBadge({
   variant: GameCardVariant;
 }) {
   const t = useTranslations();
+
+  if (variant === "tile" && game.kind === "guest") {
+    return (
+      <GameCardBadge variant={variant} tone="free">
+        {t("GuestGames.freeBadge")}
+      </GameCardBadge>
+    );
+  }
 
   if (isPro) return null;
 
@@ -201,6 +256,14 @@ export default function GameCard({
         <GameImage game={game} className="h-6 w-6" />
         <span className="flex-1 truncate">{title}</span>
         {badge}
+      </Link>
+    );
+  }
+
+  if (variant === "tile") {
+    return (
+      <Link href={game.href} onClick={onNavigate} className={cn(TILE_CARD_CLASS, className)}>
+        <GameCardTileBody game={game} title={title} badge={badge} />
       </Link>
     );
   }

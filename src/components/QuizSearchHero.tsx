@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Search, Loader2 } from "lucide-react";
@@ -24,9 +25,11 @@ const ATTENTION_IDLE_MS = 9000;
 
 type QuizSearchHeroProps = {
   popularTopics?: string[];
+  /** Hides the first-visit hint for signed-in players. */
+  isAuthenticated?: boolean;
 };
 
-export default function QuizSearchHero({ popularTopics = [] }: QuizSearchHeroProps) {
+export default function QuizSearchHero({ popularTopics = [], isAuthenticated = false }: QuizSearchHeroProps) {
   const t = useTranslations("GuestGames");
   const router = useRouter();
   const locale = useLocale();
@@ -101,7 +104,7 @@ export default function QuizSearchHero({ popularTopics = [] }: QuizSearchHeroPro
       setNotFoundTopic(topic);
     } catch (err) {
       console.error("Search error:", err);
-      setError("Failed to search. Please try again.");
+      setError(t("guestSearchFailed"));
     } finally {
       setIsLoading(false);
     }
@@ -113,15 +116,6 @@ export default function QuizSearchHero({ popularTopics = [] }: QuizSearchHeroPro
     router.push(`/quiz?topic=${encodeURIComponent(topic)}`);
   };
 
-  const placeholder =
-    popularTopics.length >= 3
-      ? t("quizSearchPlaceholderDynamic", {
-          t1: popularTopics[0],
-          t2: popularTopics[1],
-          t3: popularTopics[2],
-        })
-      : t("quizSearchPlaceholder");
-
   const showDropdown =
     isInputFocused && searchTopic.trim().length > 0 && (isSearchingSuggestions || suggestions.length > 0);
 
@@ -130,38 +124,42 @@ export default function QuizSearchHero({ popularTopics = [] }: QuizSearchHeroPro
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.2 }}
-      className="relative z-10 overflow-hidden rounded-[2rem] shadow-[0_30px_60px_-15px_rgba(124,58,237,0.3)]"
+      className="relative isolate rounded-3xl border border-violet-200/70 dark:border-violet-400/20 shadow-[0_30px_60px_-15px_rgba(124,58,237,0.3)]"
       onClick={resetAttentionTimer}
     >
-      {/* Gradient background (replaces the old dark photo) */}
-      <div className="absolute inset-0 -z-20 bg-gradient-to-br from-violet-100 via-white to-cyan-100 dark:from-violet-950 dark:via-slate-950 dark:to-cyan-950" />
+      {/* Its own rounded box: the card must not clip its overflow, or the
+          suggestions list would be cut off at the card's bottom edge. */}
+      <div className="absolute inset-0 -z-20 rounded-[inherit] bg-gradient-to-br from-violet-100 via-white to-cyan-100 dark:from-violet-950 dark:via-slate-950 dark:to-cyan-950" />
 
       {/* Content */}
-      <div className="relative flex flex-col items-center justify-center gap-6 px-6 py-16 md:px-8 md:py-24">
-        <HeroMascot
-          thinking={isThinking}
-          notFound={!!notFoundTopic}
-          attention={attention}
-          className="w-36 sm:w-44"
-        />
+      <div className="relative flex flex-col items-center justify-center gap-4 p-4 sm:p-6 lg:px-8 lg:py-7">
+        {/* Mascot beside the copy up to lg, above it from there on. */}
+        <div className="flex w-full max-w-2xl items-center gap-4 lg:flex-col lg:gap-3">
+          <HeroMascot
+            thinking={isThinking}
+            notFound={!!notFoundTopic}
+            attention={attention}
+            className="w-20 shrink-0 sm:w-28 lg:w-32"
+          />
 
-        <div className="max-w-xl text-center">
-          <h2 className="text-3xl font-bold text-slate-900 md:text-4xl mb-3 dark:text-white">
-            {t("quizSearchTitle")}
-          </h2>
-          <p className="text-slate-600 text-sm md:text-base dark:text-slate-300">
-            {t("quizSearchSubtitle")}
-          </p>
+          <div className="min-w-0 flex-1 lg:text-center">
+            <h2 className="text-balance text-xl font-bold leading-tight text-slate-900 dark:text-white sm:text-2xl lg:text-3xl">
+              {t("quizSearchTitle")}
+            </h2>
+            <p className="mt-1.5 text-pretty text-sm leading-5 text-slate-600 dark:text-slate-300">
+              {t("quizSearchSubtitle")}
+            </p>
+          </div>
         </div>
 
         {/* Search Form */}
         <form onSubmit={handleSearch} className="w-full max-w-2xl space-y-3">
           <div className="relative flex gap-2">
-            <div className="relative flex-1">
+            <div className="relative min-w-0 flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
               <Input
                 type="text"
-                placeholder={placeholder}
+                placeholder={t("quizSearchPlaceholderShort")}
                 value={searchTopic}
                 onChange={(e) => {
                   const value = e.target.value;
@@ -258,10 +256,27 @@ export default function QuizSearchHero({ popularTopics = [] }: QuizSearchHeroPro
           )}
         </form>
 
-        {/* Info message */}
-        <p className="text-xs text-slate-500 dark:text-white/60 max-w-xl text-center">
-          💡 {t("guestSearchInfo", { defaultValue: "First time? Search a topic to try a 5-question preview. Sign up after to save your results and unlock more features." })}
-        </p>
+        {/* One-tap starts for visitors with no topic in mind */}
+        {popularTopics.length > 0 && (
+          <ul className="flex w-full max-w-2xl flex-wrap gap-2 lg:justify-center" aria-label={t("quizSearchPopular")}>
+            {popularTopics.map((topic) => (
+              <li key={topic} className="min-w-0 max-w-full">
+                <Link
+                  href={`/quiz?topic=${encodeURIComponent(topic)}`}
+                  className="card-lift block truncate rounded-full border border-violet-200 bg-white/80 px-3 py-1.5 text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/10 dark:text-slate-200"
+                >
+                  {topic}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {!isAuthenticated && (
+          <p className="max-w-xl text-pretty text-center text-xs leading-4 text-slate-500 dark:text-white/60">
+            {t("guestSearchInfo")}
+          </p>
+        )}
       </div>
     </motion.div>
   );
