@@ -10,6 +10,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 
+import { DEFAULT_CALLBACK_URL } from "@/lib/callbackUrl";
 import { registerSchema } from "@/schemas/form/auth";
 import { useToast } from "./ui/use-toast";
 import { Button } from "./ui/button";
@@ -34,7 +35,12 @@ const formSchema = registerSchema
 
 type RegisterInput = z.infer<typeof formSchema>;
 
-export default function RegisterForm() {
+/** `callbackUrl` must already be sanitised with safeCallbackUrl(). */
+export default function RegisterForm({
+  callbackUrl = DEFAULT_CALLBACK_URL,
+}: {
+  callbackUrl?: string;
+}) {
   const router = useRouter();
   const { toast } = useToast();
   const t = useTranslations("Auth");
@@ -64,7 +70,7 @@ export default function RegisterForm() {
     },
     onSuccess: () => {
       // See CredentialsLoginForm for why refresh() is needed alongside push().
-      router.push("/dashboard");
+      router.push(callbackUrl);
       router.refresh();
     },
     onError: (error) => {

@@ -303,7 +303,7 @@
         "hide": "Masquer le guide",
         "step1": "Entrez un mot avec les lettres que vous voulez tenter.",
         "step2": "Observez les couleurs — chaque lettre change selon si elle est dans le mot du jour.",
-        "step3": "Vous avez 5 essais — utilisez ce que chaque essai vous apprend pour vous rapprocher de la réponse.",
+        "step3": "Vous avez 6 essais — utilisez ce que chaque essai vous apprend pour vous rapprocher de la réponse.",
         "colorsTitle": "Signification des couleurs",
         "legend": {
           "correctLabel": "Vert",
@@ -325,8 +325,8 @@
       "comeBackTomorrow": "Vous avez déjà joué aujourd'hui — revenez demain !",
       "alreadyPlayedGuest": "Vous avez déjà joué à la photo du jour.",
       "seeResultCta": "Voir votre résultat",
-      "youWon": "Bravo ! C'est {place}, en {country} 🎉",
-      "youLost": "Presque — c'était {place}, en {country}",
+      "youWon": "Bravo ! C'est {place} ({country}) 🎉",
+      "youLost": "Presque — c'était {place} ({country})",
       "xpAwarded": "+{xp} XP gagnés"
     },
     "mathTarget": {
@@ -1923,6 +1923,21 @@
     "signIn": "Se connecter",
     "home": "Aller à l'accueil"
   },
+  "GamePage": {
+    "howToPlay": "Comment jouer",
+    "faq": "Questions fréquentes",
+    "moreGames": "D'autres jeux",
+    "createAccount": "Créer un compte gratuit",
+    "haveAccount": "J'ai déjà un compte",
+    "freeTitle": "À jouer tout de suite, sans compte",
+    "freeSubtitle": "Une nouvelle partie chaque jour.",
+    "freeTitleSignedIn": "Les jeux du jour",
+    "accountTitleSignedIn": "Les jeux à Neurones",
+    "accountTitle": "Avec un compte gratuit",
+    "accountSubtitle": "Des jeux plus longs, à débloquer avec des Neurones.",
+    "dailyTitle": "Quiz du jour",
+    "dailyBody": "Les mêmes questions pour tout le monde, chaque jour."
+  },
   "PageMeta": {
     "adminTraffic": {
       "title": "Trafic · Admin"
@@ -1974,11 +1989,12 @@
       "description": "Invite des amis et gagne du temps Pro gratuit."
     },
     "dailyChallenge": {
-      "title": "Défi du jour",
-      "description": "Un quiz commun chaque jour : vois comment tu te situes."
+      "title": "Quiz du jour : le même défi pour tous",
+      "description": "Un nouveau quiz chaque jour, avec les mêmes questions pour tout le monde. Joue gratuitement et compare ton score à la moyenne."
     },
     "puzzleDuJour": {
-      "title": "Puzzle"
+      "title": "Puzzle en ligne sur le thème de ton choix",
+      "description": "Écris un thème, l'IA crée l'image et tu assembles le puzzle en ligne : 16, 49 ou 100 pièces."
     },
     "friends": {
       "title": "Amis",
@@ -2015,16 +2031,39 @@
       "title": "Mode Kahoot"
     },
     "peintre": {
-      "title": "Qui est le peintre ?"
+      "title": "Qui est le peintre ? Quiz de tableaux célèbres",
+      "description": "Dix tableaux célèbres, quatre peintres au choix : reconnais Van Gogh, Botticelli ou Monet dans ce quiz de peinture."
     },
     "crucigrama": {
-      "title": "Mots croisés"
+      "title": "Mots croisés en ligne sur le thème de ton choix",
+      "description": "Donne un thème et reçois une grille de mots croisés créée pour toi, en trois niveaux de difficulté."
     },
     "contact": {
       "title": "Contact"
     },
+    "wordOfDay": {
+      "title": "Mot du jour : trouvez le mot en 6 essais",
+      "description": "Un mot mystère de 6 à 8 lettres à deviner en 6 essais, nouveau chaque jour. Jeu de lettres gratuit, sans inscription pour jouer."
+    },
+    "photoOfDay": {
+      "title": "Photo du jour : dans quel pays est-ce ?",
+      "description": "Une photo d'un lieu célèbre chaque jour : devinez dans quel pays elle a été prise. Jeu de géographie gratuit, sans inscription pour jouer."
+    },
+    "mathTarget": {
+      "title": "Le compte est bon en ligne, tirage du jour",
+      "description": "Combinez cinq nombres pour atteindre le total du jour. Jeu de calcul mental gratuit, nouveau chaque jour, sans inscription pour jouer."
+    },
+    "morpion": {
+      "title": "Morpion en ligne contre l'IA, 3 niveaux",
+      "description": "Joue au morpion en ligne contre une IA : facile, moyen ou difficile. Règles, niveaux et XP à gagner."
+    },
+    "akinator": {
+      "title": "Devine le personnage : jeu des 20 questions",
+      "description": "L'IA pense à un personnage célèbre : pose jusqu'à 20 questions par oui ou par non et trouve qui c'est."
+    },
     "games": {
-      "title": "Jeux"
+      "title": "Jeux en ligne : lettres, calcul, photo, puzzle",
+      "description": "Tous les jeux de Quizmify : mot du jour, photo du jour, compte est bon, mots croisés, puzzle, morpion et quiz de peinture."
     },
     "leaderboard": {
       "title": "Classement",

@@ -16,7 +16,7 @@ import {
  *
  * The 3 free guest mini-games are the `kind: "guest"` subset; `catalog.ts`
  * re-exports exactly those as GAMES_CATALOG for the callers that only care
- * about the guest games (the /games play page, the guest-play plumbing).
+ * about the guest games (the /games/<key> pages, the guest-play plumbing).
  *
  * Titles are stored as an (i18nNamespace, i18nKey) pair rather than a
  * pre-resolved string so this stays a plain data module usable from both
@@ -25,7 +25,7 @@ import {
  */
 
 export type GameKind =
-  // Free, no login -- played inline at /games?game=<key>.
+  // Free, no login -- played inline at /games/<key>.
   | "guest"
   // Auth + (Pro or a Neuron spend). Puzzle du Jour (unlock ticket) and
   // Morpion (per-game debit) -- their real access UI is client-side, see
@@ -68,7 +68,7 @@ export const ALL_GAMES: AllGamesEntry[] = [
   {
     key: "word-of-day",
     kind: "guest",
-    href: "/games?game=word-of-day",
+    href: "/games/word-of-day",
     i18nNamespace: "GuestGames",
     i18nKey: "games.wordOfDay.title",
     descriptionKey: "games.wordOfDay.teaser",
@@ -77,7 +77,7 @@ export const ALL_GAMES: AllGamesEntry[] = [
   {
     key: "photo-of-day",
     kind: "guest",
-    href: "/games?game=photo-of-day",
+    href: "/games/photo-of-day",
     i18nNamespace: "GuestGames",
     i18nKey: "games.photoOfDay.title",
     descriptionKey: "games.photoOfDay.teaser",
@@ -86,7 +86,7 @@ export const ALL_GAMES: AllGamesEntry[] = [
   {
     key: "math-target",
     kind: "guest",
-    href: "/games?game=math-target",
+    href: "/games/math-target",
     i18nNamespace: "GuestGames",
     i18nKey: "games.mathTarget.title",
     descriptionKey: "games.mathTarget.teaser",

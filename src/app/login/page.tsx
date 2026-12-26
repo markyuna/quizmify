@@ -8,7 +8,7 @@ import { BrainCircuit, Zap, Trophy, RotateCcw } from "lucide-react";
 import LoginButton from "@/components/LoginButton";
 import CredentialsLoginForm from "@/components/CredentialsLoginForm";
 import IdleLogoutNotice from "@/components/IdleLogoutNotice";
-import { safeCallbackUrl } from "@/lib/callbackUrl";
+import { authPath, safeCallbackUrl } from "@/lib/callbackUrl";
 import { getAuthSession } from "@/lib/nextauth";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -85,7 +85,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 
           <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
             {tAuth("noAccount")}{" "}
-            <Link href="/register" className="font-semibold text-violet-600 hover:underline dark:text-violet-400">
+            <Link href={authPath("/register", callbackUrl)} className="font-semibold text-violet-600 hover:underline dark:text-violet-400">
               {tAuth("createAccountLink")}
             </Link>
           </p>

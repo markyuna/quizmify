@@ -6,6 +6,7 @@ import { BrainCircuit } from "lucide-react";
 
 import RegisterForm from "@/components/RegisterForm";
 import LoginButton from "@/components/LoginButton";
+import { authPath, safeCallbackUrl } from "@/lib/callbackUrl";
 import { getAuthSession } from "@/lib/nextauth";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,12 +19,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function RegisterPage() {
+export default async function RegisterPage({ searchParams }: PageProps<"/register">) {
+  const callbackUrl = safeCallbackUrl((await searchParams).callbackUrl);
   const session = await getAuthSession();
   const t = await getTranslations("Auth");
 
   if (session?.user) {
-    redirect("/dashboard");
+    redirect(callbackUrl);
   }
 
   return (
@@ -54,7 +56,7 @@ export default async function RegisterPage() {
           </p>
 
           <div className="mt-6">
-            <RegisterForm />
+            <RegisterForm callbackUrl={callbackUrl} />
           </div>
 
           <div className="my-6 flex items-center gap-3">
@@ -63,11 +65,11 @@ export default async function RegisterPage() {
             <div className="h-px flex-1 bg-slate-200 dark:bg-white/10" />
           </div>
 
-          <LoginButton />
+          <LoginButton callbackUrl={callbackUrl} />
 
           <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
             {t("alreadyHaveAccount")}{" "}
-            <Link href="/login" className="font-semibold text-violet-600 hover:underline dark:text-violet-400">
+            <Link href={authPath("/login", callbackUrl)} className="font-semibold text-violet-600 hover:underline dark:text-violet-400">
               {t("signInLink")}
             </Link>
           </p>
