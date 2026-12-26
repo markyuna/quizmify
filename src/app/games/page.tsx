@@ -1,174 +1,104 @@
-"use client";
+import type { Metadata } from "next";
+import { permanentRedirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { ArrowRight, CalendarCheck, Gamepad2, Zap } from "lucide-react";
 
-import { Suspense, useState } from "react";
-import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useSession } from "next-auth/react";
-import { useTranslations } from "next-intl";
-import { Search } from "lucide-react";
+import GameTiles from "@/components/games/GameTiles";
+import QuizTopicSearch from "@/components/games/QuizTopicSearch";
+import SectionHeading from "@/components/home/SectionHeading";
+import Link from "@/components/LocaleLink";
+import { localizedAlternates } from "@/i18n/alternates";
+import { getRequestLocale } from "@/i18n/get-locale";
+import { localizePath } from "@/i18n/localized-paths";
+import { prisma } from "@/lib/db";
+import { ALL_GAMES } from "@/lib/games/allGames";
+import { isGameKey } from "@/lib/games/catalog";
+import { GAME_PAGES } from "@/lib/games/gamePages";
+import { getAuthSession } from "@/lib/nextauth";
+import { isEffectivelyPro } from "@/lib/paywall";
 
-import WordOfDayCard from "@/components/games/WordOfDayCard";
-import WordOfDayGuide from "@/components/games/WordOfDayGuide";
-import PhotoOfDayCard from "@/components/games/PhotoOfDayCard";
-import MathTargetCard from "@/components/games/MathTargetCard";
-import { GAMES_CATALOG, type GameKey } from "@/lib/games/catalog";
-import { cn } from "@/lib/utils";
-
-const QUIZ_SEARCH_BACKGROUND = "/images/games/quiz-search-bg.webp";
-
-function isGameKey(value: string | null): value is GameKey {
-  return GAMES_CATALOG.some((game) => game.key === value);
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("PageMeta");
+  return {
+    title: t("games.title"),
+    description: t("games.description"),
+    alternates: await localizedAlternates("/games"),
+  };
 }
 
-function GameRenderer({ gameKey, isAuthenticated }: { gameKey: GameKey; isAuthenticated: boolean }) {
-  switch (gameKey) {
-    case "word-of-day":
-      return <WordOfDayCard isAuthenticated={isAuthenticated} />;
-    case "photo-of-day":
-      return <PhotoOfDayCard isAuthenticated={isAuthenticated} />;
-    case "math-target":
-      return <MathTargetCard isAuthenticated={isAuthenticated} />;
-    default:
-      return null;
+export default async function GamesPage({ searchParams }: PageProps<"/games">) {
+  // The daily games used to be played at /games?game=<key>: links already
+  // shared keep working, with their campaign tag.
+  const { game, ...otherParams } = await searchParams;
+  if (isGameKey(game)) {
+    const query = new URLSearchParams(
+      Object.entries(otherParams).filter((entry): entry is [string, string] => typeof entry[1] === "string")
+    ).toString();
+    const path = localizePath(GAME_PAGES[game].path, await getRequestLocale());
+    permanentRedirect(query ? `${path}?${query}` : path);
   }
-}
 
-function GamesContent() {
-  const t = useTranslations("GuestGames");
-  const { data: session } = useSession();
-  const isAuthenticated = !!session?.user;
-  const router = useRouter();
-
-  const searchParams = useSearchParams();
-  const gameParam = searchParams.get("game");
-  const [selectedGame, setSelectedGame] = useState<GameKey | null>(isGameKey(gameParam) ? gameParam : null);
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const selectedGameData = selectedGame ? GAMES_CATALOG.find((game) => game.key === selectedGame) : undefined;
-
-  function handleSearchSubmit(event: React.FormEvent) {
-    event.preventDefault();
-    const topic = searchQuery.trim();
-    if (!topic) return;
-    router.push(`/quiz?topic=${encodeURIComponent(topic)}`);
-  }
+  const [t, tMeta, session] = await Promise.all([
+    getTranslations("GamePage"),
+    getTranslations("PageMeta"),
+    getAuthSession(),
+  ]);
+  const user = session?.user?.id
+    ? await prisma.user.findUnique({
+        where: { id: session.user.id },
+        select: { subscriptionStatus: true, premiumUntil: true },
+      })
+    : null;
+  const isPro = user ? isEffectivelyPro(user) : false;
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:py-8">
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:grid-cols-4">
-        {/* Left column: game list */}
-        <div className="md:col-span-1">
-          <div className="sticky top-6 space-y-2">
-            <h3 className="text-sm font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-              {t("carouselTitle")}
-            </h3>
+    <div className="mx-auto w-full max-w-5xl space-y-10 py-4 sm:py-8">
+      <header>
+        <h1 className="text-balance text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+          {tMeta("games.title")}
+        </h1>
+        <p className="mt-2 max-w-prose text-pretty leading-7 text-slate-700 dark:text-slate-200">
+          {tMeta("games.description")}
+        </p>
+      </header>
 
-            {GAMES_CATALOG.map((game) => (
-              <button
-                key={game.key}
-                type="button"
-                onClick={() => setSelectedGame(game.key)}
-                className={cn(
-                  "flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left transition",
-                  selectedGame === game.key
-                    ? "bg-violet-600 font-semibold text-white"
-                    : "text-slate-900 hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-white/10"
-                )}
-              >
-                <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded">
-                  {game.image ? (
-                    <Image
-                      src={game.image}
-                      alt={t(game.titleKey)}
-                      fill
-                      className="object-cover"
-                      sizes="32px"
-                    />
-                  ) : game.icon ? (
-                    <div className="flex h-full w-full items-center justify-center">
-                      <game.icon className={cn("h-5 w-5", selectedGame === game.key ? "text-white" : "text-violet-600 dark:text-violet-400")} />
-                    </div>
-                  ) : null}
-                </div>
-                <span className="truncate">→ {t(game.titleKey)}</span>
-              </button>
-            ))}
-          </div>
-        </div>
+      <section aria-labelledby="free-games">
+        <SectionHeading
+          id="free-games"
+          icon={Zap}
+          title={t(session?.user ? "freeTitleSignedIn" : "freeTitle")}
+          subtitle={t("freeSubtitle")}
+        />
+        <GameTiles games={ALL_GAMES.filter((entry) => entry.kind === "guest")} isPro={isPro} />
+      </section>
 
-        {/* Right column: the selected game, or a quiz-topic search hero */}
-        <div className="md:col-span-2 lg:col-span-3">
-          {selectedGame && selectedGameData ? (
-            <div>
-              <div className="mb-6">
-                <h1 className="text-2xl font-black text-slate-900 dark:text-white sm:text-3xl">
-                  {t(selectedGameData.titleKey)}
-                </h1>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{t(selectedGameData.teaserKey)}</p>
-              </div>
+      <section aria-labelledby="account-games">
+        <SectionHeading
+          id="account-games"
+          icon={Gamepad2}
+          title={t(session?.user ? "accountTitleSignedIn" : "accountTitle")}
+          subtitle={t("accountSubtitle")}
+        />
+        <GameTiles games={ALL_GAMES.filter((entry) => entry.kind !== "guest")} isPro={isPro} />
+        <Link
+          href={GAME_PAGES["daily-challenge"].path}
+          className="card-lift group mt-3 flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-white/5"
+        >
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-rose-500 text-white">
+            <CalendarCheck className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-bold text-slate-900 dark:text-white">{t("dailyTitle")}</span>
+            <span className="block text-sm leading-5 text-slate-600 dark:text-slate-300">{t("dailyBody")}</span>
+          </span>
+          <ArrowRight
+            className="h-5 w-5 shrink-0 text-violet-700 transition-transform motion-safe:group-hover:translate-x-1 dark:text-violet-300"
+            aria-hidden="true"
+          />
+        </Link>
+      </section>
 
-              {selectedGame === "word-of-day" && <WordOfDayGuide />}
-
-              <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-6 backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
-                <GameRenderer gameKey={selectedGame} isAuthenticated={isAuthenticated} />
-              </div>
-            </div>
-          ) : (
-            <div className="relative h-[500px] overflow-hidden rounded-3xl border border-slate-200/80 dark:border-white/10">
-              <div className="absolute inset-0 -z-10">
-                <Image
-                  src={QUIZ_SEARCH_BACKGROUND}
-                  alt=""
-                  fill
-                  priority
-                  className="object-cover opacity-30 dark:opacity-20"
-                  sizes="(max-width: 768px) 100vw, 75vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-slate-900/40 via-slate-900/60 to-slate-900/80 dark:from-slate-950/50 dark:via-slate-950/70 dark:to-slate-950/90" />
-              </div>
-
-              <div className="relative flex h-full flex-col items-center justify-center px-6">
-                <div className="w-full max-w-md space-y-6 text-center">
-                  <div>
-                    <h2 className="text-3xl font-black text-white sm:text-4xl">{t("quizSearchTitle")}</h2>
-                    <p className="mt-3 text-sm text-slate-200 sm:text-base">{t("quizSearchSubtitle")}</p>
-                  </div>
-
-                  <form onSubmit={handleSearchSubmit} className="space-y-4">
-                    <div className="relative">
-                      <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-                      <input
-                        type="text"
-                        placeholder={t("quizSearchPlaceholder")}
-                        value={searchQuery}
-                        onChange={(event) => setSearchQuery(event.target.value)}
-                        className="w-full rounded-xl bg-white/90 py-3 pl-12 pr-4 text-slate-900 placeholder:text-slate-500 backdrop-blur focus:outline-none focus:ring-2 focus:ring-violet-500"
-                      />
-                    </div>
-
-                    {searchQuery.trim() && (
-                      <button
-                        type="submit"
-                        className="inline-block rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 px-8 py-3 font-bold text-white transition hover:opacity-95"
-                      >
-                        {t("quizSearchCta")}
-                      </button>
-                    )}
-                  </form>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
+      <QuizTopicSearch />
     </div>
-  );
-}
-
-export default function GamesPage() {
-  return (
-    <Suspense>
-      <GamesContent />
-    </Suspense>
   );
 }

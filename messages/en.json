@@ -303,7 +303,7 @@
         "hide": "Hide guide",
         "step1": "Enter a word using the letters you'd guess with.",
         "step2": "Watch the colors — each letter changes based on whether it's in today's word.",
-        "step3": "You have 5 tries — use what you learn from each guess to close in on the answer.",
+        "step3": "You have 6 tries — use what you learn from each guess to close in on the answer.",
         "colorsTitle": "What the colors mean",
         "legend": {
           "correctLabel": "Green",
@@ -1925,6 +1925,21 @@
     "signIn": "Sign in",
     "home": "Go to homepage"
   },
+  "GamePage": {
+    "howToPlay": "How to play",
+    "faq": "Frequently asked questions",
+    "moreGames": "More games",
+    "createAccount": "Create a free account",
+    "haveAccount": "I already have an account",
+    "freeTitle": "Play right away, no account needed",
+    "freeSubtitle": "A new round every day.",
+    "freeTitleSignedIn": "Today's games",
+    "accountTitleSignedIn": "Neuron games",
+    "accountTitle": "With a free account",
+    "accountSubtitle": "Longer games, unlocked with Neurons.",
+    "dailyTitle": "Quiz of the day",
+    "dailyBody": "The same questions for everyone, every day."
+  },
   "PageMeta": {
     "adminTraffic": {
       "title": "Traffic · Admin"
@@ -1976,11 +1991,12 @@
       "description": "Invite friends and earn free Pro time."
     },
     "dailyChallenge": {
-      "title": "Daily Challenge",
-      "description": "One shared quiz a day -- see how you stack up."
+      "title": "Quiz of the Day: One Challenge for Everyone",
+      "description": "A new quiz every day, with the same questions for everyone. Play for free and compare your score with the average."
     },
     "puzzleDuJour": {
-      "title": "Puzzle"
+      "title": "Online Jigsaw Puzzles on Any Topic",
+      "description": "Type a topic, the AI creates the picture and you put the jigsaw together online: 16, 49 or 100 pieces."
     },
     "friends": {
       "title": "Friends",
@@ -2017,16 +2033,39 @@
       "title": "Kahoot Mode"
     },
     "peintre": {
-      "title": "Who's the painter?"
+      "title": "Who's the Painter? Famous Paintings Quiz",
+      "description": "Ten famous paintings, four artists to choose from: can you spot Van Gogh, Botticelli or Monet in this art quiz?"
     },
     "crucigrama": {
-      "title": "Crossword"
+      "title": "Online Crosswords on Any Topic You Choose",
+      "description": "Name a topic and get a crossword made for you, with three levels of difficulty."
     },
     "contact": {
       "title": "Contact"
     },
+    "wordOfDay": {
+      "title": "Word of the Day: Guess It in 6 Tries",
+      "description": "Guess a secret 6 to 8 letter word in 6 tries, new every day. A free word game, no sign-up needed to play."
+    },
+    "photoOfDay": {
+      "title": "Photo of the Day: Guess the Country",
+      "description": "A photo of a famous place every day: guess which country it was taken in. A free geography game, no sign-up needed to play."
+    },
+    "mathTarget": {
+      "title": "Make the Target: Daily Number Game",
+      "description": "Combine five numbers to hit the target of the day. A free mental maths game, new every day, no sign-up needed to play."
+    },
+    "morpion": {
+      "title": "Tic-Tac-Toe Online Against the AI, 3 Levels",
+      "description": "Play tic-tac-toe online against an AI on easy, medium or hard. Rules, levels and the XP you can earn."
+    },
+    "akinator": {
+      "title": "Guess the Character: 20 Questions Game",
+      "description": "The AI is thinking of a famous character: ask up to 20 yes or no questions and find out who it is."
+    },
     "games": {
-      "title": "Games"
+      "title": "Online Games: Words, Numbers, Photos and More",
+      "description": "All the Quizmify games: word of the day, photo of the day, number game, crosswords, jigsaws, tic-tac-toe and an art quiz."
     },
     "leaderboard": {
       "title": "Leaderboard",

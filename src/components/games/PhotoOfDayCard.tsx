@@ -2,20 +2,20 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Loader2, MapPin } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { getAllCountryNames } from "@/lib/geo-countries";
+import type { Locale } from "@/i18n/locales";
+import { localizedCountryName, searchCountries } from "@/lib/countryNames";
 import { useGuestId, useGuestChallenge, useSubmitGuestAnswer } from "@/hooks/useGuestRound";
 import { usePersonalityAnimalStatus } from "@/hooks/usePersonalityTest";
 import ShareLinkButton from "@/components/ShareLinkButton";
 import ConversionModal from "./ConversionModal";
 import MascotDiscoveryNudge from "./MascotDiscoveryNudge";
 
-const ALL_COUNTRIES = getAllCountryNames();
 const MAX_SUGGESTIONS = 6;
 
 type RevealedResult = {
@@ -32,6 +32,7 @@ type PhotoOfDayCardProps = {
 export default function PhotoOfDayCard({ isAuthenticated }: PhotoOfDayCardProps) {
   const t = useTranslations("GuestGames.photoOfDay");
   const tShare = useTranslations("ShareLink");
+  const locale = useLocale() as Locale;
   const guestId = useGuestId();
   const { data: challengeData, isLoading: isChallengeLoading } = useGuestChallenge("photo_of_day", guestId);
 
@@ -53,11 +54,7 @@ export default function PhotoOfDayCard({ isAuthenticated }: PhotoOfDayCardProps)
   const credit = challengeData?.challenge.credit as { author: string; license: string; licenseUrl: string } | undefined;
   const alreadyPlayed = (challengeData?.attempted ?? false) || forcedAlreadyPlayed;
 
-  const suggestions = React.useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    if (!normalized) return [];
-    return ALL_COUNTRIES.filter((name) => name.toLowerCase().includes(normalized)).slice(0, MAX_SUGGESTIONS);
-  }, [query]);
+  const suggestions = React.useMemo(() => searchCountries(query, locale, MAX_SUGGESTIONS), [query, locale]);
 
   async function handleSubmit() {
     if (!guestId || !challengeData || !selected) return;
@@ -102,7 +99,7 @@ export default function PhotoOfDayCard({ isAuthenticated }: PhotoOfDayCardProps)
           </Button>
         )}
         <ShareLinkButton
-          path="/games?game=photo-of-day"
+          path="/games/photo-of-day"
           campaign="photo-of-day"
           text={tShare("photoPlayed")}
           className="mt-3 w-full"
@@ -116,15 +113,16 @@ export default function PhotoOfDayCard({ isAuthenticated }: PhotoOfDayCardProps)
     return (
       <div className="rounded-2xl bg-slate-100 px-3 py-4 text-center dark:bg-white/10">
         <p className="text-sm font-semibold text-slate-900 dark:text-white">
-          {revealedResult.isCorrect
-            ? t("youWon", { place: revealedResult.place, country: revealedResult.country })
-            : t("youLost", { place: revealedResult.place, country: revealedResult.country })}
+          {t(revealedResult.isCorrect ? "youWon" : "youLost", {
+            place: revealedResult.place,
+            country: localizedCountryName(revealedResult.country, locale),
+          })}
         </p>
         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
           {t("xpAwarded", { xp: revealedResult.xpAwarded })}
         </p>
         <ShareLinkButton
-          path="/games?game=photo-of-day"
+          path="/games/photo-of-day"
           campaign="photo-of-day"
           text={revealedResult.isCorrect ? tShare("photoWon") : tShare("photoLost")}
           className="mt-3 w-full"
@@ -170,20 +168,20 @@ export default function PhotoOfDayCard({ isAuthenticated }: PhotoOfDayCardProps)
 
         {showSuggestions && suggestions.length > 0 && (
           <ul className="absolute z-10 mt-1 w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg dark:border-white/10 dark:bg-slate-900">
-            {suggestions.map((name) => (
-              <li key={name}>
+            {suggestions.map(({ country, label }) => (
+              <li key={country}>
                 <button
                   type="button"
                   className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/10"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => {
-                    setSelected(name);
-                    setQuery(name);
+                    setSelected(country);
+                    setQuery(label);
                     setShowSuggestions(false);
                   }}
                 >
                   <MapPin className="h-3.5 w-3.5 text-slate-400" />
-                  {name}
+                  {label}
                 </button>
               </li>
             ))}

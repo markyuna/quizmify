@@ -164,7 +164,7 @@ export default function MathTargetCard({ isAuthenticated }: MathTargetCardProps)
           </Button>
         )}
         <ShareLinkButton
-          path="/games?game=math-target"
+          path="/games/math-target"
           campaign="math-target"
           text={tShare("mathPlayed")}
           className="mt-3 w-full"
@@ -186,7 +186,7 @@ export default function MathTargetCard({ isAuthenticated }: MathTargetCardProps)
           {t("xpAwarded", { xp: revealedResult.xpAwarded })}
         </p>
         <ShareLinkButton
-          path="/games?game=math-target"
+          path="/games/math-target"
           campaign="math-target"
           text={revealedResult.isCorrect ? tShare("mathWon") : tShare("mathLost")}
           className="mt-3 w-full"

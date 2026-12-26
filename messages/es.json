@@ -303,7 +303,7 @@
         "hide": "Ocultar guía",
         "step1": "Ingresá una palabra usando las letras con las que querés arriesgar.",
         "step2": "Observá los colores — cada letra cambia según si está en la palabra de hoy.",
-        "step3": "Tenés 5 intentos — usá lo que aprendés en cada uno para acercarte a la respuesta.",
+        "step3": "Tenés 6 intentos — usá lo que aprendés en cada uno para acercarte a la respuesta.",
         "colorsTitle": "Qué significan los colores",
         "legend": {
           "correctLabel": "Verde",
@@ -1925,6 +1925,21 @@
     "signIn": "Iniciar sesión",
     "home": "Ir al inicio"
   },
+  "GamePage": {
+    "howToPlay": "Cómo se juega",
+    "faq": "Preguntas frecuentes",
+    "moreGames": "Más juegos",
+    "createAccount": "Crear cuenta gratis",
+    "haveAccount": "Ya tengo cuenta",
+    "freeTitle": "Para jugar ya, sin cuenta",
+    "freeSubtitle": "Una partida nueva cada día.",
+    "freeTitleSignedIn": "Los juegos del día",
+    "accountTitleSignedIn": "Los juegos con Neuronas",
+    "accountTitle": "Con una cuenta gratis",
+    "accountSubtitle": "Juegos más largos, que se desbloquean con Neuronas.",
+    "dailyTitle": "Quiz del día",
+    "dailyBody": "Las mismas preguntas para todos, cada día."
+  },
   "PageMeta": {
     "adminTraffic": {
       "title": "Tráfico · Admin"
@@ -1976,11 +1991,12 @@
       "description": "Invita a tus amigos y gana tiempo Pro gratis."
     },
     "dailyChallenge": {
-      "title": "Desafío del día",
-      "description": "Un quiz compartido cada día: mira cómo te comparas con los demás."
+      "title": "Quiz del día: el mismo desafío para todos",
+      "description": "Un quiz nuevo cada día, con las mismas preguntas para todos. Jugá gratis y compará tu puntuación con la media."
     },
     "puzzleDuJour": {
-      "title": "Puzzle"
+      "title": "Rompecabezas online con el tema que elijas",
+      "description": "Escribí un tema, la IA crea la imagen y vos armás el rompecabezas online: 16, 49 o 100 piezas."
     },
     "friends": {
       "title": "Amigos",
@@ -2017,16 +2033,39 @@
       "title": "Modo Kahoot"
     },
     "peintre": {
-      "title": "¿Quién es el pintor?"
+      "title": "¿Quién es el pintor? Quiz de cuadros famosos",
+      "description": "Diez cuadros famosos y cuatro pintores para elegir: reconocé a Van Gogh, Botticelli o Monet en este quiz de arte."
     },
     "crucigrama": {
-      "title": "Crucigrama"
+      "title": "Crucigramas online sobre el tema que elijas",
+      "description": "Escribí un tema y recibí un crucigrama creado para vos, con tres niveles de dificultad."
     },
     "contact": {
       "title": "Contacto"
     },
+    "wordOfDay": {
+      "title": "Palabra del día: adivinala en 6 intentos",
+      "description": "Una palabra secreta de 6 a 8 letras para adivinar en 6 intentos, nueva cada día. Juego de letras gratis, sin registrarte para jugar."
+    },
+    "photoOfDay": {
+      "title": "Foto del día: ¿en qué país es?",
+      "description": "Cada día, una foto de un lugar famoso: adiviná en qué país la sacaron. Juego de geografía gratis, sin registrarte para jugar."
+    },
+    "mathTarget": {
+      "title": "Cuenta Perfecta: juego de cálculo del día",
+      "description": "Combiná cinco números para llegar al objetivo del día. Juego de cálculo mental gratis, nuevo cada día, sin registrarte para jugar."
+    },
+    "morpion": {
+      "title": "Tres en raya (ta-te-ti) contra la IA",
+      "description": "Jugá al tres en raya online contra una IA: fácil, media o difícil. Reglas, niveles y XP para ganar."
+    },
+    "akinator": {
+      "title": "Adiviná el personaje: juego de 20 preguntas",
+      "description": "La IA piensa en un personaje famoso: hacé hasta 20 preguntas de sí o no y descubrí quién es."
+    },
     "games": {
-      "title": "Juegos"
+      "title": "Juegos online: palabras, cálculo, fotos y más",
+      "description": "Todos los juegos de Quizmify: palabra del día, foto del día, cálculo, crucigramas, rompecabezas, tres en raya y quiz de arte."
     },
     "leaderboard": {
       "title": "Ranking",

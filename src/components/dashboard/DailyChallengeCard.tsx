@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { Flame, ArrowRight, CheckCircle2, Users } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 

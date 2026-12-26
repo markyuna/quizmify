@@ -1,30 +1,25 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Flame, Users, TrendingUp, TrendingDown, Sparkles } from "lucide-react";
 
 import DailyChallengeQuiz from "@/components/DailyChallengeQuiz";
+import GameIntro from "@/components/games/GameIntro";
+import { gamePageMetadata } from "@/lib/games/gamePageMetadata";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { getOrCreateTodaysChallenge, getDailyChallengeStats } from "@/lib/dailyChallenge";
 import { getRequestLocale } from "@/i18n/get-locale";
 import { cn } from "@/lib/utils";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("PageMeta");
-  return {
-    title: t("dailyChallenge.title"),
-    description: t("dailyChallenge.description"),
-  };
+export function generateMetadata(): Promise<Metadata> {
+  return gamePageMetadata("daily-challenge");
 }
 
 export default async function DailyChallengePage() {
   const session = await getAuthSession();
   const t = await getTranslations("DailyChallenge");
 
-  if (!session?.user?.id) {
-    redirect("/login");
-  }
+  if (!session?.user?.id) return <GameIntro gameKey="daily-challenge" />;
 
   const locale = await getRequestLocale();
   const challenge = await getOrCreateTodaysChallenge(locale);

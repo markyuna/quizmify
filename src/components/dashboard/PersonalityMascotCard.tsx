@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import Image from "next/image";
 import { PawPrint, ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -50,7 +50,7 @@ export default async function PersonalityMascotCard({ userId }: { userId: string
           </div>
 
           <Link
-            href="/games?game=personality-test"
+            href="/quel-animal-es-tu"
             className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-pink-500/20 transition-opacity hover:opacity-90"
           >
             {t("ctaLabel")}

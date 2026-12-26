@@ -148,7 +148,7 @@ export default function WordOfDayCard({ isAuthenticated }: WordOfDayCardProps) {
           </Button>
         )}
         <ShareLinkButton
-          path="/games?game=word-of-day"
+          path="/games/word-of-day"
           campaign="word-of-day"
           text={tShare("wordPlayed")}
           className="mt-3 w-full"
@@ -168,7 +168,7 @@ export default function WordOfDayCard({ isAuthenticated }: WordOfDayCardProps) {
           {t("xpAwarded", { xp: revealedResult.xpAwarded })}
         </p>
         <ShareLinkButton
-          path="/games?game=word-of-day"
+          path="/games/word-of-day"
           campaign="word-of-day"
           text={`${
             revealedResult.isCorrect
@@ -242,7 +242,7 @@ export default function WordOfDayCard({ isAuthenticated }: WordOfDayCardProps) {
 
       {(roundOver || outOfGuesses) && !submitAnswer.isPending && (
         <ShareLinkButton
-          path="/games?game=word-of-day"
+          path="/games/word-of-day"
           campaign="word-of-day"
           text={`${roundOver ? tShare("wordWon", { count: guesses.length }) : tShare("wordLost")}\n${toEmojiGrid(guesses)}`}
           className="mt-3 w-full"

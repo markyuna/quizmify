@@ -62,7 +62,7 @@ All routes live in `src/app/api/` — `ls` it for the map. Request/response Zod 
 
 ### Guest games
 
-Unauthenticated visitors get 3 daily mini-games (word-of-the-day, photo-of-the-day, math-target) under `/games`. Each registers a `GuestGameDefinition` (challenge generator + grader) in `src/lib/games/registerAll.ts`; shared plumbing in `src/lib/guestPlay.ts` handles daily rotation (`DailyGameChallenge`, one row per game/day/language), the one-attempt-per-guest-per-day guard, and claiming attempts onto a real account on signup (`GuestAttempt.claimedByUserId`). The guest identity is a non-PII opaque `guestId` minted client-side and stored in a cookie — it's a partition key, not a security boundary, mirroring the `quizmify_ref` referral cookie.
+Unauthenticated visitors get 3 daily mini-games (word-of-the-day, photo-of-the-day, math-target), each at `/games/<key>` (the old `/games?game=<key>` redirects there). Each registers a `GuestGameDefinition` (challenge generator + grader) in `src/lib/games/registerAll.ts`; shared plumbing in `src/lib/guestPlay.ts` handles daily rotation (`DailyGameChallenge`, one row per game/day/language), the one-attempt-per-guest-per-day guard, and claiming attempts onto a real account on signup (`GuestAttempt.claimedByUserId`). The guest identity is a non-PII opaque `guestId` minted client-side and stored in a cookie — it's a partition key, not a security boundary, mirroring the `quizmify_ref` referral cookie.
 
 ### Gamification
 
@@ -136,6 +136,15 @@ A standalone game (`src/lib/peintre/`, routes `src/app/api/peintre/*`, pages `sr
 
 `/quiz/categoria/[slug]`: `Categories.<slug>.seoTitle` is both the `<title>` and the `<h1>` (what people search for, ≤49 characters because the template adds the brand); `name` stays the short label used everywhere else and in AI prompts. `CategorySampleQuestions.tsx` shows ten questions with answers for the categories listed in `src/content/categoryQuestions/`. They are written and checked by hand in all three languages: never fill them from the AI question cache. Only promise "questions and answers" in the title of a category that has them.
 
+### Public game pages
+
+Every game has a public, localized page (`GAME_PAGES`, `src/lib/games/gamePages.ts`): title and description in `PageMeta`, the title being also the `<h1>`; intro, steps and questions in `src/content/gamePages/{fr,es,en}.ts` (Server Components only, prices and XP interpolated from their config).
+
+- Daily games are played right on their page (`src/app/games/[game]/page.tsx`). Games that need an account show `<GameIntro>` to signed-out visitors **instead of redirecting to `/login`**, and the game itself once signed in, at the same address.
+- Its buttons go through `authPath()` (`src/lib/callbackUrl.ts`), so signing up or in comes back to the game.
+- `/games` lists all of them. **A new game needs** an `ALL_GAMES` entry, a `GAME_PAGES` entry with its texts, and its path in `LOCALIZED_PATHS`.
+- Photo of the Day shows country names in the player's language (`src/lib/countryNames.ts`) but sends and grades the English one.
+
 ### Homepage layout
 
 `src/app/page.tsx`, in order: Hero (with the topic search) → daily challenge + community → games → categories → topics → why Quizmify → mascot CTA.
@@ -151,7 +160,7 @@ A standalone game (`src/lib/peintre/`, routes `src/app/api/peintre/*`, pages `sr
 - **Anonymous aggregates for everyone** (`getCommunityStats`): players today, games today, games in the last hour — one raw-SQL query over `Attempt` (`createdAt` index), today's `DailyChallengeAttempt` and today's `GuestAttempt` (guests included), wrapped in `unstable_cache` (60 s, single global key, no cookies inside). Deliberately skips `User.lastSeenAt`, `Game.timeStarted` and the Pro game tables — none has an index a global time window can use — so figures are a floor. Players are deduped across sources (`UserDailyAttempt`/`claimedByUserId` map a daily guest game back to its account).
 - **Small-number guard**: any figure below `COMMUNITY_MIN_DISPLAY_COUNT` (5) is hidden; if all are, a generic line shows instead.
 - **Activity ticker for everyone** (`getRecentCommunityActivity`, `CommunityActivityTicker.tsx`): the last `COMMUNITY_ACTIVITY_LIMIT` (20) finished games over `COMMUNITY_ACTIVITY_WINDOW_DAYS` (3) across every game type, one line per player+game/topic, as a slow CSS `animate-marquee` strip linking to the topic/game. Same 60 s global cache and same small-number guard. The only place non-friends' identities appear: `formatPublicPlayerName` ("Marcos S.", never a full surname or an email-like name), and only for users with `User.showInCommunityFeed` on (default true, toggle in `/account` via `CommunityVisibilityCard` → `/api/user/community-visibility`); opted-out users' games are dropped entirely. Unlike the stats, it scans the Pro game tables (no global date index) — fine while they're small.
-- **Daily challenge block** (`DailyChallengeBand.tsx` + `getDailyChallengeSpotlight` in `community.ts`): today's challenge topic + the most recent finished attempt's score (name via `formatPublicPlayerName`, users with `showInCommunityFeed` off are skipped entirely), and a CTA to `/daily-challenge` (which already redirects anonymous visitors to `/login`). Read-only by design: it never calls `getOrCreateTodaysChallenge`, so a homepage visit can't trigger an OpenAI generation; before the challenge exists in that language it shows only the CTA. Cached 60 s per language via `unstable_cache`.
+- **Daily challenge block** (`DailyChallengeBand.tsx` + `getDailyChallengeSpotlight` in `community.ts`): today's challenge topic + the most recent finished attempt's score (name via `formatPublicPlayerName`, users with `showInCommunityFeed` off are skipped entirely), and a CTA to `/daily-challenge` (which presents the challenge to anonymous visitors). Read-only by design: it never calls `getOrCreateTodaysChallenge`, so a homepage visit can't trigger an OpenAI generation; before the challenge exists in that language it shows only the CTA. Cached 60 s per language via `unstable_cache`.
 - **Signed-in only** (`getOnlineFriendsSummary`): accepted friends online within `PRESENCE_ONLINE_WINDOW_MS`, max 5 avatars + "+N", link to `/friends`; no friends → invite to `/referrals`. Lighter than `getFriendsOverview` (2 queries, PK lookup), per-user and uncached. Never renders anyone outside the viewer's friends. No polling.
 
 ### Friends chat
@@ -234,7 +243,7 @@ Server code that needs the current locale outside of a React tree (e.g. `/api/ga
 
 The four surfaces all iterate `ALL_GAMES` and render `<GameCard>` (`src/components/games/GameCard.tsx`, a presentational, no-`"use client"`, no-fetch component with `grid`/`tile`/`list`/`dropdown` variants; `tile` is the homepage's): `GamesSidebarSection.tsx` (`/categories`), `CategorySidebar.tsx` (`/quiz/categoria/[slug]`), `GameCarousel.tsx` (homepage), and `PrimaryNav.tsx` (header, desktop + mobile). Puzzle du Jour's card in the three grid surfaces is `<PuzzleDuJourGameCard>` instead — a client island that owns the eligibility fetch + unlock-modal flow; the nav keeps a plain `<GameCard>`.
 
-`GAMES_CATALOG` (`src/lib/games/catalog.ts`) still exists but is now **derived** — `ALL_GAMES.filter(kind === "guest")` remapped to the flatter `{ key, titleKey, teaserKey, image, icon }` shape — for the callers that only deal with guest games (`/games/page.tsx`, the guest-play plumbing). The Neuron price of a `pro-neuron` game lives in `neurons/costs.ts` (`NEURON_UNLOCK_COSTS`, `MORPION_COST_PER_GAME`) and is referenced from `ALL_GAMES` — see Neuronas above.
+`GAMES_CATALOG` (`src/lib/games/catalog.ts`) still exists but is now **derived** — `ALL_GAMES.filter(kind === "guest")` remapped to the flatter `{ key, titleKey, teaserKey, image, icon }` shape — for the callers that only deal with guest games (`/games/[game]/page.tsx`, the guest-play plumbing). The Neuron price of a `pro-neuron` game lives in `neurons/costs.ts` (`NEURON_UNLOCK_COSTS`, `MORPION_COST_PER_GAME`) and is referenced from `ALL_GAMES` — see Neuronas above.
 
 ### Environment variables required
 

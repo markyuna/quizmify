@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import axios from "axios";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";

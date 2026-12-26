@@ -16,7 +16,7 @@ export type GameCatalogEntry = {
  * The 3 free guest mini-games, derived from ALL_GAMES (the single source of
  * truth -- see allGames.ts). Kept as its own export with the flatter
  * `titleKey`/`teaserKey` shape for the callers that only deal with guest
- * games: the /games play page and the guest-play plumbing. `titleKey` /
+ * games: the /games/<key> pages and the guest-play plumbing. `titleKey` /
  * `teaserKey` are relative to the "GuestGames" next-intl namespace.
  */
 export const GAMES_CATALOG: GameCatalogEntry[] = ALL_GAMES.filter(
@@ -29,3 +29,7 @@ export const GAMES_CATALOG: GameCatalogEntry[] = ALL_GAMES.filter(
   image: game.image,
   icon: game.icon,
 }));
+
+export function isGameKey(value: unknown): value is GameKey {
+  return GAMES_CATALOG.some((game) => game.key === value);
+}

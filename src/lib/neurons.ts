@@ -8,7 +8,7 @@ import type { Difficulty } from "@/lib/topicUtils";
 // they went through the same calculateEarnedXpBreakdown().
 // Exported for the Neurons reminder email (how many Neurons the next batch is worth).
 export const NEURONS_PER_BATCH = 50;
-const CORRECT_ANSWERS_PER_BATCH = 10;
+export const CORRECT_ANSWERS_PER_BATCH = 10;
 const ELIGIBLE_DIFFICULTIES: Difficulty[] = ["medium", "hard"];
 
 // Exported so callers (e.g. /api/quiz/submit, deciding whether to include
@@ -120,7 +120,8 @@ export async function creditNeuronsForQuiz(
   return { neuronsEarned, correctTowardNext, neededForNext: CORRECT_ANSWERS_PER_BATCH };
 }
 
-const PERSONALITY_BONUS_AMOUNT = 50;
+// Exported for the public game pages, which tell visitors how to get their first Neurons.
+export const PERSONALITY_BONUS_AMOUNT = 50;
 
 /**
  * Merges the +50 "first mascot" bonus into the exact same tx.user.update

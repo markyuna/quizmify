@@ -1,8 +1,7 @@
 "use client";
 
-import { Suspense } from "react";
 import Link from "@/components/LocaleLink";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { motion, MotionConfig } from "framer-motion";
 import { Gamepad2, House, LayoutGrid, LogIn, Play, UserRound, type LucideIcon } from "lucide-react";
 import { useSession } from "next-auth/react";
@@ -43,22 +42,26 @@ const PROFILE_TAB: Tab = {
 const SIGN_IN_TAB: Tab = { key: "signIn", href: "/login", icon: LogIn, match: ["/login", "/register"] };
 
 // Screens where a game is being played: the board gets the whole height and
-// a stray tap can't leave the game. The guest mini-games live at
-// /games?game=<key>, hence the query check in the component.
-const IN_GAME = /^\/(play\/|daily-challenge|quel-animal-es-tu|(akinator|crucigrama|morpion|peintre|puzzle-du-jour)\/.)/;
+// a stray tap can't leave the game. The daily mini-games live at
+// /games/<key>.
+const IN_GAME = /^\/(play\/|games\/.|daily-challenge|quel-animal-es-tu|(akinator|crucigrama|morpion|peintre|puzzle-du-jour)\/.)/;
 
 function matches(pathname: string, prefix: string): boolean {
   return pathname === prefix || (prefix !== "/" && pathname.startsWith(`${prefix}/`));
 }
 
-function BottomNav() {
+/**
+ * Tab bar of the installed app (home-screen icon), on phones and tablets.
+ * Shown by CSS alone (`app-mobile` variant, globals.css), so it is right from
+ * the first paint and never appears in a browser tab.
+ */
+export default function AppBottomNav() {
   const t = useTranslations("AppNav");
   const { pathname } = splitLocale(usePathname());
-  const isGuestGame = useSearchParams().has("game") && pathname === "/games";
   const { status } = useSession();
   const { isOpen: isChatOpen } = useChat();
 
-  if (IN_GAME.test(pathname) || isGuestGame) return null;
+  if (IN_GAME.test(pathname)) return null;
 
   const tabs = [...TABS, status === "unauthenticated" ? SIGN_IN_TAB : PROFILE_TAB];
 
@@ -119,21 +122,5 @@ function BottomNav() {
         </ul>
       </nav>
     </MotionConfig>
-  );
-}
-
-/**
- * Tab bar of the installed app (home-screen icon), on phones and tablets.
- * Shown by CSS alone (`app-mobile` variant, globals.css), so it is right from
- * the first paint and never appears in a browser tab.
- *
- * Suspense because of useSearchParams(): without it, mounting this in the
- * root layout would opt statically rendered pages out of prerendering.
- */
-export default function AppBottomNav() {
-  return (
-    <Suspense fallback={null}>
-      <BottomNav />
-    </Suspense>
   );
 }

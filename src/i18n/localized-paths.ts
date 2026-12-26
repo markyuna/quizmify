@@ -10,7 +10,23 @@ export const LOCALE_HEADER = "x-quizmify-locale";
  * one: French at /about, Spanish at /es/about, English at /en/about. Every
  * other page has a single address and follows the language cookie.
  */
-export const LOCALIZED_PATHS = ["/", "/categories", "/games", "/quel-animal-es-tu", "/about"] as const;
+export const LOCALIZED_PATHS = [
+  "/",
+  "/categories",
+  "/games",
+  // Paths of GAME_PAGES (src/lib/games/gamePages.ts).
+  "/games/word-of-day",
+  "/games/photo-of-day",
+  "/games/math-target",
+  "/daily-challenge",
+  "/peintre",
+  "/puzzle-du-jour",
+  "/morpion",
+  "/akinator",
+  "/crucigrama",
+  "/quel-animal-es-tu",
+  "/about",
+] as const;
 const CATEGORY_PATH = /^\/quiz\/categoria\/[^/]+$/;
 
 const PREFIXED_LOCALES = LOCALES.filter((locale) => locale !== DEFAULT_LOCALE);
