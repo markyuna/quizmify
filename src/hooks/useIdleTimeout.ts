@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 import { useQueryClient } from "@tanstack/react-query";
 
+import { safeCallbackUrl } from "@/lib/callbackUrl";
 import { IDLE_TIMEOUT_MS, IDLE_WARNING_MS } from "@/lib/idleTimeoutConfig";
 
 const ACTIVITY_EVENTS = ["mousemove", "mousedown", "keydown", "touchstart", "scroll"] as const;
@@ -56,7 +57,9 @@ export function useIdleTimeout() {
       // list or the chat could show this account's data to whoever signs in
       // next. Cleared once the session is gone, before leaving the page.
       queryClient.clear();
-      router.push("/login?reason=idle");
+      // Signing in again comes back to the page they were on.
+      const here = safeCallbackUrl(window.location.pathname + window.location.search);
+      router.push(`/login?${new URLSearchParams({ reason: "idle", callbackUrl: here })}`);
     });
   }, [clearTimers, router, queryClient]);
 

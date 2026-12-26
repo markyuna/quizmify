@@ -4,7 +4,7 @@ import type { LegalContent } from "@/components/LegalPage";
 export const cguCgvContent: Record<Locale, LegalContent> = {
   fr: {
     title: "Conditions générales d'utilisation et de vente",
-    updated: "Dernière mise à jour : 10 juillet 2026",
+    updated: "Dernière mise à jour : 27 décembre 2026",
     sections: [
       {
         heading: "1. Objet",
@@ -21,7 +21,7 @@ export const cguCgvContent: Record<Locale, LegalContent> = {
       {
         heading: "3. Offres et prix",
         paragraphs: [
-          "L'offre Free est gratuite et permet de jouer sans limite jusqu'au niveau 2 de progression. L'offre Pro est un paiement unique de 5,99 $, sans abonnement ni reconduction, donnant accès à une progression de niveau illimitée.",
+          "L'offre Free est gratuite et permet de jouer sans limite jusqu'au niveau 2 de progression. L'offre Pro est un paiement unique de 5,99 €, sans abonnement ni reconduction, donnant accès à une progression de niveau illimitée.",
         ],
       },
       {
@@ -64,7 +64,7 @@ export const cguCgvContent: Record<Locale, LegalContent> = {
   },
   en: {
     title: "Terms of Use & Sale",
-    updated: "Last updated: July 10, 2026",
+    updated: "Last updated: December 27, 2026",
     sections: [
       {
         heading: "1. Purpose",
@@ -81,7 +81,7 @@ export const cguCgvContent: Record<Locale, LegalContent> = {
       {
         heading: "3. Plans and pricing",
         paragraphs: [
-          "The Free plan is free and allows unlimited play up to level 2 progression. The Pro plan is a one-time payment of $5.99, with no subscription or renewal, granting access to unlimited level progression.",
+          "The Free plan is free and allows unlimited play up to level 2 progression. The Pro plan is a one-time payment of €5.99, with no subscription or renewal, granting access to unlimited level progression.",
         ],
       },
       {
@@ -124,7 +124,7 @@ export const cguCgvContent: Record<Locale, LegalContent> = {
   },
   es: {
     title: "Términos de uso y venta",
-    updated: "Última actualización: 10 de julio de 2026",
+    updated: "Última actualización: 27 de diciembre de 2026",
     sections: [
       {
         heading: "1. Objeto",
@@ -141,7 +141,7 @@ export const cguCgvContent: Record<Locale, LegalContent> = {
       {
         heading: "3. Planes y precios",
         paragraphs: [
-          "El plan Free es gratuito y permite jugar sin límite hasta el nivel 2 de progresión. El plan Pro es un pago único de $5.99, sin suscripción ni renovación, que otorga acceso a progresión de nivel ilimitada.",
+          "El plan Free es gratuito y permite jugar sin límite hasta el nivel 2 de progresión. El plan Pro es un pago único de 5,99 €, sin suscripción ni renovación, que otorga acceso a progresión de nivel ilimitada.",
         ],
       },
       {

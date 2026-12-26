@@ -20,8 +20,12 @@ export default function IdleLogoutNotice() {
       description: t("loggedOutBody"),
     });
 
-    // Strip the query param so refreshing the login page doesn't re-toast.
-    router.replace("/login");
+    // Strip the param so refreshing the login page doesn't re-toast. The rest
+    // stays: ?callbackUrl= is where signing in takes the player back to.
+    const params = new URLSearchParams(searchParams);
+    params.delete("reason");
+    const query = params.toString();
+    router.replace(query ? `/login?${query}` : "/login");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 

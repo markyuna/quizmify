@@ -85,7 +85,7 @@ export default function InviteToProCard({ initialData }: { initialData: ProOffer
     <div className="rounded-[1.5rem] border border-slate-200/80 bg-white/80 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
       <div className="p-4">
         <p className="text-sm font-bold text-foreground">{t("inviteProTitle")}</p>
-        <p className="mt-0.5 text-xs text-muted-foreground">
+        <p className="mt-0.5 text-pretty text-xs leading-4 text-muted-foreground">
           {t("inviteProSubtitle", { days: PRO_OFFER_REWARD_DAYS })}
         </p>
       </div>
@@ -105,23 +105,23 @@ export default function InviteToProCard({ initialData }: { initialData: ProOffer
               const isThisPending = isPending && variables === c.userId;
               return (
                 <li key={c.userId} className="flex items-center gap-3 px-4 py-3">
-                  <Avatar className="h-9 w-9">
+                  <Avatar className="h-10 w-10 shrink-0">
                     {c.image && <AvatarImage src={c.image} alt={c.name} />}
                     <AvatarFallback>{c.name.charAt(0).toUpperCase()}</AvatarFallback>
                   </Avatar>
 
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-foreground">{c.name}</p>
+                    <p className="text-sm font-semibold leading-5 text-foreground [overflow-wrap:anywhere]">{c.name}</p>
                     <p className="text-xs text-muted-foreground">{c.xp} XP</p>
                   </div>
 
                   {c.state === "invited" ? (
-                    <span className="flex shrink-0 items-center gap-1 px-2 text-xs font-medium text-slate-400">
+                    <span className="flex shrink-0 items-center gap-1 px-2 text-xs font-medium text-slate-500 dark:text-slate-400">
                       <Clock className="h-3.5 w-3.5" />
                       {t("invited")}
                     </span>
                   ) : c.state === "unavailable" ? (
-                    <span className="shrink-0 px-2 text-xs text-slate-300 dark:text-slate-600">
+                    <span className="shrink-0 px-2 text-xs text-slate-500 dark:text-slate-400">
                       {t("unavailable")}
                     </span>
                   ) : (
@@ -130,12 +130,12 @@ export default function InviteToProCard({ initialData }: { initialData: ProOffer
                       variant="outline"
                       disabled={isThisPending}
                       onClick={() => sendOffer(c.userId)}
-                      className="shrink-0 rounded-lg text-xs"
+                      className="h-auto min-h-11 max-w-[45%] shrink-0 whitespace-normal py-1.5 leading-4"
                     >
                       {isThisPending ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        <Loader2 className="mr-1 h-3.5 w-3.5 shrink-0 animate-spin" />
                       ) : (
-                        <Sparkles className="mr-1 h-3.5 w-3.5" />
+                        <Sparkles className="mr-1 h-3.5 w-3.5 shrink-0" />
                       )}
                       {t("inviteCta")}
                     </Button>

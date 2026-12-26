@@ -21,7 +21,7 @@ import RecentQuizzes from "@/components/dashboard/RecentQuizzes";
 import RecommendationCard from "@/components/dashboard/RecommendationCard";
 import TrophyCabinetCard from "@/components/dashboard/TrophyCabinetCard";
 import SectionHeading from "@/components/home/SectionHeading";
-import LevelUpPaywallWrapper from "@/components/LevelUpPaywallWrapper";
+import LevelUpPaywall from "@/components/dashboard/LevelUpPaywall";
 import Reveal from "@/components/Reveal";
 import { getRequestLocale } from "@/i18n/get-locale";
 import { getAvatarSkinById } from "@/lib/avatarSkins";
@@ -133,7 +133,11 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-6 sm:space-y-8">
       {/* Level 3 paywall modal for Free users */}
-      <LevelUpPaywallWrapper userXp={user.xp} isPro={isPro} />
+      {!isPro && (
+        <Suspense fallback={null}>
+          <LevelUpPaywall userXp={user.xp} />
+        </Suspense>
+      )}
 
       <div className="space-y-3">
         <ProStatusBanner user={user} />

@@ -7,20 +7,13 @@ import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
+import { Loader2, Lock, Mail } from "lucide-react";
 
+import AuthField from "@/components/auth/AuthField";
+import AuthFormAlert from "@/components/auth/AuthFormAlert";
 import { DEFAULT_CALLBACK_URL } from "@/lib/callbackUrl";
 import { loginSchema } from "@/schemas/form/auth";
-import { useToast } from "./ui/use-toast";
 import { Button } from "./ui/button";
-import { Input } from "./ui/input";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "./ui/form";
 import type { z } from "zod";
 
 type LoginInput = z.infer<typeof loginSchema>;
@@ -32,15 +25,23 @@ export default function CredentialsLoginForm({
   callbackUrl?: string;
 }) {
   const router = useRouter();
-  const { toast } = useToast();
   const t = useTranslations("Auth");
 
-  const form = useForm<LoginInput>({
+  const {
+    register: field,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
   });
 
-  const { mutate: login, isPending } = useMutation({
+  const {
+    mutate: login,
+    isPending,
+    isSuccess,
+    isError,
+  } = useMutation({
     mutationFn: async (values: LoginInput) => {
       const result = await signIn("credentials", {
         email: values.email,
@@ -61,74 +62,38 @@ export default function CredentialsLoginForm({
       router.push(callbackUrl);
       router.refresh();
     },
-    onError: () => {
-      toast({
-        title: t("errorTitle"),
-        // Deliberately generic: never confirm/deny whether an email is
-        // registered, to avoid account enumeration on the login form.
-        description: t("invalidCredentials"),
-        variant: "destructive",
-      });
-    },
   });
 
-  const onSubmit = (values: LoginInput) => {
-    login(values);
-  };
+  // Stays busy after signing in, until the next page takes over.
+  const busy = isPending || isSuccess;
 
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-        <FormField
-          control={form.control}
-          name="email"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                {t("emailLabel")}
-              </FormLabel>
-              <FormControl>
-                <Input
-                  {...field}
-                  type="email"
-                  autoComplete="email"
-                  className="h-11 rounded-2xl border-slate-200 bg-white/80 dark:border-white/10 dark:bg-white/5"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+    <form onSubmit={handleSubmit((values) => login(values))} noValidate className="space-y-3">
+      <AuthField
+        {...field("email")}
+        label={t("emailLabel")}
+        icon={Mail}
+        type="email"
+        autoComplete="email"
+        error={errors.email?.message}
+      />
+      <AuthField
+        {...field("password")}
+        label={t("passwordLabel")}
+        icon={Lock}
+        type="password"
+        autoComplete="current-password"
+        error={errors.password?.message}
+      />
 
-        <FormField
-          control={form.control}
-          name="password"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                {t("passwordLabel")}
-              </FormLabel>
-              <FormControl>
-                <Input
-                  {...field}
-                  type="password"
-                  autoComplete="current-password"
-                  className="h-11 rounded-2xl border-slate-200 bg-white/80 dark:border-white/10 dark:bg-white/5"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+      {/* Deliberately generic: never confirm/deny whether an email is
+          registered, to avoid account enumeration on the login form. */}
+      {isError && <AuthFormAlert>{t("invalidCredentials")}</AuthFormAlert>}
 
-        <Button
-          type="submit"
-          disabled={isPending}
-          className="h-11 w-full rounded-2xl"
-        >
-          {isPending ? t("signingIn") : t("signIn")}
-        </Button>
-      </form>
-    </Form>
+      <Button type="submit" disabled={busy} className="sheen h-12 w-full text-base font-bold">
+        {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
+        {busy ? t("signingIn") : t("signIn")}
+      </Button>
+    </form>
   );
 }
