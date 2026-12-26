@@ -214,6 +214,7 @@ export const QuizChallengePlayScalarFieldEnum = {
   gameId: 'gameId',
   challengeId: 'challengeId',
   player: 'player',
+  guestName: 'guestName',
   createdAt: 'createdAt'
 } as const
 

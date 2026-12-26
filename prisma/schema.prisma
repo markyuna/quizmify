@@ -251,6 +251,10 @@ model QuizChallengePlay {
   // the unique constraint, which is what stops a double tap from creating two
   // games; who owns the game is always read from Game.
   player      String        @db.VarChar(64)
+  // What someone without an account chose to be called, if they did. Shown
+  // only to whoever created the challenge, and kept as typed after they sign
+  // up: it's what they agreed to show, unlike their account's name.
+  guestName   String?       @db.VarChar(30)
   createdAt   DateTime      @default(now())
   game        Game          @relation(fields: [gameId], references: [id], onDelete: Cascade)
   challenge   QuizChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)

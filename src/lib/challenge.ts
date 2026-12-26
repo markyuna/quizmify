@@ -136,36 +136,50 @@ export async function getChallengeIdOfGame(gameId: string): Promise<string | nul
   return play?.challengeId ?? null;
 }
 
+export type FinishedPlay = {
+  gameId: string;
+  playerName: string | null;
+  /** The name, if any, was typed by the player and could be anyone's. */
+  isGuest: boolean;
+  correct: number;
+};
+
 /** Finished plays, best first. Only for the person who created the challenge. */
-export async function listFinishedPlays(
-  challengeId: string
-): Promise<Array<{ gameId: string; playerName: string | null; correct: number }>> {
+export async function listFinishedPlays(challengeId: string): Promise<FinishedPlay[]> {
   const plays = await prisma.quizChallengePlay.findMany({
     where: { challengeId },
-    select: { gameId: true, game: { select: { ...PLAYED_GAME, user: { select: { name: true } } } } },
+    select: { gameId: true, guestName: true, game: { select: { ...PLAYED_GAME, user: { select: { name: true } } } } },
     orderBy: { createdAt: "asc" },
     take: MAX_PLAYS,
   });
 
   return plays
-    .map(({ gameId, game }) => ({
+    .map(({ gameId, guestName, game }) => ({
       ...summarizePlay(gameId, game),
-      // Someone who played without an account was told their name wouldn't be
-      // shown, and that holds after they sign up.
-      playerName: game.guestId ? null : formatPublicPlayerName(game.user?.name ?? null),
+      // Someone who played without an account was told only the name they typed
+      // would be shown, and that holds after they sign up.
+      isGuest: game.guestId !== null,
+      playerName: game.guestId ? guestName : formatPublicPlayerName(game.user?.name ?? null),
     }))
     .filter((play) => play.finished)
     .sort((a, b) => b.correct - a.correct)
     .slice(0, MAX_LISTED_PLAYS)
-    .map(({ gameId, playerName, correct }) => ({ gameId, playerName, correct }));
+    .map(({ gameId, playerName, isGuest, correct }) => ({ gameId, playerName, isGuest, correct }));
 }
 
 export type StartResult =
   | { gameId: string; created: boolean }
   | { error: "NOT_FOUND" | "OWN_CHALLENGE" | "CHALLENGE_FULL" };
 
-/** Gives the viewer their own game with the same questions, or the one they already have. */
-export async function startChallengePlay(challengeId: string, viewer: Viewer): Promise<StartResult> {
+/**
+ * Gives the viewer their own game with the same questions, or the one they
+ * already have. `guestName` is ignored for an account, which has its own.
+ */
+export async function startChallengePlay(
+  challengeId: string,
+  viewer: Viewer,
+  guestName: string | null = null
+): Promise<StartResult> {
   const player = viewer.userId ?? viewer.guestId;
   if (!player) return { error: "NOT_FOUND" };
 
@@ -207,7 +221,7 @@ export async function startChallengePlay(challengeId: string, viewer: Viewer): P
             })),
           },
         },
-        challengePlay: { create: { challengeId, player } },
+        challengePlay: { create: { challengeId, player, guestName: viewer.userId ? null : guestName } },
       },
       select: { id: true },
     });

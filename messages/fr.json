@@ -1379,7 +1379,10 @@
     "startFailed": "Impossible de lancer la partie. Réessayez.",
     "full": "Ce défi a atteint son nombre maximal de parties.",
     "privacySignedIn": "La personne qui a créé le défi verra votre score, votre prénom et l'initiale de votre nom.",
-    "privacyGuest": "La personne qui a créé le défi verra votre score, sans votre nom.",
+    "privacyGuest": "La personne qui a créé le défi verra votre score et, si vous l'indiquez, votre prénom ou pseudo.",
+    "privacyGuestResume": "Seule la personne qui a créé le défi verra votre score.",
+    "nameLabel": "Votre prénom ou pseudo (facultatif)",
+    "nameInvalid": "Indiquez un prénom ou un pseudo, pas une adresse email.",
     "outcome": {
       "won": "Vous avez gagné ! 🎉",
       "lost": "Perdu cette fois",
@@ -1390,7 +1393,21 @@
     "seeWhoWon": "Voir qui a gagné",
     "returnTitle": "Relancez le défi",
     "returnBody": "Jouez un quiz sur le thème de votre choix et envoyez-le à votre tour.",
-    "returnBodyGuest": "Créez votre compte gratuit : ce résultat est enregistré et vous pouvez lancer vos propres défis.",
+    "yourRival": "votre rival",
+    "signUp": {
+      "won": {
+        "title": "Gardez cette victoire contre {name}",
+        "body": "Créez votre compte gratuit : votre victoire est enregistrée et vous pouvez défier {name} à votre tour, sur le thème de votre choix."
+      },
+      "lost": {
+        "title": "Prenez votre revanche sur {name}",
+        "body": "Créez votre compte gratuit et envoyez à {name} un quiz sur le thème que vous connaissez le mieux."
+      },
+      "tied": {
+        "title": "Départagez-vous avec {name}",
+        "body": "Créez votre compte gratuit, jouez un quiz sur le thème de votre choix et défiez {name} pour la belle."
+      }
+    },
     "chooseTopic": "Choisir un thème",
     "register": "Créer un compte par email",
     "passOn": "Transmettez le défi à quelqu'un d'autre",
@@ -1399,6 +1416,7 @@
     "whoPlayed": "Qui a joué",
     "nobodyYet": "Personne n'a encore terminé votre défi. Envoyez le lien à vos amis.",
     "guestPlayer": "Joueur sans compte",
+    "noAccount": "sans compte",
     "beatYou": "vous a battu",
     "stop": "Ne plus partager",
     "stopTitle": "Ne plus partager ce défi ?",

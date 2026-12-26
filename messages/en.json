@@ -1379,7 +1379,10 @@
     "startFailed": "The game couldn't be started. Try again.",
     "full": "This challenge has reached its maximum number of games.",
     "privacySignedIn": "The person who created the challenge will see your score, first name and last initial.",
-    "privacyGuest": "The person who created the challenge will see your score, without your name.",
+    "privacyGuest": "The person who created the challenge will see your score and, if you give one, your name or nickname.",
+    "privacyGuestResume": "Only the person who created the challenge will see your score.",
+    "nameLabel": "Your name or nickname (optional)",
+    "nameInvalid": "Enter a name or nickname, not an email address.",
     "outcome": {
       "won": "You won! 🎉",
       "lost": "You lost this time",
@@ -1390,7 +1393,21 @@
     "seeWhoWon": "See who won",
     "returnTitle": "Challenge them back",
     "returnBody": "Play a quiz on any topic and send it over.",
-    "returnBodyGuest": "Create your free account to save this result and send challenges of your own.",
+    "yourRival": "your rival",
+    "signUp": {
+      "won": {
+        "title": "Keep your win against {name}",
+        "body": "Create your free account: your win is saved, and you can challenge {name} back on any topic you like."
+      },
+      "lost": {
+        "title": "Get your revenge on {name}",
+        "body": "Create your free account and send {name} a quiz on the topic you know best."
+      },
+      "tied": {
+        "title": "Break the tie with {name}",
+        "body": "Create your free account, play a quiz on any topic you like and send it to {name} to settle it."
+      }
+    },
     "chooseTopic": "Choose a topic",
     "register": "Create an account with email",
     "passOn": "Pass the challenge on",
@@ -1399,6 +1416,7 @@
     "whoPlayed": "Who played",
     "nobodyYet": "Nobody has finished your challenge yet. Send the link to your friends.",
     "guestPlayer": "Player without an account",
+    "noAccount": "no account",
     "beatYou": "beat you",
     "stop": "Stop sharing",
     "stopTitle": "Stop sharing this challenge?",
