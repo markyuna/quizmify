@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 
 import { CATEGORIES, getCategoryBySlug } from "@/lib/categories";
 import { getCategoryTopics } from "@/lib/categoryTopics";
+import { localizedAlternates } from "@/i18n/alternates";
 import { getRequestLocale } from "@/i18n/get-locale";
 import { getAuthSession } from "@/lib/nextauth";
 import { prisma } from "@/lib/db";
@@ -34,9 +35,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   return {
     title: t(`${slug}.name`),
     description: t(`${slug}.seoDescription`),
-    alternates: {
-      canonical: `/quiz/categoria/${category.slug}`,
-    },
+    alternates: await localizedAlternates(`/quiz/categoria/${category.slug}`),
   };
 }
 

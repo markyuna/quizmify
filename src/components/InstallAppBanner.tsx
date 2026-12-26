@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Download, EllipsisVertical, Share, X } from "lucide-react";
 
+import { splitLocale } from "@/i18n/localized-paths";
+
 const DISMISS_COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000;
 const DISMISS_STORAGE_KEY = "quizmify_install_banner_dismissed_at";
 
@@ -58,7 +60,7 @@ function isInDismissCooldown(): boolean {
  */
 export default function InstallAppBanner() {
   const t = useTranslations("InstallApp");
-  const pathname = usePathname();
+  const { pathname } = splitLocale(usePathname());
 
   // Resolved in an effect only, so SSR and the first client paint never
   // render the banner (no hydration mismatch, no flash on desktop).
@@ -88,8 +90,7 @@ export default function InstallAppBanner() {
   }, []);
 
   const onHubPage =
-    pathname !== null &&
-    (HUB_PATHS.includes(pathname) || HUB_PREFIXES.some((prefix) => pathname.startsWith(prefix)));
+    HUB_PATHS.includes(pathname) || HUB_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 
   if (!platform || dismissed || !onHubPage) return null;
 

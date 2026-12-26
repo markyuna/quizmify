@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
+import { localizedAlternates } from "@/i18n/alternates";
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("PageMeta");
   return {
@@ -9,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t("games.title"),
     // One canonical for every ?game=... variant, so the daily game deep links
     // consolidate onto the /games index instead of competing with it.
-    alternates: { canonical: "/games" },
+    alternates: await localizedAlternates("/games"),
   };
 }
 

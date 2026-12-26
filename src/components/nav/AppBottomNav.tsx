@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense } from "react";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { usePathname, useSearchParams } from "next/navigation";
 import { motion, MotionConfig } from "framer-motion";
 import { Gamepad2, House, LayoutGrid, LogIn, Play, UserRound, type LucideIcon } from "lucide-react";
@@ -9,6 +9,7 @@ import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 
 import { useChat } from "@/components/chat/ChatProvider";
+import { splitLocale } from "@/i18n/localized-paths";
 import { cn } from "@/lib/utils";
 
 type Tab = {
@@ -52,7 +53,7 @@ function matches(pathname: string, prefix: string): boolean {
 
 function BottomNav() {
   const t = useTranslations("AppNav");
-  const pathname = usePathname();
+  const { pathname } = splitLocale(usePathname());
   const isGuestGame = useSearchParams().has("game") && pathname === "/games";
   const { status } = useSession();
   const { isOpen: isChatOpen } = useChat();

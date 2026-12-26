@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import { ChevronRight } from "lucide-react";
 
 import { getCategoriesGroupedByGroup } from "@/lib/categories";
 import { getCategoryTopicCountsByLocale } from "@/lib/categoryTopics";
+import { localizedAlternates } from "@/i18n/alternates";
 import { getRequestLocale } from "@/i18n/get-locale";
 import CategoryGroupSection from "@/components/category/CategoryGroupSection";
 import CompactCategorySearch from "@/components/category/CompactCategorySearch";
@@ -16,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t("metaTitle"),
     description: t("metaDescription"),
-    alternates: { canonical: "/categories" },
+    alternates: await localizedAlternates("/categories"),
   };
 }
 

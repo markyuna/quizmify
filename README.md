@@ -4,7 +4,7 @@ AI-powered quiz generation platform with persistent learning and performance tra
 
 ## 🌐 Live Demo
 
-https://quizmify-two.vercel.app/
+https://www.quizmify.com/
 
 ---
 

@@ -12,13 +12,14 @@ import GameCarousel from "@/components/games/GameCarousel";
 import WhyQuizmifySection from "@/components/WhyQuizmifySection";
 import FinalCtaSection from "@/components/FinalCtaSection";
 import { getPopularTopics } from "@/lib/topics";
+import { localizedAlternates } from "@/i18n/alternates";
 import { getRequestLocale } from "@/i18n/get-locale";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("PageMeta");
   return {
     title: t("home.title"),
-    alternates: { canonical: "/" },
+    alternates: await localizedAlternates("/"),
   };
 }
 

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Globe } from "lucide-react";
 
 import { setLocale } from "@/i18n/actions";
+import { isLocalizedPath, localizePath, splitLocale } from "@/i18n/localized-paths";
 import { LOCALES, LOCALE_LABELS, type Locale } from "@/i18n/locales";
 import {
   DropdownMenu,
@@ -24,6 +25,13 @@ export default function LanguageSwitcher() {
     if (next === locale) return;
     startTransition(async () => {
       await setLocale(next);
+      const { pathname } = splitLocale(window.location.pathname);
+      if (isLocalizedPath(pathname)) {
+        // A full load: the header and footer are shared between both
+        // addresses, so a client navigation would leave them untranslated.
+        window.location.assign(localizePath(pathname + window.location.search, next));
+        return;
+      }
       router.refresh();
     });
   }

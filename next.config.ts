@@ -52,6 +52,14 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        // Vercel's own address of the site, which search engines had listed
+        // instead of quizmify.com. API routes stay reachable on both.
+        source: "/:path((?!api/|_next/|sw\\.js).*)",
+        has: [{ type: "host", value: "quizmify-two.vercel.app" }],
+        destination: "https://www.quizmify.com/:path",
+        permanent: true,
+      },
+      {
         source: "/quiz/categoria/football",
         destination: "/quiz/categoria/sports",
         permanent: true,
