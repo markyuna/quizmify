@@ -438,7 +438,8 @@ export const ModelName = {
   CrucigramaGame: 'CrucigramaGame',
   PeintreGame: 'PeintreGame',
   UserDailyFreeGame: 'UserDailyFreeGame',
-  TrafficPageView: 'TrafficPageView'
+  TrafficPageView: 'TrafficPageView',
+  TrafficEvent: 'TrafficEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -454,7 +455,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "account" | "session" | "user" | "game" | "mcqQuestion" | "question" | "attempt" | "attemptAnswer" | "curatedQuizCompletion" | "certificate" | "topicRecommendation" | "categoryRecommendationMascota" | "trophy" | "userQuestionProgress" | "dailyChallenge" | "dailyChallengeQuestion" | "dailyChallengeAttempt" | "notificationPreference" | "pushSubscription" | "notificationLog" | "friendship" | "inAppNotification" | "referral" | "chatConversation" | "chatMessage" | "userBlock" | "chatMessageReport" | "dailyGameChallenge" | "guestAttempt" | "userDailyAttempt" | "personalityTestAttempt" | "categoryTopic" | "puzzleDuJourGame" | "neuronTransaction" | "neuronPurchase" | "neuronUnlock" | "morpionGame" | "akinatorGame" | "crucigramaGame" | "peintreGame" | "userDailyFreeGame" | "trafficPageView"
+    modelProps: "account" | "session" | "user" | "game" | "mcqQuestion" | "question" | "attempt" | "attemptAnswer" | "curatedQuizCompletion" | "certificate" | "topicRecommendation" | "categoryRecommendationMascota" | "trophy" | "userQuestionProgress" | "dailyChallenge" | "dailyChallengeQuestion" | "dailyChallengeAttempt" | "notificationPreference" | "pushSubscription" | "notificationLog" | "friendship" | "inAppNotification" | "referral" | "chatConversation" | "chatMessage" | "userBlock" | "chatMessageReport" | "dailyGameChallenge" | "guestAttempt" | "userDailyAttempt" | "personalityTestAttempt" | "categoryTopic" | "puzzleDuJourGame" | "neuronTransaction" | "neuronPurchase" | "neuronUnlock" | "morpionGame" | "akinatorGame" | "crucigramaGame" | "peintreGame" | "userDailyFreeGame" | "trafficPageView" | "trafficEvent"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3566,6 +3567,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TrafficEvent: {
+      payload: Prisma.$TrafficEventPayload<ExtArgs>
+      fields: Prisma.TrafficEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TrafficEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TrafficEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficEventPayload>
+        }
+        findFirst: {
+          args: Prisma.TrafficEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TrafficEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficEventPayload>
+        }
+        findMany: {
+          args: Prisma.TrafficEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficEventPayload>[]
+        }
+        create: {
+          args: Prisma.TrafficEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficEventPayload>
+        }
+        createMany: {
+          args: Prisma.TrafficEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TrafficEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficEventPayload>[]
+        }
+        delete: {
+          args: Prisma.TrafficEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficEventPayload>
+        }
+        update: {
+          args: Prisma.TrafficEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.TrafficEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TrafficEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TrafficEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.TrafficEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TrafficEventPayload>
+        }
+        aggregate: {
+          args: Prisma.TrafficEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTrafficEvent>
+        }
+        groupBy: {
+          args: Prisma.TrafficEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrafficEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TrafficEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TrafficEventCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -4240,6 +4315,15 @@ export const TrafficPageViewScalarFieldEnum = {
 export type TrafficPageViewScalarFieldEnum = (typeof TrafficPageViewScalarFieldEnum)[keyof typeof TrafficPageViewScalarFieldEnum]
 
 
+export const TrafficEventScalarFieldEnum = {
+  visitorHash: 'visitorHash',
+  name: 'name',
+  createdAt: 'createdAt'
+} as const
+
+export type TrafficEventScalarFieldEnum = (typeof TrafficEventScalarFieldEnum)[keyof typeof TrafficEventScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -4787,6 +4871,7 @@ export type GlobalOmitConfig = {
   peintreGame?: Prisma.PeintreGameOmit
   userDailyFreeGame?: Prisma.UserDailyFreeGameOmit
   trafficPageView?: Prisma.TrafficPageViewOmit
+  trafficEvent?: Prisma.TrafficEventOmit
 }
 
 /* Types for Logging */

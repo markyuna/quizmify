@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
+import { trackFunnelEvent } from "@/lib/traffic/events";
 import { getStripe } from "@/lib/stripe";
 import { getSiteUrl } from "@/lib/site";
 
@@ -77,6 +78,8 @@ export async function POST(request: Request) {
         withdrawalWaiverAcceptedAt: new Date().toISOString(),
       },
     });
+
+    await trackFunnelEvent("checkout", user.id);
 
     return NextResponse.json({ url: checkoutSession.url });
   } catch (error) {

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { getAuthSession } from "@/lib/nextauth";
+import { trackFunnelEvent } from "@/lib/traffic/events";
 import { prisma } from "@/lib/db";
 import { isEffectivelyPro } from "@/lib/paywall";
 import { getTodayDateKey } from "@/lib/guestPlay";
@@ -133,6 +134,8 @@ export async function POST(req: Request) {
         select: { id: true },
       });
     });
+
+    await trackFunnelEvent("account_game", userId);
 
     return NextResponse.json({ gameId: game.id });
   } catch (error) {

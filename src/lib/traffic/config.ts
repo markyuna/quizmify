@@ -36,3 +36,6 @@ export const TRAFFIC_RETENTION_MONTHS = 25;
 
 /** Page views one visitor may record per minute before the rest is dropped. */
 export const TRAFFIC_MAX_VIEWS_PER_MINUTE = 60;
+
+/** Steps recorded in TrafficEvent; the other funnel steps are page views. */
+export type FunnelEvent = "guest_start" | "guest_finish" | "signup" | "account_game" | "checkout";

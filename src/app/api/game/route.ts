@@ -23,6 +23,7 @@ import type { SourcedQuestion } from "@/lib/questionSourcing";
 import { MIN_QUESTIONS_FOR_ADAPTIVE_DIFFICULTY, splitIntoBatches } from "@/lib/adaptiveDifficulty";
 import { generatePuzzleImage, PuzzleImageError } from "@/lib/puzzleImage";
 import { getGuestIdFromCookie } from "@/lib/guestQuiz";
+import { trackFunnelEvent } from "@/lib/traffic/events";
 
 // CuratedQuizQuestion.titleKey resolved into actual sentences (see the
 // curated branch below) -- the rest of this route (createMany, the
@@ -252,6 +253,7 @@ export async function POST(req: Request) {
       return createdGame;
     });
     gameCreated = true;
+    await trackFunnelEvent(userId ? "account_game" : "guest_start", userId);
 
     // Safe even though `sourced` is a union: curated questions never carry
     // an `id`, so incrementUsageCount's internal SupabaseMCQQuestion filter

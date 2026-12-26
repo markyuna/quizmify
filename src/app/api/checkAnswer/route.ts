@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { getGuestIdFromCookie } from "@/lib/guestQuiz";
+import { trackFunnelEvent } from "@/lib/traffic/events";
 import { checkAnswerSchema } from "@/schemas/form/quiz";
 
 export async function POST(req: Request) {
@@ -28,6 +29,7 @@ export async function POST(req: Request) {
         userAnswer: true,
         isCorrect: true,
         sourceQuestionId: true,
+        gameId: true,
         game: {
           select: {
             userId: true,
@@ -75,6 +77,16 @@ export async function POST(req: Request) {
         isCorrect: correct,
       },
     });
+
+    // A guest's quiz has no submit call: it ends with its last answer (a
+    // question that times out is answered too, with a sentinel).
+    if (!userId) {
+      const unanswered = await prisma.question
+        .count({ where: { gameId: question.gameId, userAnswer: null } })
+        // The answer is already saved: a failed count must not fail it.
+        .catch(() => null);
+      if (unanswered === 0) await trackFunnelEvent("guest_finish");
+    }
 
     // UserQuestionProgress requires a real userId -- a guest (no session
     // yet) has none, so mistake-tracking is simply skipped for them. Their

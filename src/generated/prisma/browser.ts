@@ -227,3 +227,8 @@ export type UserDailyFreeGame = Prisma.UserDailyFreeGameModel
  * 
  */
 export type TrafficPageView = Prisma.TrafficPageViewModel
+/**
+ * Model TrafficEvent
+ * 
+ */
+export type TrafficEvent = Prisma.TrafficEventModel

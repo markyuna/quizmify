@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 
-import { isAdminUserId } from "@/lib/admin";
+import { isAdminUserId } from "@/lib/adminIds";
 import { getAuthSession } from "@/lib/nextauth";
 import {
+  forgetVisitor,
   isSameOriginRequest,
   isTrafficCollectionEnabled,
   pageViewSchema,
@@ -30,4 +31,16 @@ export async function POST(req: Request) {
     console.error("[traffic] page view not recorded", error);
   }
   return done();
+}
+
+/** Called when a visitor opts out (see setTrafficOptOut). */
+export async function DELETE(req: Request) {
+  if (isTrafficCollectionEnabled() && isSameOriginRequest(req)) {
+    try {
+      await forgetVisitor(req.headers);
+    } catch (error) {
+      console.error("[traffic] opt-out cleanup failed", error);
+    }
+  }
+  return new NextResponse(null, { status: 204 });
 }

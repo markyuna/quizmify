@@ -1590,7 +1590,108 @@
   },
   "Admin": {
     "title": "Administration",
-    "traffic": "Trafic"
+    "traffic": "Trafic",
+    "funnel": "Entonnoir",
+    "games": "Jeux",
+    "users": "Utilisateurs",
+    "rangeLabel": "Période",
+    "ranges": {
+      "7d": "7 jours",
+      "30d": "30 jours",
+      "90d": "90 jours",
+      "12m": "12 mois",
+      "all": "Tout"
+    }
+  },
+  "AdminFunnel": {
+    "acquisitionTitle": "De la visite à la première partie",
+    "upgradeTitle": "De la visite à Pro",
+    "sourcesTitle": "Par source",
+    "campaignsTitle": "Par campagne",
+    "source": "Source",
+    "campaign": "Campagne",
+    "steps": {
+      "visitors": "Visitent le site",
+      "guestStart": "Commencent une partie sans compte",
+      "guestFinish": "La terminent",
+      "signup": "S'inscrivent",
+      "firstGame": "S'inscrivent et jouent le jour même",
+      "upgrade": "Ouvrent la page Pro",
+      "checkout": "Lancent le paiement"
+    },
+    "shortSteps": {
+      "visitors": "Visites",
+      "guestStart": "Commencent",
+      "guestFinish": "Terminent",
+      "signup": "Inscription",
+      "firstGame": "Jouent",
+      "upgrade": "Voient Pro",
+      "checkout": "Paiement"
+    },
+    "payments": "{count, plural, =0 {Aucun paiement Pro finalisé à ce jour.} one {# paiement Pro finalisé à ce jour, au total.} other {# paiements Pro finalisés à ce jour, au total.}}",
+    "direct": "Direct",
+    "noCampaigns": "Personne n'est encore arrivé par un lien avec utm_campaign.",
+    "empty": "Aucune visite de personne réelle sur cette période.",
+    "recordingSince": "Les étapes sont enregistrées depuis le {date}.",
+    "notRecordedYet": "Aucune étape enregistrée pour l'instant.",
+    "methodNote": "Compte des visiteurs par jour : une personne qui visite aujourd'hui et s'inscrit demain compte pour deux visiteurs. Toutes les étapes ne sont pas obligatoires : on peut créer un compte sans jouer avant. Hors bots, visites sans interaction et vos propres visites.",
+    "tableMissingTitle": "La table de l'entonnoir n'existe pas encore",
+    "tableMissingBody": "Appliquez prisma/sql/traffic-event.sql à la base de données, puis rechargez cette page."
+  },
+  "AdminGames": {
+    "title": "{count, plural, one {# partie} other {# parties}}",
+    "finished": "Terminées",
+    "unfinished": "Non terminées",
+    "includeMine": "Inclure mes parties",
+    "excludeMine": "Exclure mes parties",
+    "kinds": {
+      "quiz": "Quiz avec compte",
+      "guest-quiz": "Quiz sans compte",
+      "mistakes": "Révision des erreurs",
+      "daily-challenge": "Défi du jour"
+    },
+    "players": "{count, plural, one {# joueur} other {# joueurs}}",
+    "finishedShare": "{finished} terminées ({percent})",
+    "onlyFinished": "seules les parties terminées sont enregistrées",
+    "lastPlayed": "dernière : {date}",
+    "neverPlayed": "Aucune partie sur cette période",
+    "methodNote": "Les parties que vous avez jouées sans être connecté ne peuvent pas être distinguées de celles des autres invités. Les parties encore enregistrées de comptes supprimés sont incluses."
+  },
+  "AdminUsers": {
+    "tiles": {
+      "accounts": "Comptes",
+      "signups30d": "Inscriptions, 30 derniers jours",
+      "active7d": "Actifs, 7 derniers jours",
+      "active30d": "Actifs, 30 derniers jours",
+      "paid": "Ont payé Pro"
+    },
+    "weeklyActive": "Comptes ayant joué, par semaine",
+    "weeklySignups": "Inscriptions par semaine",
+    "weekTitle": "Semaine du {date} : {count}",
+    "retentionTitle": "Rétention",
+    "retentionHint": "Comptes encore actifs passé ce délai après leur inscription.",
+    "retentionDay": "{count, plural, one {Après # jour} other {Après # jours}}",
+    "retentionOf": "{returned} sur {eligible}",
+    "retentionTooFew": "Pas assez de données : {eligible} comptes sur {needed}",
+    "listTitle": "Comptes, par dernière activité",
+    "columns": {
+      "name": "Nom",
+      "createdAt": "Inscription",
+      "lastActiveAt": "Dernière activité",
+      "games": "Parties",
+      "plan": "Offre"
+    },
+    "plans": {
+      "paid": "Pro",
+      "granted": "Pro sans paiement",
+      "temporary": "Pro temporaire",
+      "free": "Gratuit"
+    },
+    "noName": "Sans nom",
+    "never": "Jamais",
+    "empty": "Aucun compte pour l'instant.",
+    "listTruncated": "{shown} affichés sur {total}.",
+    "methodNote": "Votre compte administrateur n'est pas inclus. « Actif » signifie que la personne est venue sur le site avec son compte ou a joué."
   },
   "AdminTraffic": {
     "rangeLabel": "Période",
@@ -1684,6 +1785,15 @@
   "PageMeta": {
     "adminTraffic": {
       "title": "Trafic · Admin"
+    },
+    "adminFunnel": {
+      "title": "Entonnoir · Admin"
+    },
+    "adminGames": {
+      "title": "Jeux · Admin"
+    },
+    "adminUsers": {
+      "title": "Utilisateurs · Admin"
     },
     "site": {
       "description": "Quizmify est une plateforme de quiz propulsée par l'IA qui génère des quiz sur n'importe quel sujet en quelques secondes, suit tes progrès et transforme tes erreurs en occasions de t'entraîner."

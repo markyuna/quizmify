@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
+import { trackFunnelEvent } from "@/lib/traffic/events";
 import { isEffectivelyPro } from "@/lib/paywall";
 import { getRequestLocale } from "@/i18n/get-locale";
 import { normalizeTopic } from "@/lib/topicUtils";
@@ -137,6 +138,8 @@ export async function POST(req: Request) {
       }
       throw error;
     }
+
+    await trackFunnelEvent("account_game", userId);
 
     return NextResponse.json({
       success: true,

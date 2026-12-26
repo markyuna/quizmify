@@ -1590,7 +1590,108 @@
   },
   "Admin": {
     "title": "Admin",
-    "traffic": "Traffic"
+    "traffic": "Traffic",
+    "funnel": "Funnel",
+    "games": "Games",
+    "users": "Users",
+    "rangeLabel": "Period",
+    "ranges": {
+      "7d": "7 days",
+      "30d": "30 days",
+      "90d": "90 days",
+      "12m": "12 months",
+      "all": "All"
+    }
+  },
+  "AdminFunnel": {
+    "acquisitionTitle": "From visit to first game",
+    "upgradeTitle": "From visit to Pro",
+    "sourcesTitle": "By source",
+    "campaignsTitle": "By campaign",
+    "source": "Source",
+    "campaign": "Campaign",
+    "steps": {
+      "visitors": "Visit the site",
+      "guestStart": "Start a game without an account",
+      "guestFinish": "Finish it",
+      "signup": "Sign up",
+      "firstGame": "Sign up and play the same day",
+      "upgrade": "Open the Pro page",
+      "checkout": "Start the payment"
+    },
+    "shortSteps": {
+      "visitors": "Visits",
+      "guestStart": "Start",
+      "guestFinish": "Finish",
+      "signup": "Sign-up",
+      "firstGame": "Play",
+      "upgrade": "See Pro",
+      "checkout": "Payment"
+    },
+    "payments": "{count, plural, =0 {No Pro payment completed to date.} one {# Pro payment completed to date, in total.} other {# Pro payments completed to date, in total.}}",
+    "direct": "Direct",
+    "noCampaigns": "Nobody has arrived through a link with utm_campaign yet.",
+    "empty": "No visits from people in this period yet.",
+    "recordingSince": "Steps have been recorded since {date}.",
+    "notRecordedYet": "No step has been recorded yet.",
+    "methodNote": "Counts visitors per day: someone who visits today and signs up tomorrow is two visitors. Not every step is required: people can create an account without playing first. Bots, visits without interaction and your own visits are left out.",
+    "tableMissingTitle": "The funnel table hasn't been created yet",
+    "tableMissingBody": "Apply prisma/sql/traffic-event.sql to the database and reload this page."
+  },
+  "AdminGames": {
+    "title": "{count, plural, one {# game} other {# games}}",
+    "finished": "Finished",
+    "unfinished": "Not finished",
+    "includeMine": "Include my games",
+    "excludeMine": "Exclude my games",
+    "kinds": {
+      "quiz": "Quiz with an account",
+      "guest-quiz": "Quiz without an account",
+      "mistakes": "Mistakes review",
+      "daily-challenge": "Daily Challenge"
+    },
+    "players": "{count, plural, one {# player} other {# players}}",
+    "finishedShare": "{finished} finished ({percent})",
+    "onlyFinished": "only finished games are saved",
+    "lastPlayed": "last: {date}",
+    "neverPlayed": "No games in this period",
+    "methodNote": "Games you played while signed out can't be told apart from other guests' games. Games still stored from deleted accounts are included."
+  },
+  "AdminUsers": {
+    "tiles": {
+      "accounts": "Accounts",
+      "signups30d": "Sign-ups, last 30 days",
+      "active7d": "Active, last 7 days",
+      "active30d": "Active, last 30 days",
+      "paid": "Paid for Pro"
+    },
+    "weeklyActive": "Accounts that played, by week",
+    "weeklySignups": "Sign-ups by week",
+    "weekTitle": "Week of {date}: {count}",
+    "retentionTitle": "Retention",
+    "retentionHint": "Accounts still active this long after signing up.",
+    "retentionDay": "{count, plural, one {After # day} other {After # days}}",
+    "retentionOf": "{returned} of {eligible}",
+    "retentionTooFew": "Not enough data: {eligible} of {needed} accounts",
+    "listTitle": "Accounts, by last activity",
+    "columns": {
+      "name": "Name",
+      "createdAt": "Signed up",
+      "lastActiveAt": "Last activity",
+      "games": "Games",
+      "plan": "Plan"
+    },
+    "plans": {
+      "paid": "Pro",
+      "granted": "Pro without payment",
+      "temporary": "Temporary Pro",
+      "free": "Free"
+    },
+    "noName": "No name",
+    "never": "Never",
+    "empty": "No accounts yet.",
+    "listTruncated": "Showing {shown} of {total}.",
+    "methodNote": "Your admin account isn't included. “Active” means they came to the site with their account or played."
   },
   "AdminTraffic": {
     "rangeLabel": "Period",
@@ -1684,6 +1785,15 @@
   "PageMeta": {
     "adminTraffic": {
       "title": "Traffic · Admin"
+    },
+    "adminFunnel": {
+      "title": "Funnel · Admin"
+    },
+    "adminGames": {
+      "title": "Games · Admin"
+    },
+    "adminUsers": {
+      "title": "Users · Admin"
     },
     "site": {
       "description": "Quizmify is an AI-powered quiz platform that generates quizzes on any topic in seconds, tracks your performance, and turns your mistakes into practice opportunities."

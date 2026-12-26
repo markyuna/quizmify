@@ -33,7 +33,7 @@ export async function GET(req: Request) {
   after(async () => {
     try {
       const purged = await purgeOldTraffic();
-      if (purged > 0) console.log(`[traffic] purged ${purged} expired page views`);
+      if (purged > 0) console.log(`[traffic] purged ${purged} expired rows`);
     } catch (error) {
       console.error("[traffic] purge failed", error);
     }

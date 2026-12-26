@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { prisma } from "@/lib/db";
 import { registerSchema } from "@/schemas/form/auth";
+import { trackFunnelEvent } from "@/lib/traffic/events";
 
 export async function POST(req: Request) {
   try {
@@ -31,6 +32,8 @@ export async function POST(req: Request) {
         password: passwordHash,
       },
     });
+
+    await trackFunnelEvent("signup");
 
     return NextResponse.json({ success: true }, { status: 201 });
   } catch (error) {

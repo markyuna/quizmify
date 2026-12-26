@@ -1409,3 +1409,22 @@ model TrafficPageView {
   @@index([createdAt])
   @@index([visitorHash, createdAt])
 }
+
+// Funnel steps for /admin/funnel (src/lib/traffic/events.ts). At most one row
+// per visitor, day and step: visitorHash is TrafficPageView's, so it changes
+// every day, and a row is only written for a visitor that table already knows
+// (which is what makes the opt-out and Do Not Track cover this table too).
+//
+// No userId, and createdAt is cut to the hour, so a "signup" row can't simply
+// be matched to User.createdAt.
+//
+// Purged together with TrafficPageView.
+model TrafficEvent {
+  visitorHash String   @db.VarChar(32)
+  // One of FUNNEL_EVENTS (src/lib/traffic/config.ts)
+  name        String   @db.VarChar(20)
+  createdAt   DateTime
+
+  @@id([visitorHash, name])
+  @@index([createdAt])
+}
