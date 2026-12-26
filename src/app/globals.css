@@ -437,6 +437,18 @@ body {
   animation: answer-shake 0.4s ease-in-out;
 }
 
+/* Progress bars fill up from the left when they first render. */
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.animate-bar-grow {
+  transform-origin: left;
+  animation: bar-grow 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
 /* Scroll reveal -- see src/components/Reveal.tsx, which sets the attribute
    only on blocks that start below the fold. */
 @keyframes reveal-up {
@@ -486,7 +498,8 @@ body {
     display: none;
   }
   .animate-answer-pop,
-  .animate-answer-shake {
+  .animate-answer-shake,
+  .animate-bar-grow {
     animation: none;
   }
   [data-reveal],

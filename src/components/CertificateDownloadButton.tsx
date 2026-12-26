@@ -66,14 +66,15 @@ export default function CertificateDownloadButton({
       size="sm"
       disabled={loading}
       onClick={handleDownload}
-      className="h-9 shrink-0 rounded-xl"
+      className="h-11 min-w-11 shrink-0 gap-1.5 rounded-xl px-3"
     >
       {loading ? (
-        <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+        <Loader2 className="h-4 w-4 animate-spin" />
       ) : (
-        <Download className="mr-1.5 h-3.5 w-3.5" />
+        <Download className="h-4 w-4" />
       )}
-      {t("download")}
+      {/* Icon only in a narrow card (its container is the dashboard card). */}
+      <span className="sr-only @md:not-sr-only">{t("download")}</span>
     </Button>
   );
 }

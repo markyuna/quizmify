@@ -82,6 +82,10 @@ const FALLBACK_MESSAGE_TEMPLATES: Record<Locale, (topic: string, accuracyPercent
     `Votre précision en ${topic} est de ${accuracyPercent}%. Une petite session de pratique pourrait aider.`,
 };
 
+// The dashboard streams this in, and the plain template is a fine stand-in,
+// so give up long before the client's defaults (10 minutes, 2 retries).
+const MESSAGE_TIMEOUT_MS = 8000;
+
 async function generateMotivationalMessage(
   topic: string,
   accuracyPercent: number,
@@ -106,7 +110,7 @@ async function generateMotivationalMessage(
       },
     ],
     response_format: { type: "json_object" },
-  });
+  }, { timeout: MESSAGE_TIMEOUT_MS, maxRetries: 0 });
 
   const content = response.choices[0]?.message?.content;
   if (!content) throw new Error("OpenAI returned empty content");

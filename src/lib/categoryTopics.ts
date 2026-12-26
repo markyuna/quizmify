@@ -289,3 +289,25 @@ export async function getRelatedTopics(
   }
   return pool.slice(0, limit);
 }
+
+// Longer ones make poor suggestions: they're usually one player's own wording.
+const RANDOM_TOPIC_MAX_LENGTH = 40;
+
+/** One topic already in `locale`, any category, other than `exclude`; null when there are none. Never calls OpenAI. */
+export async function getRandomTopic(
+  locale: Locale,
+  exclude?: string | null
+): Promise<{ topic: string; categorySlug: string } | null> {
+  const rows = await prisma.categoryTopic.findMany({
+    where: { hidden: false, language: locale },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    take: 100,
+    select: { topicDisplay: true, categorySlug: true },
+  });
+  const skipped = exclude?.trim().toLowerCase();
+  const pool = rows.filter(
+    (row) => row.topicDisplay.length <= RANDOM_TOPIC_MAX_LENGTH && row.topicDisplay.trim().toLowerCase() !== skipped
+  );
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  return pick ? { topic: pick.topicDisplay, categorySlug: pick.categorySlug } : null;
+}
