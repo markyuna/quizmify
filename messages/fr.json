@@ -713,7 +713,6 @@
     "signInLink": "Se connecter"
   },
   "QuizCreation": {
-    "badge": "Générateur de quiz par IA",
     "title": "Créez votre quiz",
     "subtitle": "Choisissez un sujet, une difficulté et le nombre de questions.",
     "topicLabel": "Sujet",
@@ -755,7 +754,16 @@
     "puzzleRequiresProDescription": "Le mode puzzle est réservé aux utilisateurs Pro. Passez à Pro pour le débloquer.",
     "guestNotice": "Vous pourrez voir votre résultat en créant votre compte.",
     "guestLimitTitle": "Vous avez déjà joué votre quiz gratuit",
-    "guestLimitDescription": "Créez un compte pour continuer à jouer et sauvegarder votre progression."
+    "guestLimitDescription": "Créez un compte pour continuer à jouer et sauvegarder votre progression.",
+    "topicSuggestions": "Sujets populaires",
+    "topicFallbacks": ["Astronomie", "Histoire", "Cinéma", "Biologie", "Géographie", "Mathématiques"],
+    "fewerQuestions": "Moins de questions",
+    "moreQuestions": "Plus de questions",
+    "modesLabel": "Modes de jeu",
+    "modesHint": "Facultatif : choisissez un mode pour pimenter la partie.",
+    "timedModeShort": "Chrono",
+    "partyModeShort": "Fête",
+    "puzzleModeShort": "Puzzle"
   },
   "LoadingQuestions": {
     "loadingTexts": [
@@ -794,13 +802,11 @@
     "newQuiz": "Nouveau quiz",
     "backToDashboard": "Retour au tableau de bord",
     "countriesDiscovered": "{count, plural, =0 {Aucun pays découvert} one {# pays découvert} other {# pays découverts}}",
-    "questionAbbrev": "Q",
     "question": "Question",
     "correctAnswerLabel": "Bonne réponse :",
     "correctKeepGoing": "Correct — continuez !",
     "explanationLabel": "Explication :",
     "checking": "Vérification...",
-    "tapAnAnswer": "Touchez une réponse pour continuer",
     "saving": "Enregistrement...",
     "finishQuiz": "Terminer le quiz 🎉",
     "nextQuestion": "Question suivante",
@@ -1074,27 +1080,19 @@
     "correctCount": "{correct}/{total} correctes"
   },
   "Statistics": {
-    "accuracy": "Précision",
-    "averageSuccessRate": "Taux de réussite moyen",
-    "results": "Résultats",
-    "excellent": "Excellent",
-    "goodJob": "Bon travail",
-    "keepPracticing": "Continuez à vous entraîner",
-    "timeTaken": "Temps écoulé",
-    "totalDuration": "Durée totale du quiz",
     "noQuestionsAvailable": "Aucune question disponible.",
-    "question": "Question",
     "yourAnswer": "Votre réponse",
     "correctAnswer": "Bonne réponse",
-    "status": "Statut",
     "correct": "Correct",
     "wrong": "Faux",
     "pending": "En attente",
     "quizStatistics": "Statistiques du quiz",
-    "fullBreakdown": "Voici le détail complet de votre quiz.",
-    "questionReview": "Revue des questions",
-    "finalScore": "Score final :",
-    "playAgain": "Rejouer"
+    "mistakesTitle": "{count, plural, one {# question à revoir} other {# questions à revoir}}",
+    "noMistakes": "Aucune erreur, bravo !",
+    "correctTitle": "{count, plural, one {# bonne réponse} other {# bonnes réponses}}"
+  },
+  "QuizResults": {
+    "relatedTitle": "Continuez avec « {category} »"
   },
   "HistoryPage": {
     "title": "Historique",

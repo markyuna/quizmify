@@ -12,17 +12,10 @@ import {
   CheckCircle2,
   ChevronRight,
   Loader2,
-  Timer,
   XCircle,
   BarChart3,
-  RotateCcw,
-  AlertCircle,
-  Trophy,
   Zap,
   Lock,
-  LayoutDashboard,
-  Swords,
-  Plus,
 } from "lucide-react";
 import { Game, Question } from "@/generated/prisma/client";
 import { useTranslations } from "next-intl";
@@ -30,10 +23,6 @@ import { useTranslations } from "next-intl";
 import { findCuratedQuiz } from "@/lib/curatedQuizzes/registry";
 import { normalizeTopic } from "@/lib/topicUtils";
 
-import MCQCounter from "./MCQCounter";
-import ExportPdfButton from "./ExportPdfButton";
-import ShareResultButton from "./ShareResultButton";
-import ChallengeFriendButton from "./challenge/ChallengeFriendButton";
 import IconActionLink from "./IconActionLink";
 import TrialOfferButton from "./TrialOfferButton";
 import TrophyModal from "./trophy/TrophyModal";
@@ -41,9 +30,12 @@ import Globe3D from "./globe/Globe3D";
 import PuzzleReveal from "./PuzzleReveal";
 import ConversionModal from "./games/ConversionModal";
 import NeuronBurst from "./quiz-game/NeuronBurst";
+import QuizPlayHeader from "./quiz-play/QuizPlayHeader";
+import ResultActions from "./results/ResultActions";
+import ScoreSummary from "./results/ScoreSummary";
 import { Button, buttonVariants } from "./ui/button";
 import { useToast } from "./ui/use-toast";
-import { cn, formatTimeDelta } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { getLevelProgress } from "@/lib/xp";
 import { isGeographyTopic } from "@/lib/geography";
 import { TIMEOUT_ANSWER_SENTINEL } from "@/lib/timedMode";
@@ -98,6 +90,8 @@ type MCQProps = {
   // Set when this is someone's go at a friend's challenge: /challenge/[id]
   // is where they see who won, guests included (instead of ConversionModal).
   challengeId: string | null;
+  // <RelatedTopics>, rendered on the server and shown under the result.
+  relatedTopics?: React.ReactNode;
 };
 
 const CORRECT_ANSWERS_PER_NEURON_BATCH = 10;
@@ -142,13 +136,12 @@ type SubmitQuizResponse = {
   neuronsProgress: { neuronsEarned: number; correctTowardNext: number; neededForNext: number } | null;
 };
 
-const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MCQProps) => {
+const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId, relatedTopics }: MCQProps) => {
   const router = useRouter();
   const { toast } = useToast();
   const t = useTranslations("MCQ");
   const tTrial = useTranslations("Trial");
   const tRoot = useTranslations();
-  const tChallenge = useTranslations("Challenge");
 
   // Curated quizzes (see src/lib/curatedQuizzes) always follow the LIVE UI
   // locale for title/question/explanation -- switching the language
@@ -172,15 +165,23 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MC
     if (!curated) return null;
     return new Map(curated.questions.map((q) => [q.imageUrl, q.titleKey]));
   }, [curated]);
-  const displayTopic = curated ? tCurated("title") : game.topic;
+  // "Practice your mistakes" games carry a fixed internal topic (see
+  // /quiz/mistakes), not one the player typed.
+  const displayTopic = curated
+    ? tCurated("title")
+    : isChallengeableTopic(game.topic)
+      ? game.topic
+      : t("practiceMistakes");
 
   const [questions, setQuestions] = React.useState<QuestionWithOptions[]>(game.questions);
   const [questionIndex, setQuestionIndex] = React.useState(0);
   const [selectedAnswer, setSelectedAnswer] = React.useState<string | null>(null);
   const [hasAnswered, setHasAnswered] = React.useState(false);
   const [score, setScore] = React.useState(0);
-  const [now, setNow] = React.useState(new Date());
   const [timeStartedAt] = React.useState<Date>(new Date(game.timeStarted));
+  // Starts at 0:00 and catches up on mount: the current time differs between
+  // the server render and the browser, which would break hydration.
+  const [now, setNow] = React.useState(timeStartedAt);
   const [finalElapsedSeconds, setFinalElapsedSeconds] = React.useState<number | null>(null);
   const [answers, setAnswers] = React.useState<AnswerRecord[]>([]);
   const [lastCorrectAnswer, setLastCorrectAnswer] = React.useState<string | null>(null);
@@ -204,6 +205,8 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MC
   const neuronsTowardNext = neuronsSessionCorrect % CORRECT_ANSWERS_PER_NEURON_BATCH;
 
   const neuronsBadgeRef = React.useRef<HTMLDivElement>(null);
+  const questionCardRef = React.useRef<HTMLDivElement>(null);
+  const feedbackRef = React.useRef<HTMLDivElement>(null);
   const pendingOriginRef = React.useRef<{ x: number; y: number } | null>(null);
   const [burst, setBurst] = React.useState<{ id: number; origin: { x: number; y: number } } | null>(null);
 
@@ -338,9 +341,24 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MC
 
   React.useEffect(() => {
     if (quizFinished || isSubmittingQuiz) return;
+    setNow(new Date());
     const interval = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(interval);
   }, [quizFinished, isSubmittingQuiz]);
+
+  // Keep what matters in view on small screens: the feedback once answered
+  // (its scroll margin clears the pinned "next" bar), and the top of the new
+  // question when the previous one left the page scrolled past it.
+  React.useEffect(() => {
+    const target = hasAnswered ? feedbackRef.current : questionCardRef.current;
+    if (!target) return;
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    if (hasAnswered) {
+      target.scrollIntoView({ behavior, block: "nearest" });
+    } else if (questionIndex > 0 && target.getBoundingClientRect().top < parseFloat(getComputedStyle(target).scrollMarginTop)) {
+      target.scrollIntoView({ behavior, block: "start" });
+    }
+  }, [hasAnswered, questionIndex]);
 
   React.useEffect(() => {
     if (!showLevelUpOverlay) return;
@@ -452,10 +470,6 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MC
     });
   };
 
-  const handlePlayAgain = () => {
-    router.push(buildQuizReplayHref(game, game.questions.length));
-  };
-
   const liveElapsedSeconds = differenceInSeconds(now, timeStartedAt);
   const displayedElapsedSeconds = finalElapsedSeconds ?? liveElapsedSeconds;
   const levelProgress = finalResult ? getLevelProgress(finalResult.newXp) : null;
@@ -465,15 +479,21 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MC
     const isSelected = option === selectedAnswer;
 
     if (!hasAnswered) {
-      return "border-slate-200 bg-white/80 text-slate-800 hover:border-violet-300 hover:bg-violet-50/50 active:scale-[0.98] dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:hover:bg-white/10";
+      if (isSelected) {
+        return "border-violet-400 bg-violet-50 text-violet-900 dark:border-violet-500/60 dark:bg-violet-500/15 dark:text-violet-100";
+      }
+      return "border-slate-200 bg-white/80 text-slate-800 hover:border-violet-300 hover:bg-violet-50/50 motion-safe:active:scale-[0.98] dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:hover:border-violet-500/40 dark:hover:bg-white/10";
     }
     if (isCorrect) {
-      return "border-emerald-400 bg-emerald-50 text-emerald-800 dark:border-emerald-500/60 dark:bg-emerald-500/15 dark:text-emerald-100";
+      return cn(
+        "border-emerald-400 bg-emerald-50 text-emerald-800 dark:border-emerald-500/60 dark:bg-emerald-500/15 dark:text-emerald-100",
+        isSelected && "animate-answer-pop"
+      );
     }
     if (isSelected && !isCorrect) {
-      return "border-rose-400 bg-rose-50 text-rose-800 dark:border-rose-500/60 dark:bg-rose-500/15 dark:text-rose-100";
+      return "animate-answer-shake border-rose-400 bg-rose-50 text-rose-800 dark:border-rose-500/60 dark:bg-rose-500/15 dark:text-rose-100";
     }
-    return "border-slate-200/60 bg-white/40 text-slate-400 opacity-60 dark:border-white/5 dark:bg-white/3 dark:text-slate-500";
+    return "border-slate-200/60 bg-white/40 text-slate-500 opacity-70 dark:border-white/5 dark:bg-white/3 dark:text-slate-400";
   };
 
   if (!currentQuestion && !quizFinished) {
@@ -503,11 +523,10 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MC
     const totalQ = finalResult?.totalQuestions ?? questions.length;
     const correctA = finalResult?.correctAnswers ?? score;
     const finalScore = finalResult?.score ?? Math.round((score / totalQ) * 100);
-    const scoreColor = finalScore >= 80 ? "text-emerald-600 dark:text-emerald-400" : finalScore >= 50 ? "text-amber-600 dark:text-amber-400" : "text-rose-600 dark:text-rose-400";
-    const scoreEmoji = finalScore >= 80 ? "🏆" : finalScore >= 50 ? "👍" : "💪";
+    const puzzleCompleted = game.puzzleImageUrl !== null && revealedPuzzlePieces.size === totalQ;
 
     return (
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 px-4 pb-8 pt-2">
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-3 sm:gap-4">
         <AnimatePresence>
           {showLevelUpOverlay && finalResult && (
             <motion.div
@@ -546,115 +565,36 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MC
           )}
         </AnimatePresence>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="rounded-[1.75rem] border border-slate-200/80 bg-white/80 p-6 shadow-xl backdrop-blur-xl dark:border-white/10 dark:bg-white/5"
-        >
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-violet-500 dark:text-violet-300">{t("quizCompleted")}</p>
-              <h1 className="mt-1 text-2xl font-black text-slate-900 dark:text-white sm:text-3xl">{displayTopic}</h1>
-            </div>
-            <span className="text-4xl">{scoreEmoji}</span>
-          </div>
-
-          <div className="mt-5 grid grid-cols-3 gap-3">
-            <div className="rounded-2xl bg-slate-50 p-3 text-center dark:bg-white/5">
-              <p className={cn("text-3xl font-black", scoreColor)}>{finalScore}%</p>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{t("score")}</p>
-            </div>
-            <div className="rounded-2xl bg-slate-50 p-3 text-center dark:bg-white/5">
-              <p className="text-3xl font-black text-slate-900 dark:text-white">{correctA}/{totalQ}</p>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{t("correct")}</p>
-            </div>
-            <div className="rounded-2xl bg-slate-50 p-3 text-center dark:bg-white/5">
-              <p className="text-3xl font-black text-slate-900 dark:text-white">{formatTimeDelta(displayedElapsedSeconds)}</p>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{t("time")}</p>
-            </div>
-          </div>
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
+          <ScoreSummary
+            eyebrow={t("quizCompleted")}
+            topic={displayTopic}
+            score={finalScore}
+            correct={correctA}
+            total={totalQ}
+            seconds={displayedElapsedSeconds}
+          >
+            <ResultActions
+              gameId={game.id}
+              topic={game.topic}
+              challengeId={challengeId}
+              score={finalScore}
+              correct={correctA}
+              total={totalQ}
+              replayHref={buildQuizReplayHref(game, game.questions.length)}
+              canPracticeMistakes={finalScore < 100}
+              currentStreak={finalResult?.currentStreak ?? 0}
+              puzzleImageUrl={puzzleCompleted ? game.puzzleImageUrl : null}
+              extra={
+                <IconActionLink
+                  href={`/statistics/${game.id}`}
+                  label={t("statistics")}
+                  icon={<BarChart3 className="h-5 w-5" />}
+                />
+              }
+            />
+          </ScoreSummary>
         </motion.div>
-
-        {game.puzzleImageUrl && revealedPuzzlePieces.size === totalQ && (
-          <PuzzleReveal
-            imageUrl={game.puzzleImageUrl}
-            totalPieces={totalQ}
-            revealedIndices={revealedPuzzlePieces}
-            title={t("puzzleCompleteTitle")}
-            progressLabel={t("puzzleCompleteLabel")}
-          />
-        )}
-
-        {finalResult?.curatedPracticeOnly && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50 p-4 text-sm text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
-          >
-            {t("curatedPracticeOnly")}
-          </motion.div>
-        )}
-
-        {finalResult && levelProgress && !finalResult.hitFreeLimit && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="rounded-[1.75rem] border border-violet-200/60 bg-gradient-to-r from-violet-500/10 via-fuchsia-500/8 to-cyan-500/10 p-5 backdrop-blur-xl dark:border-violet-500/20 dark:from-violet-500/15 dark:via-fuchsia-500/10 dark:to-cyan-500/15"
-          >
-            <div className="flex items-center justify-between gap-4">
-              <div className="min-w-0">
-                <p className="text-xs font-bold uppercase tracking-widest text-violet-600 dark:text-violet-300">{t("xpEarned")}</p>
-                <p className="mt-1 text-3xl font-black text-slate-900 dark:text-white">+{finalResult.earnedXp} XP</p>
-                <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
-                  {t("level")} {finalResult.newLevel} · {t("xpTotal", { xp: finalResult.newXp })}
-                </p>
-                {finalResult.speedBonusXp > 0 && (
-                  <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-amber-600 dark:text-amber-300">
-                    <Zap className="h-3.5 w-3.5" />+{finalResult.speedBonusXp} XP {t("speedBonus")}
-                  </p>
-                )}
-                <div className="mt-3">
-                  <div className="mb-1.5 flex items-center justify-between text-xs text-slate-400">
-                    <span>{levelProgress.xpIntoCurrentLevel}/{levelProgress.xpPerLevel} XP</span>
-                    <span>{Math.round(levelProgress.progressPercent)}%</span>
-                  </div>
-                  <div className="h-2.5 overflow-hidden rounded-full bg-white/40 dark:bg-white/10">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${levelProgress.progressPercent}%` }}
-                      transition={{ duration: 0.9, delay: 0.4, ease: "easeOut" }}
-                      className="h-full rounded-full bg-gradient-to-r from-violet-500 via-fuchsia-500 to-cyan-500"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div className="shrink-0 rounded-2xl bg-white/60 px-4 py-3 text-center shadow-sm dark:bg-white/10">
-                <p className="text-xs text-slate-400">{t("level")}</p>
-                <p className="text-2xl font-black text-slate-900 dark:text-white">{finalResult.newLevel}</p>
-              </div>
-            </div>
-          </motion.div>
-        )}
-
-        {finalResult?.neuronsProgress && correctA > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 }}
-            className="rounded-[1.75rem] border border-violet-200/60 bg-white/80 p-4 text-center text-sm font-semibold text-violet-700 backdrop-blur-xl dark:border-violet-500/20 dark:bg-white/5 dark:text-violet-300"
-          >
-            {finalResult.neuronsProgress.neuronsEarned > 0
-              ? t("neuronsBatchEarned", {
-                  neuronsEarned: finalResult.neuronsProgress.neuronsEarned,
-                  correctTowardNext: finalResult.neuronsProgress.correctTowardNext,
-                })
-              : t("neuronsBatchProgress", {
-                  correctAnswers: correctA,
-                  correctTowardNext: finalResult.neuronsProgress.correctTowardNext,
-                })}
-          </motion.div>
-        )}
 
         {finalResult?.hitFreeLimit && (
           <motion.div
@@ -703,78 +643,88 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MC
           </motion.div>
         )}
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-        >
-          <div className="flex flex-col gap-3 sm:flex-row">
-            {challengeId ? (
-              <Link href={`/challenge/${challengeId}`} className={buttonVariants({ className: "h-12 sm:flex-1" })}>
-                <Swords className="mr-2 h-4 w-4" aria-hidden="true" />
-                {tChallenge("seeWhoWon")}
-              </Link>
-            ) : (
-              isChallengeableTopic(game.topic) && (
-                <ChallengeFriendButton
-                  gameId={game.id}
-                  topic={game.topic}
-                  correct={correctA}
-                  total={totalQ}
-                  className="h-12 sm:flex-1"
-                />
-              )
-            )}
-            <Button onClick={handlePlayAgain} variant="outline" className="h-12 sm:flex-1">
-              <RotateCcw className="mr-2 h-4 w-4" />
-              {t("playAgain")}
-            </Button>
-          </div>
+        {game.puzzleImageUrl && puzzleCompleted && (
+          <PuzzleReveal
+            imageUrl={game.puzzleImageUrl}
+            totalPieces={totalQ}
+            revealedIndices={revealedPuzzlePieces}
+            title={t("puzzleCompleteTitle")}
+            progressLabel={t("puzzleCompleteLabel")}
+          />
+        )}
 
-          {/* Secondary actions: icon-only row, tooltip on hover (desktop),
-              aria-label carries the accessible name since there's no visible
-              text. Scrolls horizontally on narrow screens instead of
-              wrapping into a cramped grid. TooltipProvider lives in the
-              root layout, not here. */}
-          <div className="no-scrollbar mt-3 flex items-center gap-2 overflow-x-auto sm:flex-wrap sm:justify-center">
-            <IconActionLink
-              href={`/statistics/${game.id}`}
-              label={t("statistics")}
-              icon={<BarChart3 className="h-5 w-5" />}
-            />
+        {finalResult?.curatedPracticeOnly && (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="rounded-[1.75rem] border border-slate-200/80 bg-slate-50 p-4 text-sm text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
+          >
+            {t("curatedPracticeOnly")}
+          </motion.div>
+        )}
 
-            <ExportPdfButton gameId={game.id} compact />
+        {finalResult && levelProgress && !finalResult.hitFreeLimit && (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="rounded-[1.75rem] border border-violet-200/60 bg-gradient-to-r from-violet-500/10 via-fuchsia-500/8 to-cyan-500/10 p-4 backdrop-blur-xl sm:p-5 dark:border-violet-500/20 dark:from-violet-500/15 dark:via-fuchsia-500/10 dark:to-cyan-500/15"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-bold uppercase tracking-widest text-violet-600 dark:text-violet-300">{t("xpEarned")}</p>
+                <p className="mt-1 text-3xl font-black text-slate-900 dark:text-white">+{finalResult.earnedXp} XP</p>
+                <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
+                  {t("level")} {finalResult.newLevel} · {t("xpTotal", { xp: finalResult.newXp })}
+                </p>
+                {finalResult.speedBonusXp > 0 && (
+                  <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-amber-600 dark:text-amber-300">
+                    <Zap className="h-3.5 w-3.5" />+{finalResult.speedBonusXp} XP {t("speedBonus")}
+                  </p>
+                )}
+                <div className="mt-3">
+                  <div className="mb-1.5 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                    <span>{levelProgress.xpIntoCurrentLevel}/{levelProgress.xpPerLevel} XP</span>
+                    <span>{Math.round(levelProgress.progressPercent)}%</span>
+                  </div>
+                  <div className="h-2.5 overflow-hidden rounded-full bg-white/40 dark:bg-white/10">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: `${levelProgress.progressPercent}%` }}
+                      transition={{ duration: 0.9, delay: 0.4, ease: "easeOut" }}
+                      className="h-full rounded-full bg-gradient-to-r from-violet-500 via-fuchsia-500 to-cyan-500"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div className="shrink-0 rounded-2xl bg-white/60 px-4 py-3 text-center shadow-sm dark:bg-white/10">
+                <p className="text-xs text-slate-400">{t("level")}</p>
+                <p className="text-2xl font-black text-slate-900 dark:text-white">{finalResult.newLevel}</p>
+              </div>
+            </div>
+          </motion.div>
+        )}
 
-            <ShareResultButton
-              compact
-              topic={game.topic}
-              linkPath={buildQuizReplayHref(game, game.questions.length)}
-              score={finalScore}
-              correctAnswers={correctA}
-              totalQuestions={totalQ}
-              currentStreak={finalResult?.currentStreak ?? 0}
-              puzzleImageUrl={
-                game.puzzleImageUrl && revealedPuzzlePieces.size === totalQ ? game.puzzleImageUrl : null
-              }
-            />
+        {finalResult?.neuronsProgress && correctA > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15 }}
+            className="rounded-[1.75rem] border border-violet-200/60 bg-white/80 p-4 text-center text-sm font-semibold text-violet-700 backdrop-blur-xl dark:border-violet-500/20 dark:bg-white/5 dark:text-violet-300"
+          >
+            {finalResult.neuronsProgress.neuronsEarned > 0
+              ? t("neuronsBatchEarned", {
+                  neuronsEarned: finalResult.neuronsProgress.neuronsEarned,
+                  correctTowardNext: finalResult.neuronsProgress.correctTowardNext,
+                })
+              : t("neuronsBatchProgress", {
+                  correctAnswers: correctA,
+                  correctTowardNext: finalResult.neuronsProgress.correctTowardNext,
+                })}
+          </motion.div>
+        )}
 
-            {finalScore < 100 && (
-              <IconActionLink
-                href="/quiz/mistakes"
-                label={t("practiceMistakes")}
-                icon={<AlertCircle className="h-5 w-5" />}
-              />
-            )}
-
-            <IconActionLink href="/quiz" label={t("newQuiz")} icon={<Plus className="h-5 w-5" />} />
-
-            <IconActionLink
-              href="/dashboard"
-              label={t("backToDashboard")}
-              icon={<LayoutDashboard className="h-5 w-5" />}
-            />
-          </div>
-        </motion.div>
+        {relatedTopics}
       </div>
     );
   }
@@ -788,22 +738,26 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MC
   const cardMaxWidthClass = currentQuestion.imageUrl ? "max-w-2xl sm:max-w-5xl" : "max-w-2xl";
 
   return (
-    <div className="flex w-full flex-col pb-24 sm:pb-8">
-      <div className={cn("mx-auto w-full px-4 pt-2", cardMaxWidthClass)}>
-        <div className="mb-4 flex items-center justify-between gap-4 rounded-[1.5rem] border border-slate-200/80 bg-white/80 px-4 py-3 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
-          <div className="min-w-0">
-            <p className="truncate text-xs font-medium text-slate-500 dark:text-slate-400">{displayTopic}</p>
-            <p className="text-sm font-bold text-slate-900 dark:text-white">
-              {t("questionAbbrev")}{questionIndex + 1} <span className="font-normal text-slate-400">/ {totalQuestions}</span>
-            </p>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2">
-            {showNeuronsBadge && (
+    <div className="flex w-full flex-col">
+      <div className={cn("mx-auto w-full", cardMaxWidthClass)}>
+        <QuizPlayHeader
+          topic={displayTopic}
+          questionIndex={questionIndex}
+          totalQuestions={totalQuestions}
+          score={score}
+          elapsedSeconds={displayedElapsedSeconds}
+          results={questions.map((q) => answers.find((a) => a.questionId === q.id)?.isCorrect)}
+          timeLeft={
+            timeLimitMs !== null && remainingMs !== null
+              ? { remainingMs, limitMs: timeLimitMs, active: !hasAnswered }
+              : null
+          }
+          neuronsBadge={
+            showNeuronsBadge ? (
               <div
                 ref={neuronsBadgeRef}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 transition-colors duration-300",
+                  "flex items-center gap-1.5 rounded-xl border px-2 py-1 transition-colors duration-300",
                   neuronsBatchJustCrossed
                     ? "animate-pulse border-emerald-300 bg-emerald-100 dark:border-emerald-400/40 dark:bg-emerald-500/20"
                     : "border-violet-200 bg-violet-50 dark:border-violet-500/20 dark:bg-violet-500/10"
@@ -827,43 +781,9 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MC
                   {neuronsTowardNext}/{CORRECT_ANSWERS_PER_NEURON_BATCH}
                 </span>
               </div>
-            )}
-            <div className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 dark:border-white/10 dark:bg-white/5">
-              <Trophy className="h-3.5 w-3.5 text-amber-500" />
-              <span className="text-sm font-bold text-slate-900 dark:text-white">{score}</span>
-            </div>
-            <div className="flex items-center gap-1.5 rounded-xl border border-cyan-200 bg-cyan-50 px-2.5 py-1.5 dark:border-cyan-500/20 dark:bg-cyan-500/10">
-              <Timer className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-300" />
-              <span className="text-sm font-bold text-cyan-700 dark:text-cyan-200 tabular-nums">
-                {formatTimeDelta(displayedElapsedSeconds)}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {timeLimitMs !== null && remainingMs !== null && !hasAnswered && (
-          <div className="mb-4 rounded-[1.5rem] border border-amber-200/80 bg-amber-50/60 p-3 shadow-sm backdrop-blur-xl dark:border-amber-500/20 dark:bg-amber-500/10">
-            <div className="mb-1.5 flex items-center justify-between text-xs font-semibold text-amber-700 dark:text-amber-300">
-              <span className="flex items-center gap-1">
-                <Timer className="h-3.5 w-3.5" />
-                {t("timeLeft")}
-              </span>
-              <span className="tabular-nums">{Math.ceil(remainingMs / 1000)}s</span>
-            </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-amber-200/60 dark:bg-amber-500/20">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-amber-500 to-rose-500 transition-[width] duration-200 ease-linear"
-                style={{ width: `${Math.max(0, Math.min(100, (remainingMs / timeLimitMs) * 100))}%` }}
-              />
-            </div>
-          </div>
-        )}
-
-        {timedOut && hasAnswered && (
-          <div className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
-            ⏱️ {t("timeUp")}
-          </div>
-        )}
+            ) : null
+          }
+        />
 
         {isGeography && (
           <div className="mb-4 flex flex-col items-center gap-2 rounded-[1.5rem] border border-slate-200/80 bg-white/80 p-4 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
@@ -884,11 +804,10 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MC
           />
         )}
 
-        <div className="mb-3">
-          <MCQCounter currentQuestionIndex={questionIndex} questionsLength={totalQuestions} />
-        </div>
-
-        <div className="rounded-[1.75rem] border border-slate-200/80 bg-white/80 shadow-xl shadow-slate-200/40 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:shadow-none">
+        <div
+          ref={questionCardRef}
+          className="scroll-mt-24 rounded-[1.75rem] border border-slate-200/80 bg-white/80 shadow-xl shadow-slate-200/40 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:shadow-none"
+        >
           {(() => {
             const renderedOptions = currentQuestion.options.map((option, index) => {
               const isCorrect = option === currentQuestion.answer;
@@ -901,12 +820,32 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MC
                   onClick={(e) => handleSelect(option, e)}
                   disabled={hasAnswered || isCheckingAnswer || isSubmittingQuiz}
                   className={cn(
-                    "group flex w-full items-center justify-between gap-3 rounded-2xl border px-4 py-4 text-left text-sm font-medium transition-all duration-200 sm:text-base",
+                    "group flex min-h-13 w-full items-center gap-3 rounded-2xl border px-3 py-2.5 text-left text-sm font-medium transition-all duration-200 sm:text-base",
                     "disabled:cursor-not-allowed",
                     getOptionStyle(option)
                   )}
                 >
-                  <span className="min-w-0 break-words">{option}</span>
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-sm font-bold transition-colors duration-200",
+                      hasAnswered && isCorrect
+                        ? "bg-emerald-500 text-white"
+                        : hasAnswered && isSelected
+                          ? "bg-rose-500 text-white"
+                          : isSelected
+                            ? "bg-violet-500 text-white"
+                            : "bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300",
+                      !hasAnswered && !isSelected && "group-hover:bg-violet-100 group-hover:text-violet-700 dark:group-hover:bg-violet-500/20 dark:group-hover:text-violet-200"
+                    )}
+                  >
+                    {isSelected && !hasAnswered && isCheckingAnswer ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      String.fromCharCode(65 + index)
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{option}</span>
 
                   {hasAnswered && isCorrect && (
                     <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-500" />
@@ -919,42 +858,34 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MC
             });
 
             const answeredFeedback = hasAnswered && (
-              <AnimatePresence>
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="space-y-2 pt-1"
-                >
-                  {lastAnswerWasCorrect === false && lastCorrectAnswer && (
-                    <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-200">
-                      {t("correctAnswerLabel")} <span className="font-semibold">{lastCorrectAnswer}</span>
-                    </div>
-                  )}
-                  {lastAnswerWasCorrect === true && (
-                    <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-200">
-                      ✓ {t("correctKeepGoing")}
-                    </div>
-                  )}
-                  {displayExplanation && (
-                    <div className="rounded-2xl border border-cyan-200 bg-cyan-50 px-4 py-3 text-sm leading-6 text-cyan-700 dark:border-cyan-500/20 dark:bg-cyan-500/10 dark:text-cyan-200">
-                      <span className="font-semibold">{t("explanationLabel")}</span> {displayExplanation}
-                    </div>
-                  )}
-                </motion.div>
-              </AnimatePresence>
-            );
-
-            const unansweredHint = !hasAnswered && (
-              <div className="flex items-center gap-2 rounded-2xl border border-slate-200/60 bg-slate-50/60 px-4 py-3 text-sm text-slate-500 dark:border-white/5 dark:bg-white/3 dark:text-slate-400">
-                {isCheckingAnswer ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    {t("checking")}
-                  </>
-                ) : (
-                  `👆 ${t("tapAnAnswer")}`
+              <motion.div
+                ref={feedbackRef}
+                role="status"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className={cn(
+                  "scroll-mb-[calc(var(--bottom-bar-height)+1rem)] rounded-2xl border px-4 py-3 text-sm leading-6 sm:scroll-mb-24",
+                  lastAnswerWasCorrect
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-100"
+                    : "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-100"
                 )}
-              </div>
+              >
+                {timedOut && <p className="font-semibold">⏱️ {t("timeUp")}</p>}
+                {lastAnswerWasCorrect ? (
+                  <p className="font-semibold">✓ {t("correctKeepGoing")}</p>
+                ) : (
+                  lastCorrectAnswer && (
+                    <p>
+                      {t("correctAnswerLabel")} <span className="font-semibold">{lastCorrectAnswer}</span>
+                    </p>
+                  )
+                )}
+                {displayExplanation && (
+                  <p className="mt-1 text-slate-700 dark:text-slate-200">
+                    <span className="font-semibold">{t("explanationLabel")}</span> {displayExplanation}
+                  </p>
+                )}
+              </motion.div>
             );
 
             if (currentQuestion.imageUrl) {
@@ -995,17 +926,11 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MC
 
                     <div className="flex flex-col justify-center gap-3">
                       <div>
-                        <p className="mb-2 text-xs font-bold uppercase tracking-widest text-violet-500 dark:text-violet-300">
-                          {t("question")} {questionIndex + 1}
-                        </p>
                         <h2 className="text-lg font-bold leading-snug text-slate-900 dark:text-white sm:text-xl">
                           {displayQuestionText}
                         </h2>
                       </div>
-                      <div className="space-y-2">
-                        {renderedOptions}
-                        {unansweredHint}
-                      </div>
+                      <div className="space-y-2">{renderedOptions}</div>
                     </div>
                   </div>
 
@@ -1016,18 +941,14 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MC
 
             return (
               <>
-                <div className="p-5 sm:p-6">
-                  <p className="mb-3 text-xs font-bold uppercase tracking-widest text-violet-500 dark:text-violet-300">
-                    {t("question")} {questionIndex + 1}
-                  </p>
+                <div className="px-4 pb-3.5 pt-4 sm:px-6 sm:pb-4 sm:pt-5">
                   <h2 className="text-lg font-bold leading-snug text-slate-900 dark:text-white sm:text-xl">
                     {displayQuestionText}
                   </h2>
                 </div>
-                <div className="space-y-2.5 px-5 pb-5 sm:px-6 sm:pb-6">
+                <div className="space-y-2 px-4 pb-4 sm:px-6 sm:pb-6">
                   {renderedOptions}
                   {answeredFeedback}
-                  {unansweredHint}
                 </div>
               </>
             );
@@ -1036,7 +957,10 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MC
       </div>
 
       {/* Mobile: fixed bottom bar */}
-      <div className="fixed bottom-0 inset-x-0 z-40 border-t border-slate-200/80 bg-white/90 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/90 sm:hidden">
+      <div
+        data-bottom-bar="sm"
+        className="fixed inset-x-0 bottom-0 z-40 h-[var(--bottom-bar-height)] border-t border-slate-200/80 bg-white/90 px-4 pt-3 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/90 sm:hidden"
+      >
         <Button
           onClick={handleNext}
           disabled={!hasAnswered || isSubmittingQuiz || isLoadingNextBatch}
@@ -1058,7 +982,7 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext, challengeId }: MC
           push Home out of line the instant the user answers. */}
       <div
         className={cn(
-          "mx-auto hidden w-full items-center justify-between px-4 sm:flex",
+          "mx-auto hidden w-full items-center justify-between sm:flex",
           currentQuestion.imageUrl ? "mt-2" : "mt-4",
           cardMaxWidthClass
         )}
