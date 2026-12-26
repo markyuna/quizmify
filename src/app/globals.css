@@ -18,11 +18,34 @@
   /* Height taken by AppBottomNav, safe area included; 0 whenever it isn't
      on screen. Anything pinned to the bottom edge offsets itself by this. */
   --app-nav-height: 0px;
+  /* Height of a page's own action bar pinned to the bottom edge (a
+     .bottom-bar element), 0 when there is none. */
+  --bottom-bar-height: 0px;
 }
+
+/* A pinned action bar marks itself with data-bottom-bar and the widths it is
+   pinned at ("sm": phones only, "lg": phones and tablets). The page then
+   leaves room for it and the chat bubble moves above it. */
+@media (max-width: 1023.98px) {
+  :root:has([data-bottom-bar="lg"]) {
+    --bottom-bar-height: calc(4rem + max(0.75rem, env(safe-area-inset-bottom)));
+  }
+}
+@media (max-width: 639.98px) {
+  :root:has([data-bottom-bar="sm"]) {
+    --bottom-bar-height: calc(4rem + max(0.75rem, env(safe-area-inset-bottom)));
+  }
+}
+
 
 @media (display-mode: standalone) and (max-width: 1023.98px) {
   :root:has([data-app-nav]) {
     --app-nav-height: calc(4rem + env(safe-area-inset-bottom));
+  }
+  /* The nav below already covers the safe area; the extra room is for its
+     round "Play" button, which sticks out above it. */
+  :root:has([data-app-nav]):has([data-bottom-bar]) {
+    --bottom-bar-height: 5.25rem;
   }
 }
 
@@ -388,6 +411,32 @@ body {
   }
 }
 
+/* Answer feedback in the quiz: a small pop when right, a shake when wrong. */
+@keyframes answer-pop {
+  40% {
+    transform: scale(1.035);
+  }
+}
+
+@keyframes answer-shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+.animate-answer-pop {
+  animation: answer-pop 0.4s ease-out;
+}
+
+.animate-answer-shake {
+  animation: answer-shake 0.4s ease-in-out;
+}
+
 /* Scroll reveal -- see src/components/Reveal.tsx, which sets the attribute
    only on blocks that start below the fold. */
 @keyframes reveal-up {
@@ -435,6 +484,10 @@ body {
   }
   .sheen::after {
     display: none;
+  }
+  .animate-answer-pop,
+  .animate-answer-shake {
+    animation: none;
   }
   [data-reveal],
   [data-reveal-stagger] > * {

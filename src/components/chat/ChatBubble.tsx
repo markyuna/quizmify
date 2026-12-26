@@ -1,11 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MessageCircle } from "lucide-react";
 
-import { cn } from "@/lib/utils";
 import { useChat } from "@/components/chat/ChatProvider";
 import { useChatUnreadCount } from "@/hooks/chat/useChatUnreadCount";
 
@@ -17,7 +15,6 @@ type Props = {
 
 export default function ChatBubble({ restoreFocus, onPreload }: Props) {
   const t = useTranslations("Chat");
-  const pathname = usePathname();
   const { open } = useChat();
   const { data: unread = 0 } = useChatUnreadCount();
   const buttonRef = React.useRef<HTMLButtonElement>(null);
@@ -25,11 +22,6 @@ export default function ChatBubble({ restoreFocus, onPreload }: Props) {
   React.useEffect(() => {
     if (restoreFocus) buttonRef.current?.focus();
   }, [restoreFocus]);
-
-  // MCQ's mobile "Next" bar is fixed to the bottom edge (sm:hidden, ~77px):
-  // lift the bubble above it there. Everywhere else it sits at bottom-4,
-  // or above the installed app's bottom nav (--app-nav-height).
-  const aboveMcqBar = pathname?.startsWith("/play/mcq/") ?? false;
 
   return (
     <button
@@ -40,10 +32,9 @@ export default function ChatBubble({ restoreFocus, onPreload }: Props) {
       onFocus={onPreload}
       onTouchStart={onPreload}
       aria-label={t("bubbleLabel", { count: unread })}
-      className={cn(
-        "fixed right-4 z-30 mb-[max(var(--app-nav-height),env(safe-area-inset-bottom))] inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 text-white shadow-lg shadow-violet-500/30 transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        aboveMcqBar ? "bottom-24 sm:bottom-4" : "bottom-4"
-      )}
+      // Above whatever is pinned to the bottom edge: the installed app's nav
+      // and a page's own action bar (see globals.css).
+      className="fixed bottom-4 right-4 z-30 mb-[max(calc(var(--app-nav-height)+var(--bottom-bar-height)),env(safe-area-inset-bottom))] inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 text-white shadow-lg shadow-violet-500/30 transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <MessageCircle className="h-6 w-6" aria-hidden="true" />
       {unread > 0 && (

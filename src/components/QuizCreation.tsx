@@ -7,7 +7,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Sparkles, Minus, Plus, Zap, PartyPopper, Puzzle, Lock } from "lucide-react";
+import { Loader2, Lock, Minus, PartyPopper, Plus, Puzzle, Sparkles, Zap, type LucideIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { quizCreationSchema } from "@/schemas/form/quiz";
@@ -15,6 +15,7 @@ import { useToast } from "./ui/use-toast";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import LoadingQuestions from "./LoadingQuestions";
+import TopicSuggestions from "./TopicSuggestions";
 import {
   Form,
   FormControl,
@@ -40,6 +41,9 @@ type QuizCreationProps = {
   difficultyParam?: QuizCreationInput["difficulty"];
   amountParam?: number;
   isGuest: boolean;
+  // As known when the page was rendered; re-checked on mount below.
+  initialIsPro: boolean;
+  topicSuggestionsPromise: Promise<string[]>;
 };
 
 const GUEST_MAX_QUESTIONS = 5;
@@ -50,7 +54,28 @@ type CreateGameResponse = {
   gameId?: string;
 };
 
-const TOPIC_SUGGESTIONS = ["JavaScript", "History", "Biology", "Space", "Movies", "Math"];
+type GameMode = {
+  key: string;
+  icon: LucideIcon;
+  // Short enough for a third of a 320px-wide phone.
+  label: string;
+  name: string;
+  description: string;
+  active: boolean;
+  activeClassName: string;
+  locked?: boolean;
+  onToggle: () => void;
+};
+
+const LABEL_CLASS = "text-sm font-semibold text-slate-700 dark:text-slate-200";
+const TILE_CLASS =
+  "flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-2xl border px-1.5 py-2.5 text-center transition-all duration-200 motion-safe:active:scale-[0.97]";
+const SELECTED_TILE_CLASS =
+  "border-violet-400 bg-violet-50 text-violet-700 shadow-sm shadow-violet-200 dark:border-violet-500/50 dark:bg-violet-500/15 dark:text-violet-300 dark:shadow-none";
+const IDLE_TILE_CLASS =
+  "border-slate-200 bg-white/60 text-slate-700 hover:border-violet-300 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:border-violet-500/40 dark:hover:bg-white/10";
+const STEPPER_CLASS =
+  "flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-600 transition hover:bg-slate-200 disabled:opacity-30 motion-safe:active:scale-95 dark:bg-white/10 dark:text-white dark:hover:bg-white/20";
 
 export default function QuizCreation({
   topicParam,
@@ -58,6 +83,8 @@ export default function QuizCreation({
   difficultyParam,
   amountParam,
   isGuest,
+  initialIsPro,
+  topicSuggestionsPromise,
 }: QuizCreationProps) {
   const router = useRouter();
   const { toast } = useToast();
@@ -77,11 +104,7 @@ export default function QuizCreation({
 
   const [showLoader, setShowLoader] = React.useState(false);
   const [finished, setFinished] = React.useState(false);
-  // Guests skip the eligibility check entirely: that route requires a
-  // session and would 401, which would otherwise leave the form stuck in
-  // "checkingEligibility" forever.
-  const [checkingEligibility, setCheckingEligibility] = React.useState(!isGuest);
-  const [isPro, setIsPro] = React.useState(false);
+  const [isPro, setIsPro] = React.useState(initialIsPro);
   // Purely a client-side routing choice (which play screen to land on after
   // creation) -- not part of quizCreationSchema, so it isn't sent to the
   // backend and doesn't affect how the game/questions are generated.
@@ -107,9 +130,9 @@ export default function QuizCreation({
 
   // Defense-in-depth: a stale (bfcache/back-forward) client render of this
   // form must not be trusted. Re-check the real cap against the server on
-  // every mount before letting the user interact with the form — the actual
-  // enforcement lives server-side in POST /api/game, this just avoids
-  // flashing a form the request would reject anyway.
+  // every mount — in the background, since /quiz/page.tsx already checked it
+  // before rendering and POST /api/game enforces it anyway. Guests skip it:
+  // that route requires a session.
   React.useEffect(() => {
     if (isGuest) return;
 
@@ -124,10 +147,9 @@ export default function QuizCreation({
           return;
         }
         setIsPro(res.data.isPro);
-        setCheckingEligibility(false);
       })
       .catch(() => {
-        if (!cancelled) setCheckingEligibility(false);
+        // Keep what the server rendered with.
       });
 
     return () => {
@@ -157,6 +179,7 @@ export default function QuizCreation({
 
   const amount = useWatch({ control: form.control, name: "amount" });
   const puzzleMode = useWatch({ control: form.control, name: "puzzleMode" });
+  const isTimed = useWatch({ control: form.control, name: "isTimed" }) ?? false;
   const topicValue = useWatch({ control: form.control, name: "topic" }) ?? "";
 
   // True whenever the player arrived via a category context (a real
@@ -375,421 +398,291 @@ export default function QuizCreation({
     return <LoadingQuestions finished={finished} />;
   }
 
-  if (checkingEligibility) {
-    return null;
+  const maxAmount = isGuest ? GUEST_MAX_QUESTIONS : 20;
+
+  const modes: GameMode[] = [
+    {
+      key: "timed",
+      icon: Zap,
+      label: t("timedModeShort"),
+      name: t("timedModeLabel"),
+      description: t("timedModeDesc"),
+      active: isTimed,
+      activeClassName:
+        "border-amber-400 bg-amber-50 text-amber-700 dark:border-amber-500/50 dark:bg-amber-500/15 dark:text-amber-300",
+      onToggle: () => form.setValue("isTimed", !isTimed),
+    },
+  ];
+  if (!isGuest) {
+    modes.push({
+      key: "party",
+      icon: PartyPopper,
+      label: t("partyModeShort"),
+      name: t("partyModeLabel"),
+      description: t("partyModeDesc"),
+      active: partyMode,
+      activeClassName:
+        "border-fuchsia-400 bg-fuchsia-50 text-fuchsia-700 dark:border-fuchsia-500/50 dark:bg-fuchsia-500/15 dark:text-fuchsia-300",
+      onToggle: () => {
+        if (!partyMode) form.setValue("puzzleMode", false);
+        setPartyMode(!partyMode);
+      },
+    });
+    if (!puzzleModeDisabledForCategory) {
+      modes.push({
+        key: "puzzle",
+        icon: Puzzle,
+        label: t("puzzleModeShort"),
+        name: t("puzzleModeLabel"),
+        description: t("puzzleModeDesc"),
+        active: isPro && puzzleMode === true,
+        locked: !isPro,
+        activeClassName:
+          "border-emerald-400 bg-emerald-50 text-emerald-700 dark:border-emerald-500/50 dark:bg-emerald-500/15 dark:text-emerald-300",
+        onToggle: () => {
+          if (!isPro) {
+            router.push("/upgrade");
+            return;
+          }
+          form.setValue("puzzleMode", !puzzleMode);
+          if (!puzzleMode) setPartyMode(false);
+        },
+      });
+    }
   }
+  const activeModes = modes.filter((mode) => mode.active);
 
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col gap-4 px-4 py-4 sm:py-6">
-      <div className="text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-4 py-1.5 text-sm font-medium text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/10 dark:text-violet-300">
-          <Sparkles className="h-3.5 w-3.5" />
-          {t("badge")}
-        </div>
-        <h1 className="mt-3 text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+    <div className="mx-auto w-full max-w-lg lg:max-w-4xl">
+      <div className="mb-4 text-center">
+        <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-3xl">
           {t("title")}
         </h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          {t("subtitle")}
-        </p>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t("subtitle")}</p>
       </div>
 
-      <div className="rounded-[1.75rem] border border-slate-200/80 bg-white/80 p-5 shadow-xl shadow-slate-200/40 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:shadow-none sm:p-6">
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
-            <FormField
-              control={form.control}
-              name="topic"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                    {t("topicLabel")}
-                  </FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder={t("topicPlaceholder")}
-                      {...field}
-                      value={field.value ?? ""}
-                      className="h-12 rounded-2xl border-slate-200 bg-white/80 text-slate-900 placeholder:text-slate-400 focus:border-violet-400 focus:ring-violet-400/20 dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-slate-500"
-                    />
-                  </FormControl>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {TOPIC_SUGGESTIONS.map((t) => (
-                      <button
-                        key={t}
-                        type="button"
-                        onClick={() => form.setValue("topic", t)}
-                        className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-600 transition hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-violet-500/30 dark:hover:bg-violet-500/10 dark:hover:text-violet-300"
-                      >
-                        {t}
-                      </button>
-                    ))}
-                  </div>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <div className="grid gap-4 rounded-[1.75rem] border border-slate-200/80 bg-white/80 p-4 shadow-xl shadow-slate-200/40 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:shadow-none sm:p-5 lg:grid-cols-2 lg:gap-8 lg:p-7">
+            <div className="min-w-0 space-y-4">
+              <FormField
+                control={form.control}
+                name="topic"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className={LABEL_CLASS}>{t("topicLabel")}</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={t("topicPlaceholder")}
+                        {...field}
+                        value={field.value ?? ""}
+                        className="h-12 rounded-2xl border-slate-200 bg-white/80 text-slate-900 placeholder:text-slate-400 focus:border-violet-400 focus:ring-violet-400/20 dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-slate-500"
+                      />
+                    </FormControl>
+                    <React.Suspense fallback={<div className="h-9" />}>
+                      <TopicSuggestions
+                        topicsPromise={topicSuggestionsPromise}
+                        onPick={(topic) =>
+                          form.setValue("topic", topic, { shouldValidate: form.formState.isSubmitted })
+                        }
+                      />
+                    </React.Suspense>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-            {!categoryKnown && (
-              <FormItem>
-                <FormLabel className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                  {t("categoryLabel")}
-                </FormLabel>
-                <FormControl>
-                  <select
-                    value={selectedCategorySlug}
-                    onChange={(event) => {
-                      setSelectedCategorySlug(event.target.value);
-                      setIsSuggestedCategory(false);
-                    }}
-                    className="h-12 w-full rounded-2xl border border-slate-200 bg-white/80 px-3 text-sm text-slate-900 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-400/20 dark:border-white/10 dark:bg-white/5 dark:text-white"
-                  >
-                    {/* Solid (non-alpha) colors, not the select's own
-                        dark:bg-white/5 -- a native <option> popup is
-                        rendered by the OS/browser chrome, not composited
-                        over the page background, so a translucent bg
-                        resolves against a light popup surface regardless
-                        of theme: dark:text-white then renders white-on-
-                        near-white until the browser's own hover highlight
-                        kicks in. */}
-                    <option value="" disabled className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
-                      {t("categoryPlaceholder")}
-                    </option>
-                    {CATEGORIES.map((category) => (
-                      <option
-                        key={category.slug}
-                        value={category.slug}
-                        className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white"
-                      >
-                        {category.icon} {tCategories(`${category.slug}.name`)}
+              {!categoryKnown && (
+                <FormItem>
+                  <FormLabel className={LABEL_CLASS}>{t("categoryLabel")}</FormLabel>
+                  <FormControl>
+                    <select
+                      value={selectedCategorySlug}
+                      onChange={(event) => {
+                        setSelectedCategorySlug(event.target.value);
+                        setIsSuggestedCategory(false);
+                      }}
+                      className="h-12 w-full rounded-2xl border border-slate-200 bg-white/80 px-3 text-base text-slate-900 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-400/20 dark:border-white/10 dark:bg-white/5 dark:text-white sm:text-sm"
+                    >
+                      {/* Solid (non-alpha) colors, not the select's own
+                          dark:bg-white/5 -- a native <option> popup is
+                          rendered by the OS/browser chrome, not composited
+                          over the page background, so a translucent bg
+                          resolves against a light popup surface regardless
+                          of theme: dark:text-white then renders white-on-
+                          near-white until the browser's own hover highlight
+                          kicks in. */}
+                      <option value="" disabled className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white">
+                        {t("categoryPlaceholder")}
                       </option>
-                    ))}
-                  </select>
-                </FormControl>
-                {categoryLookup?.exists && categoryLookup.categoryName && (
-                  <p className="text-xs text-slate-400 dark:text-slate-500">
-                    {t("categoryAlreadyIn", { category: categoryLookup.categoryName })}
-                  </p>
-                )}
-                {isSuggestedCategory && selectedCategorySlug !== "" && (
-                  <p className="text-xs text-violet-500 dark:text-violet-400">
-                    {t("categorySuggestedHint")}
-                  </p>
-                )}
-                {form.formState.errors.categorySlug && (
-                  <p className="text-xs font-medium text-red-500 dark:text-red-400">
-                    {t("categoryRequiredHint")}
-                  </p>
-                )}
-              </FormItem>
-            )}
-
-            <FormField
-              control={form.control}
-              name="difficulty"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                    {t("difficultyLabel")}
-                  </FormLabel>
-                  <FormControl>
-                    <div className="grid grid-cols-3 gap-2">
-                      {DIFFICULTIES.map(({ value, label, emoji, desc }) => {
-                        const selected = field.value === value;
-                        return (
-                          <button
-                            key={value}
-                            type="button"
-                            onClick={() => field.onChange(value)}
-                            className={cn(
-                              "flex flex-col items-center gap-1 rounded-2xl border p-3 text-center transition-all duration-200",
-                              selected
-                                ? "border-violet-400 bg-violet-50 shadow-sm shadow-violet-200 dark:border-violet-500/50 dark:bg-violet-500/15"
-                                : "border-slate-200 bg-white/60 hover:border-slate-300 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
-                            )}
-                          >
-                            <span className="text-xl">{emoji}</span>
-                            <span
-                              className={cn(
-                                "text-sm font-bold",
-                                selected
-                                  ? "text-violet-700 dark:text-violet-300"
-                                  : "text-slate-700 dark:text-slate-200"
-                              )}
-                            >
-                              {label}
-                            </span>
-                            <span className="text-[11px] text-slate-400 dark:text-slate-500">
-                              {desc}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
+                      {CATEGORIES.map((category) => (
+                        <option
+                          key={category.slug}
+                          value={category.slug}
+                          className="bg-white text-slate-900 dark:bg-slate-900 dark:text-white"
+                        >
+                          {category.icon} {tCategories(`${category.slug}.name`)}
+                        </option>
+                      ))}
+                    </select>
                   </FormControl>
-                  <FormMessage />
+                  {categoryLookup?.exists && categoryLookup.categoryName && (
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      {t("categoryAlreadyIn", { category: categoryLookup.categoryName })}
+                    </p>
+                  )}
+                  {isSuggestedCategory && selectedCategorySlug !== "" && (
+                    <p className="text-xs text-violet-600 dark:text-violet-400">{t("categorySuggestedHint")}</p>
+                  )}
+                  {form.formState.errors.categorySlug && (
+                    <p className="text-xs font-medium text-red-500 dark:text-red-400">{t("categoryRequiredHint")}</p>
+                  )}
                 </FormItem>
               )}
-            />
+            </div>
 
-            <FormField
-              control={form.control}
-              name="amount"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                    {t("amountLabel")}
-                  </FormLabel>
-                  <FormControl>
-                    <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white/80 p-2 dark:border-white/10 dark:bg-white/5">
-                      <button
-                        type="button"
-                        onClick={() => field.onChange(Math.max(1, field.value - 1))}
-                        disabled={field.value <= 1}
-                        className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-600 transition hover:bg-slate-200 disabled:opacity-30 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
-                      >
-                        <Minus className="h-4 w-4" />
-                      </button>
+            <div className="min-w-0 space-y-4">
+              <FormField
+                control={form.control}
+                name="difficulty"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className={LABEL_CLASS}>{t("difficultyLabel")}</FormLabel>
+                    <FormControl>
+                      <div className="grid grid-cols-3 gap-2">
+                        {DIFFICULTIES.map(({ value, label, emoji, desc }) => {
+                          const selected = field.value === value;
+                          return (
+                            <button
+                              key={value}
+                              type="button"
+                              aria-pressed={selected}
+                              onClick={() => field.onChange(value)}
+                              className={cn(TILE_CLASS, selected ? SELECTED_TILE_CLASS : IDLE_TILE_CLASS)}
+                            >
+                              <span className="text-lg leading-6" aria-hidden="true">
+                                {emoji}
+                              </span>
+                              <span className="text-sm font-bold leading-5">{label}</span>
+                              <span className="text-[11px] leading-4 text-slate-500 dark:text-slate-400">{desc}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-                      <div className="text-center">
-                        <span className="text-3xl font-black text-slate-900 dark:text-white">
+              <FormField
+                control={form.control}
+                name="amount"
+                render={({ field }) => (
+                  <FormItem>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className={LABEL_CLASS}>{t("amountLabel")}</span>
+                      <div className="flex shrink-0 items-center gap-1 rounded-2xl border border-slate-200 bg-white/80 p-1 dark:border-white/10 dark:bg-white/5">
+                        <button
+                          type="button"
+                          aria-label={t("fewerQuestions")}
+                          onClick={() => field.onChange(Math.max(1, field.value - 1))}
+                          disabled={field.value <= 1}
+                          className={STEPPER_CLASS}
+                        >
+                          <Minus className="h-4 w-4" aria-hidden="true" />
+                        </button>
+                        <span
+                          aria-live="polite"
+                          className="w-10 text-center text-xl font-black tabular-nums text-slate-900 dark:text-white"
+                        >
                           {field.value}
                         </span>
-                        <p className="text-xs text-slate-400">
-                          {field.value === 1 ? t("questionSingular") : t("questionPlural")}
-                        </p>
+                        <button
+                          type="button"
+                          aria-label={t("moreQuestions")}
+                          onClick={() => field.onChange(Math.min(maxAmount, field.value + 1))}
+                          disabled={field.value >= maxAmount}
+                          className={STEPPER_CLASS}
+                        >
+                          <Plus className="h-4 w-4" aria-hidden="true" />
+                        </button>
                       </div>
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          field.onChange(
-                            Math.min(isGuest ? GUEST_MAX_QUESTIONS : 20, field.value + 1)
-                          )
-                        }
-                        disabled={field.value >= (isGuest ? GUEST_MAX_QUESTIONS : 20)}
-                        className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-600 transition hover:bg-slate-200 disabled:opacity-30 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
-                      >
-                        <Plus className="h-4 w-4" />
-                      </button>
                     </div>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="isTimed"
-              render={({ field }) => (
-                <FormItem>
-                  <FormControl>
-                    <button
-                      type="button"
-                      onClick={() => field.onChange(!field.value)}
-                      className={cn(
-                        "flex w-full items-center justify-between gap-3 rounded-2xl border p-3 text-left transition-all duration-200",
-                        field.value
-                          ? "border-amber-400 bg-amber-50 shadow-sm shadow-amber-200 dark:border-amber-500/50 dark:bg-amber-500/15"
-                          : "border-slate-200 bg-white/60 hover:border-slate-300 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
-                      )}
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <span
-                          className={cn(
-                            "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl",
-                            field.value
-                              ? "bg-amber-400/20 text-amber-600 dark:text-amber-300"
-                              : "bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400"
-                          )}
-                        >
-                          <Zap className="h-4.5 w-4.5" />
-                        </span>
-                        <span>
-                          <span className="block text-sm font-bold text-slate-800 dark:text-slate-100">
-                            {t("timedModeLabel")}
-                          </span>
-                          <span className="block text-xs text-slate-400">
-                            {t("timedModeDesc")}
-                          </span>
-                        </span>
-                      </span>
-
-                      <span
-                        className={cn(
-                          "relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200",
-                          field.value ? "bg-amber-500" : "bg-slate-300 dark:bg-white/20"
-                        )}
-                      >
-                        <span
-                          className={cn(
-                            "absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200",
-                            field.value ? "translate-x-[22px]" : "translate-x-0.5"
-                          )}
-                        />
-                      </span>
-                    </button>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            {!isGuest && (
-            <button
-              type="button"
-              onClick={() => {
-                setPartyMode((prev) => {
-                  const next = !prev;
-                  if (next) form.setValue("puzzleMode", false);
-                  return next;
-                });
-              }}
-              className={cn(
-                "flex w-full items-center justify-between gap-3 rounded-2xl border p-3 text-left transition-all duration-200",
-                partyMode
-                  ? "border-fuchsia-400 bg-fuchsia-50 shadow-sm shadow-fuchsia-200 dark:border-fuchsia-500/50 dark:bg-fuchsia-500/15"
-                  : "border-slate-200 bg-white/60 hover:border-slate-300 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
-              )}
-            >
-              <span className="flex items-center gap-2.5">
-                <span
-                  className={cn(
-                    "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl",
-                    partyMode
-                      ? "bg-fuchsia-400/20 text-fuchsia-600 dark:text-fuchsia-300"
-                      : "bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400"
-                  )}
-                >
-                  <PartyPopper className="h-4.5 w-4.5" />
-                </span>
-                <span>
-                  <span className="block text-sm font-bold text-slate-800 dark:text-slate-100">
-                    {t("partyModeLabel")}
-                  </span>
-                  <span className="block text-xs text-slate-400">{t("partyModeDesc")}</span>
-                </span>
-              </span>
-
-              <span
-                className={cn(
-                  "relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200",
-                  partyMode ? "bg-fuchsia-500" : "bg-slate-300 dark:bg-white/20"
+                    <FormMessage />
+                  </FormItem>
                 )}
-              >
-                <span
-                  className={cn(
-                    "absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200",
-                    partyMode ? "translate-x-[22px]" : "translate-x-0.5"
-                  )}
-                />
-              </span>
-            </button>
-            )}
+              />
 
-            {!isGuest && !puzzleModeDisabledForCategory && (
-            <FormField
-              control={form.control}
-              name="puzzleMode"
-              render={({ field }) => (
-                <FormItem>
-                  <FormControl>
+              <div role="group" aria-label={t("modesLabel")} className="space-y-2">
+                <p className={LABEL_CLASS}>{t("modesLabel")}</p>
+                <div className="grid grid-cols-3 gap-2">
+                  {modes.map(({ key, icon: Icon, label, name, active, locked, activeClassName, onToggle }) => (
                     <button
+                      key={key}
                       type="button"
-                      onClick={() => {
-                        if (!isPro) {
-                          router.push("/upgrade");
-                          return;
-                        }
-                        const next = !field.value;
-                        field.onChange(next);
-                        if (next) setPartyMode(false);
-                      }}
-                      className={cn(
-                        "flex w-full items-center justify-between gap-3 rounded-2xl border p-3 text-left transition-all duration-200",
-                        !isPro
-                          ? "border-slate-200 bg-slate-50/60 opacity-70 dark:border-white/10 dark:bg-white/5"
-                          : field.value
-                            ? "border-emerald-400 bg-emerald-50 shadow-sm shadow-emerald-200 dark:border-emerald-500/50 dark:bg-emerald-500/15"
-                            : "border-slate-200 bg-white/60 hover:border-slate-300 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10"
-                      )}
+                      aria-pressed={active}
+                      aria-label={locked ? `${name} (${t("puzzleModeProBadge")})` : name}
+                      onClick={onToggle}
+                      className={cn(TILE_CLASS, "relative", active ? activeClassName : IDLE_TILE_CLASS)}
                     >
-                      <span className="flex items-center gap-2.5">
-                        <span
-                          className={cn(
-                            "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl",
-                            field.value && isPro
-                              ? "bg-emerald-400/20 text-emerald-600 dark:text-emerald-300"
-                              : "bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400"
-                          )}
-                        >
-                          <Puzzle className="h-4.5 w-4.5" />
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                      <span className="text-xs font-bold leading-4">{label}</span>
+                      {locked && (
+                        <span className="absolute right-1 top-1 inline-flex items-center gap-0.5 rounded-full bg-violet-100 px-1.5 py-0.5 text-[10px] font-bold uppercase leading-3 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">
+                          <Lock className="h-2.5 w-2.5" aria-hidden="true" />
+                          {t("puzzleModeProBadge")}
                         </span>
-                        <span>
-                          <span className="flex items-center gap-1.5 text-sm font-bold text-slate-800 dark:text-slate-100">
-                            {t("puzzleModeLabel")}
-                            {!isPro && (
-                              <span className="inline-flex items-center gap-0.5 rounded-full bg-violet-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-violet-600 dark:bg-violet-500/20 dark:text-violet-300">
-                                <Lock className="h-2.5 w-2.5" />
-                                {t("puzzleModeProBadge")}
-                              </span>
-                            )}
-                          </span>
-                          <span className="block text-xs text-slate-400">{t("puzzleModeDesc")}</span>
-                        </span>
-                      </span>
-
-                      <span
-                        className={cn(
-                          "relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200",
-                          field.value && isPro ? "bg-emerald-500" : "bg-slate-300 dark:bg-white/20"
-                        )}
-                      >
-                        <span
-                          className={cn(
-                            "absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200",
-                            field.value && isPro ? "translate-x-[22px]" : "translate-x-0.5"
-                          )}
-                        />
-                      </span>
+                      )}
                     </button>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
+                  ))}
+                </div>
+                <div aria-live="polite" className="space-y-1 text-xs leading-4 text-slate-500 dark:text-slate-400">
+                  {activeModes.length === 0 ? (
+                    <p>{t("modesHint")}</p>
+                  ) : (
+                    activeModes.map(({ key, name, description }) => (
+                      <p key={key}>
+                        <span className="font-semibold text-slate-700 dark:text-slate-200">{name}</span> · {description}
+                      </p>
+                    ))
+                  )}
+                </div>
+              </div>
+
+              {isGuest && (
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{t("guestNotice")}</p>
               )}
-            />
-            )}
+            </div>
+          </div>
 
-            {isGuest && (
-              <p className="text-center text-xs font-medium text-slate-500 dark:text-slate-400">
-                {t("guestNotice")}
-              </p>
-            )}
-
+          {/* Pinned to the bottom edge below lg, so it's always in view. Must
+              stay outside the card: its backdrop-blur would pin the bar to
+              the card instead of the screen. */}
+          <div
+            data-bottom-bar="lg"
+            className="fixed inset-x-0 bottom-[var(--app-nav-height)] z-10 flex h-[var(--bottom-bar-height)] items-start border-t border-slate-200/80 bg-white/90 px-4 pt-3 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/90 lg:static lg:mt-5 lg:h-auto lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none lg:dark:bg-transparent"
+          >
             <Button
               disabled={isPending}
               type="submit"
-              className="h-13 w-full rounded-2xl bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 text-base font-bold text-white shadow-lg shadow-violet-500/25 transition-all hover:shadow-xl hover:shadow-violet-500/30 hover:opacity-95 active:scale-[0.98] disabled:opacity-60"
+              className="mx-auto h-13 w-full max-w-lg text-base font-bold disabled:opacity-60 lg:max-w-md"
             >
               {isPending ? (
-                <span className="flex items-center gap-2">
-                  <svg className="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                  </svg>
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
                   {t("creating")}
-                </span>
+                </>
               ) : (
-                <span className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4" />
+                <>
+                  <Sparkles className="mr-2 h-4 w-4" aria-hidden="true" />
                   {t("generate")} {amount} {amount !== 1 ? t("questionPlural") : t("questionSingular")}
-                </span>
+                </>
               )}
             </Button>
-          </form>
-        </Form>
-      </div>
+          </div>
+        </form>
+      </Form>
     </div>
   );
 }

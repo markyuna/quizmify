@@ -132,7 +132,7 @@ export default async function RootLayout({
                         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80" />
                       </div>
 
-                      <div className="relative z-10 flex min-h-screen flex-col pb-[var(--app-nav-height)]">
+                      <div className="relative z-10 flex min-h-screen flex-col pb-[calc(var(--app-nav-height)+var(--bottom-bar-height))]">
                         <Navbar />
                         <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-10 pt-24 sm:px-6 lg:px-8">
                           <InstallAppBanner />

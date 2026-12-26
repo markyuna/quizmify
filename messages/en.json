@@ -713,7 +713,6 @@
     "signInLink": "Sign in"
   },
   "QuizCreation": {
-    "badge": "AI-powered quiz generator",
     "title": "Create your quiz",
     "subtitle": "Pick a topic, a difficulty, and the number of questions.",
     "topicLabel": "Topic",
@@ -755,7 +754,16 @@
     "puzzleRequiresProDescription": "Puzzle mode is Pro-only. Upgrade to unlock it.",
     "guestNotice": "You'll be able to see your result once you create an account.",
     "guestLimitTitle": "You've already played your free quiz",
-    "guestLimitDescription": "Create an account to keep playing and save your progress."
+    "guestLimitDescription": "Create an account to keep playing and save your progress.",
+    "topicSuggestions": "Popular topics",
+    "topicFallbacks": ["Astronomy", "History", "Movies", "Biology", "Geography", "Maths"],
+    "fewerQuestions": "Fewer questions",
+    "moreQuestions": "More questions",
+    "modesLabel": "Game modes",
+    "modesHint": "Optional: pick a mode to spice up the game.",
+    "timedModeShort": "Timed",
+    "partyModeShort": "Party",
+    "puzzleModeShort": "Puzzle"
   },
   "LoadingQuestions": {
     "loadingTexts": [
@@ -794,13 +802,11 @@
     "newQuiz": "New Quiz",
     "backToDashboard": "Back to Dashboard",
     "countriesDiscovered": "{count, plural, =0 {No countries discovered yet} one {# country discovered} other {# countries discovered}}",
-    "questionAbbrev": "Q",
     "question": "Question",
     "correctAnswerLabel": "Correct answer:",
     "correctKeepGoing": "Correct — keep going!",
     "explanationLabel": "Explanation:",
     "checking": "Checking...",
-    "tapAnAnswer": "Tap an answer to continue",
     "saving": "Saving...",
     "finishQuiz": "Finish Quiz 🎉",
     "nextQuestion": "Next Question",
@@ -1074,27 +1080,19 @@
     "correctCount": "{correct}/{total} correct"
   },
   "Statistics": {
-    "accuracy": "Accuracy",
-    "averageSuccessRate": "Average success rate",
-    "results": "Results",
-    "excellent": "Excellent",
-    "goodJob": "Good job",
-    "keepPracticing": "Keep practicing",
-    "timeTaken": "Time Taken",
-    "totalDuration": "Total duration of the quiz",
     "noQuestionsAvailable": "No questions available.",
-    "question": "Question",
     "yourAnswer": "Your Answer",
     "correctAnswer": "Correct Answer",
-    "status": "Status",
     "correct": "Correct",
     "wrong": "Wrong",
     "pending": "Pending",
     "quizStatistics": "Quiz Statistics",
-    "fullBreakdown": "Here's a full breakdown of your quiz.",
-    "questionReview": "Question Review",
-    "finalScore": "Final score:",
-    "playAgain": "Play again"
+    "mistakesTitle": "{count, plural, one {# question to review} other {# questions to review}}",
+    "noMistakes": "No mistakes, well done!",
+    "correctTitle": "{count, plural, one {# correct answer} other {# correct answers}}"
+  },
+  "QuizResults": {
+    "relatedTitle": "Keep going with “{category}”"
   },
   "HistoryPage": {
     "title": "History",
