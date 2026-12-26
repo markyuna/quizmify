@@ -14,6 +14,7 @@ import TabBar from "@/components/TabBar";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { isEffectivelyPro } from "@/lib/paywall";
+import { PUZZLE_DU_JOUR_DAILY_LIMIT } from "@/lib/puzzleDuJour";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -127,7 +128,7 @@ export default async function HistoryPage({ searchParams }: PageProps) {
               </div>
               <p className="text-sm text-muted-foreground">{tNeurons("howItWorks")}</p>
               {isPro && (
-                <p className="text-sm text-muted-foreground">{tNeurons("howItWorksPro")}</p>
+                <p className="text-sm text-muted-foreground">{tNeurons("howItWorksPro", { puzzles: PUZZLE_DU_JOUR_DAILY_LIMIT })}</p>
               )}
             </>
           )}

@@ -4,6 +4,7 @@ import { Info } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { PUZZLE_DU_JOUR_DAILY_LIMIT } from "@/lib/puzzleDuJour";
 
 type Props = { isPro: boolean };
 
@@ -27,7 +28,7 @@ export default function NeuronsInfoTooltip({ isPro }: Props) {
       </TooltipTrigger>
       <TooltipContent className="max-w-[260px] text-left font-medium leading-snug">
         <p>{t("howItWorks")}</p>
-        {isPro && <p className="mt-1 text-muted-foreground">{t("howItWorksPro")}</p>}
+        {isPro && <p className="mt-1 text-muted-foreground">{t("howItWorksPro", { puzzles: PUZZLE_DU_JOUR_DAILY_LIMIT })}</p>}
       </TooltipContent>
     </Tooltip>
   );
