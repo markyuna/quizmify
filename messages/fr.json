@@ -104,7 +104,7 @@
   "MorpionHowToPlay": {
     "title": "Comment jouer",
     "costTitle": "Coût",
-    "costBody": "Chaque partie coûte {cost} Neurones. Les membres Pro jouent sans limite.",
+    "costBody": "Chaque partie coûte {cost} Neurones. Avec Pro, la première partie de chaque jour est offerte.",
     "difficultyTitle": "Les niveaux de difficulté",
     "difficultyEasy": "Facile : l'IA joue souvent au hasard — une victoire est à ta portée sans forcer.",
     "difficultyMedium": "Moyen : l'IA construit ses coups, mais se trompe encore dans les fins de partie serrées.",
@@ -995,7 +995,7 @@
     "earnMore": "Gagner plus de Neurones",
     "balanceLabel": "Solde actuel",
     "howItWorks": "Vous gagnez 50 Neurones pour 10 bonnes réponses cumulées dans les quiz de difficulté moyenne ou difficile. Les quiz faciles, Réviser les erreurs et les jeux du jour ne comptent pas.",
-    "howItWorksPro": "Avec Pro, vous avez un accès illimité : vous n'avez pas besoin de dépenser vos Neurones, mais vous continuez d'en gagner.",
+    "howItWorksPro": "Avec Pro, la première partie de chaque jour est offerte dans chaque jeu qui coûte des Neurones ; les suivantes se paient en Neurones. Puzzle du Jour : jusqu'à {puzzles} par jour, sans dépenser de Neurones.",
     "whatIsThis": "Qu'est-ce que c'est ?",
     "viewHistory": "Voir l'historique",
     "empty": "Aucun mouvement de Neurones pour l'instant.",
