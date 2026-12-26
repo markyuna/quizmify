@@ -104,7 +104,7 @@
   "MorpionHowToPlay": {
     "title": "Comment jouer",
     "costTitle": "Coût",
-    "costBody": "Chaque partie coûte {cost} Neurones. Les membres Pro jouent sans limite.",
+    "costBody": "Chaque partie coûte {cost} Neurones. Avec Pro, la première partie de chaque jour est offerte.",
     "difficultyTitle": "Les niveaux de difficulté",
     "difficultyEasy": "Facile : l'IA joue souvent au hasard — une victoire est à ta portée sans forcer.",
     "difficultyMedium": "Moyen : l'IA construit ses coups, mais se trompe encore dans les fins de partie serrées.",

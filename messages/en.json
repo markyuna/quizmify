@@ -104,7 +104,7 @@
   "MorpionHowToPlay": {
     "title": "How to play",
     "costTitle": "Cost",
-    "costBody": "Each game costs {cost} Neurons. Pro members play with no limit.",
+    "costBody": "Each game costs {cost} Neurons. With Pro, your first game each day is free.",
     "difficultyTitle": "Difficulty levels",
     "difficultyEasy": "Easy: the AI often plays at random — a win is within reach without much effort.",
     "difficultyMedium": "Medium: the AI builds its moves but still slips up in tight endgames.",

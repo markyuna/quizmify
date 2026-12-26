@@ -104,7 +104,7 @@
   "MorpionHowToPlay": {
     "title": "Cómo jugar",
     "costTitle": "Coste",
-    "costBody": "Cada partida cuesta {cost} Neuronas. Con Pro jugás sin límite.",
+    "costBody": "Cada partida cuesta {cost} Neuronas. Con Pro, la primera partida de cada día es gratis.",
     "difficultyTitle": "Los niveles de dificultad",
     "difficultyEasy": "Fácil: la IA juega muchas veces al azar — podés ganar sin esforzarte demasiado.",
     "difficultyMedium": "Media: la IA arma sus jugadas, pero todavía falla en los finales ajustados.",
