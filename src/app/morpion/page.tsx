@@ -42,10 +42,12 @@ export default function MorpionPage() {
   const [showHowTo, setShowHowTo] = useState(false);
 
   useEffect(() => {
-    if (status !== "authenticated") {
+    if (status === "unauthenticated") {
       router.push("/login");
       return;
     }
+    // Still "loading" on a full page load: not signed out, just not known yet.
+    if (status !== "authenticated") return;
 
     const fetchEligibility = async () => {
       try {

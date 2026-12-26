@@ -27,7 +27,8 @@ export default function ChatBubble({ restoreFocus, onPreload }: Props) {
   }, [restoreFocus]);
 
   // MCQ's mobile "Next" bar is fixed to the bottom edge (sm:hidden, ~77px):
-  // lift the bubble above it there. Everywhere else it sits at bottom-4.
+  // lift the bubble above it there. Everywhere else it sits at bottom-4,
+  // or above the installed app's bottom nav (--app-nav-height).
   const aboveMcqBar = pathname?.startsWith("/play/mcq/") ?? false;
 
   return (
@@ -40,7 +41,7 @@ export default function ChatBubble({ restoreFocus, onPreload }: Props) {
       onTouchStart={onPreload}
       aria-label={t("bubbleLabel", { count: unread })}
       className={cn(
-        "fixed right-4 z-30 mb-[env(safe-area-inset-bottom)] inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 text-white shadow-lg shadow-violet-500/30 transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "fixed right-4 z-30 mb-[max(var(--app-nav-height),env(safe-area-inset-bottom))] inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 text-white shadow-lg shadow-violet-500/30 transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         aboveMcqBar ? "bottom-24 sm:bottom-4" : "bottom-4"
       )}
     >

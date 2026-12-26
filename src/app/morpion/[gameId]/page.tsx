@@ -35,10 +35,12 @@ export default function MorpionGamePage() {
   const [resultDismissed, setResultDismissed] = useState(false);
 
   useEffect(() => {
-    if (sessionStatus !== "authenticated") {
+    if (sessionStatus === "unauthenticated") {
       router.push("/login");
       return;
     }
+    // Still "loading" on a full page load: not signed out, just not known yet.
+    if (sessionStatus !== "authenticated") return;
 
     const fetchGame = async () => {
       try {

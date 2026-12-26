@@ -15,6 +15,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ChatProvider } from "@/components/chat/ChatProvider";
 import ChatRoot from "@/components/chat/ChatRoot";
+import AppBottomNav from "@/components/nav/AppBottomNav";
 import TimezoneSync from "@/components/TimezoneSync";
 import TrafficTracker from "@/components/TrafficTracker";
 import ReferralCapture from "@/components/ReferralCapture";
@@ -86,6 +87,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: "#7c3aed",
+  // Without it iOS reports every env(safe-area-inset-*) as 0, and the
+  // installed app's bottom nav would sit under the home indicator.
+  viewportFit: "cover",
 };
 
 export default async function RootLayout({
@@ -128,7 +132,7 @@ export default async function RootLayout({
                         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80" />
                       </div>
 
-                      <div className="relative z-10 flex min-h-screen flex-col">
+                      <div className="relative z-10 flex min-h-screen flex-col pb-[var(--app-nav-height)]">
                         <Navbar />
                         <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-10 pt-24 sm:px-6 lg:px-8">
                           <InstallAppBanner />
@@ -138,6 +142,7 @@ export default async function RootLayout({
                       </div>
 
                       <Toaster />
+                      <AppBottomNav />
                       <ChatRoot />
                       <SpeedInsights />
                       <Analytics />

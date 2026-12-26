@@ -32,13 +32,12 @@ export default function HeroSection({ isAuthenticated, popularTopics }: HeroSect
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* pt-6/md:pt-10 here, not pt-24/pt-32 -- layout.tsx's <main> already
-          adds pt-24 to clear the fixed Navbar; stacking this section's own
-          pt-24/pt-32 on top of that doubled the gap under the navbar. */}
-      <section className="relative overflow-hidden px-4 pb-16 pt-6 md:px-8 md:pb-24 md:pt-10">
+      {/* No top padding: layout.tsx's <main> already clears the fixed
+          Navbar. z-20 keeps the search suggestions above the next section. */}
+      <section className="relative isolate z-20 lg:py-4">
         {/* Background depth: subtle dot grid + slow-drifting blurred blobs,
             all behind the content and never competing with it. */}
-        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 -z-10">
           <div
             className="absolute inset-0 opacity-40 dark:opacity-[0.12]"
             style={{
@@ -68,18 +67,18 @@ export default function HeroSection({ isAuthenticated, popularTopics }: HeroSect
           initial="hidden"
           animate="show"
           variants={staggerContainer}
-          className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2"
+          className="grid items-center gap-6 lg:grid-cols-2 lg:gap-10"
         >
           {/* Left — copy */}
-          <div className="relative z-10">
+          <div className="relative z-10 min-w-0">
             <motion.div
               variants={fadeUp}
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-sm text-slate-700 shadow-sm backdrop-blur dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
+              className="inline-flex items-center max-w-full gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-1.5 text-xs font-medium text-slate-700 sm:text-sm shadow-sm backdrop-blur dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
             >
               <motion.span
                 animate={{ rotate: [0, 15, -10, 0], scale: [1, 1.15, 1] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="inline-flex"
+                className="inline-flex shrink-0"
               >
                 <Sparkles className="h-4 w-4 text-violet-500" />
               </motion.span>
@@ -88,7 +87,7 @@ export default function HeroSection({ isAuthenticated, popularTopics }: HeroSect
 
             <motion.h1
               variants={fadeUp}
-              className="mt-6 max-w-3xl text-4xl font-bold tracking-tight text-slate-900 md:text-6xl dark:text-white"
+              className="mt-3 text-balance text-3xl font-black leading-[1.1] tracking-tight text-slate-900 sm:text-4xl lg:mt-4 xl:text-5xl dark:text-white"
             >
               {t.rich("heroTitle", {
                 highlight: (chunks) => (
@@ -101,30 +100,34 @@ export default function HeroSection({ isAuthenticated, popularTopics }: HeroSect
 
             <motion.p
               variants={fadeUp}
-              className="mt-6 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300"
+              className="mt-3 max-w-xl text-pretty text-base leading-6 lg:mt-4 lg:text-lg lg:leading-7 text-slate-600 dark:text-slate-300"
             >
               {t("heroSubtitle")}
             </motion.p>
 
-            <motion.div variants={fadeUp} className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="xl" className="relative overflow-hidden">
+            <motion.div variants={fadeUp} className="mt-5 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="group relative min-w-0 flex-1 overflow-hidden px-4 sm:flex-none sm:px-8">
                 <Link href={isAuthenticated ? "/quiz" : "/login"}>
                   <span
                     aria-hidden
                     className="animate-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-white/25 motion-reduce:hidden"
                   />
                   {isAuthenticated ? t("ctaCreateQuiz") : t("ctaGetStarted")}
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <ArrowRight className="ml-2 h-4 w-4 shrink-0 transition-transform duration-200 motion-safe:group-hover:translate-x-1" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="xl">
-                <Link href="/history">{t("ctaViewHistory")}</Link>
+              {/* /history redirects guests to /login, so they get a game
+                  they can play right away instead. */}
+              <Button asChild variant="outline" size="lg" className="min-w-0 flex-1 px-4 sm:flex-none sm:px-8">
+                <Link href={isAuthenticated ? "/history" : "/games"}>
+                  {isAuthenticated ? t("ctaViewHistory") : t("ctaTryGame")}
+                </Link>
               </Button>
             </motion.div>
 
             <motion.div
               variants={fadeUp}
-              className="mt-8 flex flex-wrap items-center gap-4 text-sm text-slate-500 dark:text-slate-400"
+              className="mt-5 hidden flex-wrap items-center gap-x-4 gap-y-2 text-sm sm:flex text-slate-500 dark:text-slate-400"
             >
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-500" />
@@ -142,8 +145,8 @@ export default function HeroSection({ isAuthenticated, popularTopics }: HeroSect
           </div>
 
           {/* Right — Quiz search */}
-          <motion.div variants={fadeUp} className="relative z-10">
-            <QuizSearchHero popularTopics={popularTopics} />
+          <motion.div variants={fadeUp} className="relative z-10 min-w-0">
+            <QuizSearchHero popularTopics={popularTopics} isAuthenticated={isAuthenticated} />
           </motion.div>
         </motion.div>
       </section>
