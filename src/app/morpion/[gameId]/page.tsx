@@ -22,7 +22,8 @@ export default function MorpionGamePage() {
   // AGENTS.md: this Next.js has breaking changes from training data).
   const { gameId } = useParams<{ gameId: string }>();
   const router = useRouter();
-  const { status: sessionStatus } = useSession();
+  const { data: session, status: sessionStatus } = useSession();
+  const userId = session?.user?.id;
   const t = useTranslations("MorpionGame");
   const { toast } = useToast();
 
@@ -34,11 +35,17 @@ export default function MorpionGamePage() {
   const [hitFreeLimit, setHitFreeLimit] = useState(false);
   const [resultDismissed, setResultDismissed] = useState(false);
 
+  // Only once the session has resolved: status starts as "loading" on every
+  // full page load, for signed-in users too.
   useEffect(() => {
-    if (sessionStatus !== "authenticated") {
-      router.push("/login");
-      return;
-    }
+    if (sessionStatus === "unauthenticated") router.push("/login");
+  }, [sessionStatus, router]);
+
+  // Keyed on the user id, not on status: the idle-timeout hook's update()
+  // calls flip status back to "loading" now and then, and a refetch each time
+  // could overwrite the board while a move is in flight.
+  useEffect(() => {
+    if (!userId) return;
 
     const fetchGame = async () => {
       try {
@@ -63,7 +70,7 @@ export default function MorpionGamePage() {
     };
 
     fetchGame();
-  }, [sessionStatus, gameId, router, t, toast]);
+  }, [userId, gameId, router, t, toast]);
 
   const handleMove = async (position: number) => {
     if (gameStatus !== "in_progress" || board[position] !== null || playing) return;

@@ -31,7 +31,8 @@ type Eligibility = {
 
 export default function MorpionPage() {
   const router = useRouter();
-  const { status } = useSession();
+  const { data: session, status } = useSession();
+  const userId = session?.user?.id;
   const t = useTranslations("MorpionPage");
   const { toast } = useToast();
   const [eligibility, setEligibility] = useState<Eligibility | null>(null);
@@ -41,11 +42,17 @@ export default function MorpionPage() {
   const [showStats, setShowStats] = useState(false);
   const [showHowTo, setShowHowTo] = useState(false);
 
+  // Only once the session has resolved: status starts as "loading" on every
+  // full page load, for signed-in users too.
   useEffect(() => {
-    if (status !== "authenticated") {
-      router.push("/login");
-      return;
-    }
+    if (status === "unauthenticated") router.push("/login");
+  }, [status, router]);
+
+  // Keyed on the user id, not on status: the idle-timeout hook's update()
+  // calls flip status back to "loading" now and then, and a refetch each time
+  // would reset the difficulty the player picked.
+  useEffect(() => {
+    if (!userId) return;
 
     const fetchEligibility = async () => {
       try {
@@ -65,7 +72,7 @@ export default function MorpionPage() {
     };
 
     fetchEligibility();
-  }, [status, router, t, toast]);
+  }, [userId, t, toast]);
 
   const handleCreateGame = async () => {
     setCreating(true);
