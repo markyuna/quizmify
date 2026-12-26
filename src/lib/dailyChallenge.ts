@@ -107,6 +107,30 @@ export async function getOrCreateTodaysChallenge(language: Locale, now: Date = n
   }
 }
 
+/**
+ * Today's challenge as a card shows it, with this player's score if they've
+ * played. Read-only: null while the challenge doesn't exist yet, where
+ * getOrCreateTodaysChallenge() would call OpenAI and could fail.
+ */
+export async function getTodaysChallengeSummary(language: Locale, userId: string) {
+  const challenge = await prisma.dailyChallenge.findUnique({
+    where: { date_language: { date: getTodayDateKey(), language } },
+    select: {
+      topic: true,
+      _count: { select: { attempts: true } },
+      attempts: { where: { userId }, take: 1, select: { score: true } },
+    },
+  });
+
+  return (
+    challenge && {
+      topic: challenge.topic,
+      participantCount: challenge._count.attempts,
+      score: challenge.attempts[0]?.score ?? null,
+    }
+  );
+}
+
 export async function getDailyChallengeStats(dailyChallengeId: string) {
   const aggregate = await prisma.dailyChallengeAttempt.aggregate({
     where: { dailyChallengeId },

@@ -1,118 +1,85 @@
-import Link from "@/components/LocaleLink";
 import Image from "next/image";
-import { PawPrint, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
-import { Card, CardContent } from "@/components/ui/card";
-import { prisma } from "@/lib/db";
+import { DASHBOARD_CARD } from "@/components/dashboard/DashboardCard";
+import { loadSection } from "@/components/dashboard/loadSection";
+import Link from "@/components/LocaleLink";
 import { getCategoryBySlug } from "@/lib/categories";
 import { getOrGenerateCategoryRecommendation } from "@/lib/categoryRecommendations";
 import { QUEL_ANIMAL_ES_TU_IMAGES, isAnimalKey } from "@/lib/personalityTests/quelAnimalEsTu.config";
+import { cn } from "@/lib/utils";
 
 /**
- * Dashboard entry point for the personality-mascot feature (Fases 1-3):
- * shows the confirmed animal + top-3 category recommendations from the
- * dynamic engine (categoryRecommendations.ts), or an empty-state CTA into
- * the test itself when there's no animal yet. Self-contained data fetching
- * (only takes userId), same pattern as RecommendationCard/TrophyCabinetCard.
+ * Dashboard entry point for the personality mascot: the player's animal and
+ * the three categories the engine recommends (categoryRecommendations.ts),
+ * or the way into the test when there's no animal yet.
  */
-export default async function PersonalityMascotCard({ userId }: { userId: string }) {
+export default async function PersonalityMascotCard({ userId, animal }: { userId: string; animal: string | null }) {
   const t = await getTranslations("PersonalityMascot");
-  const tAnimals = await getTranslations("PersonalityTests.quelAnimalEsTu");
-  const tCategories = await getTranslations("Categories");
-
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { personalityAnimal: true },
-  });
-
-  const animal = user?.personalityAnimal;
 
   if (!animal || !isAnimalKey(animal)) {
     return (
-      <Card className="group relative h-full overflow-hidden rounded-[1.75rem] border-white/10 bg-white/60 shadow-xl shadow-black/5 transition-all duration-300 hover:scale-[1.01] dark:bg-white/5">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-pink-500/10 via-transparent to-rose-500/10" />
-        <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-pink-500/15 blur-3xl" />
-
-        <CardContent className="relative z-10 flex h-full flex-col p-4 sm:p-6">
-          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/60 px-3 py-1 text-[11px] font-medium text-muted-foreground backdrop-blur-xl dark:bg-white/5 sm:text-xs">
-            <PawPrint className="h-3.5 w-3.5 text-pink-400" />
-            {t("badge")}
-          </div>
-
-          <div className="mt-3 flex flex-1 flex-col items-start gap-1">
-            <p className="text-sm font-semibold text-slate-900 dark:text-white">
-              {t("emptyTitle")}
-            </p>
-            <p className="text-xs leading-5 text-muted-foreground">
-              {t("emptyDescription")}
-            </p>
-          </div>
-
-          <Link
-            href="/quel-animal-es-tu"
-            className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-pink-500/20 transition-opacity hover:opacity-90"
-          >
-            {t("ctaLabel")}
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </CardContent>
-      </Card>
+      <Link
+        href="/quel-animal-es-tu"
+        className={cn("card-lift sheen group flex items-center gap-3 p-4 sm:p-5", DASHBOARD_CARD)}
+      >
+        <span className="text-3xl" aria-hidden="true">
+          🐾
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-base font-bold leading-5 text-slate-900 dark:text-white">{t("emptyTitle")}</span>
+          <span className="mt-1 block text-pretty text-sm leading-5 text-slate-600 dark:text-slate-300">
+            {t("emptyDescription")}
+          </span>
+        </span>
+        <ArrowRight
+          className="h-5 w-5 shrink-0 text-pink-500 transition-transform motion-safe:group-hover:translate-x-1"
+          aria-hidden="true"
+        />
+      </Link>
     );
   }
 
-  const recommendation = await getOrGenerateCategoryRecommendation(userId);
-  const recommendedSlugs = recommendation?.recommendedSlugs ?? [];
-  const animalImage = QUEL_ANIMAL_ES_TU_IMAGES[animal];
+  const [tAnimals, tCategories, recommendation] = await Promise.all([
+    getTranslations("PersonalityTests.quelAnimalEsTu"),
+    getTranslations("Categories"),
+    loadSection("mascot categories", () => getOrGenerateCategoryRecommendation(userId)),
+  ]);
+  const categories = (recommendation?.recommendedSlugs ?? []).flatMap((slug) => getCategoryBySlug(slug) ?? []);
+  const name = tAnimals(`animals.${animal}.name`);
 
   return (
-    <Card className="group relative h-full overflow-hidden rounded-[1.75rem] border-white/10 bg-white/60 shadow-xl shadow-black/5 transition-all duration-300 hover:scale-[1.01] dark:bg-white/5">
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-pink-500/10 via-transparent to-rose-500/10" />
-      <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-pink-500/15 blur-3xl" />
-
-      <CardContent className="relative z-10 p-4 sm:p-6">
-        <div className="flex items-center gap-3">
-          <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-white shadow-md dark:border-white/20">
-            <Image
-              src={animalImage}
-              alt={tAnimals(`animals.${animal}.name`)}
-              fill
-              className="object-cover"
-              sizes="56px"
-            />
-          </div>
-          <div className="min-w-0">
-            <p className="text-[11px] font-medium text-muted-foreground">{t("mascotLabel")}</p>
-            <p className="truncate text-base font-bold text-slate-900 dark:text-white">
-              {tAnimals(`animals.${animal}.name`)}
-            </p>
-          </div>
+    <div className={cn("p-4 sm:p-5", DASHBOARD_CARD)}>
+      <div className="flex items-center gap-3">
+        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-white shadow-md dark:border-white/20">
+          <Image src={QUEL_ANIMAL_ES_TU_IMAGES[animal]} alt="" fill className="object-cover" sizes="48px" />
         </div>
-
-        {recommendedSlugs.length > 0 && (
-          <div className="mt-4">
-            <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
-              {t("recommendationsTitle")}
-            </p>
-            <div className="flex flex-col gap-1.5">
-              {recommendedSlugs.map((slug) => {
-                const category = getCategoryBySlug(slug);
-                return (
-                  <Link
-                    key={slug}
-                    href={`/quiz/categoria/${slug}`}
-                    className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/60 px-3 py-2 text-sm font-medium text-slate-700 backdrop-blur-xl transition-colors hover:border-pink-300 hover:bg-pink-50 dark:bg-white/5 dark:text-slate-200 dark:hover:border-pink-500/40 dark:hover:bg-pink-500/10"
-                  >
-                    <span>{category?.icon}</span>
-                    <span className="truncate">{tCategories(`${slug}.name`)}</span>
-                    <ArrowRight className="ml-auto h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+        <div className="min-w-0">
+          <p className="text-xs text-slate-600 dark:text-slate-300">{t("mascotLabel")}</p>
+          <h3 className="text-base font-bold leading-5 text-slate-900 dark:text-white">{name}</h3>
+        </div>
+      </div>
+      {categories.length > 0 && (
+        <>
+          <p className="mb-2 mt-3 text-xs font-semibold text-slate-600 dark:text-slate-300">
+            {t("recommendationsTitle")}
+          </p>
+          <ul className="flex flex-wrap gap-2">
+            {categories.map((category) => (
+              <li key={category.slug}>
+                <Link
+                  href={`/quiz/categoria/${category.slug}`}
+                  className="card-lift inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-semibold leading-5 text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200"
+                >
+                  <span aria-hidden="true">{category.icon}</span>
+                  {tCategories(`${category.slug}.name`)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
   );
 }

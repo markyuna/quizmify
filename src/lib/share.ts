@@ -31,7 +31,7 @@ export function challengePreviewPath(challengeId: string): string {
 }
 
 /** Topic stored on the games of /quiz/mistakes: questions only their player missed. */
-const MISTAKES_TOPIC = "Practice Mistakes";
+export const MISTAKES_TOPIC = "Practice Mistakes";
 
 /** Whether a finished quiz makes sense as a challenge for someone else. */
 export function isChallengeableTopic(topic: string): boolean {

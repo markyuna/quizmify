@@ -34,14 +34,14 @@ export default async function ProStatusBanner({ user }: ProStatusBannerProps) {
   if (!isLevelFrozen(user)) return null;
 
   return (
-    <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-violet-300/60 bg-gradient-to-r from-violet-500/10 to-cyan-500/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:border-violet-400/30">
+    <div className="flex flex-col gap-3 rounded-3xl border border-violet-300/60 bg-gradient-to-r from-violet-500/10 to-cyan-500/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:border-violet-400/30">
       <div className="flex items-start gap-2.5">
         <Lock className="mt-0.5 h-4 w-4 shrink-0 text-violet-600 dark:text-violet-300" />
         <div>
           <p className="text-sm font-semibold text-slate-900 dark:text-white">
             {t("frozenTitle", { level: getFrozenLevel(user) })}
           </p>
-          <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+          <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
             {t("frozenBody")}
           </p>
         </div>
@@ -49,7 +49,7 @@ export default async function ProStatusBanner({ user }: ProStatusBannerProps) {
 
       <Link
         href="/upgrade"
-        className="shrink-0 rounded-xl bg-gradient-to-r from-violet-500 to-cyan-500 px-4 py-2 text-center text-sm font-bold text-white transition-opacity hover:opacity-90"
+        className="card-lift sheen shrink-0 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-4 py-2.5 text-center text-sm font-bold text-white"
       >
         {t("resumeCta")}
       </Link>

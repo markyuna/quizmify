@@ -11,15 +11,16 @@ type CountUpProps = {
 };
 
 /**
- * Animates from 0 to `value` once the element scrolls into view. Renders
- * the final value immediately (no animation) if the OS has
- * prefers-reduced-motion enabled.
+ * Animates from 0 to `value` once the element scrolls into view, or jumps
+ * straight to it if the OS has prefers-reduced-motion enabled. Always starts
+ * at 0, as on the server, which can't know that preference: anything else
+ * breaks hydration.
  */
 export default function CountUp({ value, prefix = "", duration = 1.2, className }: CountUpProps) {
   const ref = React.useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-10% 0px" });
   const shouldReduceMotion = useReducedMotion();
-  const [display, setDisplay] = React.useState(shouldReduceMotion ? value : 0);
+  const [display, setDisplay] = React.useState(0);
 
   React.useEffect(() => {
     if (!isInView) return;

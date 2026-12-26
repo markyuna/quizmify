@@ -153,6 +153,14 @@ Creation (`/quiz`, `QuizCreation.tsx`), play and result (`/play/mcq/[gameId]`, `
 - **Result and statistics share** `src/components/results/`: `ScoreSummary` (score ring), `ResultActions` (three labelled actions, the rest as icons) and `RelatedTopics` (server component: up to 3 topics of the same category, `getRelatedTopics()`, never calls OpenAI). `/quiz/mistakes` creates a game when opened, so links to it need `prefetch={false}`.
 - After an answer `MCQ.tsx` scrolls the feedback into view, clear of the bar. Anything rendered from the current time must start from a fixed value (see `now`) or hydration breaks.
 
+### Dashboard
+
+`/dashboard` (`src/app/dashboard/page.tsx`, blocks in `src/components/dashboard/`), in order: header (level, streak, Neurons) → ways to play → for you → progress → community → popular topics → free-limit card. A player without any quiz gets `GettingStarted` (three steps) instead of the progress block.
+
+- **The page awaits only what the header and the play buttons need**; every other block fetches its own data inside `<Suspense>`. Load it through `loadSection()`, which reports the error and returns null so the block hides itself instead of taking the page down.
+- **Nothing here may generate the daily challenge**: use `getTodaysChallengeSummary()` (read-only), not `getOrCreateTodaysChallenge()`. The topic recommendation is the only OpenAI call, capped at 8 s with a plain fallback sentence.
+- Cards share `DASHBOARD_CARD` / `DashboardCard`; titles go through `SectionHeading`. Text wraps, it is never truncated.
+
 ### Homepage layout
 
 `src/app/page.tsx`, in order: Hero (with the topic search) → daily challenge + community → games → categories → topics → why Quizmify → mascot CTA.
