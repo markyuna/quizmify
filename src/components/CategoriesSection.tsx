@@ -1,14 +1,15 @@
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { LayoutGrid, ArrowRight } from "lucide-react";
+import { LayoutGrid } from "lucide-react";
 
 import { getCategoryBySlug } from "@/lib/categories";
 import CategoryCard from "@/components/category/CategoryCard";
+import SectionHeading from "@/components/home/SectionHeading";
+import Reveal from "@/components/Reveal";
 
 // Editorial pick spanning all CATEGORY_GROUPS -- every category except
 // "tests-de-personnalite" (has its own entry point via /games). The home
-// grid shows only the first HOME_VISIBLE_COUNT (2 rows of md:grid-cols-8);
-// the full list is /categories, reachable via the CTA below the grid.
+// grid shows only the first HOME_VISIBLE_COUNT; the full list is /categories,
+// reachable via the link next to the section title.
 const FEATURED_CATEGORY_SLUGS = [
   "culture-generale",
   "histoire",
@@ -30,7 +31,7 @@ const FEATURED_CATEGORY_SLUGS = [
   "beaute",
 ] as const;
 
-// 2 rows x md:grid-cols-8.
+// 2 rows x lg:grid-cols-8.
 const HOME_VISIBLE_COUNT = 16;
 
 const FEATURED_CATEGORIES = FEATURED_CATEGORY_SLUGS.map((slug) => getCategoryBySlug(slug))
@@ -39,45 +40,40 @@ const FEATURED_CATEGORIES = FEATURED_CATEGORY_SLUGS.map((slug) => getCategoryByS
 
 /**
  * A plain Server Component, same shape as TopicCarousel.tsx: mobile
- * horizontal snap-scroll, desktop fixed grid. Sits between HeroSection and
- * TopicCarousel on the homepage.
+ * horizontal snap-scroll, desktop fixed grid.
  */
 export default async function CategoriesSection() {
   const t = await getTranslations("CategoriesSection");
   const tCategories = await getTranslations("Categories");
 
   return (
-    <section className="px-4 pt-10 md:px-8 md:pt-14" aria-labelledby="categories-section-heading">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-4 flex items-center gap-2">
-          <LayoutGrid className="h-5 w-5 text-violet-600 dark:text-violet-400" />
-          <h2 id="categories-section-heading" className="text-lg font-bold text-slate-900 dark:text-white md:text-xl">
-            {t("title")}
-          </h2>
-        </div>
-        <p className="mb-5 max-w-2xl text-sm text-slate-600 dark:text-slate-300">{t("subtitle")}</p>
+    <section aria-labelledby="categories-section-heading">
+      <Reveal>
+        <SectionHeading
+          id="categories-section-heading"
+          icon={LayoutGrid}
+          title={t("title")}
+          subtitle={t("subtitle")}
+          action={{ href: "/categories", label: t("seeAll") }}
+        />
+      </Reveal>
 
-        <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-8 md:gap-3 md:overflow-visible md:px-0">
-          {FEATURED_CATEGORIES.map((category) => (
+      {/* Phones: two rows that scroll sideways, bleeding to the screen edge.
+          pt/pb leave room for the cards' hover lift inside the scroller. */}
+      <Reveal
+        stagger
+        className="no-scrollbar -mx-4 grid snap-x scroll-px-4 auto-cols-[minmax(6.5rem,28%)] grid-flow-col grid-rows-2 gap-2.5 overflow-x-auto px-4 pb-3 pt-1 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid-flow-row md:auto-cols-auto md:grid-cols-4 md:grid-rows-none md:gap-3 md:overflow-visible md:p-0 lg:grid-cols-8"
+      >
+        {FEATURED_CATEGORIES.map((category) => (
+          <div key={category.slug} className="min-w-0 snap-start">
             <CategoryCard
-              key={category.slug}
               icon={category.icon}
               name={tCategories(`${category.slug}.name`)}
               href={`/quiz/categoria/${category.slug}`}
             />
-          ))}
-        </div>
-
-        <div className="mt-6 flex justify-center">
-          <Link
-            href="/categories"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/80 px-5 py-2.5 text-sm font-semibold text-slate-900 backdrop-blur-xl transition hover:border-violet-300 hover:bg-violet-50 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:border-violet-500/30 dark:hover:bg-violet-500/10"
-          >
-            {t("viewAllCta")}
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </div>
+          </div>
+        ))}
+      </Reveal>
     </section>
   );
 }

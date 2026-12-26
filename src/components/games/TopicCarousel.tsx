@@ -7,6 +7,8 @@ import { getLatestTopics, getTopicCategorySlugs } from "@/lib/topics";
 import { getTopicAccent } from "@/lib/topicImages";
 import { getCategoryBySlug } from "@/lib/categories";
 import { getRequestLocale } from "@/i18n/get-locale";
+import SectionHeading from "@/components/home/SectionHeading";
+import Reveal from "@/components/Reveal";
 
 /**
  * A plain Server Component: fetches the latest-topics list directly
@@ -31,27 +33,31 @@ export default async function TopicCarousel() {
   const categorySlugByTopic = await getTopicCategorySlugs(topics, locale);
 
   return (
-    <section className="px-4 pt-4 md:px-8" aria-labelledby="topic-carousel-heading">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-4 flex items-center gap-2">
-          <Compass className="h-5 w-5 text-cyan-600 dark:text-cyan-400" />
-          <h2 id="topic-carousel-heading" className="text-lg font-bold text-slate-900 dark:text-white md:text-xl">
-            {t("title")}
-          </h2>
-        </div>
-        <p className="mb-5 max-w-2xl text-sm text-slate-600 dark:text-slate-300">{t("subtitle")}</p>
+    <section aria-labelledby="topic-carousel-heading">
+      <Reveal>
+        <SectionHeading
+          id="topic-carousel-heading"
+          icon={Compass}
+          iconClassName="text-cyan-600 dark:text-cyan-400"
+          title={t("title")}
+          subtitle={t("subtitle")}
+        />
+      </Reveal>
 
-        <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
-          {topics.map((topic) => {
-            const accent = getTopicAccent(topic);
-            const categorySlug = categorySlugByTopic.get(topic);
-            const category = categorySlug ? getCategoryBySlug(categorySlug) : undefined;
+      <Reveal
+        stagger
+        className="no-scrollbar -mx-4 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-3 pt-1 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:p-0 lg:grid-cols-3"
+      >
+        {topics.map((topic) => {
+          const accent = getTopicAccent(topic);
+          const categorySlug = categorySlugByTopic.get(topic);
+          const category = categorySlug ? getCategoryBySlug(categorySlug) : undefined;
 
-            return (
+          return (
+            <div key={topic} className="w-64 max-w-[78%] shrink-0 snap-start md:w-auto md:max-w-none">
               <Link
-                key={topic}
                 href={`/quiz?topic=${encodeURIComponent(topic)}`}
-                className="relative min-w-[260px] shrink-0 snap-center overflow-hidden rounded-3xl border border-slate-200/80 bg-white/80 shadow-sm backdrop-blur-xl transition hover:scale-[1.02] hover:shadow-lg dark:border-white/10 dark:bg-white/5 md:min-w-0"
+                className="card-lift sheen group isolate flex h-full items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/80 p-3.5 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5"
               >
                 <div className="absolute inset-0 -z-10">
                   {category?.heroImage ? (
@@ -60,29 +66,28 @@ export default async function TopicCarousel() {
                       alt=""
                       fill
                       className="object-cover opacity-20 dark:opacity-25"
-                      sizes="320px"
+                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 256px"
                     />
                   ) : (
                     <div className={`absolute inset-0 bg-gradient-to-br ${accent} opacity-20 dark:opacity-25`} />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-white/50 to-white dark:from-transparent dark:via-slate-950/40 dark:to-slate-950" />
                 </div>
 
-                <div className="p-5">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 via-fuchsia-500 to-cyan-500 text-white shadow-lg">
-                    <Compass className="h-5 w-5" />
-                  </div>
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 via-fuchsia-500 to-cyan-500 text-white shadow-lg transition-transform duration-300 motion-safe:group-hover:rotate-12 motion-safe:group-hover:scale-110">
+                  <Compass className="h-5 w-5" aria-hidden="true" />
+                </div>
 
-                  <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">{topic}</h3>
-                  <p className="mt-1.5 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                    {t("cardDescription")}
-                  </p>
+                <div className="min-w-0 flex-1">
+                  <h3 className="line-clamp-3 text-sm font-semibold leading-5 text-slate-900 [overflow-wrap:anywhere] dark:text-white md:text-base">
+                    {topic}
+                  </h3>
+                  <p className="mt-0.5 text-xs leading-4 text-slate-600 dark:text-slate-300">{t("cardDescription")}</p>
                 </div>
               </Link>
-            );
-          })}
-        </div>
-      </div>
+            </div>
+          );
+        })}
+      </Reveal>
     </section>
   );
 }

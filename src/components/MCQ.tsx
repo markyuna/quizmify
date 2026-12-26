@@ -1008,7 +1008,7 @@ const MCQ = ({ game, isGuest, initialNeuronsCorrectTowardNext }: MCQProps) => {
       </div>
 
       {/* Mobile: fixed bottom bar */}
-      <div className="fixed bottom-0 inset-x-0 z-40 border-t border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/90 sm:hidden">
+      <div className="fixed bottom-0 inset-x-0 z-40 border-t border-slate-200/80 bg-white/90 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/90 sm:hidden">
         <Button
           onClick={handleNext}
           disabled={!hasAnswered || isSubmittingQuiz || isLoadingNextBatch}

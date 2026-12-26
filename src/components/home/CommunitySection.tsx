@@ -19,7 +19,7 @@ import CommunityActivityTicker from "@/components/home/CommunityActivityTicker";
 import DailyChallengeBand from "@/components/home/DailyChallengeBand";
 
 /**
- * Homepage "live community" band. Every visitor sees anonymous aggregates
+ * Homepage "daily challenge + live community" row. Every visitor sees anonymous aggregates
  * and a ticker of recent games (both cached globally, see getCommunityStats
  * / getRecentCommunityActivity); signed-in users additionally see their own
  * online friends, or an invitation to /referrals when they have none. The
@@ -66,50 +66,52 @@ export default async function CommunitySection({ userId }: { userId: string | nu
     : [];
 
   return (
-    <section className="px-4 pt-8 md:px-8" aria-labelledby="community-heading">
-      <div className="mx-auto max-w-7xl">
-        <div className="rounded-3xl border border-slate-200/80 bg-white/80 p-5 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5 md:p-6">
-          <div className="mb-4 flex items-center gap-2">
-            <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
-            </span>
-            <h2 id="community-heading" className="text-lg font-bold text-slate-900 dark:text-white md:text-xl">
-              {t("title")}
-            </h2>
-          </div>
+    <section className="grid gap-4 lg:grid-cols-5" aria-labelledby="community-heading">
+      {/* Always rendered: with no spotlight (challenge not generated yet, or
+          the read failed) it degrades to the call to action alone. */}
+      <DailyChallengeBand spotlight={spotlight} className="min-w-0 lg:col-span-2" />
 
-          {tiles.length > 0 ? (
-            <dl className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {tiles.map((tile) => (
-                <div
-                  key={tile.key}
-                  className="rounded-2xl border border-slate-200/80 bg-white/70 px-4 py-3 dark:border-white/10 dark:bg-white/5"
-                >
-                  <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">{t(`${tile.key}Label`)}</dt>
-                  <dd className="mt-1 text-2xl font-black tabular-nums text-slate-900 dark:text-white">
-                    {format.number(tile.count)}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          ) : (
-            <p className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-              <Radio className="h-4 w-4 shrink-0 text-emerald-500" aria-hidden="true" />
-              {t("quietFallback")}
-            </p>
-          )}
-
-          {/* Always rendered: with no spotlight (challenge not generated yet, or
-              the read failed) it degrades to the call to action alone. */}
-          <DailyChallengeBand spotlight={spotlight} />
-
-          {/* Same small-number guard as the figures: a near-empty ticker
-              reads as an empty room. */}
-          {activity.length >= COMMUNITY_MIN_DISPLAY_COUNT && <CommunityActivityTicker items={activity} />}
-
-          {friends && <FriendsBlock friends={friends} />}
+      <div className="flex min-w-0 flex-col justify-center rounded-3xl border border-slate-200/80 bg-white/80 p-4 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-white/5 sm:p-5 lg:col-span-3">
+        <div className="mb-3 flex items-center gap-2">
+          <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+          </span>
+          <h2 id="community-heading" className="text-lg font-bold leading-tight text-slate-900 dark:text-white">
+            {t("title")}
+          </h2>
         </div>
+
+        {tiles.length > 0 ? (
+          <dl className="grid auto-cols-fr grid-flow-col gap-2 sm:gap-3">
+            {tiles.map((tile) => (
+              // Column-reverse: the label stays first for screen readers
+              // while the figures line up even when a label wraps.
+              <div
+                key={tile.key}
+                className="flex min-w-0 flex-col-reverse justify-end rounded-2xl border border-slate-200/80 bg-white/70 p-2.5 dark:border-white/10 dark:bg-white/5 sm:px-4 sm:py-3"
+              >
+                <dt className="mt-0.5 text-[11px] font-medium leading-4 text-slate-500 dark:text-slate-400 sm:text-xs">
+                  {t(`${tile.key}Label`)}
+                </dt>
+                <dd className="text-xl font-black tabular-nums text-slate-900 dark:text-white sm:text-2xl">
+                  {format.number(tile.count)}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <p className="flex items-start gap-2 text-sm leading-5 text-slate-600 dark:text-slate-300">
+            <Radio className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" aria-hidden="true" />
+            {t("quietFallback")}
+          </p>
+        )}
+
+        {/* Same small-number guard as the figures: a near-empty ticker
+            reads as an empty room. */}
+        {activity.length >= COMMUNITY_MIN_DISPLAY_COUNT && <CommunityActivityTicker items={activity} />}
+
+        {friends && <FriendsBlock friends={friends} />}
       </div>
     </section>
   );
@@ -120,14 +122,14 @@ async function FriendsBlock({ friends }: { friends: OnlineFriendsSummary }) {
 
   if (friends.friendCount === 0) {
     return (
-      <div className="mt-4 flex flex-col items-start justify-between gap-3 border-t border-slate-200/80 pt-4 dark:border-white/10 sm:flex-row sm:items-center">
+      <div className="mt-3 flex flex-col items-start justify-between gap-3 border-t border-slate-200/80 pt-3 dark:border-white/10 sm:flex-row sm:items-center">
         <p className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
           <Gift className="h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
           {t("noFriends")}
         </p>
         <Link
           href="/referrals"
-          className="inline-flex shrink-0 items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 to-fuchsia-500 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-amber-500/20 transition-opacity hover:opacity-90"
+          className="card-lift sheen inline-flex shrink-0 items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-500 to-fuchsia-500 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-amber-500/20"
         >
           {t("inviteFriends")}
           <ArrowRight className="h-4 w-4" />
@@ -139,7 +141,7 @@ async function FriendsBlock({ friends }: { friends: OnlineFriendsSummary }) {
   const hiddenCount = friends.onlineCount - friends.online.length;
 
   return (
-    <div className="mt-4 flex flex-col items-start justify-between gap-3 border-t border-slate-200/80 pt-4 dark:border-white/10 sm:flex-row sm:items-center">
+    <div className="mt-3 flex flex-col items-start justify-between gap-3 border-t border-slate-200/80 pt-3 dark:border-white/10 sm:flex-row sm:items-center">
       <div className="flex items-center gap-3">
         {friends.online.length > 0 ? (
           <ul className="flex -space-x-2" aria-label={t("friendsOnline", { count: friends.onlineCount })}>
@@ -170,7 +172,7 @@ async function FriendsBlock({ friends }: { friends: OnlineFriendsSummary }) {
       </div>
       <Link
         href="/friends"
-        className="inline-flex shrink-0 items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-cyan-500 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition-opacity hover:opacity-90"
+        className="card-lift sheen inline-flex shrink-0 items-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-cyan-500 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-emerald-500/20"
       >
         {t("viewFriends")}
         <ArrowRight className="h-4 w-4" />

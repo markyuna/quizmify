@@ -72,7 +72,7 @@ export default async function CommunityActivityTicker({ items }: { items: Commun
   if (resolved.length === 0) return null;
 
   return (
-    <div className="mt-4 border-t border-slate-200/80 pt-4 dark:border-white/10">
+    <div className="mt-3 border-t border-slate-200/80 pt-3 dark:border-white/10">
       <p className="mb-2 text-xs font-medium text-slate-500 dark:text-slate-400">{t("activityTitle")}</p>
       <div className="group overflow-hidden overflow-x-auto no-scrollbar">
         <ul
@@ -91,7 +91,7 @@ export default async function CommunityActivityTicker({ items }: { items: Commun
                 >
                   <Icon className="h-3.5 w-3.5 shrink-0 text-emerald-500" aria-hidden="true" />
                   <span className="font-semibold text-slate-900 dark:text-white">{item.player}</span>
-                  <span className="max-w-[14rem] truncate">{item.label}</span>
+                  <span className="max-w-[22rem] truncate">{item.label}</span>
                   <span className="text-slate-400 dark:text-slate-500">· {item.ago}</span>
                 </Link>
               </li>

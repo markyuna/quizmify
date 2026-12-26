@@ -123,14 +123,22 @@ A standalone game (`src/lib/peintre/`, routes `src/app/api/peintre/*`, pages `sr
 - `PeintreGame` model (`deckKey`/`status` validated Strings, `answers` JSON). Grading is server-side only in `[gameId]/submit` (correct answers never reach the client mid-game); the `in_progress`→`completed` flip is a conditional `updateMany` so a double-submit can't double-credit.
 - Listed in `ALL_GAMES` as `kind: "pro-neuron"`, `href: "/peintre"`, `neuronCost: PEINTRE_COST_PER_GAME`.
 
+### Homepage layout
+
+`src/app/page.tsx`, in order: Hero (with the topic search) → daily challenge + community → games → categories → topics → why Quizmify → mascot CTA.
+
+- Sections carry **no side padding, background or outer margins**: the root layout's `<main>` provides the padding, the page's `space-y-*` the gaps. Titles all go through `SectionHeading.tsx` (`src/components/home/`), with the "see all" link on the title row.
+- On phones the games, categories and topics are sideways-scrolling shelves; from `md` they are grids.
+- **Shared motion classes** (`globals.css`): `card-lift` (hover lift + press), `sheen` (light band on hover; it clips, so never on a card whose badge hangs outside its box) and `<Reveal>` (`src/components/Reveal.tsx`, fade-in on scroll; hides only blocks below the fold, after hydration, so the server HTML is always visible). All off under `prefers-reduced-motion`.
+
 ### Homepage community band
 
-`CommunitySection.tsx` (`src/components/home/`), streamed behind `<Suspense>` right after the Hero in `src/app/page.tsx`. Data in `src/lib/community.ts`.
+`CommunitySection.tsx` (`src/components/home/`), streamed behind `<Suspense>` right after the Hero in `src/app/page.tsx`: the daily challenge card beside the community figures. Data in `src/lib/community.ts`.
 
 - **Anonymous aggregates for everyone** (`getCommunityStats`): players today, games today, games in the last hour — one raw-SQL query over `Attempt` (`createdAt` index), today's `DailyChallengeAttempt` and today's `GuestAttempt` (guests included), wrapped in `unstable_cache` (60 s, single global key, no cookies inside). Deliberately skips `User.lastSeenAt`, `Game.timeStarted` and the Pro game tables — none has an index a global time window can use — so figures are a floor. Players are deduped across sources (`UserDailyAttempt`/`claimedByUserId` map a daily guest game back to its account).
 - **Small-number guard**: any figure below `COMMUNITY_MIN_DISPLAY_COUNT` (5) is hidden; if all are, a generic line shows instead.
 - **Activity ticker for everyone** (`getRecentCommunityActivity`, `CommunityActivityTicker.tsx`): the last `COMMUNITY_ACTIVITY_LIMIT` (20) finished games over `COMMUNITY_ACTIVITY_WINDOW_DAYS` (3) across every game type, one line per player+game/topic, as a slow CSS `animate-marquee` strip linking to the topic/game. Same 60 s global cache and same small-number guard. The only place non-friends' identities appear: `formatPublicPlayerName` ("Marcos S.", never a full surname or an email-like name), and only for users with `User.showInCommunityFeed` on (default true, toggle in `/account` via `CommunityVisibilityCard` → `/api/user/community-visibility`); opted-out users' games are dropped entirely. Unlike the stats, it scans the Pro game tables (no global date index) — fine while they're small.
-- **Daily challenge block** (`DailyChallengeBand.tsx` + `getDailyChallengeSpotlight` in `community.ts`): today's challenge topic + the most recent finished attempt's score (name via `formatPublicPlayerName`, users with `showInCommunityFeed` off are skipped entirely), a CTA to `/daily-challenge` (which already redirects anonymous visitors to `/login`), and badge-less shortcuts to every `ALL_GAMES` entry. Read-only by design: it never calls `getOrCreateTodaysChallenge`, so a homepage visit can't trigger an OpenAI generation; before the challenge exists in that language it shows only the CTA. Cached 60 s per language via `unstable_cache`.
+- **Daily challenge block** (`DailyChallengeBand.tsx` + `getDailyChallengeSpotlight` in `community.ts`): today's challenge topic + the most recent finished attempt's score (name via `formatPublicPlayerName`, users with `showInCommunityFeed` off are skipped entirely), and a CTA to `/daily-challenge` (which already redirects anonymous visitors to `/login`). Read-only by design: it never calls `getOrCreateTodaysChallenge`, so a homepage visit can't trigger an OpenAI generation; before the challenge exists in that language it shows only the CTA. Cached 60 s per language via `unstable_cache`.
 - **Signed-in only** (`getOnlineFriendsSummary`): accepted friends online within `PRESENCE_ONLINE_WINDOW_MS`, max 5 avatars + "+N", link to `/friends`; no friends → invite to `/referrals`. Lighter than `getFriendsOverview` (2 queries, PK lookup), per-user and uncached. Never renders anyone outside the viewer's friends. No polling.
 
 ### Friends chat
@@ -198,14 +206,16 @@ Transactional/reminder emails (streak reminders, daily challenge nudges, weekly 
 
 `PrimaryNav.tsx` (`src/components/nav/`) is the site header nav.
 
-- **Desktop**: Radix-based `DropdownMenu` for both Categories and Games. The Categories dropdown links straight to each `/quiz/categoria/{slug}` page, not to `/categories` — `/categories` (`src/app/categories/page.tsx`) is a fully built grouped-category index page, but nothing currently links to it from navigation.
+- **Desktop**: Radix-based `DropdownMenu` for both Categories and Games. The Categories dropdown links straight to each `/quiz/categoria/{slug}` page, not to `/categories` — `/categories` (`src/app/categories/page.tsx`) is a fully built grouped-category index page, linked from the homepage's categories section and the installed app's bottom nav, but not from the header.
 - **Mobile**: a custom accordion (`MobileDisclosure`, plain `useState` + rotating `ChevronDown`) — same idiom as `CategorySidebar.tsx`'s `CategoryGroupDisclosure`. There is no Radix Accordion in the project; don't reach for one.
+
+- **Installed app** (`AppBottomNav.tsx`, mounted in the root layout): a five-tab bottom bar, shown by CSS alone through the `app-mobile` Tailwind variant (`display-mode: standalone`, below `lg`), so it never appears in a browser tab. It isn't rendered while a game is being played — **add new in-game routes to its `IN_GAME` pattern** — and slides away while the chat is open. `--app-nav-height` (`globals.css`) is its height, 0 when absent: anything pinned to the bottom edge must offset itself by it. `viewportFit: "cover"` in `layout.tsx` is what makes `env(safe-area-inset-*)` non-zero on iOS.
 
 ### Games catalog
 
 `ALL_GAMES` (`src/lib/games/allGames.ts`) is the single source of truth for **every** game the app lists in a "games" surface — the 3 free guest mini-games plus Puzzle du Jour, Morpion, and "Qui est le peintre?". Each entry carries `kind` (`guest` | `pro-neuron` | `curated` — `curated` unused today), `href`, an `(i18nNamespace, i18nKey)` title pair, image, and presentational hints (`neuronCost`, `showProBadge`). Add a game here once and it shows up in all four surfaces.
 
-The four surfaces all iterate `ALL_GAMES` and render `<GameCard>` (`src/components/games/GameCard.tsx`, a presentational, no-`"use client"`, no-fetch component with `grid`/`list`/`dropdown` variants): `GamesSidebarSection.tsx` (`/categories`), `CategorySidebar.tsx` (`/quiz/categoria/[slug]`), `GameCarousel.tsx` (homepage), and `PrimaryNav.tsx` (header, desktop + mobile). Puzzle du Jour's card in the three grid surfaces is `<PuzzleDuJourGameCard>` instead — a client island that owns the eligibility fetch + unlock-modal flow; the nav keeps a plain `<GameCard>`.
+The four surfaces all iterate `ALL_GAMES` and render `<GameCard>` (`src/components/games/GameCard.tsx`, a presentational, no-`"use client"`, no-fetch component with `grid`/`tile`/`list`/`dropdown` variants; `tile` is the homepage's): `GamesSidebarSection.tsx` (`/categories`), `CategorySidebar.tsx` (`/quiz/categoria/[slug]`), `GameCarousel.tsx` (homepage), and `PrimaryNav.tsx` (header, desktop + mobile). Puzzle du Jour's card in the three grid surfaces is `<PuzzleDuJourGameCard>` instead — a client island that owns the eligibility fetch + unlock-modal flow; the nav keeps a plain `<GameCard>`.
 
 `GAMES_CATALOG` (`src/lib/games/catalog.ts`) still exists but is now **derived** — `ALL_GAMES.filter(kind === "guest")` remapped to the flatter `{ key, titleKey, teaserKey, image, icon }` shape — for the callers that only deal with guest games (`/games/page.tsx`, the guest-play plumbing). The Neuron price of a `pro-neuron` game lives in `neurons/costs.ts` (`NEURON_UNLOCK_COSTS`, `MORPION_COST_PER_GAME`) and is referenced from `ALL_GAMES` — see Neuronas above.
 

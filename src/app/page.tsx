@@ -9,7 +9,6 @@ import CategoriesSection from "@/components/CategoriesSection";
 import CommunitySection from "@/components/home/CommunitySection";
 import TopicCarousel from "@/components/games/TopicCarousel";
 import GameCarousel from "@/components/games/GameCarousel";
-import FeatureCards from "@/components/FeatureCards";
 import WhyQuizmifySection from "@/components/WhyQuizmifySection";
 import FinalCtaSection from "@/components/FinalCtaSection";
 import { getPopularTopics } from "@/lib/topics";
@@ -51,7 +50,9 @@ export default async function HomePage() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-50 via-white to-cyan-50 dark:from-slate-950 dark:via-slate-900 dark:to-cyan-950">
+    // No background nor side padding here: layout.tsx's <main> provides both,
+    // and repeating them drew a visible box and doubled the mobile margins.
+    <div className="space-y-10 md:space-y-14">
       <HeroSection isAuthenticated={isAuthenticated} popularTopics={popularTopics} />
       {/* Streamed behind Suspense so a slow stats/friends read never holds
           back the rest of the page; the fallback reserves roughly the same
@@ -59,20 +60,24 @@ export default async function HomePage() {
       <Suspense fallback={<CommunitySectionSkeleton />}>
         <CommunitySection userId={session?.user?.id ?? null} />
       </Suspense>
+      <GameCarousel />
       <CategoriesSection />
       <TopicCarousel />
-      <GameCarousel />
-      <FeatureCards />
       <WhyQuizmifySection />
-      <FinalCtaSection hasMascot={hasMascot} />
-    </main>
+      <FinalCtaSection hasMascot={hasMascot} isAuthenticated={isAuthenticated} />
+    </div>
   );
 }
 
 function CommunitySectionSkeleton() {
   return (
-    <div className="px-4 pt-8 md:px-8" aria-hidden="true">
-      <div className="mx-auto h-40 max-w-7xl animate-pulse rounded-3xl border border-slate-200/80 bg-white/60 dark:border-white/10 dark:bg-white/5 motion-reduce:animate-none" />
+    <div className="grid gap-4 lg:grid-cols-5" aria-hidden="true">
+      {["lg:col-span-2", "lg:col-span-3"].map((span) => (
+        <div
+          key={span}
+          className={`h-44 animate-pulse rounded-3xl border border-slate-200/80 bg-white/60 dark:border-white/10 dark:bg-white/5 motion-reduce:animate-none ${span}`}
+        />
+      ))}
     </div>
   );
 }

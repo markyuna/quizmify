@@ -2,11 +2,28 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* The installed app (home-screen icon), on phones and tablets only -- same
+   lg breakpoint at which the header switches to its desktop nav. */
+@custom-variant app-mobile {
+  @media (display-mode: standalone) and (max-width: 1023.98px) {
+    @slot;
+  }
+}
+
 :root {
   --background: #f1f5f9;
   --foreground: #0f172a;
   --muted: #e2e8f0;
   --muted-foreground: #64748b;
+  /* Height taken by AppBottomNav, safe area included; 0 whenever it isn't
+     on screen. Anything pinned to the bottom edge offsets itself by this. */
+  --app-nav-height: 0px;
+}
+
+@media (display-mode: standalone) and (max-width: 1023.98px) {
+  :root:has([data-app-nav]) {
+    --app-nav-height: calc(4rem + env(safe-area-inset-bottom));
+  }
 }
 
 html.dark {
@@ -44,6 +61,10 @@ body {
   padding: 0;
   min-height: 100vh;
   overflow-x: hidden;
+  /* viewport-fit=cover (layout.tsx) lets the page reach under a notch in
+     landscape; both are 0 everywhere else. */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
   background-color: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
@@ -312,5 +333,111 @@ body {
   .animate-puzzle-bounce,
   .animate-marquee {
     animation: none;
+  }
+}
+
+/* Shared interaction feedback. In the components layer, so a utility on the
+   element still wins (e.g. `absolute` over .sheen's `relative`). Uses the standalone `translate`/`scale` properties,
+   leaving `transform` free for the reveal animation below. */
+@layer components {
+  .card-lift {
+    transition:
+      translate 0.25s ease,
+      scale 0.15s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease,
+      background-color 0.25s ease;
+  }
+  .card-lift:active {
+    scale: 0.98;
+  }
+
+  /* A light band that crosses the element on hover. Clips its content, so
+     never put it on an element with badges hanging outside its box. */
+  .sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .sheen::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 40%;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28), transparent);
+    transform: translateX(-160%) skewX(-18deg);
+  }
+
+  @media (hover: hover) {
+    .sheen:hover::after,
+    .group:hover .sheen::after {
+      transform: translateX(420%) skewX(-18deg);
+      transition: transform 0.8s ease;
+    }
+  }
+}
+
+/* Outside any layer on purpose: these must beat the border-* and shadow-*
+   utilities the cards carry for their resting state. */
+@media (hover: hover) {
+  .card-lift:hover {
+    translate: 0 -4px;
+    border-color: rgb(139 92 246 / 0.5);
+    box-shadow: 0 16px 32px -16px rgb(124 58 237 / 0.45);
+  }
+}
+
+/* Scroll reveal -- see src/components/Reveal.tsx, which sets the attribute
+   only on blocks that start below the fold. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+[data-reveal="pending"]:not([data-reveal-stagger]),
+[data-reveal="pending"][data-reveal-stagger] > * {
+  opacity: 0;
+}
+
+[data-reveal="shown"]:not([data-reveal-stagger]),
+[data-reveal="shown"][data-reveal-stagger] > * {
+  animation: reveal-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+[data-reveal-stagger] > :nth-child(2) {
+  animation-delay: 0.06s;
+}
+[data-reveal-stagger] > :nth-child(3) {
+  animation-delay: 0.12s;
+}
+[data-reveal-stagger] > :nth-child(4) {
+  animation-delay: 0.18s;
+}
+[data-reveal-stagger] > :nth-child(5) {
+  animation-delay: 0.24s;
+}
+[data-reveal-stagger] > :nth-child(6) {
+  animation-delay: 0.3s;
+}
+[data-reveal-stagger] > :nth-child(n + 7) {
+  animation-delay: 0.36s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-lift,
+  .card-lift:hover,
+  .card-lift:active {
+    translate: none;
+    scale: none;
+  }
+  .sheen::after {
+    display: none;
+  }
+  [data-reveal],
+  [data-reveal-stagger] > * {
+    animation: none !important;
   }
 }

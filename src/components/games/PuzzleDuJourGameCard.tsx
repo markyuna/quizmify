@@ -14,11 +14,13 @@ import {
   GRID_CARD_HOVER_CLASS,
   GameCardBadge,
   GameCardGridBody,
+  GameCardTileBody,
   NeuronCostBadge,
+  TILE_CARD_CLASS,
 } from "./GameCard";
 
 /**
- * The client island for Puzzle du Jour's grid card -- the one game whose
+ * The client island for Puzzle du Jour's card -- the one game whose
  * card needs an interactive access flow (unlock modal) rather than a plain
  * link. Used by the three grid surfaces (GamesSidebarSection, CategorySidebar,
  * GameCarousel) in place of <GameCard variant="grid"> for this entry. The
@@ -34,9 +36,15 @@ type Eligibility = { isPro: boolean; hasAvailableTicket: boolean; neuronsBalance
 type PuzzleDuJourGameCardProps = {
   game: AllGamesEntry;
   initialIsPro?: boolean;
+  /** "tile" is the homepage's larger card. */
+  variant?: "grid" | "tile";
 };
 
-export default function PuzzleDuJourGameCard({ game, initialIsPro = false }: PuzzleDuJourGameCardProps) {
+export default function PuzzleDuJourGameCard({
+  game,
+  initialIsPro = false,
+  variant = "grid",
+}: PuzzleDuJourGameCardProps) {
   const t = useTranslations();
   const tPuzzle = useTranslations("PuzzleDuJour");
 
@@ -66,25 +74,31 @@ export default function PuzzleDuJourGameCard({ game, initialIsPro = false }: Puz
   let badge: React.ReactNode = null;
   if (access.kind === "ticket_available") {
     badge = (
-      <GameCardBadge variant="grid" tone="pro">
+      <GameCardBadge variant={variant} tone="pro">
         {tPuzzle("ticketAvailableBadge")}
       </GameCardBadge>
     );
   } else if (access.kind === "can_purchase") {
     badge = (
-      <NeuronCostBadge variant="grid">
+      <NeuronCostBadge variant={variant}>
         {tPuzzle("unlockForCost", { cost: game.neuronCost ?? 0 })}
       </NeuronCostBadge>
     );
   } else if (access.kind === "insufficient_balance") {
     badge = (
-      <NeuronCostBadge variant="grid">
+      <NeuronCostBadge variant={variant}>
         {t("MorpionPage.costPerGame", { cost: game.neuronCost ?? 0 })}
       </NeuronCostBadge>
     );
   }
 
-  const body = <GameCardGridBody game={game} title={title} badge={badge} />;
+  const body =
+    variant === "tile" ? (
+      <GameCardTileBody game={game} title={title} badge={badge} />
+    ) : (
+      <GameCardGridBody game={game} title={title} badge={badge} />
+    );
+  const cardClass = variant === "tile" ? TILE_CARD_CLASS : cn(GRID_CARD_CLASS, GRID_CARD_HOVER_CLASS);
 
   if (access.kind === "can_purchase") {
     return (
@@ -92,7 +106,7 @@ export default function PuzzleDuJourGameCard({ game, initialIsPro = false }: Puz
         <button
           type="button"
           onClick={() => setShowUnlockModal(true)}
-          className={cn(GRID_CARD_CLASS, GRID_CARD_HOVER_CLASS, "w-full")}
+          className={cn(cardClass, "w-full")}
         >
           {body}
         </button>
@@ -110,7 +124,7 @@ export default function PuzzleDuJourGameCard({ game, initialIsPro = false }: Puz
     // Link through to the creation screen, which shows the earn/buy CTA
     // (InsufficientNeuronsCta) -- same landing as akinator/morpion.
     return (
-      <Link href={game.href} className={cn(GRID_CARD_CLASS, GRID_CARD_HOVER_CLASS)}>
+      <Link href={game.href} className={cardClass}>
         {body}
       </Link>
     );
@@ -118,7 +132,7 @@ export default function PuzzleDuJourGameCard({ game, initialIsPro = false }: Puz
 
   // "pro" or "ticket_available" -- a plain link into the game.
   return (
-    <Link href={game.href} className={cn(GRID_CARD_CLASS, GRID_CARD_HOVER_CLASS)}>
+    <Link href={game.href} className={cardClass}>
       {body}
     </Link>
   );
