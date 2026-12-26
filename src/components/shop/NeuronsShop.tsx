@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Loader2 } from "lucide-react";
 
+import { usePageRestored } from "@/hooks/usePageRestored";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/components/ui/use-toast";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,7 @@ export default function NeuronsShop({ showHeading = true }: { showHeading?: bool
   const locale = useLocale();
   const { toast } = useToast();
   const [pending, setPending] = React.useState<NeuronPackageKey | null>(null);
+  usePageRestored(() => setPending(null));
 
   const eur = React.useMemo(
     () => new Intl.NumberFormat(locale, { style: "currency", currency: "EUR" }),

@@ -6,57 +6,51 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
+import type { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
+import { Loader2, Lock, Mail, User } from "lucide-react";
 
+import AuthField from "@/components/auth/AuthField";
+import AuthFormAlert from "@/components/auth/AuthFormAlert";
 import { DEFAULT_CALLBACK_URL } from "@/lib/callbackUrl";
 import { registerSchema } from "@/schemas/form/auth";
-import { useToast } from "./ui/use-toast";
 import { Button } from "./ui/button";
-import { Input } from "./ui/input";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "./ui/form";
 
-const formSchema = registerSchema
-  .extend({
-    confirmPassword: z.string(),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords do not match",
-    path: ["confirmPassword"],
-  });
+type RegisterInput = z.infer<typeof registerSchema>;
 
-type RegisterInput = z.infer<typeof formSchema>;
-
-/** `callbackUrl` must already be sanitised with safeCallbackUrl(). */
+/**
+ * No "confirm password" field: the password can be shown instead, which
+ * catches the same typos with one field less.
+ *
+ * `callbackUrl` must already be sanitised with safeCallbackUrl().
+ */
 export default function RegisterForm({
   callbackUrl = DEFAULT_CALLBACK_URL,
 }: {
   callbackUrl?: string;
 }) {
   const router = useRouter();
-  const { toast } = useToast();
   const t = useTranslations("Auth");
+  const [failed, setFailed] = React.useState(false);
 
-  const form = useForm<RegisterInput>({
-    resolver: zodResolver(formSchema),
-    defaultValues: { name: "", email: "", password: "", confirmPassword: "" },
+  const {
+    register: field,
+    handleSubmit,
+    setError,
+    formState: { errors },
+  } = useForm<RegisterInput>({
+    resolver: zodResolver(registerSchema),
+    defaultValues: { name: "", email: "", password: "" },
   });
 
-  const { mutate: register, isPending } = useMutation({
+  const {
+    mutate: createAccount,
+    isPending,
+    isSuccess,
+  } = useMutation({
     mutationFn: async (values: RegisterInput) => {
-      await axios.post("/api/auth/register", {
-        name: values.name,
-        email: values.email,
-        password: values.password,
-      });
+      await axios.post("/api/auth/register", values);
 
       const result = await signIn("credentials", {
         email: values.email,
@@ -68,6 +62,7 @@ export default function RegisterForm({
         throw new Error("SIGNIN_FAILED_AFTER_REGISTER");
       }
     },
+    onMutate: () => setFailed(false),
     onSuccess: () => {
       // See CredentialsLoginForm for why refresh() is needed alongside push().
       router.push(callbackUrl);
@@ -75,120 +70,49 @@ export default function RegisterForm({
     },
     onError: (error) => {
       if (axios.isAxiosError(error) && error.response?.status === 409) {
-        toast({
-          title: t("errorTitle"),
-          description: t("emailInUse"),
-          variant: "destructive",
-        });
+        setError("email", { message: "emailInUse" }, { shouldFocus: true });
         return;
       }
-
-      toast({
-        title: t("errorTitle"),
-        description: t("registerError"),
-        variant: "destructive",
-      });
+      setFailed(true);
     },
   });
 
-  const onSubmit = (values: RegisterInput) => {
-    register(values);
-  };
+  // Stays busy after signing up, until the next page takes over.
+  const busy = isPending || isSuccess;
 
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-        <FormField
-          control={form.control}
-          name="name"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                {t("nameLabel")}
-              </FormLabel>
-              <FormControl>
-                <Input
-                  {...field}
-                  autoComplete="name"
-                  className="h-11 rounded-2xl border-slate-200 bg-white/80 dark:border-white/10 dark:bg-white/5"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+    <form onSubmit={handleSubmit((values) => createAccount(values))} noValidate className="space-y-3">
+      <AuthField
+        {...field("name")}
+        label={t("nameLabel")}
+        icon={User}
+        autoComplete="name"
+        error={errors.name?.message}
+      />
+      <AuthField
+        {...field("email")}
+        label={t("emailLabel")}
+        icon={Mail}
+        type="email"
+        autoComplete="email"
+        error={errors.email?.message}
+      />
+      <AuthField
+        {...field("password")}
+        label={t("passwordLabel")}
+        icon={Lock}
+        type="password"
+        autoComplete="new-password"
+        hint={t("passwordHint")}
+        error={errors.password?.message}
+      />
 
-        <FormField
-          control={form.control}
-          name="email"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                {t("emailLabel")}
-              </FormLabel>
-              <FormControl>
-                <Input
-                  {...field}
-                  type="email"
-                  autoComplete="email"
-                  className="h-11 rounded-2xl border-slate-200 bg-white/80 dark:border-white/10 dark:bg-white/5"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+      {failed && <AuthFormAlert>{t("registerError")}</AuthFormAlert>}
 
-        <FormField
-          control={form.control}
-          name="password"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                {t("passwordLabel")}
-              </FormLabel>
-              <FormControl>
-                <Input
-                  {...field}
-                  type="password"
-                  autoComplete="new-password"
-                  className="h-11 rounded-2xl border-slate-200 bg-white/80 dark:border-white/10 dark:bg-white/5"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="confirmPassword"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                {t("confirmPasswordLabel")}
-              </FormLabel>
-              <FormControl>
-                <Input
-                  {...field}
-                  type="password"
-                  autoComplete="new-password"
-                  className="h-11 rounded-2xl border-slate-200 bg-white/80 dark:border-white/10 dark:bg-white/5"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <Button
-          type="submit"
-          disabled={isPending}
-          className="h-11 w-full rounded-2xl"
-        >
-          {isPending ? t("creatingAccount") : t("createAccount")}
-        </Button>
-      </form>
-    </Form>
+      <Button type="submit" disabled={busy} className="sheen h-12 w-full text-base font-bold">
+        {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
+        {busy ? t("creatingAccount") : t("createAccount")}
+      </Button>
+    </form>
   );
 }

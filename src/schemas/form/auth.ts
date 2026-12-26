@@ -1,15 +1,13 @@
 import { z } from "zod";
 
+/** Messages are keys of `Auth.errors` in the catalogs, translated by the form. */
 export const registerSchema = z.object({
-  name: z.string().trim().min(1, "Name is required").max(100, "Name is too long"),
-  email: z.string().trim().toLowerCase().email("Invalid email").max(255, "Email is too long"),
-  password: z
-    .string()
-    .min(8, "Password must be at least 8 characters")
-    .max(72, "Password is too long"),
+  name: z.string().trim().min(1, "nameRequired").max(100, "nameTooLong"),
+  email: z.string().trim().toLowerCase().email("emailInvalid").max(255, "emailTooLong"),
+  password: z.string().min(8, "passwordTooShort").max(72, "passwordTooLong"),
 });
 
 export const loginSchema = z.object({
-  email: z.string().trim().toLowerCase().email("Invalid email"),
-  password: z.string().min(1, "Password is required"),
+  email: z.string().trim().toLowerCase().email("emailInvalid"),
+  password: z.string().min(1, "passwordRequired"),
 });

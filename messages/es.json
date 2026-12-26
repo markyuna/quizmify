@@ -682,17 +682,16 @@
     "featureMistakes": "Practicá tus errores",
     "footNote": "Gratis · No se necesita tarjeta de crédito",
     "connecting": "Conectando...",
-    "continueWithGoogle": "Continuar con Google"
+    "continueWithGoogle": "Continuar con Google",
+    "googleError": "No se pudo iniciar sesión con Google. Probá de nuevo.",
+    "googleNotLinked": "Ese email ya tiene una cuenta con contraseña. Entrá con tu email y contraseña."
   },
   "Auth": {
-    "errorTitle": "Error",
-    "emailInUse": "Este email ya está registrado.",
     "registerError": "No se pudo crear tu cuenta. Intentalo de nuevo.",
-    "invalidCredentials": "Email o contraseña incorrectos.",
+    "invalidCredentials": "Email o contraseña incorrectos. Si creaste tu cuenta con Google, usá el botón de Google.",
     "nameLabel": "Nombre",
     "emailLabel": "Email",
     "passwordLabel": "Contraseña",
-    "confirmPasswordLabel": "Confirmar contraseña",
     "creatingAccount": "Creando cuenta...",
     "createAccount": "Crear cuenta",
     "signingIn": "Iniciando sesión...",
@@ -703,7 +702,20 @@
     "createAccountTitle": "Creá tu cuenta",
     "createAccountSubtitle": "Empezá tu recorrido de quizzes en segundos",
     "alreadyHaveAccount": "¿Ya tenés una cuenta?",
-    "signInLink": "Iniciar sesión"
+    "signInLink": "Iniciar sesión",
+    "passwordHint": "Mínimo 8 caracteres",
+    "showPassword": "Mostrar la contraseña",
+    "hidePassword": "Ocultar la contraseña",
+    "errors": {
+      "nameRequired": "Escribí tu nombre.",
+      "nameTooLong": "Ese nombre es demasiado largo.",
+      "emailInvalid": "Escribí un email válido.",
+      "emailTooLong": "Ese email es demasiado largo.",
+      "passwordRequired": "Escribí tu contraseña.",
+      "passwordTooShort": "Mínimo 8 caracteres.",
+      "passwordTooLong": "Máximo 72 caracteres.",
+      "emailInUse": "Este email ya está registrado. Iniciá sesión o usá otro."
+    }
   },
   "QuizCreation": {
     "title": "Creá tu quiz",
@@ -788,7 +800,7 @@
     "freeLimitReached": "Límite gratuito alcanzado",
     "reachedLevel2": "Llegaste al nivel 2",
     "upgradePrompt": "Actualizá una sola vez para desbloquear progresión de nivel ilimitada y seguir ganando XP.",
-    "upgradeToPro": "Actualizar a Pro — $5.99 pago único",
+    "upgradeToPro": "Pasarme a Pro · pago único",
     "playAgain": "Jugar de nuevo",
     "statistics": "Estadísticas",
     "practiceMistakes": "Practicar errores",
@@ -1083,37 +1095,76 @@
     "tabNeurons": "Neuronas"
   },
   "Upgrade": {
+    "title": "Pasate a Pro y progresá sin límites",
+    "payOnce": "Pagá una vez, seguí subiendo de nivel para siempre. Sin suscripciones, sin renovaciones.",
+    "paymentCanceled": "Pago cancelado: no se realizó ningún cobro.",
+    "limitReachedBanner": "Llegaste al tope de nivel gratuito. Pasate a Pro para seguir creando quizzes y subiendo de nivel.",
+    "temporary": "{days, plural, one {Te queda # día de Pro de regalo.} other {Te quedan # días de Pro de regalo.}} Pasate a Pro para tenerlo para siempre.",
+    "planName": "Quizmify Pro",
+    "oneTime": "Pago único",
+    "priceNote": "una sola vez",
+    "perksTitle": "Lo que desbloqueás",
+    "perks": {
+      "levels": {
+        "title": "Niveles y quizzes sin límite",
+        "text": "Con la cuenta gratis, todo se detiene en el nivel {level}."
+      },
+      "dailyGame": {
+        "title": "Una partida gratis al día en cada juego",
+        "text": "En todos los juegos que cuestan Neuronas."
+      },
+      "puzzle": {
+        "title": "Tu propio puzzle del día",
+        "text": "Hasta {puzzles} por día, con la imagen del tema que elijas."
+      },
+      "puzzleMode": {
+        "title": "Modo rompecabezas en los quizzes",
+        "text": "Cada respuesta correcta destapa una pieza de la imagen."
+      },
+      "pdf": {
+        "title": "Quizzes y certificados en PDF",
+        "text": "Para repasar, imprimir o compartir."
+      },
+      "streak": {
+        "title": "Racha protegida",
+        "text": "Hasta {protections} veces por mes, una ausencia no rompe tu racha."
+      },
+      "avatar": {
+        "title": "Aspectos exclusivos para tu avatar",
+        "text": "Disponibles en cualquier nivel."
+      }
+    },
+    "acceptPrefix": "Acepto los",
+    "termsOfSale": "Términos de venta",
+    "waiverText": "y reconozco expresamente que el acceso a las funciones Pro comienza inmediatamente después del pago, renunciando a mi derecho de retractación de 14 días para contenido digital (sujeto a la política de reembolso voluntaria de 7 días).",
+    "consentRequired": "Marcá esta casilla para continuar.",
+    "payCta": "Pasarme a Pro · {price}",
+    "redirecting": "Redirigiendo a Stripe…",
+    "payError": "No se pudo iniciar el pago. No se realizó ningún cobro: probá de nuevo en un momento.",
+    "signupCta": "Crear cuenta y pasarme a Pro",
+    "signupHint": "Después volvés acá para terminar la compra.",
+    "loginCta": "Ya tengo cuenta",
+    "securePayment": "Pago seguro con Stripe",
+    "refundPolicy": "Reembolso dentro de 7 días",
+    "instantActivation": "Activación instantánea",
+    "freeTitle": "Con la cuenta gratis",
     "freeFeature1": "Quizzes generados por IA sobre cualquier tema",
     "freeFeature2": "Progresión hasta el nivel 2",
     "freeFeature3": "Estadísticas e historial de rendimiento",
     "freeFeature4": "Practicá tus errores",
-    "proFeature1": "Todo lo del plan Free",
-    "proFeature2": "Progresión de nivel ilimitada",
-    "proFeature3": "Generación de preguntas prioritaria",
-    "proFeature4": "Acceso anticipado a nuevas funciones",
-    "welcomeToPro": "¡Bienvenido a Pro!",
-    "accountUpgraded": "Tu cuenta fue actualizada. Ahora tenés progresión de nivel ilimitada.",
-    "goToDashboard": "Ir al panel",
-    "unlockPotential": "Desbloqueá todo tu potencial",
-    "choosePlan": "Elegí tu plan",
-    "startForFree": "Empezá gratis. Actualizá una sola vez para desbloquear progresión ilimitada.",
-    "paymentCanceled": "Pago cancelado — no se realizó ningún cobro.",
-    "limitReachedBanner": "Llegaste al tope de nivel gratuito. Actualizá a Pro para seguir creando quizzes y subiendo de nivel.",
-    "free": "Gratis",
-    "forever": "para siempre",
     "startQuizzing": "Empezar a jugar",
-    "oneTime": "PAGO ÚNICO",
-    "pro": "Pro",
-    "oneTimeLower": "pago único",
-    "payOnce": "Pagá una vez, seguí subiendo de nivel para siempre. Sin suscripciones, sin renovaciones.",
-    "acceptPrefix": "Acepto los",
-    "termsOfSale": "Términos de venta",
-    "waiverText": "y reconozco expresamente que el acceso a las funciones Pro comienza inmediatamente después del pago, renunciando a mi derecho de retractación de 14 días para contenido digital (sujeto a la política de reembolso voluntaria de 7 días).",
-    "redirecting": "Redirigiendo a Stripe…",
-    "upgradeToProArrow": "Actualizar a Pro →",
-    "securePayment": "Pago seguro con Stripe",
-    "refundPolicy": "Reembolso dentro de 7 días",
-    "instantActivation": "Activación instantánea"
+    "activeTitle": "Ya sos Pro",
+    "activeText": "Tu acceso es permanente, no hay nada que renovar. Esto es lo que desbloqueaste.",
+    "welcomeToPro": "¡Bienvenido a Pro!",
+    "accountUpgraded": "Tu pago está confirmado y tu cuenta es Pro para siempre.",
+    "goToDashboard": "Ir al panel",
+    "createQuiz": "Crear un quiz",
+    "pendingTitle": "Estamos confirmando tu pago…",
+    "pendingText": "Tarda unos segundos. Dejá esta página abierta.",
+    "pendingSlowTitle": "Todavía no vemos ningún pago",
+    "pendingSlowText": "Si acabás de pagar, la confirmación puede tardar unos minutos: no pagues otra vez. Si nada cambia, escribinos.",
+    "checkAgain": "Comprobar de nuevo",
+    "contactUs": "Escribinos"
   },
   "Account": {
     "photoTitle": "Foto de perfil",
@@ -1654,13 +1705,9 @@
     "resumeCta": "Retomar progreso"
   },
   "LevelUpPaywall": {
-    "title": "Desbloquea progresión ilimitada",
-    "description": "Paga una sola vez $5.99 y sigue subiendo sin límites. Accede a nuevas funciones primero y disfruta de soporte prioritario.",
-    "proFeatures": "Lo que obtenés:",
-    "feature1": "Progresión de nivel ilimitada",
-    "feature2": "Generación de preguntas prioritaria",
-    "feature3": "Acceso temprano a nuevas funciones",
-    "price": "$5.99",
+    "title": "Desbloqueá la progresión ilimitada",
+    "description": "Un solo pago y seguís creando quizzes y subiendo de nivel.",
+    "perksTitle": "Lo que desbloqueás",
     "oneTimePayment": "Pago único",
     "upgradeButton": "Actualizar a Pro",
     "declineButton": "Ahora no, gracias",
@@ -1981,6 +2028,10 @@
     },
     "register": {
       "title": "Crear una cuenta"
+    },
+    "upgrade": {
+      "title": "Pasate a Pro: pago único, sin suscripción",
+      "description": "Niveles sin límite, una partida gratis al día en cada juego, puzzles, exportación a PDF y racha protegida. Un solo pago, sin suscripción."
     },
     "dashboard": {
       "title": "Panel",

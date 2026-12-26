@@ -50,7 +50,7 @@ export default async function HistoryPage({ searchParams }: PageProps) {
   const page = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
 
   // Only the Neurons tab needs the User row: the balance for the header
-  // badge, plus Pro status to gate the shop. The Quizzes tab reads nothing
+  // badge, plus Pro status for the line about free daily games. The Quizzes tab reads nothing
   // from User here, so skip the query entirely for it.
   const neuronsUser =
     tab === "neurons"
@@ -140,7 +140,7 @@ export default async function HistoryPage({ searchParams }: PageProps) {
               <Suspense fallback={null}>
                 <PurchaseToast />
               </Suspense>
-              {!isPro && <NeuronsShop />}
+              <NeuronsShop />
               <NeuronHistoryList
                 userId={userId}
                 page={page}

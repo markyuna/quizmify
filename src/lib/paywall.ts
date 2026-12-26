@@ -18,6 +18,15 @@ export function isEffectivelyPro(
 }
 
 /**
+ * Whether the user has bought Pro, as opposed to a trial or a referral
+ * reward that will run out. Only for what depends on the purchase itself,
+ * such as offering it: access is always isEffectivelyPro().
+ */
+export function hasBoughtPro(user: { subscriptionStatus: string }): boolean {
+  return user.subscriptionStatus === "pro";
+}
+
+/**
  * Single source of truth for the free-tier quiz creation cap. Always reads
  * xp/subscriptionStatus fresh from the database — never trust a client-supplied
  * value for this check.

@@ -682,17 +682,16 @@
     "featureMistakes": "Practice your mistakes",
     "footNote": "Free to use · No credit card needed",
     "connecting": "Connecting...",
-    "continueWithGoogle": "Continue with Google"
+    "continueWithGoogle": "Continue with Google",
+    "googleError": "Google sign-in couldn't start. Try again.",
+    "googleNotLinked": "This email already has an account with a password. Sign in with your email and password."
   },
   "Auth": {
-    "errorTitle": "Error",
-    "emailInUse": "This email is already registered.",
     "registerError": "Could not create your account. Please try again.",
-    "invalidCredentials": "Invalid email or password.",
+    "invalidCredentials": "Invalid email or password. If you created your account with Google, use the Google button.",
     "nameLabel": "Name",
     "emailLabel": "Email",
     "passwordLabel": "Password",
-    "confirmPasswordLabel": "Confirm password",
     "creatingAccount": "Creating account...",
     "createAccount": "Create account",
     "signingIn": "Signing in...",
@@ -703,7 +702,20 @@
     "createAccountTitle": "Create your account",
     "createAccountSubtitle": "Start your quiz journey in seconds",
     "alreadyHaveAccount": "Already have an account?",
-    "signInLink": "Sign in"
+    "signInLink": "Sign in",
+    "passwordHint": "At least 8 characters",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "errors": {
+      "nameRequired": "Enter your name.",
+      "nameTooLong": "That name is too long.",
+      "emailInvalid": "Enter a valid email.",
+      "emailTooLong": "That email is too long.",
+      "passwordRequired": "Enter your password.",
+      "passwordTooShort": "At least 8 characters.",
+      "passwordTooLong": "72 characters at most.",
+      "emailInUse": "This email is already registered. Sign in or use another one."
+    }
   },
   "QuizCreation": {
     "title": "Create your quiz",
@@ -788,7 +800,7 @@
     "freeLimitReached": "Free limit reached",
     "reachedLevel2": "You've reached Level 2",
     "upgradePrompt": "Upgrade once to unlock unlimited level progression and keep earning XP.",
-    "upgradeToPro": "Upgrade to Pro — $5.99 one-time",
+    "upgradeToPro": "Go Pro · one-time payment",
     "playAgain": "Play Again",
     "statistics": "Statistics",
     "practiceMistakes": "Practice Mistakes",
@@ -1083,37 +1095,76 @@
     "tabNeurons": "Neurons"
   },
   "Upgrade": {
+    "title": "Go Pro, level up without limits",
+    "payOnce": "Pay once, keep leveling forever. No subscriptions, no renewals.",
+    "paymentCanceled": "Payment canceled: no charge was made.",
+    "limitReachedBanner": "You've reached the free level cap. Upgrade to Pro to keep creating quizzes and leveling up.",
+    "temporary": "{days, plural, one {You have # day of free Pro left.} other {You have # days of free Pro left.}} Go Pro to keep it forever.",
+    "planName": "Quizmify Pro",
+    "oneTime": "One-time payment",
+    "priceNote": "just once",
+    "perksTitle": "What you unlock",
+    "perks": {
+      "levels": {
+        "title": "Unlimited levels and quizzes",
+        "text": "With a free account, everything stops at level {level}."
+      },
+      "dailyGame": {
+        "title": "One free play a day in every game",
+        "text": "In every game that costs Neurons."
+      },
+      "puzzle": {
+        "title": "Your own daily puzzle",
+        "text": "Up to {puzzles} a day, with a picture of the topic you choose."
+      },
+      "puzzleMode": {
+        "title": "Puzzle mode in quizzes",
+        "text": "Each right answer reveals a piece of the picture."
+      },
+      "pdf": {
+        "title": "Quizzes and certificates as PDF",
+        "text": "To review, print or share."
+      },
+      "streak": {
+        "title": "Protected streak",
+        "text": "Up to {protections} times a month, an absence won't break your streak."
+      },
+      "avatar": {
+        "title": "Exclusive looks for your avatar",
+        "text": "Available at any level."
+      }
+    },
+    "acceptPrefix": "I accept the",
+    "termsOfSale": "Terms of Sale",
+    "waiverText": "and I expressly acknowledge that access to Pro features begins immediately upon payment, waiving my 14-day withdrawal right for digital content (subject to the voluntary 7-day refund policy).",
+    "consentRequired": "Tick this box to continue.",
+    "payCta": "Go Pro · {price}",
+    "redirecting": "Redirecting to Stripe…",
+    "payError": "The payment couldn't start. You haven't been charged: try again in a moment.",
+    "signupCta": "Create an account and go Pro",
+    "signupHint": "You'll come back here to finish your purchase.",
+    "loginCta": "I already have an account",
+    "securePayment": "Secure payment via Stripe",
+    "refundPolicy": "7-day refund policy",
+    "instantActivation": "Instant activation",
+    "freeTitle": "With a free account",
     "freeFeature1": "AI-generated quizzes on any topic",
     "freeFeature2": "Up to level 2 progression",
     "freeFeature3": "Performance stats & history",
     "freeFeature4": "Practice your mistakes",
-    "proFeature1": "Everything in Free",
-    "proFeature2": "Unlimited level progression",
-    "proFeature3": "Priority question generation",
-    "proFeature4": "Early access to new features",
-    "welcomeToPro": "Welcome to Pro!",
-    "accountUpgraded": "Your account has been upgraded. You now have unlimited level progression.",
-    "goToDashboard": "Go to Dashboard",
-    "unlockPotential": "Unlock your full potential",
-    "choosePlan": "Choose your plan",
-    "startForFree": "Start for free. Upgrade once to unlock unlimited progression.",
-    "paymentCanceled": "Payment canceled — no charge was made.",
-    "limitReachedBanner": "You've reached the free level cap. Upgrade to Pro to keep creating quizzes and leveling up.",
-    "free": "Free",
-    "forever": "forever",
     "startQuizzing": "Start quizzing",
-    "oneTime": "ONE-TIME",
-    "pro": "Pro",
-    "oneTimeLower": "one-time",
-    "payOnce": "Pay once, keep leveling forever. No subscriptions, no renewals.",
-    "acceptPrefix": "I accept the",
-    "termsOfSale": "Terms of Sale",
-    "waiverText": "and I expressly acknowledge that access to Pro features begins immediately upon payment, waiving my 14-day withdrawal right for digital content (subject to the voluntary 7-day refund policy).",
-    "redirecting": "Redirecting to Stripe…",
-    "upgradeToProArrow": "Upgrade to Pro →",
-    "securePayment": "Secure payment via Stripe",
-    "refundPolicy": "7-day refund policy",
-    "instantActivation": "Instant activation"
+    "activeTitle": "You're Pro",
+    "activeText": "Your access is permanent, there's nothing to renew. Here's what you unlocked.",
+    "welcomeToPro": "Welcome to Pro!",
+    "accountUpgraded": "Your payment is confirmed and your account is Pro forever.",
+    "goToDashboard": "Go to Dashboard",
+    "createQuiz": "Create a quiz",
+    "pendingTitle": "Confirming your payment…",
+    "pendingText": "This takes a few seconds. Keep this page open.",
+    "pendingSlowTitle": "We don't see a payment yet",
+    "pendingSlowText": "If you've just paid, confirmation can take a few minutes: don't pay a second time. If nothing changes, write to us.",
+    "checkAgain": "Check again",
+    "contactUs": "Contact us"
   },
   "Account": {
     "photoTitle": "Profile photo",
@@ -1655,12 +1706,8 @@
   },
   "LevelUpPaywall": {
     "title": "Unlock unlimited progression",
-    "description": "Pay once $5.99 and level up without limits. Unlock new features first and enjoy priority support.",
-    "proFeatures": "What you get:",
-    "feature1": "Unlimited level progression",
-    "feature2": "Priority question generation",
-    "feature3": "Early access to new features",
-    "price": "$5.99",
+    "description": "One payment, and you keep creating quizzes and leveling up.",
+    "perksTitle": "What you unlock",
     "oneTimePayment": "One-time payment",
     "upgradeButton": "Upgrade to Pro",
     "declineButton": "Not now, thanks",
@@ -1981,6 +2028,10 @@
     },
     "register": {
       "title": "Create Account"
+    },
+    "upgrade": {
+      "title": "Go Pro: one-time payment, no subscription",
+      "description": "Unlimited levels, one free play a day in every game, puzzles, PDF export and a protected streak. One payment, no subscription."
     },
     "dashboard": {
       "title": "Dashboard",

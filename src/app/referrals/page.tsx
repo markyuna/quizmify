@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Gift, Users, Calendar, Crown } from "lucide-react";
 
+import { authPath } from "@/lib/callbackUrl";
 import { getAuthSession } from "@/lib/nextauth";
 import { getReferralStats } from "@/lib/referrals";
 import { REFERRAL_REWARD_DAYS } from "@/lib/premium";
@@ -29,7 +30,7 @@ export default async function ReferralsPage() {
   const t = await getTranslations("Referrals");
 
   if (!session?.user?.id) {
-    redirect("/login");
+    redirect(authPath("/login", "/referrals"));
   }
 
   const [stats, candidates] = await Promise.all([
@@ -41,16 +42,16 @@ export default async function ReferralsPage() {
   const remainingDays = daysRemaining(stats.premiumUntil, new Date());
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-6 sm:py-8">
-      <div className="mb-6 text-center">
+    <div className="mx-auto w-full max-w-2xl">
+      <div className="mb-4 text-center sm:mb-6">
         <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-4 py-1.5 text-sm font-medium text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/10 dark:text-violet-300">
-          <Gift className="h-3.5 w-3.5" />
+          <Gift className="h-3.5 w-3.5" aria-hidden="true" />
           {t("badge")}
         </div>
-        <h1 className="mt-3 text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+        <h1 className="mt-3 text-balance text-2xl font-black leading-tight tracking-tight text-slate-900 dark:text-white sm:text-3xl">
           {t("title")}
         </h1>
-        <p className="mx-auto mt-2 max-w-md text-sm text-slate-500 dark:text-slate-400">
+        <p className="mx-auto mt-2 max-w-md text-pretty text-sm leading-5 text-slate-600 dark:text-slate-300">
           {t("subtitle", { days: REFERRAL_REWARD_DAYS })}
         </p>
       </div>
@@ -60,15 +61,15 @@ export default async function ReferralsPage() {
         <InviteToProCard initialData={candidates} />
 
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 text-center backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
+          <div className="card-lift rounded-2xl border border-slate-200/80 bg-white/80 p-4 text-center backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
             <Users className="mx-auto h-5 w-5 text-violet-500" />
             <p className="mt-2 text-2xl font-black text-slate-900 dark:text-white">{stats.referralCount}</p>
-            <p className="text-xs text-slate-400">{t("referralCount")}</p>
+            <p className="text-pretty text-xs leading-4 text-slate-600 dark:text-slate-300">{t("referralCount")}</p>
           </div>
-          <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 text-center backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
+          <div className="card-lift rounded-2xl border border-slate-200/80 bg-white/80 p-4 text-center backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
             <Calendar className="mx-auto h-5 w-5 text-cyan-500" />
             <p className="mt-2 text-2xl font-black text-slate-900 dark:text-white">{stats.totalDaysEarned}</p>
-            <p className="text-xs text-slate-400">{t("daysEarned")}</p>
+            <p className="text-pretty text-xs leading-4 text-slate-600 dark:text-slate-300">{t("daysEarned")}</p>
           </div>
         </div>
 

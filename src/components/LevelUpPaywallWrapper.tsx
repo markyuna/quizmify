@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import LevelUpPaywallModal from "./LevelUpPaywallModal";
 import { isPaywallTrigger, calculateLevel } from "@/lib/xpProgression";
 import { trackEvent } from "@/lib/analytics";
@@ -9,6 +8,8 @@ import { trackEvent } from "@/lib/analytics";
 type LevelUpPaywallWrapperProps = {
   userXp: number;
   isPro: boolean;
+  /** Formatted, from getProPrice(). */
+  price: string;
 };
 
 /**
@@ -19,8 +20,8 @@ type LevelUpPaywallWrapperProps = {
 export default function LevelUpPaywallWrapper({
   userXp,
   isPro,
+  price,
 }: LevelUpPaywallWrapperProps) {
-  const router = useRouter();
   const [showModal, setShowModal] = useState(false);
   const hasShownRef = useRef(false);
 
@@ -47,9 +48,9 @@ export default function LevelUpPaywallWrapper({
     setShowModal(false);
   };
 
+  // The button is a link: it does the navigating.
   const handleUpgrade = () => {
     trackEvent("upgrade_clicked", { source: "level_up_paywall" });
-    router.push("/upgrade");
   };
 
   if (isPro) return null;
@@ -57,6 +58,7 @@ export default function LevelUpPaywallWrapper({
   return (
     <LevelUpPaywallModal
       open={showModal}
+      price={price}
       onClose={handleClose}
       onUpgrade={handleUpgrade}
     />
