@@ -1674,6 +1674,13 @@
     "errorTitle": "Impossible de charger les données",
     "errorBody": "Recharge la page. Si le problème persiste, consulte les logs du serveur."
   },
+  "NotFound": {
+    "title": "Page introuvable",
+    "body": "Cette page n'existe pas ou tu n'y as pas accès.",
+    "bodySignedOut": "Cette page n'existe pas ou tu dois te connecter pour la voir.",
+    "signIn": "Se connecter",
+    "home": "Aller à l'accueil"
+  },
   "PageMeta": {
     "adminTraffic": {
       "title": "Trafic · Admin"
