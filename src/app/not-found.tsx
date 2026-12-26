@@ -9,9 +9,6 @@ import { cn } from "@/lib/utils";
  * Replaces Next's built-in 404, whose colours follow the device's colour
  * scheme instead of the site's own theme: white text on our light background
  * whenever the two differ.
- *
- * The sign-in hint shows on every 404 while signed out, so /admin (a 404 for
- * anyone but admins) still looks like any other missing page.
  */
 export default async function NotFound() {
   const session = await getAuthSession();

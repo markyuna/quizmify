@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import AdminNav from "@/components/admin/AdminNav";
 import AdminTrafficExclusion from "@/components/admin/AdminTrafficExclusion";
-import { getAdminSession } from "@/lib/admin";
+import { requireAdminPage } from "@/lib/admin";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  if (!(await getAdminSession())) notFound();
+  await requireAdminPage();
   const t = await getTranslations("Admin");
 
   return (

@@ -1,8 +1,8 @@
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 
-import { getAdminSession } from "@/lib/admin";
+import { requireAdminPage } from "@/lib/admin";
 
 export default async function AdminPage() {
-  if (!(await getAdminSession())) notFound();
+  await requireAdminPage();
   redirect("/admin/traffic");
 }
