@@ -9,6 +9,7 @@ import PlayChallengeButton from "@/components/challenge/PlayChallengeButton";
 import StopSharingButton from "@/components/challenge/StopSharingButton";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { getRequestLocale } from "@/i18n/get-locale";
 import { getChallenge, getOwnPlay, listFinishedPlays, type Challenge } from "@/lib/challenge";
 import { getGuestIdFromCookie } from "@/lib/guestQuiz";
 import { getAuthSession } from "@/lib/nextauth";
@@ -47,7 +48,7 @@ export async function generateMetadata({ params }: PageProps<"/challenge/[id]">)
 
 export default async function ChallengePage({ params }: PageProps<"/challenge/[id]">) {
   const { id } = await params;
-  const [challenge, session] = await Promise.all([getChallenge(id), getAuthSession()]);
+  const [challenge, session] = await Promise.all([getRequestLocale().then((locale) => getChallenge(id, locale)), getAuthSession()]);
   if (!challenge) notFound();
 
   const userId = session?.user?.id ?? null;

@@ -30,6 +30,10 @@ export function challengePreviewPath(challengeId: string): string {
   return `/challenge/${challengeId}/preview.png`;
 }
 
+/** What a challenge can be made from. */
+export const CHALLENGE_KINDS = ["quiz", "peintre"] as const;
+export type ChallengeKind = (typeof CHALLENGE_KINDS)[number];
+
 /** Topic stored on the games of /quiz/mistakes: questions only their player missed. */
 export const MISTAKES_TOPIC = "Practice Mistakes";
 

@@ -2,6 +2,7 @@ import { unstable_cache } from "next/cache";
 
 import { prisma } from "@/lib/db";
 import { getAcceptedFriendIds } from "@/lib/friends";
+import { PEINTRE_CHALLENGE_SLUG } from "@/lib/peintre/config";
 import { PRESENCE_ONLINE_WINDOW_MS } from "@/lib/presence";
 import { getTodayDateKey } from "@/lib/dailyChallenge";
 
@@ -189,7 +190,9 @@ async function computeRecentCommunityActivity(): Promise<CommunityActivityItem[]
     }>
   >`
     WITH activity AS (
-      SELECT a.id, 'quiz' AS kind, a."userId" AS "userId", g.topic AS topic, g."categorySlug" AS "categorySlug", a."createdAt" AS "playedAt"
+      -- Someone's go at a painter challenge is a painter game, not a topic.
+      SELECT a.id, CASE WHEN g."categorySlug" = ${PEINTRE_CHALLENGE_SLUG} THEN 'qui-est-le-peintre' ELSE 'quiz' END AS kind,
+             a."userId" AS "userId", g.topic AS topic, g."categorySlug" AS "categorySlug", a."createdAt" AS "playedAt"
       FROM "Attempt" a
       JOIN "Game" g ON g.id = a."gameId"
       -- Same exclusions as the leaderboard: "Practice Mistakes" is the

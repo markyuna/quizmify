@@ -4,19 +4,22 @@ import { z } from "zod";
 import { getOrCreateChallenge } from "@/lib/challenge";
 import { reportRouteError } from "@/lib/errors/report";
 import { getAuthSession } from "@/lib/nextauth";
-import { buildShareUrl, challengePreviewPath } from "@/lib/share";
+import { buildShareUrl, CHALLENGE_KINDS, challengePreviewPath } from "@/lib/share";
 import { getSiteUrl } from "@/lib/site";
 
-const createChallengeSchema = z.object({ gameId: z.string().min(1).max(64) });
+const createChallengeSchema = z.object({
+  gameId: z.string().min(1).max(64),
+  kind: z.enum(CHALLENGE_KINDS).default("quiz"),
+});
 
-/** Turns one of the player's finished quizzes into a link to share. */
+/** Turns one of the player's finished quizzes or painter games into a link to share. */
 export async function POST(req: Request) {
   const session = await getAuthSession();
   if (!session?.user?.id) return NextResponse.json({ error: "UNAUTHORIZED" }, { status: 401 });
 
   try {
-    const { gameId } = createChallengeSchema.parse(await req.json());
-    const id = await getOrCreateChallenge(gameId, session.user.id);
+    const { gameId, kind } = createChallengeSchema.parse(await req.json());
+    const id = await getOrCreateChallenge(kind, gameId, session.user.id);
     if (!id) return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
     return NextResponse.json({
       url: buildShareUrl(getSiteUrl(), `/challenge/${id}`, "challenge"),

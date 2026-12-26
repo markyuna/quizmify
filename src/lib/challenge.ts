@@ -4,7 +4,10 @@ import { Prisma } from "@/generated/prisma/client";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/i18n/locales";
 import { formatPublicPlayerName } from "@/lib/community";
 import { prisma } from "@/lib/db";
-import { isChallengeableTopic } from "@/lib/share";
+import { peintreChallengeQuestions, peintreChallengeTopic } from "@/lib/peintre/challenge";
+import { PEINTRE_CHALLENGE_SLUG } from "@/lib/peintre/config";
+import { findPeintreDeck } from "@/lib/peintre/decks";
+import { isChallengeableTopic, type ChallengeKind } from "@/lib/share";
 
 /** Each play copies the questions, and guests are only told apart by a cookie. */
 const MAX_PLAYS = 200;
@@ -21,7 +24,7 @@ export type Challenge = {
   /** "Marcos S.", null when the account has no usable name. */
   creatorName: string | null;
   topic: string;
-  /** Language of the questions. */
+  /** Language of the topic and the questions. */
   language: Locale;
   isTimed: boolean;
   /** What the creator scored. */
@@ -35,29 +38,56 @@ function isUniqueConstraintError(error: unknown): boolean {
   return error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002";
 }
 
-/** The link of a finished quiz, created the first time it's asked for. Null if it can't be shared. */
-export async function getOrCreateChallenge(gameId: string, userId: string): Promise<string | null> {
-  const game = await prisma.game.findFirst({
-    where: { id: gameId, userId, gameType: "mcq", timeEnded: { not: null } },
-    select: { topic: true, challenge: { select: { id: true } }, _count: { select: { questions: true } } },
-  });
-  if (!game || !isChallengeableTopic(game.topic) || game._count.questions === 0) return null;
+function toLocale(language: string): Locale {
+  return isLocale(language) ? language : DEFAULT_LOCALE;
+}
+
+/** The link of a finished game, created the first time it's asked for. Null if it can't be shared. */
+export async function getOrCreateChallenge(
+  kind: ChallengeKind,
+  gameId: string,
+  userId: string
+): Promise<string | null> {
+  const source = kind === "peintre" ? { peintreGameId: gameId } : { gameId };
+  const game = await (kind === "peintre" ? findSharablePeintreGame(gameId, userId) : findSharableQuiz(gameId, userId));
+  if (!game) return null;
   if (game.challenge) return game.challenge.id;
 
   try {
     const { id } = await prisma.quizChallenge.create({
-      data: { id: randomBytes(9).toString("base64url"), gameId },
+      data: { id: randomBytes(9).toString("base64url"), ...source },
     });
     return id;
   } catch (error) {
     // Two taps at once: the other one created it.
     if (!isUniqueConstraintError(error)) throw error;
-    const existing = await prisma.quizChallenge.findUniqueOrThrow({ where: { gameId } });
+    const existing = await prisma.quizChallenge.findFirstOrThrow({ where: source });
     return existing.id;
   }
 }
 
-export async function getChallenge(id: string): Promise<Challenge | null> {
+async function findSharableQuiz(gameId: string, userId: string) {
+  const game = await prisma.game.findFirst({
+    where: { id: gameId, userId, gameType: "mcq", timeEnded: { not: null } },
+    select: { topic: true, challenge: { select: { id: true } }, _count: { select: { questions: true } } },
+  });
+  return game && isChallengeableTopic(game.topic) && game._count.questions > 0 ? game : null;
+}
+
+async function findSharablePeintreGame(gameId: string, userId: string) {
+  const game = await prisma.peintreGame.findFirst({
+    where: { id: gameId, userId, status: "completed" },
+    select: { deckKey: true, challenge: { select: { id: true } } },
+  });
+  return game && findPeintreDeck(game.deckKey) ? game : null;
+}
+
+/**
+ * `viewerLocale` only matters for a painter game, whose questions exist in
+ * every language. Leave it out for link previews: the apps that fetch them
+ * have no language, so they get the creator's.
+ */
+export async function getChallenge(id: string, viewerLocale?: Locale): Promise<Challenge | null> {
   const challenge = await prisma.quizChallenge.findUnique({
     where: { id },
     select: {
@@ -71,17 +101,37 @@ export async function getChallenge(id: string): Promise<Challenge | null> {
           questions: { select: { isCorrect: true } },
         },
       },
+      peintreGame: {
+        select: { userId: true, deckKey: true, language: true, score: true, user: { select: { name: true } } },
+      },
     },
   });
   if (!challenge) return null;
 
-  const { game } = challenge;
+  const { game, peintreGame } = challenge;
+  if (peintreGame) {
+    const deck = findPeintreDeck(peintreGame.deckKey);
+    if (!deck) return null;
+    const language = viewerLocale ?? toLocale(peintreGame.language);
+    return {
+      id,
+      creatorId: peintreGame.userId,
+      creatorName: formatPublicPlayerName(peintreGame.user.name),
+      topic: await peintreChallengeTopic(deck, language),
+      language,
+      isTimed: false,
+      correct: peintreGame.score,
+      total: deck.questions.length,
+    };
+  }
+  if (!game) return null;
+
   return {
     id,
     creatorId: game.userId,
     creatorName: formatPublicPlayerName(game.user?.name ?? null),
     topic: game.topic,
-    language: isLocale(game.language) ? game.language : DEFAULT_LOCALE,
+    language: toLocale(game.language),
     isTimed: game.isTimed,
     correct: game.questions.filter((question) => question.isCorrect).length,
     total: game.questions.length,
@@ -90,7 +140,10 @@ export async function getChallenge(id: string): Promise<Challenge | null> {
 
 /** Deleting it takes the page down; the games already played stay with their players. */
 export async function deleteChallenge(id: string, userId: string): Promise<boolean> {
-  const owned = await prisma.quizChallenge.findFirst({ where: { id, game: { userId } }, select: { id: true } });
+  const owned = await prisma.quizChallenge.findFirst({
+    where: { id, OR: [{ game: { userId } }, { peintreGame: { userId } }] },
+    select: { id: true },
+  });
   if (!owned) return false;
   await prisma.quizChallenge.deleteMany({ where: { id } });
   return true;
@@ -167,18 +220,71 @@ export async function listFinishedPlays(challengeId: string): Promise<FinishedPl
     .map(({ gameId, playerName, isGuest, correct }) => ({ gameId, playerName, isGuest, correct }));
 }
 
+/** The quiz to play for a challenge. Null when what it was made from is gone. */
+async function copyChallengeQuestions(
+  { game, peintreGame }: Prisma.QuizChallengeGetPayload<{
+    select: { game: { include: { questions: true } }; peintreGame: { select: { deckKey: true } } };
+  }>,
+  locale: Locale
+): Promise<{
+  game: Omit<Prisma.GameUncheckedCreateInput, "questions">;
+  questions: Prisma.QuestionCreateManyGameInput[];
+} | null> {
+  if (peintreGame) {
+    const deck = findPeintreDeck(peintreGame.deckKey);
+    if (!deck) return null;
+    return {
+      game: {
+        gameType: "mcq",
+        topic: await peintreChallengeTopic(deck, locale),
+        // Easy quizzes earn no Neurons, and neither does the painter game.
+        difficulty: "easy",
+        language: locale,
+        categorySlug: PEINTRE_CHALLENGE_SLUG,
+      },
+      questions: await peintreChallengeQuestions(deck, locale),
+    };
+  }
+  if (!game) return null;
+
+  return {
+    game: {
+      gameType: game.gameType,
+      topic: game.topic,
+      difficulty: game.difficulty,
+      language: game.language,
+      isTimed: game.isTimed,
+      timePerQuestionSec: game.timePerQuestionSec,
+      categorySlug: game.categorySlug,
+      // Not the Puzzle Mode image: that one is a Pro feature.
+    },
+    questions: game.questions.map(({ question, answer, options, questionType, explanation, country, imageUrl }) => ({
+      question,
+      answer,
+      options,
+      questionType,
+      explanation,
+      country,
+      imageUrl,
+    })),
+  };
+}
+
 export type StartResult =
   | { gameId: string; created: boolean }
   | { error: "NOT_FOUND" | "OWN_CHALLENGE" | "CHALLENGE_FULL" };
 
 /**
  * Gives the viewer their own game with the same questions, or the one they
- * already have. `guestName` is ignored for an account, which has its own.
+ * already have. `locale` is the language a painter challenge is played in; a
+ * quiz only exists in its own.
  */
 export async function startChallengePlay(
   challengeId: string,
   viewer: Viewer,
-  guestName: string | null = null
+  /** Ignored for an account, which has its own name. */
+  guestName: string | null,
+  locale: Locale
 ): Promise<StartResult> {
   const player = viewer.userId ?? viewer.guestId;
   if (!player) return { error: "NOT_FOUND" };
@@ -188,39 +294,25 @@ export async function startChallengePlay(
 
   const challenge = await prisma.quizChallenge.findUnique({
     where: { id: challengeId },
-    select: { game: { include: { questions: { orderBy: { id: "asc" } } } }, _count: { select: { plays: true } } },
+    select: {
+      game: { include: { questions: { orderBy: { id: "asc" } } } },
+      peintreGame: { select: { userId: true, deckKey: true } },
+      _count: { select: { plays: true } },
+    },
   });
-  if (!challenge) return { error: "NOT_FOUND" };
-  const { game } = challenge;
-  if (game.userId === viewer.userId) return { error: "OWN_CHALLENGE" };
+  const creatorId = challenge?.peintreGame?.userId ?? challenge?.game?.userId ?? null;
+  const copy = challenge && (await copyChallengeQuestions(challenge, locale));
+  if (!copy) return { error: "NOT_FOUND" };
+  if (creatorId !== null && creatorId === viewer.userId) return { error: "OWN_CHALLENGE" };
   if (challenge._count.plays >= MAX_PLAYS) return { error: "CHALLENGE_FULL" };
 
   try {
     const created = await prisma.game.create({
       data: {
-        gameType: game.gameType,
+        ...copy.game,
         userId: viewer.userId,
         guestId: viewer.userId ? null : viewer.guestId,
-        topic: game.topic,
-        difficulty: game.difficulty,
-        language: game.language,
-        isTimed: game.isTimed,
-        timePerQuestionSec: game.timePerQuestionSec,
-        categorySlug: game.categorySlug,
-        // Not the Puzzle Mode image: that one is a Pro feature.
-        questions: {
-          createMany: {
-            data: game.questions.map(({ question, answer, options, questionType, explanation, country, imageUrl }) => ({
-              question,
-              answer,
-              options,
-              questionType,
-              explanation,
-              country,
-              imageUrl,
-            })),
-          },
-        },
+        questions: { createMany: { data: copy.questions } },
         challengePlay: { create: { challengeId, player, guestName: viewer.userId ? null : guestName } },
       },
       select: { id: true },
