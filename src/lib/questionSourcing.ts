@@ -11,6 +11,24 @@ import {
 } from "@/lib/questionGeneration";
 import type { Locale } from "@/i18n/locales";
 import { reportError } from "@/lib/errors/report";
+import { rejectKnownFactErrors } from "@/lib/questionCorrections";
+
+/**
+ * Drops questions that break a known-fact rule (questionCorrections.ts) and
+ * reports each one, so a wrong answer is neither cached nor served.
+ */
+function dropKnownFactErrors<T extends { question: string; correct_answer: string }>(
+  questions: T[],
+  origin: "cache" | "ai"
+): T[] {
+  const { kept, rejected } = rejectKnownFactErrors(questions);
+
+  for (const { ruleId } of rejected) {
+    reportError("Question fact check", new Error(`Rejected ${origin} question: ${ruleId}`));
+  }
+
+  return kept;
+}
 
 export type SupabaseMCQQuestion = {
   id: string;
@@ -262,7 +280,9 @@ export async function sourceQuestions(params: {
   // duplicate cache entries satisfy `poolTarget` and permanently shut off
   // new generation while the deduped serve-set stayed tiny -- the classic
   // "same questions every quiz" bug.
-  let pool: SourcedQuestion[] = dedupeQuestions(cachedQuestions).filter(
+  let pool: SourcedQuestion[] = dedupeQuestions(
+    dropKnownFactErrors(cachedQuestions, "cache")
+  ).filter(
     (q) => !excludeKeys.has(q.question.trim().toLowerCase())
   );
   let newlyCreatedIds: string[] = [];
@@ -290,7 +310,7 @@ export async function sourceQuestions(params: {
       ...pool.map((q) => q.question.trim().toLowerCase()),
       ...excludeKeys,
     ]);
-    const newAIQuestions = dedupeQuestions(aiQuestions)
+    const newAIQuestions = dedupeQuestions(dropKnownFactErrors(aiQuestions, "ai"))
       .filter((q) => !existingKeys.has(q.question.trim().toLowerCase()))
       .slice(0, amount);
 

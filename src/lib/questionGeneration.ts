@@ -3,6 +3,7 @@ import { z } from "zod";
 import { openai } from "@/lib/openai";
 import type { Locale } from "@/i18n/locales";
 import { normalizeTopic, normalizeDifficulty, type Difficulty } from "@/lib/topicUtils";
+import { FACTUAL_ACCURACY_RULES } from "@/lib/questionCorrections";
 
 // Re-exported for every existing importer of these from this module (routes,
 // questionSourcing.ts, etc.) -- the canonical definitions live in
@@ -179,7 +180,8 @@ Rules:
 - concise and clear ${languageName}
 - no markdown
 - no extra text
-- ALL questions must be unique and non-repetitive${countryRule}${categoryScopeBlock}${avoidBlock}`,
+- ALL questions must be unique and non-repetitive
+${FACTUAL_ACCURACY_RULES}${countryRule}${categoryScopeBlock}${avoidBlock}`,
       },
     ],
     response_format: { type: "json_object" },
