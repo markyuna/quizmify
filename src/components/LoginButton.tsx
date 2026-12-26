@@ -4,7 +4,14 @@ import { signIn } from "next-auth/react";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
-export default function LoginButton() {
+import { DEFAULT_CALLBACK_URL } from "@/lib/callbackUrl";
+
+/** `callbackUrl` must already be sanitised with safeCallbackUrl(). */
+export default function LoginButton({
+  callbackUrl = DEFAULT_CALLBACK_URL,
+}: {
+  callbackUrl?: string;
+}) {
   const [loading, setLoading] = useState(false);
   const t = useTranslations("Login");
 
@@ -13,7 +20,7 @@ export default function LoginButton() {
       disabled={loading}
       onClick={async () => {
         setLoading(true);
-        await signIn("google", { callbackUrl: "/dashboard" });
+        await signIn("google", { callbackUrl });
       }}
       className="flex w-full items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200 hover:bg-slate-50 hover:shadow-md active:scale-[0.98] disabled:opacity-60 dark:border-white/10 dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
     >

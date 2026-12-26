@@ -8,6 +8,7 @@ import { BrainCircuit, Zap, Trophy, RotateCcw } from "lucide-react";
 import LoginButton from "@/components/LoginButton";
 import CredentialsLoginForm from "@/components/CredentialsLoginForm";
 import IdleLogoutNotice from "@/components/IdleLogoutNotice";
+import { safeCallbackUrl } from "@/lib/callbackUrl";
 import { getAuthSession } from "@/lib/nextauth";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,13 +21,14 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function LoginPage() {
+export default async function LoginPage({ searchParams }: PageProps<"/login">) {
+  const callbackUrl = safeCallbackUrl((await searchParams).callbackUrl);
   const session = await getAuthSession();
   const t = await getTranslations("Login");
   const tAuth = await getTranslations("Auth");
 
   if (session?.user) {
-    redirect("/dashboard");
+    redirect(callbackUrl);
   }
 
   const features = [
@@ -70,7 +72,7 @@ export default async function LoginPage() {
           </p>
 
           <div className="mt-6">
-            <LoginButton />
+            <LoginButton callbackUrl={callbackUrl} />
           </div>
 
           <div className="my-6 flex items-center gap-3">
@@ -79,7 +81,7 @@ export default async function LoginPage() {
             <div className="h-px flex-1 bg-slate-200 dark:bg-white/10" />
           </div>
 
-          <CredentialsLoginForm />
+          <CredentialsLoginForm callbackUrl={callbackUrl} />
 
           <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
             {tAuth("noAccount")}{" "}

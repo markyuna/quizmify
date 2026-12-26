@@ -1674,6 +1674,13 @@
     "errorTitle": "No se pudieron cargar los datos",
     "errorBody": "Recargá la página. Si el problema sigue, revisá los logs del servidor."
   },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "body": "Esta página no existe o no tenés acceso a ella.",
+    "bodySignedOut": "Esta página no existe o necesitás iniciar sesión para verla.",
+    "signIn": "Iniciar sesión",
+    "home": "Ir al inicio"
+  },
   "PageMeta": {
     "adminTraffic": {
       "title": "Tráfico · Admin"

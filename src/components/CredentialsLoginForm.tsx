@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 
+import { DEFAULT_CALLBACK_URL } from "@/lib/callbackUrl";
 import { loginSchema } from "@/schemas/form/auth";
 import { useToast } from "./ui/use-toast";
 import { Button } from "./ui/button";
@@ -24,7 +25,12 @@ import type { z } from "zod";
 
 type LoginInput = z.infer<typeof loginSchema>;
 
-export default function CredentialsLoginForm() {
+/** `callbackUrl` must already be sanitised with safeCallbackUrl(). */
+export default function CredentialsLoginForm({
+  callbackUrl = DEFAULT_CALLBACK_URL,
+}: {
+  callbackUrl?: string;
+}) {
   const router = useRouter();
   const { toast } = useToast();
   const t = useTranslations("Auth");
@@ -52,7 +58,7 @@ export default function CredentialsLoginForm() {
       // segment. refresh() re-fetches the server tree so it picks up the
       // new session immediately, matching what a full-page OAuth redirect
       // would do.
-      router.push("/dashboard");
+      router.push(callbackUrl);
       router.refresh();
     },
     onError: () => {

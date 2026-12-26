@@ -1674,6 +1674,13 @@
     "errorTitle": "Couldn't load the data",
     "errorBody": "Reload the page. If the problem continues, check the server logs."
   },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "This page doesn't exist or you don't have access to it.",
+    "bodySignedOut": "This page doesn't exist or you need to sign in to see it.",
+    "signIn": "Sign in",
+    "home": "Go to homepage"
+  },
   "PageMeta": {
     "adminTraffic": {
       "title": "Traffic · Admin"
