@@ -558,78 +558,97 @@
   "Categories": {
     "culture-generale": {
       "name": "General Knowledge",
+      "seoTitle": "General Knowledge Quiz: Questions and Answers",
       "seoDescription": "Test your general knowledge with quizzes covering history, geography, science, and more. Perfect for prepping for a trivia night or just for the fun of learning."
     },
     "histoire": {
       "name": "History",
+      "seoTitle": "History Quiz: Questions and Answers",
       "seoDescription": "Quizzes on key dates, notable figures, and the events that shaped the world, from antiquity to the modern era."
     },
     "geographie": {
       "name": "Geography",
+      "seoTitle": "Geography Quiz: Questions and Answers",
       "seoDescription": "Capitals, countries, rivers, landscapes... Explore the world through geography quizzes that test your sense of direction and knowledge of the globe."
     },
     "sciences": {
       "name": "Science",
+      "seoTitle": "Science Quiz: Physics, Chemistry and Biology",
       "seoDescription": "Physics, chemistry, biology, astronomy... Explore the world of science with quizzes blending historical discoveries and core concepts."
     },
     "arts": {
       "name": "Arts",
+      "seoTitle": "Art Quiz: Painting, Sculpture and Artists",
       "seoDescription": "Painting, sculpture, art movements, and great artists: test your art knowledge across the centuries with these quizzes."
     },
     "france": {
       "name": "France",
+      "seoTitle": "France Quiz: Regions and Landmarks",
       "seoDescription": "Regions, monuments, traditions, and symbols: (re)discover France from every angle with quizzes 100% dedicated to the Hexagon."
     },
     "cinema": {
       "name": "Cinema",
+      "seoTitle": "Movie Quiz: Films, Actors and Quotes",
       "seoDescription": "Cult films, actors, directors, and iconic lines: dive into the world of film with quizzes for every movie buff."
     },
     "disney": {
       "name": "Disney",
+      "seoTitle": "Disney Quiz: Characters, Movies and Songs",
       "seoDescription": "From animated classics to the latest releases, test your knowledge of the magical world of Disney: characters, songs, and unforgettable stories."
     },
     "harry-potter": {
       "name": "Harry Potter",
+      "seoTitle": "Harry Potter Quiz: Spells and Characters",
       "seoDescription": "Hogwarts will hold no more secrets for you! Spells, characters, houses, and magical objects: quizzes made for fans of the saga."
     },
     "tests-de-personnalite": {
       "name": "Personality Tests",
+      "seoTitle": "Personality Tests: Which Animal Are You?",
       "seoDescription": "Discover who you really are with our fun personality tests: which animal, which character, or which element matches you best?"
     },
     "sports": {
       "name": "Sports",
+      "seoTitle": "Sports Quiz: Records, Rules and Champions",
       "seoDescription": "From Olympic records to lesser-known rules, test your sports knowledge across every discipline with quizzes for true fans."
     },
     "animaux": {
       "name": "Animals",
+      "seoTitle": "Animal Quiz: Questions and Answers",
       "seoDescription": "From the most common to the most surprising, explore the animal kingdom with fun and educational quizzes."
     },
     "nature": {
       "name": "Nature",
+      "seoTitle": "Nature and Environment Quiz",
       "seoDescription": "Ecosystems, natural phenomena, and the wonders of our planet: quizzes to help you better understand and protect the world around us."
     },
     "langue-francaise": {
       "name": "French Language",
+      "seoTitle": "French Language Quiz: Spelling and Grammar",
       "seoDescription": "Spelling, grammar, expressions, and etymology: put your knowledge of the language of Molière to the test."
     },
     "alimentation": {
       "name": "Food",
+      "seoTitle": "Food and Cooking Quiz",
       "seoDescription": "World cuisines, nutrition, and food trivia: quizzes for the curious who love eating as much as learning."
     },
     "code-de-la-route": {
       "name": "Driving Test",
+      "seoTitle": "Road Signs and Driving Rules Quiz",
       "seoDescription": "Signs, right of way, and traffic rules: brush up on the highway code with quizzes for future and experienced drivers alike."
     },
     "drapeaux": {
       "name": "Flags",
+      "seoTitle": "Flag Quiz: Questions and Answers",
       "seoDescription": "Could you recognize every flag in the world? Test your eye and memory with these quizzes dedicated to vexillology."
     },
     "beaute": {
       "name": "Beauty",
+      "seoTitle": "Beauty Quiz: Makeup, Skincare and Perfume",
       "seoDescription": "Makeup, skincare, fragrances and hairstyles: quizzes for anyone who loves beauty and wants to uncover all its secrets."
     },
     "informatica": {
       "name": "Informatics",
+      "seoTitle": "Computer Quiz: Code, Networks and Security",
       "seoDescription": "Programming, databases, networks, cybersecurity, and artificial intelligence: test your computing knowledge with these quizzes."
     }
   },
@@ -641,6 +660,14 @@
     "noResultsFor": "No results for \"{query}\".",
     "notFoundPrompt": "Can't find what you're looking for?",
     "createCustomQuizCta": "Create a custom quiz on this topic"
+  },
+  "CategoryQuestions": {
+    "heading": "{count} questions to test yourself",
+    "subtitle": "Pick your answer, then open the explanation to check it.",
+    "jump": "See {count} questions with answers",
+    "showAnswer": "Show answer",
+    "playCta": "Play a quiz: {name}",
+    "countryNote": "Traffic rules change from one country to another. These questions hold almost everywhere, but the quizzes in this category follow French rules. To prepare for a test, use your own country's official material."
   },
   "CategoryQuizCard": {
     "publishedOn": "Published on {date}"

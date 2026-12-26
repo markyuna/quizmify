@@ -1,5 +1,5 @@
 // Static config for the category directory/hub pages (/quiz/categoria/[slug]).
-// `name`/`seoDescription` live in messages/*.json under `Categories.{slug}.*`
+// `name`/`seoTitle`/`seoDescription` live in messages/*.json under `Categories.{slug}.*`
 // (see CategoriesSection.tsx, CategorySidebar.tsx, QuizCreation.tsx, and
 // generateMetadata in quiz/categoria/[slug]/page.tsx for the consumers) --
 // this file only holds non-textual/structural data. `aiPrompt` is left as

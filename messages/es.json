@@ -558,78 +558,97 @@
   "Categories": {
     "culture-generale": {
       "name": "Cultura General",
+      "seoTitle": "Quiz de cultura general: preguntas y respuestas",
       "seoDescription": "Poné a prueba tus conocimientos generales con quizzes variados que cubren historia, geografía, ciencias y mucho más. Ideal para entrenar antes de un programa de preguntas o simplemente por el placer de aprender."
     },
     "histoire": {
       "name": "Historia",
+      "seoTitle": "Quiz de historia: preguntas y respuestas",
       "seoDescription": "Quizzes sobre las grandes fechas, personajes destacados y eventos que marcaron al mundo, desde la Antigüedad hasta la época contemporánea."
     },
     "geographie": {
       "name": "Geografía",
+      "seoTitle": "Quiz de geografía: preguntas y respuestas",
       "seoDescription": "Capitales, países, ríos, relieves... Descubrí el mundo a través de quizzes de geografía para poner a prueba tu sentido de la orientación y tus conocimientos del globo."
     },
     "sciences": {
       "name": "Ciencias",
+      "seoTitle": "Quiz de ciencias: física, química y biología",
       "seoDescription": "Física, química, biología, astronomía... Explorá el universo de las ciencias con quizzes que combinan descubrimientos históricos y nociones fundamentales."
     },
     "arts": {
       "name": "Arte",
+      "seoTitle": "Quiz de arte: pintura, escultura y artistas",
       "seoDescription": "Pintura, escultura, corrientes artísticas y grandes artistas: poné a prueba tu cultura artística a través de los siglos con estos quizzes."
     },
     "france": {
       "name": "Francia",
+      "seoTitle": "Quiz sobre Francia: regiones y monumentos",
       "seoDescription": "Regiones, monumentos, tradiciones y símbolos: (re)descubrí Francia de punta a punta con quizzes 100% dedicados al Hexágono."
     },
     "cinema": {
       "name": "Cine",
+      "seoTitle": "Quiz de cine: películas, actores y frases",
       "seoDescription": "Películas de culto, actores, directores y frases míticas: sumergite en el mundo del séptimo arte con quizzes para todos los cinéfilos."
     },
     "disney": {
       "name": "Disney",
+      "seoTitle": "Quiz de Disney: personajes y canciones",
       "seoDescription": "De los clásicos de animación a los últimos estrenos, poné a prueba tu conocimiento del universo mágico de Disney: personajes, canciones e historias inolvidables."
     },
     "harry-potter": {
       "name": "Harry Potter",
+      "seoTitle": "Quiz de Harry Potter: hechizos y personajes",
       "seoDescription": "¡Hogwarts ya no va a tener secretos para vos! Hechizos, personajes, casas y objetos mágicos: quizzes pensados para los fans de la saga."
     },
     "tests-de-personnalite": {
       "name": "Tests de personalidad",
+      "seoTitle": "Tests de personalidad: ¿qué animal sos?",
       "seoDescription": "Descubrí quién sos realmente con nuestros tests de personalidad divertidos: ¿qué animal, qué personaje o qué elemento sos?"
     },
     "sports": {
       "name": "Deportes",
+      "seoTitle": "Quiz de deportes: récords, reglas y campeones",
       "seoDescription": "De los récords olímpicos a las reglas menos conocidas, poné a prueba tu cultura deportiva en todas las disciplinas con estos quizzes para fanáticos."
     },
     "animaux": {
       "name": "Animales",
+      "seoTitle": "Quiz de animales: preguntas y respuestas",
       "seoDescription": "De las especies más comunes a las más sorprendentes, descubrí el reino animal con quizzes divertidos e instructivos."
     },
     "nature": {
       "name": "Naturaleza",
+      "seoTitle": "Quiz de naturaleza y medio ambiente",
       "seoDescription": "Ecosistemas, fenómenos naturales y maravillas de nuestro planeta: quizzes para entender mejor y proteger el mundo que nos rodea."
     },
     "langue-francaise": {
       "name": "Lengua francesa",
+      "seoTitle": "Quiz de francés: ortografía y gramática",
       "seoDescription": "Ortografía, gramática, expresiones y etimología: poné a prueba tus conocimientos de la lengua de Molière."
     },
     "alimentation": {
       "name": "Alimentación",
+      "seoTitle": "Quiz de cocina y alimentación",
       "seoDescription": "Cocinas del mundo, nutrición y anécdotas gastronómicas: quizzes para los curiosos que disfrutan tanto de comer como de aprender."
     },
     "code-de-la-route": {
       "name": "Código de tránsito",
+      "seoTitle": "Quiz de señales y reglas de tránsito",
       "seoDescription": "Señales, prioridades y reglas de circulación: repasá el código de tránsito con quizzes para futuros conductores y conductores experimentados."
     },
     "drapeaux": {
       "name": "Banderas",
+      "seoTitle": "Quiz de banderas: preguntas y respuestas",
       "seoDescription": "¿Podrías reconocer todas las banderas del mundo? Poné a prueba tu ojo y tu memoria con estos quizzes dedicados a la vexilología."
     },
     "beaute": {
       "name": "Belleza",
+      "seoTitle": "Quiz de belleza: maquillaje, piel y perfumes",
       "seoDescription": "Maquillaje, cuidado de la piel, perfumes y peinados: quizzes para quienes viven la belleza y quieren descubrir todos sus secretos."
     },
     "informatica": {
       "name": "Informática",
+      "seoTitle": "Quiz de informática: código, redes y seguridad",
       "seoDescription": "Programación, bases de datos, redes, ciberseguridad e inteligencia artificial: poné a prueba tus conocimientos de informática con estos quizzes."
     }
   },
@@ -641,6 +660,14 @@
     "noResultsFor": "Sin resultados para «{query}».",
     "notFoundPrompt": "¿No encontrás lo que buscás?",
     "createCustomQuizCta": "Creá un quiz personalizado sobre este tema"
+  },
+  "CategoryQuestions": {
+    "heading": "{count} preguntas para ponerte a prueba",
+    "subtitle": "Pensá tu respuesta y abrí la explicación para comprobarla.",
+    "jump": "Ver {count} preguntas con respuestas",
+    "showAnswer": "Ver la respuesta",
+    "playCta": "Jugar un quiz: {name}",
+    "countryNote": "Las reglas de tránsito cambian de un país a otro. Estas preguntas valen en casi todas partes, pero los quizzes de esta categoría siguen las reglas de Francia. Para preparar el examen, usá el material oficial de tu país."
   },
   "CategoryQuizCard": {
     "publishedOn": "Publicado el {date}"

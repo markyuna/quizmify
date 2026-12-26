@@ -558,78 +558,97 @@
   "Categories": {
     "culture-generale": {
       "name": "Culture Générale",
+      "seoTitle": "Quiz de culture générale : questions et réponses",
       "seoDescription": "Testez vos connaissances générales avec des quiz variés couvrant l'histoire, la géographie, les sciences et bien plus. Idéal pour s'entraîner avant un jeu télévisé ou simplement pour le plaisir d'apprendre."
     },
     "histoire": {
       "name": "Histoire",
+      "seoTitle": "Quiz d'histoire : questions et réponses",
       "seoDescription": "Des quiz sur les grandes dates, les personnages marquants et les événements qui ont façonné le monde, de l'Antiquité à l'époque contemporaine."
     },
     "geographie": {
       "name": "Géographie",
+      "seoTitle": "Quiz de géographie : questions et réponses",
       "seoDescription": "Capitales, pays, fleuves, reliefs... Partez à la découverte du monde à travers des quiz de géographie pour tester votre sens de l'orientation et vos connaissances du globe."
     },
     "sciences": {
       "name": "Sciences",
+      "seoTitle": "Quiz de sciences : physique, chimie, biologie",
       "seoDescription": "Physique, chimie, biologie, astronomie... Explorez l'univers des sciences avec des quiz qui mêlent découvertes historiques et notions fondamentales."
     },
     "arts": {
       "name": "Arts",
+      "seoTitle": "Quiz sur l'art : peinture, sculpture et artistes",
       "seoDescription": "Peinture, sculpture, courants artistiques et grands artistes : testez votre culture artistique à travers les siècles avec ces quiz dédiés aux arts."
     },
     "france": {
       "name": "La France",
+      "seoTitle": "Quiz sur la France : régions et monuments",
       "seoDescription": "Régions, monuments, traditions et symboles : (re)découvrez la France sous toutes ses coutures grâce à des quiz 100% dédiés à l'Hexagone."
     },
     "cinema": {
       "name": "Cinéma",
+      "seoTitle": "Quiz cinéma : films, acteurs et répliques",
       "seoDescription": "Films cultes, acteurs, réalisateurs et répliques mythiques : plongez dans l'univers du septième art avec des quiz pour tous les cinéphiles."
     },
     "disney": {
       "name": "Disney",
+      "seoTitle": "Quiz Disney : personnages, films et chansons",
       "seoDescription": "Des classiques d'animation aux dernières sorties, testez votre connaissance de l'univers magique de Disney : personnages, chansons et histoires inoubliables."
     },
     "harry-potter": {
       "name": "Harry Potter",
+      "seoTitle": "Quiz Harry Potter : sortilèges et personnages",
       "seoDescription": "Poudlard n'aura plus aucun secret pour vous ! Sortilèges, personnages, maisons et objets magiques : des quiz pensés pour les fans de la saga."
     },
     "tests-de-personnalite": {
       "name": "Tests de personnalité",
+      "seoTitle": "Tests de personnalité : quel animal es-tu ?",
       "seoDescription": "Découvrez qui vous êtes vraiment grâce à nos tests de personnalité ludiques : quel animal, quel personnage ou quel élément vous correspond le mieux ?"
     },
     "sports": {
       "name": "Sports",
+      "seoTitle": "Quiz sport : records, règles et champions",
       "seoDescription": "Des records olympiques aux règles méconnues, testez votre culture sportive tous sports confondus avec ces quiz pour les passionnés."
     },
     "animaux": {
       "name": "Animaux",
+      "seoTitle": "Quiz sur les animaux : questions et réponses",
       "seoDescription": "Des espèces les plus communes aux plus surprenantes, partez à la découverte du règne animal à travers des quiz ludiques et instructifs."
     },
     "nature": {
       "name": "Nature",
+      "seoTitle": "Quiz sur la nature et l'environnement",
       "seoDescription": "Écosystèmes, phénomènes naturels et merveilles de notre planète : des quiz pour mieux comprendre et protéger le monde qui nous entoure."
     },
     "langue-francaise": {
       "name": "Langue française",
+      "seoTitle": "Quiz de français : orthographe et grammaire",
       "seoDescription": "Orthographe, grammaire, expressions et étymologie : mettez vos connaissances de la langue de Molière à l'épreuve."
     },
     "alimentation": {
       "name": "Alimentation",
+      "seoTitle": "Quiz sur la cuisine et l'alimentation",
       "seoDescription": "Cuisine du monde, nutrition et anecdotes gourmandes : des quiz pour les curieux qui aiment autant manger qu'apprendre."
     },
     "code-de-la-route": {
       "name": "Code de la route",
+      "seoTitle": "Quiz code de la route : questions et réponses",
       "seoDescription": "Panneaux, priorités et règles de circulation : révisez le code de la route avec des quiz pour futurs conducteurs et conducteurs confirmés."
     },
     "drapeaux": {
       "name": "Drapeaux",
+      "seoTitle": "Quiz sur les drapeaux : questions et réponses",
       "seoDescription": "Sauriez-vous reconnaître tous les drapeaux du monde ? Testez votre œil et votre mémoire avec ces quiz consacrés à la vexillologie."
     },
     "beaute": {
       "name": "Beauté",
+      "seoTitle": "Quiz beauté : maquillage, soins et parfums",
       "seoDescription": "Maquillage, soins de la peau, parfums et coiffure : des quiz pour celles et ceux qui ne jurent que par la beauté et ses secrets."
     },
     "informatica": {
       "name": "Informatique",
+      "seoTitle": "Quiz informatique : code, réseaux et sécurité",
       "seoDescription": "Programmation, bases de données, réseaux, cybersécurité et intelligence artificielle : testez vos connaissances en informatique avec ces quiz."
     }
   },
@@ -641,6 +660,14 @@
     "noResultsFor": "Aucun résultat pour « {query} ».",
     "notFoundPrompt": "Vous ne trouvez pas ce que vous cherchez ?",
     "createCustomQuizCta": "Créer un quiz personnalisé sur ce thème"
+  },
+  "CategoryQuestions": {
+    "heading": "{count} questions pour vous tester",
+    "subtitle": "Trouvez la réponse, puis ouvrez l'explication pour vérifier.",
+    "jump": "Voir {count} questions avec réponses",
+    "showAnswer": "Voir la réponse",
+    "playCta": "Jouer un quiz : {name}",
+    "countryNote": "Le code de la route change d'un pays à l'autre. Ces questions sont valables presque partout, mais les quiz de cette catégorie suivent les règles françaises. Pour préparer l'examen, utilisez les supports officiels de votre pays."
   },
   "CategoryQuizCard": {
     "publishedOn": "Publié le {date}"
