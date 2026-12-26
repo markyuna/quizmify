@@ -9,6 +9,7 @@ import { prisma } from "@/lib/db";
 import { IDLE_TIMEOUT_MS } from "@/lib/idleTimeoutConfig";
 import { resolveGoogleImage } from "@/lib/profilePhoto";
 import { trackFunnelEvent } from "@/lib/traffic/events";
+import { alertNewSignup } from "@/lib/adminAlerts";
 
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma),
@@ -118,8 +119,9 @@ export const authOptions: NextAuthOptions = {
   events: {
     // Google sign-ups only: the adapter creates those accounts. Email ones
     // are created, and counted, by /api/auth/register.
-    async createUser() {
+    async createUser({ user }) {
       await trackFunnelEvent("signup");
+      alertNewSignup(user.name);
     },
     // Keeps User.googleImage (the "restore my Google photo" option) in step
     // with the account's current Google picture. If the user is showing their

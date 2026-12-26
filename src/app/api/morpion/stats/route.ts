@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { getAuthSession } from "@/lib/nextauth";
 import { prisma } from "@/lib/db";
+import { reportRouteError } from "@/lib/errors/report";
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +44,7 @@ export async function GET() {
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (error) {
-    console.error("Morpion stats error:", error);
+    reportRouteError("GET /api/morpion/stats", error);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }

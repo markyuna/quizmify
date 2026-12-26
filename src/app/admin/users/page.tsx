@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
+import ExportCsvLink from "@/components/admin/ExportCsvLink";
 import { Card } from "@/components/ui/card";
 import { getAdminSession, requireAdminPage } from "@/lib/admin";
 import { getAdminTimeZone } from "@/lib/adminStats/range";
@@ -71,7 +72,10 @@ export default async function AdminUsersPage() {
       </Card>
 
       <Card className="p-5">
-        <h2 className="mb-3 text-sm font-semibold text-slate-900 dark:text-white">{t("listTitle")}</h2>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{t("listTitle")}</h2>
+          <ExportCsvLink href="/api/admin/export/users" />
+        </div>
         {stats.users.length === 0 ? (
           <p className="py-4 text-sm text-slate-500 dark:text-slate-400">{t("empty")}</p>
         ) : (

@@ -6,6 +6,7 @@ import { getStripe } from "@/lib/stripe";
 import { getSiteUrl } from "@/lib/site";
 import { getNeuronPackage, isNeuronPackageKey } from "@/lib/neurons/shop";
 import { isEffectivelyPro } from "@/lib/paywall";
+import { reportRouteError } from "@/lib/errors/report";
 
 /**
  * Opens a Stripe Checkout session for one Neuron package and records a
@@ -112,7 +113,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ url: checkoutSession.url });
   } catch (error) {
-    console.error("POST /api/checkout/neurons error:", error);
+    reportRouteError("POST /api/checkout/neurons", error);
     return NextResponse.json({ error: "Checkout failed" }, { status: 500 });
   }
 }

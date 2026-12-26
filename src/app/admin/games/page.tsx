@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 
+import ExportCsvLink from "@/components/admin/ExportCsvLink";
 import RangeTabs from "@/components/admin/RangeTabs";
 import { Card } from "@/components/ui/card";
 import { getAdminSession, requireAdminPage } from "@/lib/admin";
-import type { GameKind } from "@/lib/adminStats/activity";
+import { gameName } from "@/lib/adminStats/gameNames";
 import { getGameStats } from "@/lib/adminStats/games";
-import { getAdminTimeZone, parseAdminRange, type AdminRange } from "@/lib/adminStats/range";
-import { getGameByKey } from "@/lib/games/allGames";
+import { getAdminTimeZone, parseAdminRange, rangePeriod, type AdminRange } from "@/lib/adminStats/range";
 
 export async function generateMetadata(): Promise<Metadata> {
   // Otherwise the 404 non-admins get would carry this page's title.
@@ -31,26 +31,12 @@ export default async function AdminGamesPage({ searchParams }: PageProps<"/admin
     getLocale(),
     getAdminTimeZone(session.user.id),
   ]);
-  const games = await getGameStats({ range, timeZone, includeAdmins });
+  const games = await getGameStats({ period: rangePeriod(range, timeZone), includeAdmins });
 
   const max = Math.max(1, ...games.map((game) => game.started));
   const total = games.reduce((sum, game) => sum + game.started, 0);
   const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 });
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone });
-
-  const gameName = (kind: GameKind) => {
-    switch (kind) {
-      case "quiz":
-      case "guest-quiz":
-      case "mistakes":
-      case "daily-challenge":
-        return t(`kinds.${kind}`);
-      default: {
-        const game = getGameByKey(kind);
-        return game ? tAll(`${game.i18nNamespace}.${game.i18nKey}`) : kind;
-      }
-    }
-  };
 
   return (
     <div className="space-y-5">
@@ -64,6 +50,7 @@ export default async function AdminGamesPage({ searchParams }: PageProps<"/admin
         >
           {includeAdmins ? t("excludeMine") : t("includeMine")}
         </Link>
+        <ExportCsvLink href={`/api/admin/export/games?range=${range}${includeAdmins ? "&mine=1" : ""}`} />
       </div>
 
       <Card className="p-5">
@@ -88,7 +75,7 @@ export default async function AdminGamesPage({ searchParams }: PageProps<"/admin
             return (
               <li key={game.kind} className="py-3 first:pt-0 last:pb-0">
                 <div className="flex items-baseline justify-between gap-3 text-sm">
-                  <span className="font-medium text-slate-800 dark:text-slate-100">{gameName(game.kind)}</span>
+                  <span className="font-medium text-slate-800 dark:text-slate-100">{gameName(game.kind, tAll)}</span>
                   <span className="shrink-0 font-semibold tabular-nums text-slate-900 dark:text-white">
                     {game.started}
                   </span>

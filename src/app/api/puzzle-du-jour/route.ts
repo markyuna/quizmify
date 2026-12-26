@@ -10,6 +10,7 @@ import { normalizeTopic } from "@/lib/topicUtils";
 import { puzzleDuJourCreateSchema } from "@/schemas/form/puzzleDuJour";
 import { PUZZLE_DU_JOUR_DAILY_LIMIT, PUZZLE_DU_JOUR_GRID, getTodayDateKey } from "@/lib/puzzleDuJour";
 import { generatePuzzleDuJourImage, isContentPolicyViolation } from "@/lib/puzzleDuJourImage";
+import { reportError, reportRouteError } from "@/lib/errors/report";
 
 function jsonError(message: string, status: number, details?: unknown) {
   return NextResponse.json(details ? { error: message, details } : { error: message }, { status });
@@ -88,7 +89,7 @@ export async function POST(req: Request) {
           // ever inserted for a rejected topic.
           return jsonError("PUZZLE_DU_JOUR_TOPIC_BLOCKED", 422);
         }
-        console.error("generatePuzzleDuJourImage failed:", error);
+        reportError("Puzzle du Jour image", error);
         return jsonError("PUZZLE_DU_JOUR_IMAGE_GENERATION_FAILED", 500);
       }
     }
@@ -150,7 +151,7 @@ export async function POST(req: Request) {
       topic,
     });
   } catch (error) {
-    console.error("POST /api/puzzle-du-jour error:", error);
+    reportRouteError("POST /api/puzzle-du-jour", error);
     if (error instanceof z.ZodError) return jsonError("Invalid data", 400, error.flatten());
     return jsonError("Internal server error", 500);
   }

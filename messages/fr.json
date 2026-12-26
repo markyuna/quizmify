@@ -1594,6 +1594,8 @@
     "funnel": "Entonnoir",
     "games": "Jeux",
     "users": "Utilisateurs",
+    "errors": "Erreurs",
+    "exportCsv": "Exporter en CSV",
     "rangeLabel": "Période",
     "ranges": {
       "7d": "7 jours",
@@ -1603,7 +1605,30 @@
       "all": "Tout"
     }
   },
+  "ErrorPage": {
+    "title": "Quelque chose s'est mal passé",
+    "body": "Cette page n'a pas pu s'afficher. Réessayez ; si le problème persiste, revenez dans quelques minutes.",
+    "retry": "Réessayer",
+    "home": "Aller à l'accueil"
+  },
+  "AdminErrors": {
+    "title": "{count, plural, one {# erreur distincte} other {# erreurs distinctes}}",
+    "times": "{count, plural, one {# fois} other {# fois}}",
+    "sources": {
+      "server": "Serveur",
+      "browser": "Navigateur"
+    },
+    "lastSeen": "dernière fois : {date}",
+    "firstSeen": "première : {date}",
+    "empty": "Aucune erreur sur cette période.",
+    "methodNote": "Chaque nouvelle erreur du jour vous parvient par notification, ou par email si aucun de vos appareils n'a les notifications activées. Les données personnelles sont retirées du message et les erreurs sont supprimées au bout de {days} jours. Si la base de données tombe en panne, l'erreur ne figure que dans les journaux de Vercel.",
+    "tableMissingTitle": "La table des erreurs n'existe pas encore",
+    "tableMissingBody": "Appliquez prisma/sql/app-error.sql à la base de données, puis rechargez cette page."
+  },
   "AdminFunnel": {
+    "csvType": "Type",
+    "csvValue": "Valeur",
+    "csvTotal": "Total",
     "acquisitionTitle": "De la visite à la première partie",
     "upgradeTitle": "De la visite à Pro",
     "sourcesTitle": "Par source",
@@ -1639,6 +1664,12 @@
     "tableMissingBody": "Appliquez prisma/sql/traffic-event.sql à la base de données, puis rechargez cette page."
   },
   "AdminGames": {
+    "csv": {
+      "game": "Jeu",
+      "started": "Commencées",
+      "players": "Joueurs",
+      "lastPlayed": "Dernière partie"
+    },
     "title": "{count, plural, one {# partie} other {# parties}}",
     "finished": "Terminées",
     "unfinished": "Non terminées",
@@ -1694,6 +1725,13 @@
     "methodNote": "Votre compte administrateur n'est pas inclus. « Actif » signifie que la personne est venue sur le site avec son compte ou a joué."
   },
   "AdminTraffic": {
+    "csv": {
+      "type": "Type",
+      "value": "Valeur",
+      "total": "Total",
+      "date": "Date",
+      "engagedSeconds": "Temps actif moyen (s)"
+    },
     "rangeLabel": "Période",
     "segmentLabel": "Type de trafic",
     "ranges": {
@@ -1794,6 +1832,9 @@
     },
     "adminUsers": {
       "title": "Utilisateurs · Admin"
+    },
+    "adminErrors": {
+      "title": "Erreurs · Admin"
     },
     "site": {
       "description": "Quizmify est une plateforme de quiz propulsée par l'IA qui génère des quiz sur n'importe quel sujet en quelques secondes, suit tes progrès et transforme tes erreurs en occasions de t'entraîner."

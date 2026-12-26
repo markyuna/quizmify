@@ -5,6 +5,8 @@ import type Stripe from "stripe";
 import { prisma } from "@/lib/db";
 import { getStripe } from "@/lib/stripe";
 import { creditNeuronsForPurchase } from "@/lib/neurons";
+import { reportError } from "@/lib/errors/report";
+import { alertProPayment } from "@/lib/adminAlerts";
 
 export async function POST(req: Request) {
   const body = await req.text();
@@ -24,7 +26,7 @@ export async function POST(req: Request) {
       process.env.STRIPE_WEBHOOK_SECRET!
     );
   } catch (err) {
-    console.error("Webhook signature verification failed:", err);
+    reportError("Stripe webhook signature", err);
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }
 
@@ -56,18 +58,27 @@ export async function POST(req: Request) {
     const userId = session.metadata?.userId;
 
     if (!userId) {
-      console.error("Webhook: no userId in session metadata", session.id);
+      reportError("Stripe webhook", new Error("No userId in session metadata"), session.id);
       return NextResponse.json({ error: "Missing userId" }, { status: 400 });
     }
 
-    await prisma.user.update({
+    const before = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { stripePaymentId: true },
+    });
+
+    const { name } = await prisma.user.update({
       where: { id: userId },
       data: {
         subscriptionStatus: "pro",
         stripePaymentId: session.id,
         stripeCustomerId: session.customer as string,
       },
+      select: { name: true },
     });
+
+    // Stripe can deliver the same event more than once.
+    if (before?.stripePaymentId !== session.id) alertProPayment(name);
   }
 
   return NextResponse.json({ received: true });

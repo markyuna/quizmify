@@ -6,6 +6,7 @@ import { isEffectivelyPro } from "@/lib/paywall";
 import { getTodayDateKey } from "@/lib/guestPlay";
 import { computeDifficulty } from "@/lib/morpion/ai";
 import { MORPION_COST_PER_GAME } from "@/lib/neurons/costs";
+import { reportRouteError } from "@/lib/errors/report";
 
 export const dynamic = "force-dynamic";
 
@@ -75,7 +76,7 @@ export async function GET() {
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (error) {
-    console.error("Eligibility error:", error);
+    reportRouteError("GET /api/morpion/eligibility", error);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }

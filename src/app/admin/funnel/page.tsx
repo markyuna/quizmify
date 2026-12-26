@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
+import ExportCsvLink from "@/components/admin/ExportCsvLink";
 import RangeTabs from "@/components/admin/RangeTabs";
 import { sourceName } from "@/components/admin/traffic/format";
 import { Card } from "@/components/ui/card";
@@ -15,7 +16,7 @@ import {
   type FunnelStep,
 } from "@/lib/adminStats/funnel";
 import { getAdminTimeZone, parseAdminRange } from "@/lib/adminStats/range";
-import { isMissingTrafficTable } from "@/lib/traffic/report";
+import { isMissingAdminTable } from "@/lib/traffic/report";
 import { TRAFFIC_NONE } from "@/lib/traffic/types";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -40,7 +41,7 @@ export default async function AdminFunnelPage({ searchParams }: PageProps<"/admi
   try {
     report = await getFunnelReport(range, timeZone);
   } catch (error) {
-    if (!isMissingTrafficTable(error)) throw error;
+    if (!isMissingAdminTable(error)) throw error;
     return (
       <Card className="p-10 text-center">
         <p className="font-semibold text-slate-900 dark:text-white">{t("tableMissingTitle")}</p>
@@ -55,6 +56,7 @@ export default async function AdminFunnelPage({ searchParams }: PageProps<"/admi
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-3">
         <RangeTabs value={range} hrefFor={(value) => `/admin/funnel?range=${value}`} />
+        <ExportCsvLink href={`/api/admin/export/funnel?range=${range}`} />
         <p className="text-xs text-slate-500 dark:text-slate-400">
           {recordingSince
             ? t("recordingSince", {

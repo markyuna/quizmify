@@ -9,6 +9,7 @@ import {
 } from "@/lib/personalityTests/attempts";
 import { confirmPersonalityTestAttemptSchema, personalityTestKeySchema } from "@/schemas/form/personalityTest";
 import { getAuthSession } from "@/lib/nextauth";
+import { reportRouteError } from "@/lib/errors/report";
 
 /**
  * Fixes the caller's own attempt as their permanent personality-test
@@ -50,7 +51,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ testKey
       return NextResponse.json({ error: "personality_animal_already_assigned" }, { status: 409 });
     }
 
-    console.error("POST /api/personality-tests/[testKey]/confirm error:", error);
+    reportRouteError("POST /api/personality-tests/[testKey]/confirm", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

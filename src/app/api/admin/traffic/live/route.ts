@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 import { getAdminSession } from "@/lib/admin";
 import { parseTrafficQuery } from "@/lib/traffic/query";
-import { getTrafficLive, isMissingTrafficTable } from "@/lib/traffic/report";
+import { getTrafficLive, isMissingAdminTable } from "@/lib/traffic/report";
 
 export async function GET(req: Request) {
   if (!(await getAdminSession())) {
@@ -13,7 +13,7 @@ export async function GET(req: Request) {
     const { segment } = parseTrafficQuery(new URL(req.url).searchParams);
     return NextResponse.json(await getTrafficLive(segment));
   } catch (error) {
-    if (isMissingTrafficTable(error)) {
+    if (isMissingAdminTable(error)) {
       return NextResponse.json({ error: "TABLE_MISSING" }, { status: 503 });
     }
     console.error("[admin/traffic] live failed", error);

@@ -11,6 +11,7 @@ import { PEINTRE_COST_PER_GAME } from "@/lib/neurons/costs";
 import { PEINTRE_GAME_KEY } from "@/lib/peintre/config";
 import { findPeintreDeck } from "@/lib/peintre/decks";
 import { peintreCreateSchema } from "@/schemas/form/peintre";
+import { reportRouteError } from "@/lib/errors/report";
 
 function jsonError(error: string, status: number) {
   return NextResponse.json({ error }, { status });
@@ -107,7 +108,7 @@ export async function POST(req: Request) {
       return jsonError("INSUFFICIENT_NEURONS", 402);
     }
     if (error instanceof z.ZodError) return jsonError("Invalid data", 400);
-    console.error("POST /api/peintre error:", error);
+    reportRouteError("POST /api/peintre", error);
     return jsonError("Failed to create game", 500);
   }
 }

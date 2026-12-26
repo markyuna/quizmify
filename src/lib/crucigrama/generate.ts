@@ -4,6 +4,7 @@ import { openai } from "@/lib/openai";
 import type { Locale } from "@/i18n/locales";
 import { CRUCIGRAMA_WORD_RANGE, type CrucigramaDifficulty } from "@/lib/crucigrama";
 import { buildCrossword, type CrosswordLayout } from "./grid";
+import { reportError } from "@/lib/errors/report";
 
 const LANGUAGE_NAMES: Record<Locale, string> = { en: "English", fr: "French", es: "Spanish" };
 
@@ -119,7 +120,7 @@ export async function buildCrosswordPuzzle(params: {
         avoid,
       });
     } catch (error) {
-      console.error("Crucigrama word generation failed:", error);
+      reportError("Crucigrama words", error);
       continue;
     }
 

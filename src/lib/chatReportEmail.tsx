@@ -2,6 +2,7 @@ import { prisma } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
 import ChatReportEmail from "@/emails/ChatReportEmail";
 import type { ChatReportDetails } from "@/lib/chat";
+import { reportError } from "@/lib/errors/report";
 
 /**
  * Emails a new chat report to the moderation inbox. Called from after() in
@@ -38,6 +39,6 @@ export async function sendChatReportEmail(report: ChatReportDetails): Promise<vo
       ),
     });
   } catch (error) {
-    console.error(`[chat] failed to email report ${report.reportId}`, error);
+    reportError("Chat report email", error, report.reportId);
   }
 }

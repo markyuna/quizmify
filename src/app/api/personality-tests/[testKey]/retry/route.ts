@@ -8,6 +8,7 @@ import {
 } from "@/lib/personalityTests/attempts";
 import { personalityTestKeySchema, retryPersonalityTestAttemptSchema } from "@/schemas/form/personalityTest";
 import { getAuthSession } from "@/lib/nextauth";
+import { reportRouteError } from "@/lib/errors/report";
 
 /**
  * Discards a result the caller actively rejected -- the "Reintentar" action
@@ -45,7 +46,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ testKey
       return NextResponse.json({ error: "attempt_not_deletable" }, { status: 409 });
     }
 
-    console.error("POST /api/personality-tests/[testKey]/retry error:", error);
+    reportRouteError("POST /api/personality-tests/[testKey]/retry", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

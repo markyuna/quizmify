@@ -558,6 +558,8 @@ enum NotificationType {
   // local date. Outside ENGAGEMENT_NOTIFICATION_TYPES: it relays a person's
   // messages rather than nudging engagement.
   chat_unread_digest
+  // Monday report to the admins (src/lib/adminWeeklyReport.tsx); dateKey = ISO week.
+  admin_weekly_report
 }
 
 model NotificationLog {
@@ -1427,4 +1429,28 @@ model TrafficEvent {
 
   @@id([visitorHash, name])
   @@index([createdAt])
+}
+
+// Errors for /admin/errors (src/lib/errors/). One row per distinct error and
+// UTC day: `fingerprint` groups the occurrences and `count` adds them up. The
+// first row of the day is what triggers the alert to the admins, so an error
+// alerts at most once a day.
+//
+// No userId, IP or user agent, and `message` goes through sanitizeMessage(),
+// which strips emails, ids and quoted text.
+model AppError {
+  fingerprint String   @db.VarChar(32)
+  day         DateTime @db.Date
+  // "server" | "browser" (validated String, see ErrorSource)
+  source      String   @db.VarChar(10)
+  // Where it happened: "POST /api/game", or a page path for the browser.
+  scope       String   @db.VarChar(160)
+  name        String   @db.VarChar(80)
+  message     String   @db.VarChar(300)
+  count       Int      @default(1)
+  firstSeenAt DateTime
+  lastSeenAt  DateTime
+
+  @@id([fingerprint, day])
+  @@index([day])
 }

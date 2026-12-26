@@ -7,6 +7,7 @@ import { guestGameKeySchema, submitGuestAttemptSchema } from "@/schemas/form/gue
 import { getRequestLocale } from "@/i18n/get-locale";
 import { getAuthSession } from "@/lib/nextauth";
 import { trackFunnelEvent } from "@/lib/traffic/events";
+import { reportRouteError } from "@/lib/errors/report";
 
 export async function POST(req: Request, { params }: { params: Promise<{ gameKey: string }> }) {
   try {
@@ -82,7 +83,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ gameKey
       return NextResponse.json({ error: "Invalid data", details: error.flatten() }, { status: 400 });
     }
 
-    console.error("POST /api/guest/[gameKey]/submit error:", error);
+    reportRouteError("POST /api/guest/[gameKey]/submit", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

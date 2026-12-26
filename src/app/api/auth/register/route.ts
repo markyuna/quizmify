@@ -5,6 +5,8 @@ import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { registerSchema } from "@/schemas/form/auth";
 import { trackFunnelEvent } from "@/lib/traffic/events";
+import { reportRouteError } from "@/lib/errors/report";
+import { alertNewSignup } from "@/lib/adminAlerts";
 
 export async function POST(req: Request) {
   try {
@@ -34,6 +36,7 @@ export async function POST(req: Request) {
     });
 
     await trackFunnelEvent("signup");
+    alertNewSignup(name);
 
     return NextResponse.json({ success: true }, { status: 201 });
   } catch (error) {
@@ -44,7 +47,7 @@ export async function POST(req: Request) {
       );
     }
 
-    console.error("POST /api/auth/register error:", error);
+    reportRouteError("POST /api/auth/register", error);
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

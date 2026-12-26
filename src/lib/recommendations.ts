@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { openai } from "@/lib/openai";
 import { LANGUAGE_NAMES } from "@/lib/questionGeneration";
 import type { Locale } from "@/i18n/locales";
+import { reportError } from "@/lib/errors/report";
 
 /** Regenerate the cached recommendation at most once a day... */
 const STALE_AFTER_MS = 24 * 60 * 60 * 1000;
@@ -154,7 +155,7 @@ export async function getOrGenerateTopicRecommendation(
   try {
     message = await generateMotivationalMessage(weakest.topic, accuracyPercent, locale);
   } catch (error) {
-    console.error("Topic recommendation generation failed:", error);
+    reportError("Topic recommendation", error);
     // Fall back to the previous cached message rather than a hard failure
     // if we already had one; otherwise a plain non-AI message in the same
     // locale.

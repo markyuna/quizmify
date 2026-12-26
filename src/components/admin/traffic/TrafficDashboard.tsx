@@ -7,6 +7,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowDownRight, ArrowUpRight, Minus, X } from "lucide-react";
 
+import ExportCsvLink from "@/components/admin/ExportCsvLink";
 import { Card } from "@/components/ui/card";
 import { parseTrafficQuery } from "@/lib/traffic/query";
 import {
@@ -128,6 +129,7 @@ export default function TrafficDashboard() {
           }))}
           onChange={(value) => setParam("segment", value)}
         />
+        <ExportCsvLink href={`/api/admin/export/traffic?${searchParams}`} />
       </div>
 
       {activeFilters.length > 0 && (

@@ -16,6 +16,7 @@ import { isTopicAllowed } from "@/lib/forbiddenWords";
 import { normalizeTopic } from "@/lib/questionGeneration";
 import { findCuratedQuiz } from "@/lib/curatedQuizzes/registry";
 import { submitQuizSchema } from "@/schemas/form/quiz";
+import { reportRouteError } from "@/lib/errors/report";
 
 export type TrophyReason = "perfect" | "streak" | null;
 
@@ -560,7 +561,7 @@ export async function POST(req: Request) {
       { status: 200 }
     );
   } catch (error) {
-    console.error("POST /api/quiz/submit error:", error);
+    reportRouteError("POST /api/quiz/submit", error);
 
     if (error instanceof z.ZodError) {
       return NextResponse.json(

@@ -22,6 +22,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
           "Amis et messagerie : liste d'amis, demandes d'amitié, blocages et messages échangés avec vos amis. Si vous signalez un message, une copie de ce message est conservée et transmise pour modération",
           "Données techniques : fuseau horaire (pour envoyer les rappels à une heure raisonnable) et date de votre dernière activité (pour indiquer à vos amis si vous êtes en ligne)",
           "Mesure d'audience : page consultée, site ou campagne d'origine, pays, langue, type d'appareil, navigateur et système, temps d'utilisation de la page et présence ou non d'une interaction, ainsi que certaines étapes franchies (partie sans compte commencée ou terminée, inscription, partie avec compte, paiement lancé), associés à un identifiant technique qui change chaque jour (voir section 6)",
+          "Journal des erreurs : lorsqu'une page ou une fonction du Site échoue, le type d'erreur, l'endroit où elle s'est produite et la date — sans adresse IP ni lien avec votre compte, et après suppression automatique des données personnelles repérées dans le message d'erreur",
           "Mini-jeux sans compte : un identifiant de visiteur aléatoire, sans lien avec votre identité, et vos résultats, rattachés à votre compte si vous vous inscrivez ensuite",
           "Formulaire de contact : nom, adresse email et message, transmis par email et non enregistrés dans notre base de données",
           "Données de paiement : identifiant client Stripe et identifiant de session de paiement — Quizmify ne stocke jamais vos coordonnées bancaires, qui sont traitées directement par Stripe",
@@ -33,11 +34,11 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
         paragraphs: [
           "Fourniture du service (authentification, génération de quiz, suivi de progression, amis et messagerie) — exécution du contrat (art. 6.1.b RGPD)",
           "Traitement du paiement de l'offre Pro et avis de fin d'accès Pro — exécution du contrat (art. 6.1.b RGPD)",
-          "Sécurité, prévention des abus et traitement des signalements de messages — intérêt légitime (art. 6.1.f RGPD)",
+          "Sécurité, détection et correction des erreurs, prévention des abus et traitement des signalements de messages — intérêt légitime (art. 6.1.f RGPD)",
           "Envoi de rappels et de résumés par email (série, défi du jour, résumé hebdomadaire, retour après une absence, Neurones, messages non lus de vos amis — qui vous a écrit, jamais le contenu) — intérêt légitime (art. 6.1.f RGPD) à vous informer de votre progression ; vous pouvez désactiver chaque type de rappel à tout moment depuis la page Mon compte",
           "Envoi des rappels et des alertes de nouveaux messages (avec le début du message) par notification push — consentement (art. 6.1.a RGPD), retirable à tout moment depuis la page Mon compte ou les réglages de votre appareil",
           "Mesure d'audience et de performance du Site, sous forme de statistiques agrégées (voir section 6) — intérêt légitime (art. 6.1.f RGPD) à améliorer le service",
-          "Suivi par l'éditeur de l'utilisation des jeux et des comptes (date d'inscription, dernière activité, nombre de parties, offre) — intérêt légitime (art. 6.1.f RGPD) à comprendre comment le service est utilisé et à l'améliorer",
+          "Suivi par l'éditeur de l'utilisation des jeux et des comptes (date d'inscription, dernière activité, nombre de parties, offre), y compris une alerte à l'éditeur lors d'une inscription ou d'un paiement (prénom et initiale) — intérêt légitime (art. 6.1.f RGPD) à comprendre comment le service est utilisé et à l'améliorer",
           "Affichage de l'activité récente de la communauté sur la page d'accueil (voir section 4) — intérêt légitime (art. 6.1.f RGPD) à faire vivre la communauté des joueurs ; vous pouvez vous y opposer à tout moment en désactivant l'option depuis la page Mon compte",
         ],
       },
@@ -69,7 +70,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
         heading: "7. Durée de conservation",
         paragraphs: [
           "Vos données sont conservées tant que votre compte est actif. Vous pouvez demander leur suppression à tout moment depuis la page Mon compte ou en écrivant à marcossuarezr88@gmail.com.",
-          "Les données de notre outil de mesure d'audience sont supprimées au bout de 25 mois.",
+          "Les données de notre outil de mesure d'audience sont supprimées au bout de 25 mois, et le journal des erreurs au bout de 90 jours.",
         ],
       },
       {
@@ -106,6 +107,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
           "Friends and messaging: friends list, friend requests, blocks and messages exchanged with your friends. If you report a message, a copy of it is kept and passed on for moderation",
           "Technical data: time zone (to send reminders at a reasonable hour) and the time of your last activity (to show your friends whether you are online)",
           "Audience measurement: page viewed, referring site or campaign, country, language, device type, browser and operating system, time the page was in use and whether there was any interaction, as well as certain steps reached (game without an account started or finished, sign-up, game with an account, payment started), linked to a technical identifier that changes every day (see section 6)",
+          "Error log: when a page or feature of the Site fails, the type of error, where it happened and the date — without your IP address or any link to your account, and after automatically removing the personal data detected in the error message",
           "Mini-games without an account: a random visitor ID, not linked to your identity, and your results, which are attached to your account if you sign up later",
           "Contact form: name, email address and message, forwarded by email and not stored in our database",
           "Payment data: Stripe customer ID and checkout session ID — Quizmify never stores your card details, which are processed directly by Stripe",
@@ -117,11 +119,11 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
         paragraphs: [
           "Providing the service (authentication, quiz generation, progress tracking, friends and messaging) — performance of a contract (GDPR art. 6.1.b)",
           "Processing payment for the Pro plan and notices that Pro access is ending — performance of a contract (GDPR art. 6.1.b)",
-          "Security, abuse prevention and handling of message reports — legitimate interest (GDPR art. 6.1.f)",
+          "Security, finding and fixing errors, abuse prevention and handling of message reports — legitimate interest (GDPR art. 6.1.f)",
           "Sending reminders and summaries by email (streak, Daily Challenge, weekly summary, comeback after an absence, Neurons, unread messages from your friends — who wrote, never the content) — legitimate interest (GDPR art. 6.1.f) in keeping you informed of your progress; you can turn off each type of reminder at any time from the My Account page",
           "Sending reminders and new-message alerts (with the start of the message) as push notifications — consent (GDPR art. 6.1.a), which you can withdraw at any time from the My Account page or your device settings",
           "Measuring the Site's audience and performance as aggregated statistics (see section 6) — legitimate interest (GDPR art. 6.1.f) in improving the service",
-          "Review by the publisher of how games and accounts are used (sign-up date, last activity, number of games, plan) — legitimate interest (GDPR art. 6.1.f) in understanding how the service is used and improving it",
+          "Review by the publisher of how games and accounts are used (sign-up date, last activity, number of games, plan), including an alert to the publisher on each sign-up or payment (first name and initial) — legitimate interest (GDPR art. 6.1.f) in understanding how the service is used and improving it",
           "Showing recent community activity on the homepage (see section 4) — legitimate interest (GDPR art. 6.1.f) in keeping the player community lively; you can object at any time by turning the option off from the My Account page",
         ],
       },
@@ -153,7 +155,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
         heading: "7. Retention period",
         paragraphs: [
           "Your data is kept as long as your account is active. You can request its deletion at any time from the My Account page or by writing to marcossuarezr88@gmail.com.",
-          "Data from our own audience measurement tool is deleted after 25 months.",
+          "Data from our own audience measurement tool is deleted after 25 months, and the error log after 90 days.",
         ],
       },
       {
@@ -190,6 +192,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
           "Amigos y mensajería: lista de amigos, solicitudes de amistad, bloqueos y mensajes intercambiados con tus amigos. Si denunciás un mensaje, se guarda una copia y se envía para moderación",
           "Datos técnicos: zona horaria (para enviar los recordatorios a una hora razonable) y momento de tu última actividad (para mostrarles a tus amigos si estás en línea)",
           "Medición de audiencia: página vista, sitio o campaña de origen, país, idioma, tipo de dispositivo, navegador y sistema, tiempo de uso de la página y si hubo o no interacción, así como algunos pasos alcanzados (partida sin cuenta empezada o terminada, registro, partida con cuenta, pago iniciado), asociados a un identificador técnico que cambia cada día (ver sección 6)",
+          "Registro de errores: cuando falla una página o una función del Sitio, el tipo de error, dónde ocurrió y la fecha, sin dirección IP ni relación con tu cuenta, y tras eliminar automáticamente los datos personales detectados en el mensaje de error",
           "Minijuegos sin cuenta: un identificador de visitante aleatorio, sin relación con tu identidad, y tus resultados, que se vinculan a tu cuenta si te registrás después",
           "Formulario de contacto: nombre, dirección de email y mensaje, que se reenvían por email y no se guardan en nuestra base de datos",
           "Datos de pago: ID de cliente de Stripe e ID de sesión de pago — Quizmify nunca almacena tus datos bancarios, que son procesados directamente por Stripe",
@@ -201,11 +204,11 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
         paragraphs: [
           "Prestación del servicio (autenticación, generación de quiz, seguimiento de progreso, amigos y mensajería) — ejecución del contrato (art. 6.1.b RGPD)",
           "Procesamiento del pago de la oferta Pro y avisos de fin del acceso Pro — ejecución del contrato (art. 6.1.b RGPD)",
-          "Seguridad, prevención de abusos y gestión de denuncias de mensajes — interés legítimo (art. 6.1.f RGPD)",
+          "Seguridad, detección y corrección de errores, prevención de abusos y gestión de denuncias de mensajes — interés legítimo (art. 6.1.f RGPD)",
           "Envío de recordatorios y resúmenes por email (racha, Desafío Diario, resumen semanal, regreso tras una ausencia, Neuronas, mensajes sin leer de tus amigos — quién te escribió, nunca el contenido) — interés legítimo (art. 6.1.f RGPD) en informarte de tu progreso; podés desactivar cada tipo de recordatorio en cualquier momento desde la página Mi cuenta",
           "Envío de recordatorios y avisos de mensajes nuevos (con el comienzo del mensaje) por notificación push — consentimiento (art. 6.1.a RGPD), que podés retirar en cualquier momento desde la página Mi cuenta o los ajustes de tu dispositivo",
           "Medición de la audiencia y del rendimiento del Sitio, en forma de estadísticas agregadas (ver sección 6) — interés legítimo (art. 6.1.f RGPD) en mejorar el servicio",
-          "Seguimiento, por parte del editor, del uso de los juegos y de las cuentas (fecha de alta, última actividad, número de partidas, plan) — interés legítimo (art. 6.1.f RGPD) en entender cómo se usa el servicio y mejorarlo",
+          "Seguimiento, por parte del editor, del uso de los juegos y de las cuentas (fecha de alta, última actividad, número de partidas, plan), incluido un aviso al editor cuando alguien se registra o paga (nombre e inicial) — interés legítimo (art. 6.1.f RGPD) en entender cómo se usa el servicio y mejorarlo",
           "Visualización de la actividad reciente de la comunidad en la página de inicio (ver sección 4) — interés legítimo (art. 6.1.f RGPD) en dar vida a la comunidad de jugadores; podés oponerte en cualquier momento desactivando la opción desde la página Mi cuenta",
         ],
       },
@@ -237,7 +240,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
         heading: "7. Período de conservación",
         paragraphs: [
           "Tus datos se conservan mientras tu cuenta esté activa. Podés solicitar su eliminación en cualquier momento desde la página Mi cuenta o escribiendo a marcossuarezr88@gmail.com.",
-          "Los datos de nuestra herramienta de medición de audiencia se eliminan a los 25 meses.",
+          "Los datos de nuestra herramienta de medición de audiencia se eliminan a los 25 meses, y el registro de errores a los 90 días.",
         ],
       },
       {

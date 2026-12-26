@@ -7,6 +7,7 @@ import { isEffectivelyPro } from "@/lib/paywall";
 import { getTodayDateKey } from "@/lib/guestPlay";
 import { AKINATOR_COST_PER_GAME } from "@/lib/neurons/costs";
 import { getImageUrl, getRandomCharacterKey } from "@/lib/akinator/characters";
+import { reportRouteError } from "@/lib/errors/report";
 
 /**
  * Create an Akinator game. Free users pay AKINATOR_COST_PER_GAME up front,
@@ -87,7 +88,7 @@ export async function POST() {
     if (error instanceof Error && error.message === "INSUFFICIENT_NEURONS") {
       return NextResponse.json({ error: "INSUFFICIENT_NEURONS" }, { status: 402 });
     }
-    console.error("POST /api/akinator error:", error);
+    reportRouteError("POST /api/akinator", error);
     return NextResponse.json({ error: "Failed to create game" }, { status: 500 });
   }
 }

@@ -9,6 +9,7 @@ import { computeDifficulty } from "@/lib/morpion/ai";
 import { MORPION_COST_PER_GAME } from "@/lib/neurons/costs";
 import { createEmptyBoard } from "@/lib/morpion/logic";
 import { morpionCreateSchema } from "@/schemas/form/morpion";
+import { reportRouteError } from "@/lib/errors/report";
 
 export async function POST(request: Request) {
   const session = await getAuthSession();
@@ -136,11 +137,11 @@ export async function POST(request: Request) {
       difficulty: game.difficulty,
     });
   } catch (error) {
-    console.error("Create game error:", error);
-
     if (error instanceof Error && error.message === "INSUFFICIENT_NEURONS") {
       return NextResponse.json({ error: "Insufficient neurons" }, { status: 402 });
     }
+
+    reportRouteError("POST /api/morpion", error);
 
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }

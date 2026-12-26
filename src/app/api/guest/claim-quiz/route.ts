@@ -9,6 +9,7 @@ import { registerQuizActivity } from "@/lib/streak";
 import { findCuratedQuiz } from "@/lib/curatedQuizzes/registry";
 import { normalizeTopic } from "@/lib/topicUtils";
 import { guestIdSchema } from "@/schemas/form/guestGame";
+import { reportRouteError } from "@/lib/errors/report";
 
 const claimQuizSchema = z.object({ guestId: guestIdSchema });
 
@@ -203,7 +204,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid data", details: error.flatten() }, { status: 400 });
     }
 
-    console.error("POST /api/guest/claim-quiz error:", error);
+    reportRouteError("POST /api/guest/claim-quiz", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { getAuthSession } from "@/lib/nextauth";
 import { acceptProOffer } from "@/lib/proOffers";
+import { reportRouteError } from "@/lib/errors/report";
 
 export async function POST(_req: Request, { params }: { params: Promise<{ notificationId: string }> }) {
   const session = await getAuthSession();
@@ -15,7 +16,7 @@ export async function POST(_req: Request, { params }: { params: Promise<{ notifi
   try {
     result = await acceptProOffer(notificationId, session.user.id);
   } catch (error) {
-    console.error("accept pro offer failed:", error);
+    reportRouteError("POST /api/referrals/offers/[notificationId]/accept", error);
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }
 

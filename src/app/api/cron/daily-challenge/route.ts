@@ -1,6 +1,8 @@
 import { after, NextResponse } from "next/server";
 
 import { getOrCreateTodaysChallenge } from "@/lib/dailyChallenge";
+import { sendAdminWeeklyReport } from "@/lib/adminWeeklyReport";
+import { purgeOldErrors, reportError } from "@/lib/errors/report";
 import { purgeOldTraffic } from "@/lib/traffic/collect";
 import { LOCALES } from "@/i18n/locales";
 
@@ -31,13 +33,18 @@ export async function GET(req: Request) {
   }
 
   after(async () => {
-    try {
-      const purged = await purgeOldTraffic();
-      if (purged > 0) console.log(`[traffic] purged ${purged} expired rows`);
-    } catch (error) {
-      console.error("[traffic] purge failed", error);
+    for (const purge of [purgeOldTraffic, purgeOldErrors]) {
+      try {
+        const purged = await purge();
+        if (purged > 0) console.log(`[${purge.name}] deleted ${purged} expired rows`);
+      } catch (error) {
+        reportError("Cron: purge", error);
+      }
     }
   });
+
+  // Before the challenges: those wait on OpenAI and could use up the time limit.
+  await sendAdminWeeklyReport(new Date());
 
   const challenges = await Promise.all(
     LOCALES.map((locale) => getOrCreateTodaysChallenge(locale))

@@ -439,7 +439,8 @@ export const ModelName = {
   PeintreGame: 'PeintreGame',
   UserDailyFreeGame: 'UserDailyFreeGame',
   TrafficPageView: 'TrafficPageView',
-  TrafficEvent: 'TrafficEvent'
+  TrafficEvent: 'TrafficEvent',
+  AppError: 'AppError'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -455,7 +456,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "account" | "session" | "user" | "game" | "mcqQuestion" | "question" | "attempt" | "attemptAnswer" | "curatedQuizCompletion" | "certificate" | "topicRecommendation" | "categoryRecommendationMascota" | "trophy" | "userQuestionProgress" | "dailyChallenge" | "dailyChallengeQuestion" | "dailyChallengeAttempt" | "notificationPreference" | "pushSubscription" | "notificationLog" | "friendship" | "inAppNotification" | "referral" | "chatConversation" | "chatMessage" | "userBlock" | "chatMessageReport" | "dailyGameChallenge" | "guestAttempt" | "userDailyAttempt" | "personalityTestAttempt" | "categoryTopic" | "puzzleDuJourGame" | "neuronTransaction" | "neuronPurchase" | "neuronUnlock" | "morpionGame" | "akinatorGame" | "crucigramaGame" | "peintreGame" | "userDailyFreeGame" | "trafficPageView" | "trafficEvent"
+    modelProps: "account" | "session" | "user" | "game" | "mcqQuestion" | "question" | "attempt" | "attemptAnswer" | "curatedQuizCompletion" | "certificate" | "topicRecommendation" | "categoryRecommendationMascota" | "trophy" | "userQuestionProgress" | "dailyChallenge" | "dailyChallengeQuestion" | "dailyChallengeAttempt" | "notificationPreference" | "pushSubscription" | "notificationLog" | "friendship" | "inAppNotification" | "referral" | "chatConversation" | "chatMessage" | "userBlock" | "chatMessageReport" | "dailyGameChallenge" | "guestAttempt" | "userDailyAttempt" | "personalityTestAttempt" | "categoryTopic" | "puzzleDuJourGame" | "neuronTransaction" | "neuronPurchase" | "neuronUnlock" | "morpionGame" | "akinatorGame" | "crucigramaGame" | "peintreGame" | "userDailyFreeGame" | "trafficPageView" | "trafficEvent" | "appError"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3641,6 +3642,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AppError: {
+      payload: Prisma.$AppErrorPayload<ExtArgs>
+      fields: Prisma.AppErrorFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AppErrorFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppErrorPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AppErrorFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppErrorPayload>
+        }
+        findFirst: {
+          args: Prisma.AppErrorFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppErrorPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AppErrorFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppErrorPayload>
+        }
+        findMany: {
+          args: Prisma.AppErrorFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppErrorPayload>[]
+        }
+        create: {
+          args: Prisma.AppErrorCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppErrorPayload>
+        }
+        createMany: {
+          args: Prisma.AppErrorCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AppErrorCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppErrorPayload>[]
+        }
+        delete: {
+          args: Prisma.AppErrorDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppErrorPayload>
+        }
+        update: {
+          args: Prisma.AppErrorUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppErrorPayload>
+        }
+        deleteMany: {
+          args: Prisma.AppErrorDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AppErrorUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AppErrorUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppErrorPayload>[]
+        }
+        upsert: {
+          args: Prisma.AppErrorUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppErrorPayload>
+        }
+        aggregate: {
+          args: Prisma.AppErrorAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAppError>
+        }
+        groupBy: {
+          args: Prisma.AppErrorGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AppErrorGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AppErrorCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AppErrorCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -4324,6 +4399,21 @@ export const TrafficEventScalarFieldEnum = {
 export type TrafficEventScalarFieldEnum = (typeof TrafficEventScalarFieldEnum)[keyof typeof TrafficEventScalarFieldEnum]
 
 
+export const AppErrorScalarFieldEnum = {
+  fingerprint: 'fingerprint',
+  day: 'day',
+  source: 'source',
+  scope: 'scope',
+  name: 'name',
+  message: 'message',
+  count: 'count',
+  firstSeenAt: 'firstSeenAt',
+  lastSeenAt: 'lastSeenAt'
+} as const
+
+export type AppErrorScalarFieldEnum = (typeof AppErrorScalarFieldEnum)[keyof typeof AppErrorScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -4872,6 +4962,7 @@ export type GlobalOmitConfig = {
   userDailyFreeGame?: Prisma.UserDailyFreeGameOmit
   trafficPageView?: Prisma.TrafficPageViewOmit
   trafficEvent?: Prisma.TrafficEventOmit
+  appError?: Prisma.AppErrorOmit
 }
 
 /* Types for Logging */
