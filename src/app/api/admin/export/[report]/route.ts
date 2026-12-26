@@ -17,6 +17,7 @@ import { gameName } from "@/lib/adminStats/gameNames";
 import { getGameStats } from "@/lib/adminStats/games";
 import { getAdminTimeZone, parseAdminRange, rangePeriod } from "@/lib/adminStats/range";
 import { getUserStats } from "@/lib/adminStats/users";
+import { isShareCampaign } from "@/lib/share";
 import { parseTrafficQuery } from "@/lib/traffic/query";
 import { getTrafficReport, isMissingAdminTable } from "@/lib/traffic/report";
 import { TRAFFIC_DIMENSIONS, TRAFFIC_NONE, type TrafficTotals } from "@/lib/traffic/types";
@@ -104,7 +105,7 @@ async function funnelSheet({ params, timeZone }: Context): Promise<Sheet> {
       ...report.sources.map((row) =>
         line(t("source"), row.key === TRAFFIC_NONE ? t("direct") : sourceName(row.key), row)
       ),
-      ...report.campaigns.map((row) => line(t("campaign"), row.key, row)),
+      ...report.campaigns.map((row) => line(t("campaign"), isShareCampaign(row.key) ? t(`shareLinks.${row.key}`) : row.key, row)),
     ],
   };
 }

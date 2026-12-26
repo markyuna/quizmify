@@ -11,6 +11,7 @@ import { useToast } from "@/components/ui/use-toast";
 import { getCategoryBySlug } from "@/lib/categories";
 import { QUEL_ANIMAL_ES_TU_IMAGES, type AnimalKey, type CategorySlug } from "@/lib/personalityTests/quelAnimalEsTu.config";
 import { useConfirmPersonalityTest, useRetryPersonalityTest } from "@/hooks/usePersonalityTest";
+import ShareLinkButton from "@/components/ShareLinkButton";
 import ConversionModal from "./ConversionModal";
 
 type PersonalityResultModalProps = {
@@ -50,6 +51,7 @@ export default function PersonalityResultModal({
 }: PersonalityResultModalProps) {
   const t = useTranslations("PersonalityTests.quelAnimalEsTu");
   const tCategories = useTranslations("Categories");
+  const tShare = useTranslations("ShareLink");
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -149,6 +151,12 @@ export default function PersonalityResultModal({
               </Button>
             </div>
           )}
+
+          <ShareLinkButton
+            path="/quel-animal-es-tu"
+            campaign="animal-test"
+            text={tShare("animal", { animal: t(`animals.${resultKey}.name`) })}
+          />
         </DialogContent>
       </Dialog>
 
