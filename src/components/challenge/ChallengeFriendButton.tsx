@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Loader2, Swords } from "lucide-react";
 
@@ -21,14 +22,14 @@ type ChallengeFriendButtonProps = {
 export default function ChallengeFriendButton({ gameId, topic, correct, total, className }: ChallengeFriendButtonProps) {
   const t = useTranslations("Challenge");
   const { toast } = useToast();
-  const [url, setUrl] = React.useState<string | null>(null);
+  const [link, setLink] = React.useState<{ url: string; previewPath: string } | null>(null);
   const [open, setOpen] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
 
   // The link is created before the dialog opens, and shared from a second tap:
   // browsers only show the share sheet right after one, not after a request.
   async function openDialog() {
-    if (url) return setOpen(true);
+    if (link) return setOpen(true);
     setLoading(true);
     try {
       const response = await fetch("/api/challenge", {
@@ -37,7 +38,7 @@ export default function ChallengeFriendButton({ gameId, topic, correct, total, c
         body: JSON.stringify({ gameId }),
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      setUrl((await response.json()).url);
+      setLink(await response.json());
       setOpen(true);
     } catch {
       toast({ title: t("createFailed"), variant: "destructive" });
@@ -57,14 +58,23 @@ export default function ChallengeFriendButton({ gameId, topic, correct, total, c
         {t("challengeFriend")}
       </Button>
 
-      {url && (
+      {link && (
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
               <DialogTitle>{t("dialogTitle")}</DialogTitle>
               <DialogDescription>{t("dialogBody")}</DialogDescription>
             </DialogHeader>
-            <ShareActions url={url} text={t("shareText", { topic, correct, total })} />
+            {/* Also gets the image cached, so WhatsApp has it before the link is sent. */}
+            <Image
+              src={link.previewPath}
+              alt=""
+              width={1200}
+              height={630}
+              unoptimized
+              className="h-auto w-full rounded-xl"
+            />
+            <ShareActions url={link.url} text={t("shareText", { topic, correct, total })} />
           </DialogContent>
         </Dialog>
       )}

@@ -12,7 +12,8 @@ import { Card } from "@/components/ui/card";
 import { getChallenge, getOwnPlay, listFinishedPlays, type Challenge } from "@/lib/challenge";
 import { getGuestIdFromCookie } from "@/lib/guestQuiz";
 import { getAuthSession } from "@/lib/nextauth";
-import { buildShareUrl } from "@/lib/share";
+import { buildShareUrl, challengePreviewPath } from "@/lib/share";
+import { SHARE_IMAGE_SIZE } from "@/lib/shareImage";
 import { getSiteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -32,13 +33,15 @@ export async function generateMetadata({ params }: PageProps<"/challenge/[id]">)
     total: challenge.total,
   });
 
+  const images = [{ url: challengePreviewPath(challenge.id), ...SHARE_IMAGE_SIZE, type: "image/png", alt: "Quizmify" }];
+
   return {
     title,
     description,
     // Topics are free text and the page names a person: for whoever has the link.
     robots: { index: false },
-    openGraph: { type: "website", siteName: "Quizmify", title, description },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { type: "website", siteName: "Quizmify", title, description, images },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 

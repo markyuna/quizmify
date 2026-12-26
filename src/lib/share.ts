@@ -25,6 +25,11 @@ export function buildShareUrl(origin: string, path: string, campaign: ShareCampa
   return url.toString();
 }
 
+/** The image apps show for a challenge link. */
+export function challengePreviewPath(challengeId: string): string {
+  return `/challenge/${challengeId}/preview.png`;
+}
+
 /** Topic stored on the games of /quiz/mistakes: questions only their player missed. */
 const MISTAKES_TOPIC = "Practice Mistakes";
 
