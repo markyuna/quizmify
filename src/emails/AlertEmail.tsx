@@ -4,8 +4,8 @@ import { Button, Heading, Text } from "@react-email/components";
 import type { Locale } from "@/i18n/locales";
 import EmailLayout, { BRAND_PURPLE } from "@/emails/components/EmailLayout";
 
-/** An admin alert for whoever has no device with push turned on. */
-export default function AdminAlertEmail({
+/** A one-line notice, for whoever has no device with push turned on. */
+export default function AlertEmail({
   locale,
   title,
   body,

@@ -29,6 +29,7 @@ export type QuizChallengePlayMinAggregateOutputType = {
   challengeId: string | null
   player: string | null
   guestName: string | null
+  finishedAt: Date | null
   createdAt: Date | null
 }
 
@@ -37,6 +38,7 @@ export type QuizChallengePlayMaxAggregateOutputType = {
   challengeId: string | null
   player: string | null
   guestName: string | null
+  finishedAt: Date | null
   createdAt: Date | null
 }
 
@@ -45,6 +47,7 @@ export type QuizChallengePlayCountAggregateOutputType = {
   challengeId: number
   player: number
   guestName: number
+  finishedAt: number
   createdAt: number
   _all: number
 }
@@ -55,6 +58,7 @@ export type QuizChallengePlayMinAggregateInputType = {
   challengeId?: true
   player?: true
   guestName?: true
+  finishedAt?: true
   createdAt?: true
 }
 
@@ -63,6 +67,7 @@ export type QuizChallengePlayMaxAggregateInputType = {
   challengeId?: true
   player?: true
   guestName?: true
+  finishedAt?: true
   createdAt?: true
 }
 
@@ -71,6 +76,7 @@ export type QuizChallengePlayCountAggregateInputType = {
   challengeId?: true
   player?: true
   guestName?: true
+  finishedAt?: true
   createdAt?: true
   _all?: true
 }
@@ -152,6 +158,7 @@ export type QuizChallengePlayGroupByOutputType = {
   challengeId: string
   player: string
   guestName: string | null
+  finishedAt: Date | null
   createdAt: Date
   _count: QuizChallengePlayCountAggregateOutputType | null
   _min: QuizChallengePlayMinAggregateOutputType | null
@@ -181,6 +188,7 @@ export type QuizChallengePlayWhereInput = {
   challengeId?: Prisma.StringFilter<"QuizChallengePlay"> | string
   player?: Prisma.StringFilter<"QuizChallengePlay"> | string
   guestName?: Prisma.StringNullableFilter<"QuizChallengePlay"> | string | null
+  finishedAt?: Prisma.DateTimeNullableFilter<"QuizChallengePlay"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"QuizChallengePlay"> | Date | string
   game?: Prisma.XOR<Prisma.GameScalarRelationFilter, Prisma.GameWhereInput>
   challenge?: Prisma.XOR<Prisma.QuizChallengeScalarRelationFilter, Prisma.QuizChallengeWhereInput>
@@ -191,6 +199,7 @@ export type QuizChallengePlayOrderByWithRelationInput = {
   challengeId?: Prisma.SortOrder
   player?: Prisma.SortOrder
   guestName?: Prisma.SortOrderInput | Prisma.SortOrder
+  finishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   game?: Prisma.GameOrderByWithRelationInput
   challenge?: Prisma.QuizChallengeOrderByWithRelationInput
@@ -205,6 +214,7 @@ export type QuizChallengePlayWhereUniqueInput = Prisma.AtLeast<{
   challengeId?: Prisma.StringFilter<"QuizChallengePlay"> | string
   player?: Prisma.StringFilter<"QuizChallengePlay"> | string
   guestName?: Prisma.StringNullableFilter<"QuizChallengePlay"> | string | null
+  finishedAt?: Prisma.DateTimeNullableFilter<"QuizChallengePlay"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"QuizChallengePlay"> | Date | string
   game?: Prisma.XOR<Prisma.GameScalarRelationFilter, Prisma.GameWhereInput>
   challenge?: Prisma.XOR<Prisma.QuizChallengeScalarRelationFilter, Prisma.QuizChallengeWhereInput>
@@ -215,6 +225,7 @@ export type QuizChallengePlayOrderByWithAggregationInput = {
   challengeId?: Prisma.SortOrder
   player?: Prisma.SortOrder
   guestName?: Prisma.SortOrderInput | Prisma.SortOrder
+  finishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.QuizChallengePlayCountOrderByAggregateInput
   _max?: Prisma.QuizChallengePlayMaxOrderByAggregateInput
@@ -229,12 +240,14 @@ export type QuizChallengePlayScalarWhereWithAggregatesInput = {
   challengeId?: Prisma.StringWithAggregatesFilter<"QuizChallengePlay"> | string
   player?: Prisma.StringWithAggregatesFilter<"QuizChallengePlay"> | string
   guestName?: Prisma.StringNullableWithAggregatesFilter<"QuizChallengePlay"> | string | null
+  finishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"QuizChallengePlay"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"QuizChallengePlay"> | Date | string
 }
 
 export type QuizChallengePlayCreateInput = {
   player: string
   guestName?: string | null
+  finishedAt?: Date | string | null
   createdAt?: Date | string
   game: Prisma.GameCreateNestedOneWithoutChallengePlayInput
   challenge: Prisma.QuizChallengeCreateNestedOneWithoutPlaysInput
@@ -245,12 +258,14 @@ export type QuizChallengePlayUncheckedCreateInput = {
   challengeId: string
   player: string
   guestName?: string | null
+  finishedAt?: Date | string | null
   createdAt?: Date | string
 }
 
 export type QuizChallengePlayUpdateInput = {
   player?: Prisma.StringFieldUpdateOperationsInput | string
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   game?: Prisma.GameUpdateOneRequiredWithoutChallengePlayNestedInput
   challenge?: Prisma.QuizChallengeUpdateOneRequiredWithoutPlaysNestedInput
@@ -261,6 +276,7 @@ export type QuizChallengePlayUncheckedUpdateInput = {
   challengeId?: Prisma.StringFieldUpdateOperationsInput | string
   player?: Prisma.StringFieldUpdateOperationsInput | string
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -269,12 +285,14 @@ export type QuizChallengePlayCreateManyInput = {
   challengeId: string
   player: string
   guestName?: string | null
+  finishedAt?: Date | string | null
   createdAt?: Date | string
 }
 
 export type QuizChallengePlayUpdateManyMutationInput = {
   player?: Prisma.StringFieldUpdateOperationsInput | string
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -283,6 +301,7 @@ export type QuizChallengePlayUncheckedUpdateManyInput = {
   challengeId?: Prisma.StringFieldUpdateOperationsInput | string
   player?: Prisma.StringFieldUpdateOperationsInput | string
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -311,6 +330,7 @@ export type QuizChallengePlayCountOrderByAggregateInput = {
   challengeId?: Prisma.SortOrder
   player?: Prisma.SortOrder
   guestName?: Prisma.SortOrder
+  finishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -319,6 +339,7 @@ export type QuizChallengePlayMaxOrderByAggregateInput = {
   challengeId?: Prisma.SortOrder
   player?: Prisma.SortOrder
   guestName?: Prisma.SortOrder
+  finishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -327,6 +348,7 @@ export type QuizChallengePlayMinOrderByAggregateInput = {
   challengeId?: Prisma.SortOrder
   player?: Prisma.SortOrder
   guestName?: Prisma.SortOrder
+  finishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -407,6 +429,7 @@ export type QuizChallengePlayUncheckedUpdateManyWithoutChallengeNestedInput = {
 export type QuizChallengePlayCreateWithoutGameInput = {
   player: string
   guestName?: string | null
+  finishedAt?: Date | string | null
   createdAt?: Date | string
   challenge: Prisma.QuizChallengeCreateNestedOneWithoutPlaysInput
 }
@@ -415,6 +438,7 @@ export type QuizChallengePlayUncheckedCreateWithoutGameInput = {
   challengeId: string
   player: string
   guestName?: string | null
+  finishedAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -437,6 +461,7 @@ export type QuizChallengePlayUpdateToOneWithWhereWithoutGameInput = {
 export type QuizChallengePlayUpdateWithoutGameInput = {
   player?: Prisma.StringFieldUpdateOperationsInput | string
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   challenge?: Prisma.QuizChallengeUpdateOneRequiredWithoutPlaysNestedInput
 }
@@ -445,12 +470,14 @@ export type QuizChallengePlayUncheckedUpdateWithoutGameInput = {
   challengeId?: Prisma.StringFieldUpdateOperationsInput | string
   player?: Prisma.StringFieldUpdateOperationsInput | string
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type QuizChallengePlayCreateWithoutChallengeInput = {
   player: string
   guestName?: string | null
+  finishedAt?: Date | string | null
   createdAt?: Date | string
   game: Prisma.GameCreateNestedOneWithoutChallengePlayInput
 }
@@ -459,6 +486,7 @@ export type QuizChallengePlayUncheckedCreateWithoutChallengeInput = {
   gameId: string
   player: string
   guestName?: string | null
+  finishedAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -496,6 +524,7 @@ export type QuizChallengePlayScalarWhereInput = {
   challengeId?: Prisma.StringFilter<"QuizChallengePlay"> | string
   player?: Prisma.StringFilter<"QuizChallengePlay"> | string
   guestName?: Prisma.StringNullableFilter<"QuizChallengePlay"> | string | null
+  finishedAt?: Prisma.DateTimeNullableFilter<"QuizChallengePlay"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"QuizChallengePlay"> | Date | string
 }
 
@@ -503,12 +532,14 @@ export type QuizChallengePlayCreateManyChallengeInput = {
   gameId: string
   player: string
   guestName?: string | null
+  finishedAt?: Date | string | null
   createdAt?: Date | string
 }
 
 export type QuizChallengePlayUpdateWithoutChallengeInput = {
   player?: Prisma.StringFieldUpdateOperationsInput | string
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   game?: Prisma.GameUpdateOneRequiredWithoutChallengePlayNestedInput
 }
@@ -517,6 +548,7 @@ export type QuizChallengePlayUncheckedUpdateWithoutChallengeInput = {
   gameId?: Prisma.StringFieldUpdateOperationsInput | string
   player?: Prisma.StringFieldUpdateOperationsInput | string
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -524,6 +556,7 @@ export type QuizChallengePlayUncheckedUpdateManyWithoutChallengeInput = {
   gameId?: Prisma.StringFieldUpdateOperationsInput | string
   player?: Prisma.StringFieldUpdateOperationsInput | string
   guestName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  finishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -534,6 +567,7 @@ export type QuizChallengePlaySelect<ExtArgs extends runtime.Types.Extensions.Int
   challengeId?: boolean
   player?: boolean
   guestName?: boolean
+  finishedAt?: boolean
   createdAt?: boolean
   game?: boolean | Prisma.GameDefaultArgs<ExtArgs>
   challenge?: boolean | Prisma.QuizChallengeDefaultArgs<ExtArgs>
@@ -544,6 +578,7 @@ export type QuizChallengePlaySelectCreateManyAndReturn<ExtArgs extends runtime.T
   challengeId?: boolean
   player?: boolean
   guestName?: boolean
+  finishedAt?: boolean
   createdAt?: boolean
   game?: boolean | Prisma.GameDefaultArgs<ExtArgs>
   challenge?: boolean | Prisma.QuizChallengeDefaultArgs<ExtArgs>
@@ -554,6 +589,7 @@ export type QuizChallengePlaySelectUpdateManyAndReturn<ExtArgs extends runtime.T
   challengeId?: boolean
   player?: boolean
   guestName?: boolean
+  finishedAt?: boolean
   createdAt?: boolean
   game?: boolean | Prisma.GameDefaultArgs<ExtArgs>
   challenge?: boolean | Prisma.QuizChallengeDefaultArgs<ExtArgs>
@@ -564,10 +600,11 @@ export type QuizChallengePlaySelectScalar = {
   challengeId?: boolean
   player?: boolean
   guestName?: boolean
+  finishedAt?: boolean
   createdAt?: boolean
 }
 
-export type QuizChallengePlayOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"gameId" | "challengeId" | "player" | "guestName" | "createdAt", ExtArgs["result"]["quizChallengePlay"]>
+export type QuizChallengePlayOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"gameId" | "challengeId" | "player" | "guestName" | "finishedAt" | "createdAt", ExtArgs["result"]["quizChallengePlay"]>
 export type QuizChallengePlayInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   game?: boolean | Prisma.GameDefaultArgs<ExtArgs>
   challenge?: boolean | Prisma.QuizChallengeDefaultArgs<ExtArgs>
@@ -592,6 +629,7 @@ export type $QuizChallengePlayPayload<ExtArgs extends runtime.Types.Extensions.I
     challengeId: string
     player: string
     guestName: string | null
+    finishedAt: Date | null
     createdAt: Date
   }, ExtArgs["result"]["quizChallengePlay"]>
   composites: {}
@@ -1022,6 +1060,7 @@ export interface QuizChallengePlayFieldRefs {
   readonly challengeId: Prisma.FieldRef<"QuizChallengePlay", 'String'>
   readonly player: Prisma.FieldRef<"QuizChallengePlay", 'String'>
   readonly guestName: Prisma.FieldRef<"QuizChallengePlay", 'String'>
+  readonly finishedAt: Prisma.FieldRef<"QuizChallengePlay", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"QuizChallengePlay", 'DateTime'>
 }
     

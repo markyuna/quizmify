@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { after } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import LoginButton from "@/components/LoginButton";
@@ -10,7 +11,8 @@ import StopSharingButton from "@/components/challenge/StopSharingButton";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getRequestLocale } from "@/i18n/get-locale";
-import { getChallenge, getOwnPlay, listFinishedPlays, type Challenge } from "@/lib/challenge";
+import { getChallenge, getOwnPlay, listFinishedPlays, markResultsSeen, type Challenge } from "@/lib/challenge";
+import { reportError } from "@/lib/errors/report";
 import { getGuestIdFromCookie } from "@/lib/guestQuiz";
 import { getAuthSession } from "@/lib/nextauth";
 import { buildShareUrl, challengePreviewPath } from "@/lib/share";
@@ -193,7 +195,9 @@ async function ResultView({
 
 async function CreatorView({ challenge }: { challenge: Challenge }) {
   const { id, topic, correct, total } = challenge;
+  const readAt = new Date();
   const [t, plays] = await Promise.all([getTranslations("Challenge"), listFinishedPlays(id)]);
+  after(() => markResultsSeen(id, readAt).catch((error) => reportError("Challenge results seen", error)));
 
   return (
     <>

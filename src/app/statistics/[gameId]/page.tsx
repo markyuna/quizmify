@@ -7,7 +7,7 @@ import RelatedTopics from "@/components/results/RelatedTopics";
 import ResultActions from "@/components/results/ResultActions";
 import ScoreSummary from "@/components/results/ScoreSummary";
 import QuestionsList from "@/components/statistics/QuestionsList";
-import { getChallengeIdOfGame } from "@/lib/challenge";
+import { getChallengeIdMadeFrom, getChallengeIdOfGame } from "@/lib/challenge";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { buildQuizReplayHref } from "@/lib/quizReplay";
@@ -75,8 +75,9 @@ export default async function StatisticsPage({
       ? Math.round((correctAnswers / totalQuestions) * 100)
       : 0;
 
-  const [challengeId, pendingMistake, tMCQ] = await Promise.all([
+  const [challengeId, ownChallengeId, pendingMistake, tMCQ] = await Promise.all([
     getChallengeIdOfGame(game.id),
+    getChallengeIdMadeFrom(game.id),
     // An old quiz's mistakes may all have been practised since.
     correctAnswers < totalQuestions
       ? prisma.userQuestionProgress.findFirst({
@@ -101,6 +102,7 @@ export default async function StatisticsPage({
           gameId={game.id}
           topic={game.topic}
           challengeId={challengeId}
+          ownChallengeId={ownChallengeId}
           score={accuracy}
           correct={correctAnswers}
           total={totalQuestions}

@@ -1,7 +1,8 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
+import { recordChallengeFinish } from "@/lib/challengeNotifications";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { calculateEarnedXp, calculateLevel, calculateSpeedBonusXp } from "@/lib/xp";
@@ -417,6 +418,8 @@ export async function POST(req: Request) {
         neuronsProgress: isNeuronsEligibleDifficulty(game.difficulty) ? neuronsResult : null,
       };
     });
+
+    after(() => recordChallengeFinish(game.id));
 
     // Best-effort, outside the main (XP) transaction: publishing to the
     // community catalog is a nice-to-have, never allowed to break "finish

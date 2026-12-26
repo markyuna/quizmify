@@ -1009,7 +1009,16 @@
     "communityTitle": "Community",
     "seeAll": "See all",
     "showAll": "Show all ({count})",
-    "showLess": "Show less"
+    "showLess": "Show less",
+    "challengesTitle": "My challenges",
+    "challengeNobodyYet": "Nobody has finished this one yet",
+    "challengeNew": "{count, plural, one {# new} other {# new}}",
+    "challengeOne": {
+      "won": "{name}: {correct}/{total} · You won!",
+      "lost": "{name}: {correct}/{total} · Beat you",
+      "tied": "{name}: {correct}/{total} · Tie"
+    },
+    "challengeMany": "{count} players · {beat, plural, =0 {nobody beat you} one {# beat you} other {# beat you}}"
   },
   "NeuronHistory": {
     "earnMore": "Earn more Neurons",
@@ -1148,7 +1157,7 @@
     "notificationsTitle": "Notifications",
     "notificationsSubtitle": "Choose which reminders you'd like to receive.",
     "pushLabel": "Notifications on this device",
-    "pushDesc": "Reminders and messages from your friends arrive here instead of by email.",
+    "pushDesc": "Reminders, messages from your friends and the results of your challenges arrive here instead of by email.",
     "pushEnabledToast": "Notifications turned on for this device",
     "pushTest": "Send a test notification",
     "pushTestSent": "Test notification sent",
@@ -1172,7 +1181,9 @@
     "skinSelectorSubtitlePro": "Pick a look for your avatar -- it applies at any level.",
     "skinSelectorSubtitleFree": "Pro members can unlock alternate avatar looks. Free members can preview them here.",
     "skinDefault": "Default",
-    "skinUnlockCta": "Upgrade to unlock avatar skins"
+    "skinUnlockCta": "Upgrade to unlock avatar skins",
+    "challengeResultsLabel": "Results of your challenges",
+    "challengeResultsDesc": "A heads-up when someone finishes one of your challenges"
   },
   "ExportPdf": {
     "exportToPdf": "Export to PDF",
@@ -1338,7 +1349,7 @@
     "challengeFriend": "Challenge a friend",
     "createFailed": "The challenge couldn't be created. Try again.",
     "dialogTitle": "Your challenge is ready",
-    "dialogBody": "Your friend plays the same questions, no account needed. Anyone with the link will see your first name and last initial, the topic and your score.",
+    "dialogBody": "Your friend plays the same questions, no account needed. Anyone with the link will see your first name and last initial, the topic and your score. You'll see the results on your dashboard.",
     "shareText": "I got {correct}/{total} on \"{topic}\". Can you beat me?",
     "title": "{name} challenges you",
     "titleNoName": "You've been challenged",
@@ -1399,7 +1410,16 @@
     "stopFailed": "Sharing couldn't be stopped. Try again.",
     "goneTitle": "This challenge is no longer available",
     "goneBody": "Its creator stopped sharing it, or the link is incomplete.",
-    "playAnother": "Play another quiz"
+    "playAnother": "Play another quiz",
+    "seeYourChallenge": "See your challenge",
+    "notice": {
+      "title": "{name} took your challenge",
+      "titleNoName": "Someone took your challenge",
+      "won": "You won! They got {theirs}/{total} and you got {yours}/{total} on \"{topic}\".",
+      "lost": "They beat you: {theirs}/{total} to your {yours}/{total} on \"{topic}\".",
+      "tied": "It's a tie! You both got {yours}/{total} on \"{topic}\".",
+      "cta": "See the result"
+    }
   },
   "ShareLink": {
     "share": "Share",

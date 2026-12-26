@@ -1,6 +1,7 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
 
+import { recordChallengeFinish } from "@/lib/challengeNotifications";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { calculateEarnedXp, calculateLevel } from "@/lib/xp";
@@ -192,6 +193,9 @@ export async function POST(req: Request) {
 
       return { claimedGameIds, xpAwarded };
     });
+
+    // Signing up halfway through ends the quiz there.
+    after(() => Promise.all(result.claimedGameIds.map(recordChallengeFinish)));
 
     return NextResponse.json({
       success: true,

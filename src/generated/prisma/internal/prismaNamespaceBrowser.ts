@@ -205,7 +205,8 @@ export const QuizChallengeScalarFieldEnum = {
   id: 'id',
   gameId: 'gameId',
   peintreGameId: 'peintreGameId',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  resultsSeenAt: 'resultsSeenAt'
 } as const
 
 export type QuizChallengeScalarFieldEnum = (typeof QuizChallengeScalarFieldEnum)[keyof typeof QuizChallengeScalarFieldEnum]
@@ -216,6 +217,7 @@ export const QuizChallengePlayScalarFieldEnum = {
   challengeId: 'challengeId',
   player: 'player',
   guestName: 'guestName',
+  finishedAt: 'finishedAt',
   createdAt: 'createdAt'
 } as const
 
@@ -411,6 +413,7 @@ export const NotificationPreferenceScalarFieldEnum = {
   winbackEmail: 'winbackEmail',
   neuronsReminderEmail: 'neuronsReminderEmail',
   chatMessageNotifications: 'chatMessageNotifications',
+  challengeResultNotifications: 'challengeResultNotifications',
   updatedAt: 'updatedAt'
 } as const
 

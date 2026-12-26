@@ -12,6 +12,7 @@ import FreeLimitCard from "@/components/dashboard/FreeLimitCard";
 import GettingStarted from "@/components/dashboard/GettingStarted";
 import HotTopics from "@/components/dashboard/HotTopics";
 import { loadSection } from "@/components/dashboard/loadSection";
+import MyChallenges from "@/components/dashboard/MyChallenges";
 import PersonalityMascotCard from "@/components/dashboard/PersonalityMascotCard";
 import PlaySection from "@/components/dashboard/PlaySection";
 import ProgressStats from "@/components/dashboard/ProgressStats";
@@ -168,6 +169,11 @@ export default async function DashboardPage() {
           <GettingStarted hasMascot={user.personalityAnimal !== null} />
         </section>
       )}
+
+      {/* No skeleton: most players have none, and the block then hides itself. */}
+      <Suspense fallback={null}>
+        <MyChallenges userId={userId} />
+      </Suspense>
 
       {/* A new player without a mascot is already sent to the test above. */}
       {(!isNewPlayer || user.personalityAnimal !== null) && (
