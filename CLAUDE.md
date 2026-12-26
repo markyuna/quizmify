@@ -157,6 +157,16 @@ The five per-play games (Morpion, Akinator, Crucigrama, Painter, Puzzle du Jour)
 - **End** (`GameResult.tsx`): what happened, the XP counting up, "play again" and three other games (`getSuggestedGames()`: two per-play games, then a free daily one). Pass `reveal={false}` for a game reopened already finished, so the page doesn't scroll to it. A new game ends with this panel, not with its own card or dialog.
 - These pages add no padding, min-height or background of their own: the root layout's `<main>` pads the page.
 
+### Game boards
+
+What the boards share, so a change to one doesn't undo it:
+
+- **Nothing scrolls the page sideways.** The Crucigrama grid shrinks its cells to the screen (letters stay at 16px, below which iOS zooms into a focused field); Puzzle's piece tray scrolls inside its own box, in 2 rows, or 3 for the hard grid.
+- **Crucigrama**: the clue of the word being typed sits in a bar above the grid, with previous/next arrows that skip solved words. `sticky` doesn't work here (see Quiz screens), so `showClueBar()` scrolls it back below the header on focus, only if the typed cell stays visible. Typing skips the locked letters of solved words.
+- **Akinator**: image and question box first, answers below, newest on top.
+- **Progress** goes through `GameProgress`. Motion classes in `globals.css`: `animate-mark-in`, `animate-piece-snap`, `animate-win-pulse`, plus the quiz's `animate-answer-pop` / `animate-answer-shake`; all off under `prefers-reduced-motion`.
+- Morpion shows the player's mark before the server answers and takes it back if the move fails.
+
 ### Quiz screens
 
 Creation (`/quiz`, `QuizCreation.tsx`), play and result (`/play/mcq/[gameId]`, `MCQ.tsx`) and statistics (`/statistics/[gameId]`). Party mode (`/play/kahoot/[gameId]`, `src/components/quiz-game/`) has its own screens.

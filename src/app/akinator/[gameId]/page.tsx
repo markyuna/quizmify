@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { getBlurLevel } from "@/lib/akinator/characters";
 import { useToast } from "@/components/ui/use-toast";
 import { Button } from "@/components/ui/button";
+import GameProgress from "@/components/games/GameProgress";
 import GameResult from "@/components/games/GameResult";
 import {
   Dialog,
@@ -54,6 +55,8 @@ export default function AkinatorGamePage() {
   const [guess, setGuess] = useState("");
   const [guessing, setGuessing] = useState(false);
   const [showGuess, setShowGuess] = useState(false);
+  // Number of the turn answered on this screen, so only that one animates in.
+  const [freshTurn, setFreshTurn] = useState<number | null>(null);
   // True when the game ended on this screen, false when it was reopened finished.
   const [endedHere, setEndedHere] = useState(false);
 
@@ -96,6 +99,7 @@ export default function AkinatorGamePage() {
       setGame((g) =>
         g ? { ...g, turns: [...g.turns, data.turn], questionsAsked: data.questionsAsked } : g
       );
+      setFreshTurn(data.questionsAsked);
       setQuestion("");
     } catch (error) {
       console.error("Akinator question failed:", error);
@@ -147,65 +151,113 @@ export default function AkinatorGamePage() {
 
   const over = game.status !== "in_progress";
   const yesVerdicts = game.turns.filter((turn) => turn.verdict === "yes").length;
+  const counter = t("questionCounter", { current: game.questionsAsked, total: game.questionLimit });
+
+  // Newest first: the answer just given sits right under the question box.
+  const history =
+    game.turns.length > 0 || asking ? (
+      <section aria-labelledby="akinator-history">
+        <h2
+          id="akinator-history"
+          className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400"
+        >
+          {t("historyTitle")}
+        </h2>
+        <ol aria-live="polite" className="space-y-2">
+          {asking && (
+            <li className="rounded-2xl border border-dashed border-violet-300 bg-violet-50/70 p-3 dark:border-violet-500/40 dark:bg-violet-500/10">
+              <p className="text-sm font-semibold text-slate-800 [overflow-wrap:anywhere] dark:text-slate-100">
+                {question.trim()}
+              </p>
+              <p className="mt-1.5 flex items-center gap-2 text-xs font-medium text-violet-700 dark:text-violet-300">
+                <span aria-hidden="true" className="flex items-center gap-1">
+                  {[0, 150, 300].map((delay) => (
+                    <span
+                      key={delay}
+                      className="animate-thinking-dot h-1.5 w-1.5 rounded-full bg-violet-500 motion-reduce:animate-none dark:bg-violet-300"
+                      style={{ animationDelay: `${delay}ms` }}
+                    />
+                  ))}
+                </span>
+                {t("thinking")}
+              </p>
+            </li>
+          )}
+          {game.turns
+            .map((turn, i) => ({ turn, number: i + 1 }))
+            .reverse()
+            .map(({ turn, number }) => (
+              <li
+                key={number}
+                className={cn(
+                  "flex gap-3 rounded-2xl border border-slate-200/80 bg-white/80 p-3 dark:border-white/10 dark:bg-white/5",
+                  number === freshTurn && "animate-result-in"
+                )}
+              >
+                <span
+                  aria-hidden="true"
+                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-[11px] font-bold tabular-nums text-slate-600 dark:bg-white/10 dark:text-slate-300"
+                >
+                  {number}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-slate-800 [overflow-wrap:anywhere] dark:text-slate-100">
+                    {turn.question}
+                  </p>
+                  <div className="mt-1.5 flex flex-wrap items-start gap-x-2 gap-y-1">
+                    <span
+                      className={cn(
+                        "shrink-0 rounded-full px-2 py-0.5 text-xs font-bold uppercase tracking-wide",
+                        VERDICT_STYLE[turn.verdict]
+                      )}
+                    >
+                      {verdictLabel(turn.verdict)}
+                    </span>
+                    {turn.explanation && (
+                      <span className="min-w-0 flex-1 basis-40 text-xs leading-5 text-slate-600 [overflow-wrap:anywhere] dark:text-slate-300">
+                        {turn.explanation}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </li>
+            ))}
+        </ol>
+      </section>
+    ) : undefined;
 
   return (
-    <div className="mx-auto w-full max-w-lg sm:py-4">
-      <div className="mb-6 flex items-baseline justify-between">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{t("title")}</h1>
-        <span className="text-sm font-medium text-slate-500 dark:text-slate-400">
-          {t("questionCounter", { current: game.questionsAsked, total: game.questionLimit })}
-        </span>
+    <div className="mx-auto w-full max-w-lg space-y-4 sm:py-4">
+      <div>
+        <div className="flex items-baseline justify-between gap-3">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{t("title")}</h1>
+          <span className="shrink-0 text-sm font-semibold tabular-nums text-slate-600 dark:text-slate-300">
+            {counter}
+          </span>
+        </div>
+        <GameProgress
+          className="mt-2"
+          value={game.questionsAsked}
+          max={game.questionLimit}
+          label={counter}
+        />
       </div>
-
-      {/* Transcript */}
-      {game.turns.length > 0 && (
-        <ul className="mb-6 space-y-3">
-          {game.turns.map((turn, i) => (
-            <li
-              key={i}
-              className="rounded-2xl border border-slate-200/80 bg-white/80 p-3 backdrop-blur-xl dark:border-white/10 dark:bg-white/5"
-            >
-              <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-                {turn.question}
-              </p>
-              <div className="mt-1.5 flex items-start gap-2">
-                <span
-                  className={cn(
-                    "shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide",
-                    VERDICT_STYLE[turn.verdict]
-                  )}
-                >
-                  {verdictLabel(turn.verdict)}
-                </span>
-                {turn.explanation && (
-                  <span className="text-xs text-slate-600 dark:text-slate-300">{turn.explanation}</span>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
 
       {/* Image reveal -- sharpens as "yes" verdicts pile up; fully sharp on a win, hidden on a loss */}
       {game.imageUrl && game.status !== "lost" && (
-        <div className="mb-6">
-          <div className="relative mx-auto aspect-square w-full max-w-xs overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-200 dark:border-white/10 dark:bg-slate-800">
-            <Image
-              src={game.imageUrl}
-              alt={t("imageAlt")}
-              fill
-              sizes="320px"
-              className="object-cover"
-              style={{
-                filter: `blur(${game.status === "won" ? 0 : getBlurLevel(yesVerdicts)}px)`,
-                transform: "scale(1.1)",
-                transition: "filter 0.6s ease-out",
-              }}
-            />
-            <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
-              {t("questionCounter", { current: game.questionsAsked, total: game.questionLimit })}
-            </span>
-          </div>
+        <div className="relative mx-auto aspect-square w-40 overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-200 shadow-sm dark:border-white/10 dark:bg-slate-800 sm:w-56">
+          <Image
+            src={game.imageUrl}
+            alt={t("imageAlt")}
+            fill
+            sizes="(min-width: 640px) 224px, 160px"
+            className="object-cover"
+            style={{
+              filter: `blur(${game.status === "won" ? 0 : getBlurLevel(yesVerdicts)}px)`,
+              transform: "scale(1.1)",
+              transition: "filter 0.6s ease-out",
+            }}
+          />
         </div>
       )}
 
@@ -220,16 +272,31 @@ export default function AkinatorGamePage() {
             <textarea
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
+              onKeyDown={(e) => {
+                // Enter sends, like a chat box; Shift+Enter still breaks the line.
+                if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault();
+                  askQuestion();
+                }
+              }}
+              readOnly={asking}
+              aria-label={t("askButton")}
               placeholder={t("questionPlaceholder")}
+              enterKeyHint="send"
               maxLength={200}
               rows={2}
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus-visible:border-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/30 dark:border-white/10 dark:bg-white/5 dark:text-slate-100"
+              className="block w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-base text-slate-800 placeholder:text-slate-400 focus-visible:border-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/30 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:placeholder:text-slate-500 sm:text-sm"
             />
           )}
 
           <div className="flex gap-2">
             {!outOfQuestions && (
-              <Button onClick={askQuestion} disabled={!question.trim() || asking} className="flex-1">
+              <Button
+                onClick={askQuestion}
+                disabled={!question.trim() || asking}
+                size="lg"
+                className="h-12 min-w-0 flex-1 transition active:scale-[0.98] motion-reduce:transition-none"
+              >
                 {asking ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                 {t("askButton")}
               </Button>
@@ -237,7 +304,11 @@ export default function AkinatorGamePage() {
             <Button
               onClick={() => setShowGuess(true)}
               variant={outOfQuestions ? "default" : "outline"}
-              className={outOfQuestions ? "flex-1" : "px-6"}
+              size="lg"
+              className={cn(
+                "h-12 transition active:scale-[0.98] motion-reduce:transition-none",
+                outOfQuestions ? "flex-1" : "px-5"
+              )}
             >
               {t("guessButton")}
             </Button>
@@ -259,14 +330,18 @@ export default function AkinatorGamePage() {
           playAgainHref="/akinator"
           playAgainLabel={t("playAgain")}
           reveal={endedHere}
+          review={history}
         />
       ) : (
-        <Link
-          href="/"
-          className="mt-4 block text-center text-sm text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-        >
-          {t("backHome")}
-        </Link>
+        <>
+          {history}
+          <Link
+            href="/"
+            className="block text-center text-sm text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+          >
+            {t("backHome")}
+          </Link>
+        </>
       )}
 
       <Dialog open={showGuess} onOpenChange={setShowGuess}>
@@ -278,15 +353,24 @@ export default function AkinatorGamePage() {
             type="text"
             value={guess}
             onChange={(e) => setGuess(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.nativeEvent.isComposing) submitGuess();
+            }}
+            aria-label={t("guessPlaceholder")}
             placeholder={t("guessPlaceholder")}
+            enterKeyHint="done"
             maxLength={100}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus-visible:border-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/30 dark:border-white/10 dark:bg-white/5 dark:text-slate-100"
+            className="h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-base text-slate-800 placeholder:text-slate-400 focus-visible:border-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/30 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:placeholder:text-slate-500 sm:text-sm"
           />
           <div className="flex gap-2">
-            <Button variant="outline" onClick={() => setShowGuess(false)} className="flex-1">
+            <Button variant="outline" onClick={() => setShowGuess(false)} className="h-11 flex-1">
               {t("guessCancel")}
             </Button>
-            <Button onClick={submitGuess} disabled={!guess.trim() || guessing} className="flex-1">
+            <Button
+              onClick={submitGuess}
+              disabled={!guess.trim() || guessing}
+              className="h-11 flex-1"
+            >
               {guessing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
               {t("guessSubmit")}
             </Button>

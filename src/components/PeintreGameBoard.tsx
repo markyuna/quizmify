@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { Check, Loader2, X } from "lucide-react";
 
 import ChallengeFriendButton from "@/components/challenge/ChallengeFriendButton";
+import GameProgress from "@/components/games/GameProgress";
 import GameResult from "@/components/games/GameResult";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -238,12 +239,24 @@ export default function PeintreGameBoard({ gameId, deckKey }: Props) {
   const picked = picks[current.index];
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-violet-500 dark:text-violet-300">
-        <span>{t("progress", { current: step + 1, total })}</span>
+    <div className="mx-auto max-w-5xl space-y-5">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-widest text-violet-600 dark:text-violet-300">
+          {t("progress", { current: step + 1, total })}
+        </p>
+        <GameProgress
+          className="mt-2"
+          value={step + 1}
+          max={total}
+          label={t("progress", { current: step + 1, total })}
+        />
       </div>
 
-      <div className="lg:grid lg:grid-cols-2 lg:items-center lg:gap-8">
+      {/* Keyed on the painting so each new one slides in. */}
+      <div
+        key={current.index}
+        className="animate-result-in lg:grid lg:grid-cols-2 lg:items-center lg:gap-8"
+      >
         <div className="flex justify-center">
           <div className="inline-flex rounded-md border-[10px] border-white bg-white shadow-xl dark:border-white/90">
             {/* eslint-disable-next-line @next/next/no-img-element -- natural aspect ratio, not a fixed box */}
@@ -255,8 +268,8 @@ export default function PeintreGameBoard({ gameId, deckKey }: Props) {
           </div>
         </div>
 
-        <div className="mt-6 space-y-6 lg:mt-0">
-          <h1 className="text-center text-lg font-bold leading-snug text-slate-900 dark:text-white sm:text-xl">
+        <div className="mt-5 space-y-5 lg:mt-0">
+          <h1 className="text-center text-lg font-bold leading-snug text-slate-900 [overflow-wrap:anywhere] dark:text-white sm:text-xl">
             {current.questionText}
           </h1>
 
@@ -265,12 +278,13 @@ export default function PeintreGameBoard({ gameId, deckKey }: Props) {
               <button
                 key={opt}
                 type="button"
+                aria-pressed={picked === opt}
                 onClick={() => setPicks((p) => ({ ...p, [current.index]: opt }))}
                 className={cn(
-                  "rounded-xl border px-4 py-3 text-sm font-semibold transition-colors",
+                  "min-h-12 rounded-xl border px-4 py-3 text-sm font-semibold transition duration-150 [overflow-wrap:anywhere] active:scale-[0.98] motion-reduce:transition-none",
                   picked === opt
-                    ? "border-violet-400 bg-violet-50 text-violet-700 dark:border-violet-500/60 dark:bg-violet-500/15 dark:text-violet-200"
-                    : "border-slate-200 text-slate-700 hover:border-violet-300 dark:border-white/10 dark:text-slate-200"
+                    ? "animate-answer-pop border-violet-400 bg-violet-50 text-violet-700 shadow-sm dark:border-violet-500/60 dark:bg-violet-500/15 dark:text-violet-200"
+                    : "border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50/60 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:border-violet-400/50 dark:hover:bg-white/10"
                 )}
               >
                 {opt}
@@ -282,7 +296,8 @@ export default function PeintreGameBoard({ gameId, deckKey }: Props) {
             <Button
               onClick={handleSubmit}
               disabled={answeredCount < total || submitting}
-              className="w-full"
+              size="lg"
+              className="h-12 w-full transition active:scale-[0.98] motion-reduce:transition-none"
             >
               {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {t("seeResultButton")}
@@ -291,7 +306,8 @@ export default function PeintreGameBoard({ gameId, deckKey }: Props) {
             <Button
               onClick={() => setStep((s) => Math.min(s + 1, total - 1))}
               disabled={!picked}
-              className="w-full"
+              size="lg"
+              className="h-12 w-full transition active:scale-[0.98] motion-reduce:transition-none"
             >
               {t("nextButton")}
             </Button>

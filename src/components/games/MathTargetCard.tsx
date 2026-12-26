@@ -16,11 +16,16 @@ type MathOp = "+" | "-" | "*" | "/";
 type MathStep = { a: number; b: number; op: MathOp; result: number };
 type Tile = { id: number; value: number };
 
-const OPS: readonly { op: MathOp; icon: React.ComponentType<{ className?: string }> }[] = [
-  { op: "+", icon: Plus },
-  { op: "-", icon: Minus },
-  { op: "*", icon: X },
-  { op: "/", icon: Divide },
+// `symbol` is what the operation reads as, on screen and to screen readers.
+const OPS: readonly {
+  op: MathOp;
+  symbol: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  { op: "+", symbol: "+", icon: Plus },
+  { op: "-", symbol: "−", icon: Minus },
+  { op: "*", symbol: "×", icon: X },
+  { op: "/", symbol: "÷", icon: Divide },
 ];
 
 // Client-side mirror of applyMathOp in src/lib/games/mathTarget.ts -- kept
@@ -200,59 +205,76 @@ export default function MathTargetCard({ isAuthenticated }: MathTargetCardProps)
     );
   }
 
+  const armedTile = armedId === null ? undefined : tiles.find((tile) => tile.id === armedId);
+  const pendingSymbol = OPS.find(({ op }) => op === pendingOp)?.symbol;
+
   return (
     <div>
-      <p className="text-center text-2xl font-black text-slate-900 dark:text-white">{target}</p>
+      <p className="text-center text-3xl font-black tabular-nums text-slate-900 dark:text-white">
+        {target}
+      </p>
       <p className="text-center text-xs text-slate-500 dark:text-slate-400">{t("targetLabel")}</p>
 
-      <div className="mt-3 flex flex-wrap justify-center gap-2">
+      <div className="mt-4 flex flex-wrap justify-center gap-2">
         {tiles.map((tile) => (
-          <div key={tile.id} className="flex flex-col items-center gap-1">
-            <button
-              type="button"
-              onClick={() => handleTileClick(tile)}
-              disabled={submitAnswer.isPending}
-              className={cn(
-                "flex h-10 w-10 items-center justify-center rounded-xl border text-sm font-bold transition-colors",
-                armedId === tile.id
-                  ? "border-violet-500 bg-violet-500 text-white"
-                  : "border-slate-200 bg-white text-slate-900 hover:border-violet-300 dark:border-white/10 dark:bg-white/5 dark:text-white"
-              )}
-            >
-              {tile.value}
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSubmitTile(tile)}
-              disabled={submitAnswer.isPending}
-              className="text-[10px] font-medium text-violet-600 underline hover:text-violet-700 disabled:opacity-50 dark:text-violet-400"
-            >
-              {t("useThis")}
-            </button>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-3 flex justify-center gap-2">
-        {OPS.map(({ op, icon: Icon }) => (
           <button
-            key={op}
+            key={tile.id}
             type="button"
-            onClick={() => setPendingOp(op)}
-            disabled={armedId === null || submitAnswer.isPending}
+            aria-pressed={armedId === tile.id}
+            onClick={() => handleTileClick(tile)}
+            disabled={submitAnswer.isPending}
             className={cn(
-              "flex h-8 w-8 items-center justify-center rounded-lg border text-sm font-bold disabled:opacity-30",
-              pendingOp === op
-                ? "border-fuchsia-500 bg-fuchsia-500 text-white"
-                : "border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
+              "animate-mark-in flex h-12 min-w-12 items-center justify-center rounded-xl border px-2 text-base font-bold tabular-nums transition duration-150 active:scale-95 motion-reduce:transition-none",
+              armedId === tile.id
+                ? "scale-105 border-violet-500 bg-violet-500 text-white shadow-md shadow-violet-500/30"
+                : "border-slate-200 bg-white text-slate-900 hover:border-violet-300 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:border-violet-400/50"
             )}
           >
-            <Icon className="h-3.5 w-3.5" />
+            {tile.value}
           </button>
         ))}
       </div>
 
-      {error && <p className="mt-2 text-center text-xs font-medium text-red-500">{error}</p>}
+      <div className="mt-3 flex justify-center gap-2">
+        {OPS.map(({ op, symbol, icon: Icon }) => (
+          <button
+            key={op}
+            type="button"
+            aria-label={symbol}
+            aria-pressed={pendingOp === op}
+            onClick={() => setPendingOp(op)}
+            disabled={armedId === null || submitAnswer.isPending}
+            className={cn(
+              "flex h-11 w-11 items-center justify-center rounded-xl border transition duration-150 active:scale-95 disabled:opacity-40 motion-reduce:transition-none",
+              pendingOp === op
+                ? "border-fuchsia-500 bg-fuchsia-500 text-white shadow-md shadow-fuchsia-500/30"
+                : "border-slate-200 bg-white text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
+            )}
+          >
+            <Icon className="h-4 w-4" />
+          </button>
+        ))}
+      </div>
+
+      {/* One line, always there, so the buttons below don't jump: the error, or the operation being built. */}
+      <p
+        aria-live="polite"
+        className={cn(
+          "mt-2 min-h-5 text-center text-sm font-semibold tabular-nums",
+          error ? "text-xs text-red-500" : "text-slate-600 dark:text-slate-300"
+        )}
+      >
+        {error ?? (armedTile && pendingSymbol ? `${armedTile.value} ${pendingSymbol} ?` : "")}
+      </p>
+
+      <Button
+        type="button"
+        className="mt-2 h-11 w-full transition active:scale-[0.98] motion-reduce:transition-none"
+        disabled={!armedTile || submitAnswer.isPending}
+        onClick={() => armedTile && handleSubmitTile(armedTile)}
+      >
+        {armedTile ? t("submitValue", { value: armedTile.value }) : t("useThis")}
+      </Button>
 
       {submitAnswer.isPending && (
         <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-slate-400">

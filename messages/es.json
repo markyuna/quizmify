@@ -80,7 +80,10 @@
     "playAgain": "Jugar de nuevo",
     "backHome": "Volver a inicio",
     "scoreYou": "Vos",
-    "scoreAi": "IA"
+    "scoreAi": "IA",
+    "yourTurn": "Te toca",
+    "aiThinking": "La IA está pensando…",
+    "cellLabel": "Casilla {position}"
   },
   "MorpionStats": {
     "title": "Tus estadísticas",
@@ -140,10 +143,12 @@
     "checkTitle": "Todavía no",
     "checkKeepGoing": "Faltan respuestas o hay errores — ¡seguí!",
     "completedTitle": "¡Crucigrama resuelto!",
-    "completedXp": "+{xp} XP ganados",
     "cellAriaLabel": "Fila {row}, columna {col}",
     "across": "Horizontal",
     "down": "Vertical",
+    "prevClue": "Pista anterior",
+    "nextClue": "Pista siguiente",
+    "pickClue": "Tocá una casilla o una pista para empezar.",
     "playAgain": "Nuevo crucigrama",
     "backHome": "← Volver a inicio",
     "revealButton": "Revelar respuestas",
@@ -165,6 +170,8 @@
     "verdictYes": "Sí",
     "verdictNo": "No",
     "verdictPartial": "En parte",
+    "thinking": "Akinator está pensando…",
+    "historyTitle": "Tus preguntas",
     "guessModalTitle": "¿Quién es?",
     "guessPlaceholder": "Nombre del personaje",
     "guessCancel": "Cancelar",
@@ -317,6 +324,7 @@
     "mathTarget": {
       "targetLabel": "Objetivo",
       "useThis": "Usar este número",
+      "submitValue": "Usar {value}",
       "invalidOperation": "Esa operación no está permitida (sin resultados negativos ni con decimales)",
       "submitting": "Revisando tu resultado...",
       "comeBackTomorrow": "Ya jugaste hoy — ¡volvé mañana!",
