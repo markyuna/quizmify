@@ -136,6 +136,14 @@ A standalone game (`src/lib/peintre/`, routes `src/app/api/peintre/*`, pages `sr
 
 `/quiz/categoria/[slug]`: `Categories.<slug>.seoTitle` is both the `<title>` and the `<h1>` (what people search for, ≤49 characters because the template adds the brand); `name` stays the short label used everywhere else and in AI prompts. `CategorySampleQuestions.tsx` shows ten questions with answers for the categories listed in `src/content/categoryQuestions/`. They are written and checked by hand in all three languages: never fill them from the AI question cache. Only promise "questions and answers" in the title of a category that has them.
 
+### Quiz screens
+
+Creation (`/quiz`, `QuizCreation.tsx`), play and result (`/play/mcq/[gameId]`, `MCQ.tsx`) and statistics (`/statistics/[gameId]`). Party mode (`/play/kahoot/[gameId]`, `src/components/quiz-game/`) has its own screens.
+
+- **Pinned action bars** ("Generate" below `lg`, "Next" on phones): mark the element with `data-bottom-bar="lg"|"sm"` and give it `h-[var(--bottom-bar-height)]`; `globals.css` then makes the page leave room for it and moves the chat bubble above it. It must be outside any `backdrop-blur` ancestor, which would capture its `fixed` position, and `sticky` doesn't work here (`body` is `overflow-x: hidden`).
+- **Result and statistics share** `src/components/results/`: `ScoreSummary` (score ring), `ResultActions` (three labelled actions, the rest as icons) and `RelatedTopics` (server component: up to 3 topics of the same category, `getRelatedTopics()`, never calls OpenAI). `/quiz/mistakes` creates a game when opened, so links to it need `prefetch={false}`.
+- After an answer `MCQ.tsx` scrolls the feedback into view, clear of the bar. Anything rendered from the current time must start from a fixed value (see `now`) or hydration breaks.
+
 ### Homepage layout
 
 `src/app/page.tsx`, in order: Hero (with the topic search) → daily challenge + community → games → categories → topics → why Quizmify → mascot CTA.

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 
 import FinishedQuizGuard from "@/components/FinishedQuizGuard";
 import MCQ from "@/components/MCQ";
+import RelatedTopics from "@/components/results/RelatedTopics";
 import { getChallengeIdOfGame } from "@/lib/challenge";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
@@ -94,6 +96,14 @@ export default async function MCQPage({ params }: MCQPageProps) {
         isGuest={!userId}
         initialNeuronsCorrectTowardNext={initialNeuronsCorrectTowardNext}
         challengeId={challengeId}
+        // Guests never see the result screen before signing up.
+        relatedTopics={
+          userId && (
+            <Suspense fallback={null}>
+              <RelatedTopics game={game} questionCount={game.questions.length} />
+            </Suspense>
+          )
+        }
       />
     </FinishedQuizGuard>
   );

@@ -255,3 +255,37 @@ export async function getCategoryTopicCountsByLocale(locale: Locale): Promise<Re
     ])
   );
 }
+
+const RELATED_TOPICS_POOL = 40;
+
+/**
+ * Up to `limit` other topics of the category, picked at random among its
+ * latest ones, for "keep playing" links after a quiz. Only topics written in
+ * `locale`: unlike getCategoryTopics() this never translates, so it never
+ * calls OpenAI nor writes anything.
+ */
+export async function getRelatedTopics(
+  categorySlug: string,
+  topic: string,
+  locale: Locale,
+  limit = 3
+): Promise<string[]> {
+  const rows = await prisma.categoryTopic.findMany({
+    where: { categorySlug, hidden: false, language: locale },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    take: RELATED_TOPICS_POOL,
+    select: { topicDisplay: true },
+  });
+
+  const played = topic.trim().toLowerCase();
+  // By lower-cased text: topicNormalized keeps the case, so the same topic can be in twice.
+  const pool = [...new Map(rows.map((row) => [row.topicDisplay.trim().toLowerCase(), row.topicDisplay])).entries()]
+    .filter(([key]) => key !== played)
+    .map(([, display]) => display);
+
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, limit);
+}

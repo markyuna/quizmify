@@ -1,35 +1,11 @@
-import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
-import QuizCreation from "@/components/QuizCreation";
-import { getAuthSession } from "@/lib/nextauth";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("PageMeta");
-  return {
-    title: t("createQuiz.title"),
-  };
-}
+type DashboardQuizPageProps = {
+  searchParams: Promise<{ topic?: string }>;
+};
 
-interface QuizPageProps {
-  searchParams: {
-    topic?: string;
-  };
-}
-
-export default async function QuizPage({ searchParams }: QuizPageProps) {
-  const session = await getAuthSession();
-
-  if (!session?.user) {
-    redirect("/");
-  }
-
-  const topicParam =
-    searchParams.topic &&
-    searchParams.topic !== "undefined" &&
-    searchParams.topic !== "null"
-      ? searchParams.topic
-      : "";
-
-  return <QuizCreation topicParam={topicParam} isGuest={false} />;
+/** Old address of the quiz creation page, kept for saved links. */
+export default async function DashboardQuizPage({ searchParams }: DashboardQuizPageProps) {
+  const { topic } = await searchParams;
+  redirect(typeof topic === "string" && topic ? `/quiz?topic=${encodeURIComponent(topic)}` : "/quiz");
 }
