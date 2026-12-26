@@ -246,3 +246,8 @@ export type PeintreGame = Prisma.PeintreGameModel
  * 
  */
 export type UserDailyFreeGame = Prisma.UserDailyFreeGameModel
+/**
+ * Model TrafficPageView
+ * 
+ */
+export type TrafficPageView = Prisma.TrafficPageViewModel

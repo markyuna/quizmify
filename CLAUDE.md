@@ -160,6 +160,17 @@ Transactional/reminder emails (streak reminders, daily challenge nudges, weekly 
 
 - **Chat message notifications** (`src/lib/chatNotifications.ts`, one toggle: `NotificationPreference.chatMessageNotifications`): push users get a Web Push from the send route (`after()` → `notifyNewChatMessage`) only for the *first* unread message per conversation, skipped if the recipient was seen in the last 90 s (visible tab); title = sender's name, body = first 100 chars. Everyone else gets an evening email digest from the cron (`loadChatDigests` → `ChatUnreadDigestEmail`): messages unread for >1 h, newer than the last `chat_unread_digest` log and the recipient's last read, current friends only, names + counts and **never message text**. Outside the engagement cap. Both link to `/?chat=<friendId>` (or `?chat=open`), which `ChatProvider` reads once on load and strips (`src/lib/chatLinks.ts`); `ChatPanel` loads contacts page 1 so a deep-linked conversation still shows the friend's name. In-app: `ChatPushBanner` (top of the chat contacts list) offers to turn push on for this device — shown only while push is possible but off, the chat preference is on and it wasn't dismissed in the last 30 days; `ChatNewMessageToast` (mounted by `ChatRoot`) rides the bubble's 30 s unread poll — `/api/chat/unread-count` returns `{ count, latest }` (`getChatUnreadSummary`) — and toasts "X wrote to you" with a button to open the chat when the newest unread message is newer than at the last poll (first poll = baseline; never while the panel is open or on `/play/`). Push device state lives in `usePushSubscription` (shared with `PushNotificationsToggle`).
 
+### Admin & traffic analytics
+
+`/admin` (sections listed in `src/components/admin/AdminNav.tsx`; only `/admin/traffic` so far). Access: `getAdminSession()` / `isAdminUserId()` in `src/lib/admin.ts`, an allowlist of User ids in `ADMIN_USER_IDS` (ids, not emails: credentials sign-up doesn't verify the address). Check it in **every** admin page and route; non-admins get a 404, never a 403.
+
+- **Collection** (`src/lib/traffic/`, `TrafficTracker.tsx` in the root layout → `POST /api/traffic`, then `/api/traffic/ping`): one `TrafficPageView` row per route view, first-party and cookieless. Never stores the IP, the raw user agent or a user id; `visitorHash` is an HMAC of day + IP + UA, so it changes daily and multi-day "visitors" is a sum of daily uniques. `normalizePath()` strips record ids from paths — **add new `[id]` routes to its `ID_ROUTES`**. Only `VERCEL_ENV === "production"` records (previews and local share the prod DB); `TRAFFIC_COLLECT=1` forces it, for a throwaway database only.
+- **Excluded**: signed-in admins (server-side), any browser that opened `/admin` or used the opt-out switch on `/confidentialite` (`TRAFFIC_OPT_OUT_KEY` in localStorage), and DNT/GPC browsers.
+- **Traffic quality** is per visitor per day: `bot` (declared/automated browser), `human` (real input on some page), `suspect` (neither — mostly scrapers with ordinary user agents). The dashboard defaults to `human`.
+- **Reporting** (`report.ts`): one SQL round trip. Visits aren't stored, they're rebuilt with a 30-min gap measured from `lastSeenAt` (so a long game on one page isn't split). Filters select whole visits. The previous period is cut at the same elapsed time.
+- **Retention**: 25 months (`TRAFFIC_RETENTION_MONTHS`), purged by the daily-challenge cron. The privacy policy states this figure and what is collected — change them together.
+- The table was created by hand from `prisma/sql/traffic-page-view.sql`, which also enables RLS like every other table (`db push` alone doesn't).
+
 ### Internationalization
 
 `next-intl` with **cookie-based** locale selection (`src/i18n/get-locale.ts`) — no `[locale]` URL routing or `middleware.ts`. Locale is read from a cookie, falling back to `Accept-Language`, falling back to `DEFAULT_LOCALE` (`src/i18n/locales.ts`). Message catalogs are `messages/{en,es,fr}.json`. Server code that needs the current locale outside of a React tree (e.g. `/api/game`) calls `getRequestLocale()` directly rather than a next-intl hook.
@@ -206,6 +217,8 @@ NEXTAUTH_URL              # App base URL
 OPENAI_API_KEY            # OpenAI API key
 OPENAI_MODEL              # (optional) defaults to gpt-4o
 OPENAI_IMAGE_MODEL        # (optional) Puzzle Mode + Puzzle du Jour image model, defaults to gpt-image-2.6-sunburst (gpt-image-1 was shut down 2026-10-23)
+ADMIN_USER_IDS            # (optional) comma-separated User ids allowed into /admin; unset = nobody
+TRAFFIC_COLLECT           # (optional) "1" records traffic outside production -- throwaway databases only
 STRIPE_SECRET_KEY         # Stripe API key
 STRIPE_PRICE_ID           # Stripe Price ID for the Pro subscription
 STRIPE_WEBHOOK_SECRET     # Stripe webhook signing secret

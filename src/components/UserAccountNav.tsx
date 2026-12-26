@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 import { LogOut } from "lucide-react";
 
 import UserAvatar from "./UserAvatar";
-import { ACCOUNT_LINKS } from "./nav/accountLinks";
+import { ACCOUNT_LINKS, ADMIN_LINK } from "./nav/accountLinks";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,9 +19,10 @@ import {
 
 type Props = {
   user: Pick<User, "name" | "image" | "email">;
+  isAdmin: boolean;
 };
 
-const UserAccountNav = ({ user }: Props) => {
+const UserAccountNav = ({ user, isAdmin }: Props) => {
   const t = useTranslations("UserMenu");
 
   return (
@@ -75,7 +76,7 @@ const UserAccountNav = ({ user }: Props) => {
 
         <DropdownMenuSeparator className="bg-slate-200 dark:bg-white/10" />
 
-        {ACCOUNT_LINKS.map((link, index) => (
+        {(isAdmin ? [...ACCOUNT_LINKS, ADMIN_LINK] : ACCOUNT_LINKS).map((link, index) => (
           <DropdownMenuItem
             key={link.href}
             asChild

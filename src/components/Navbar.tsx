@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
+import { isAdminUserId } from "@/lib/admin";
 import { getAuthSession } from "@/lib/nextauth";
 import { prisma } from "@/lib/db";
 import { isEffectivelyPro } from "@/lib/paywall";
@@ -35,6 +36,7 @@ export default async function Navbar() {
     session?.user?.id ? getUnreadNotificationCount(session.user.id) : Promise.resolve(0),
   ]);
   const isPro = user ? isEffectivelyPro(user) : false;
+  const isAdmin = isAdminUserId(session?.user?.id);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/70">
@@ -54,14 +56,19 @@ export default async function Navbar() {
               inside MobileMenu instead. */}
           <div className="hidden lg:inline-flex">
             {session?.user ? (
-              <UserAccountNav user={session.user} />
+              <UserAccountNav user={session.user} isAdmin={isAdmin} />
             ) : (
               <Link href="/login" className={cn(buttonVariants())}>
                 {t("signIn")}
               </Link>
             )}
           </div>
-          <MobileMenu isPro={isPro} isLoggedIn={!!session?.user} user={session?.user ?? null} />
+          <MobileMenu
+            isPro={isPro}
+            isAdmin={isAdmin}
+            isLoggedIn={!!session?.user}
+            user={session?.user ?? null}
+          />
         </div>
       </div>
     </header>

@@ -91,7 +91,8 @@ export const ModelName = {
   AkinatorGame: 'AkinatorGame',
   CrucigramaGame: 'CrucigramaGame',
   PeintreGame: 'PeintreGame',
-  UserDailyFreeGame: 'UserDailyFreeGame'
+  UserDailyFreeGame: 'UserDailyFreeGame',
+  TrafficPageView: 'TrafficPageView'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -720,6 +721,29 @@ export const UserDailyFreeGameScalarFieldEnum = {
 } as const
 
 export type UserDailyFreeGameScalarFieldEnum = (typeof UserDailyFreeGameScalarFieldEnum)[keyof typeof UserDailyFreeGameScalarFieldEnum]
+
+
+export const TrafficPageViewScalarFieldEnum = {
+  id: 'id',
+  createdAt: 'createdAt',
+  lastSeenAt: 'lastSeenAt',
+  visitorHash: 'visitorHash',
+  path: 'path',
+  referrerHost: 'referrerHost',
+  source: 'source',
+  utmMedium: 'utmMedium',
+  utmCampaign: 'utmCampaign',
+  country: 'country',
+  device: 'device',
+  browser: 'browser',
+  os: 'os',
+  language: 'language',
+  engagedMs: 'engagedMs',
+  interacted: 'interacted',
+  isBot: 'isBot'
+} as const
+
+export type TrafficPageViewScalarFieldEnum = (typeof TrafficPageViewScalarFieldEnum)[keyof typeof TrafficPageViewScalarFieldEnum]
 
 
 export const SortOrder = {
