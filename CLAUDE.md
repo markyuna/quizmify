@@ -28,6 +28,8 @@ Quizmify is a Next.js 16 app-router application. Users sign in with Google OAuth
 
 - **PostgreSQL via Supabase + Prisma** (`src/lib/db.ts`): persists users, games, questions, attempts, XP/levels, streaks, trophies, certificates, friendships, referrals, guest attempts, and notification logs. Prisma client is generated into `src/generated/prisma/` (non-standard output path set in `prisma/schema.prisma`). Always import from `@/generated/prisma/client`, not from `@prisma/client`.
 
+- **`updateMany()` with a condition is not a lock.** With `relationMode = "prisma"` it selects the matching ids, then updates them without checking the condition again, so simultaneous requests all get `count: 1`. Where that matters, use one raw `UPDATE … WHERE … RETURNING` (see `resetPassword()`).
+
 - **Supabase JS client** (`src/lib/supabase-admin.ts`): used as a question cache (`mcq_questions` table, mirrored by the `McqQuestion` model for reference — Prisma never queries it directly). The cache-then-generate pipeline lives in `src/lib/questionSourcing.ts`'s `sourceQuestions()`: fetch a pool of cached questions (`amount * 3`, deduped by question text), top it up with OpenAI generation when thin, save new questions back to the cache, then shuffle and slice. Both `/api/game` and the adaptive-difficulty next-batch route share this function so cache growth and randomization behave identically.
 
 Many models carry inline schema comments explaining *why* a field exists (e.g. why `Certificate.topic` defaults to `""` instead of `null`, why `DailyChallenge.date` is a string, why XP is never clamped but level is capped for free users, why `UserDailyAttempt` exists purely to dedupe XP, why `NeuronTransaction` is an append-only ledger rather than a running counter, why `CuratedQuizCompletion` and `CategoryRecommendationMascota` exist) — read `prisma/schema.prisma` directly rather than re-deriving that reasoning.
@@ -37,6 +39,12 @@ Many models carry inline schema comments explaining *why* a field exists (e.g. w
 NextAuth v4 with the Prisma adapter and both Google and Credentials (bcrypt) providers. Session strategy is **JWT**, not database — Credentials sign-in can't revalidate against a DB session on every request, so all providers use JWT once signed in; the adapter still creates/links `User`/`Account` rows for Google sign-ins. `getAuthSession()` (`src/lib/nextauth.ts`) is the server-side helper used in every route/page that needs the current user — it also enforces a 30-minute idle timeout server-side (`IDLE_TIMEOUT_MS`), bumped by the client's idle-timeout hook via `useSession().update()`.
 
 **Login and register pages** share `AuthLayout` (Google button first, then the email form) and `AuthField` (`src/components/auth/`). The messages in `src/schemas/form/auth.ts` are keys of `Auth.errors`, translated by the field. Google errors come back as `/login?error=OAuth…`. The idle sign-out passes the current page as `callbackUrl`.
+
+**Forgotten password** (`src/lib/passwordReset.tsx`, limits in `passwordResetConfig.ts`): `/forgot-password` → email with a link → `/reset-password` → signed in. Routes under `/api/auth/password-reset/*` (request, `check`, `confirm`). `PasswordResetToken` is created by hand from `prisma/sql/password-reset.sql`.
+
+- **Never reveal whether an email has an account**: the request always gets the same answer, and the lookup and the email happen in `after()` so the time doesn't tell either. Over the limit (3 an hour, 10 a day per account) it silently sends nothing. A Google-only account is told by email to use Google.
+- **The token never reaches a server log or a statistic**: only its SHA-256 is stored, the link carries it after `#`, the page strips it from the address at once and `VercelInsights.tsx` drops the hash. Opening the link doesn't use it up (mail scanners open links); saving does, along with the account's other links.
+- Sessions open on other devices aren't closed (JWT): they end after 30 idle minutes.
 
 ### Profile photo
 
