@@ -11,6 +11,7 @@ import { findCuratedQuiz } from "@/lib/curatedQuizzes/registry";
 import { normalizeTopic } from "@/lib/topicUtils";
 import { guestIdSchema } from "@/schemas/form/guestGame";
 import { reportRouteError } from "@/lib/errors/report";
+import { lockUser } from "@/lib/userLock";
 
 const claimQuizSchema = z.object({ guestId: guestIdSchema });
 
@@ -63,6 +64,7 @@ export async function POST(req: Request) {
     }
 
     const result = await prisma.$transaction(async (tx) => {
+      await lockUser(tx, userId);
       let xpAwarded = 0;
       const claimedGameIds: string[] = [];
 
@@ -76,9 +78,7 @@ export async function POST(req: Request) {
         const correctAnswers = answeredQuestions.filter((q) => q.isCorrect).length;
         const score = Math.round((correctAnswers / totalQuestions) * 100);
 
-        // Race-safe the same way claimGuestAttempts is: scoped to
-        // claimedAt: null, so only one concurrent request can win the flip
-        // (e.g. a duplicate retry firing before the first one committed).
+        // A duplicate retry waits at lockUser(), then matches nothing here.
         const claimResult = await tx.game.updateMany({
           where: { id: game.id, userId: null, claimedAt: null },
           data: { userId, claimedAt: new Date(), score, timeEnded: game.timeEnded ?? new Date() },

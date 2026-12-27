@@ -11,6 +11,7 @@ import { akinatorGuessSchema } from "@/schemas/form/akinator";
 import { validateGuess } from "@/lib/akinator/ai";
 import { getCharacterName } from "@/lib/akinator/characters";
 import { AKINATOR_WIN_XP, MAX_QUESTIONS } from "@/lib/akinator/config";
+import { lockUser } from "@/lib/userLock";
 
 type Params = { params: Promise<{ gameId: string }> };
 
@@ -48,10 +49,10 @@ export async function POST(request: Request, { params }: Params) {
   if (!correct) {
     // Own $transaction, independent of the "won" branch below (mutually
     // exclusive paths): the lost-flip and the Pro daily-free-game mark
-    // commit together. The conditional updateMany stays the idempotency
-    // guard -- only the request that actually moves the row out of
+    // commit together. Only the request that actually moves the row out of
     // in_progress (count === 1) marks the quota.
     await prisma.$transaction(async (tx) => {
+      await lockUser(tx, userId);
       const flipped = await tx.akinatorGame.updateMany({
         where: { id: game.id, status: "in_progress" },
         data: { status: "lost", guessedName: parsed.data.guess, completedAt: new Date() },
@@ -84,8 +85,9 @@ export async function POST(request: Request, { params }: Params) {
   const score = Math.max(0, MAX_QUESTIONS - game.questionsAsked);
 
   const result = await prisma.$transaction(async (tx) => {
-    // Conditional flip -- only the call that moves the row out of
-    // in_progress credits XP, so a double-submitted guess can't double-pay.
+    // Only the call that moves the row out of in_progress credits XP:
+    // simultaneous ones wait at the lock, then match nothing.
+    await lockUser(tx, userId);
     const flipped = await tx.akinatorGame.updateMany({
       where: { id: game.id, status: "in_progress" },
       data: {

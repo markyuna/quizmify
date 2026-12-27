@@ -22,10 +22,10 @@ export async function recordChallengeFinish(gameId: string): Promise<void> {
     const finishedAt = new Date();
     // Only the first call for a game goes on: a guest's quiz ends once when
     // they answer the last question and again when they sign up.
-    const { count } = await prisma.quizChallengePlay.updateMany({
-      where: { gameId, finishedAt: null },
-      data: { finishedAt },
-    });
+    // One statement, because updateMany() would let two calls in (see userLock.ts).
+    const count = await prisma.$executeRaw`
+      UPDATE "QuizChallengePlay" SET "finishedAt" = ${finishedAt}
+      WHERE "gameId" = ${gameId} AND "finishedAt" IS NULL`;
     if (count > 0) await notifyCreator(gameId, finishedAt);
   } catch (error) {
     reportError("Challenge result", error);

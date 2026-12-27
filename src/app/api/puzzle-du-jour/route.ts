@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
+import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { trackFunnelEvent } from "@/lib/traffic/events";
@@ -11,14 +12,22 @@ import { puzzleDuJourCreateSchema } from "@/schemas/form/puzzleDuJour";
 import { PUZZLE_DU_JOUR_DAILY_LIMIT, PUZZLE_DU_JOUR_GRID, getTodayDateKey } from "@/lib/puzzleDuJour";
 import { generatePuzzleDuJourImage, isContentPolicyViolation } from "@/lib/puzzleDuJourImage";
 import { reportError, reportRouteError } from "@/lib/errors/report";
+import { lockUser } from "@/lib/userLock";
 
 function jsonError(message: string, status: number, details?: unknown) {
   return NextResponse.json(details ? { error: message, details } : { error: message }, { status });
 }
 
-/** Thrown inside the transaction below to roll back a game created against
- * a ticket that another concurrent request already consumed first. */
-class TicketAlreadyConsumedError extends Error {}
+const countPlayedToday = (client: Prisma.TransactionClient, userId: string, date: string) =>
+  client.puzzleDuJourGame.count({ where: { userId, date } });
+
+/** Oldest ticket first when more than one has accumulated. */
+const findTicket = (client: Prisma.TransactionClient, userId: string) =>
+  client.neuronUnlock.findFirst({
+    where: { userId, gameKey: "puzzleDuJour", status: "available" },
+    orderBy: { purchasedAt: "asc" },
+    select: { id: true },
+  });
 
 export async function POST(req: Request) {
   try {
@@ -33,31 +42,17 @@ export async function POST(req: Request) {
     if (!user) return jsonError("Unauthorized", 401);
 
     const isPro = isEffectivelyPro(user);
-    // Set only when a non-Pro user is spending a previously-purchased
-    // ticket instead of their Pro daily allowance -- marked "used" only
-    // after the game below is actually created, never before (see the
-    // update near the end of this handler).
-    let consumedUnlockId: string | null = null;
     const date = getTodayDateKey();
 
+    // A paid, non-expiring ticket is not subject to
+    // PUZZLE_DU_JOUR_DAILY_LIMIT: that cap bounds Pro's free daily allowance.
+    // Checked here to fail before paying for an image, and again below.
     if (isPro) {
-      const playedToday = await prisma.puzzleDuJourGame.count({ where: { userId, date } });
-      if (playedToday >= PUZZLE_DU_JOUR_DAILY_LIMIT) {
+      if ((await countPlayedToday(prisma, userId, date)) >= PUZZLE_DU_JOUR_DAILY_LIMIT) {
         return jsonError("PUZZLE_DU_JOUR_DAILY_LIMIT_REACHED", 403);
       }
-    } else {
-      // Not subject to PUZZLE_DU_JOUR_DAILY_LIMIT -- that cap bounds Pro's
-      // free daily allowance, not a paid, non-expiring ticket. Oldest
-      // ticket first (FIFO) when more than one has accumulated.
-      const availableUnlock = await prisma.neuronUnlock.findFirst({
-        where: { userId, gameKey: "puzzleDuJour", status: "available" },
-        orderBy: { purchasedAt: "asc" },
-        select: { id: true },
-      });
-      if (!availableUnlock) {
-        return jsonError("PUZZLE_DU_JOUR_REQUIRES_PRO", 403);
-      }
-      consumedUnlockId = availableUnlock.id;
+    } else if (!(await findTicket(prisma, userId))) {
+      return jsonError("PUZZLE_DU_JOUR_REQUIRES_PRO", 403);
     }
 
     const body = await req.json();
@@ -94,50 +89,40 @@ export async function POST(req: Request) {
       }
     }
 
-    // Game creation and ticket consumption are one transaction on purpose:
-    // if another concurrent request already consumed this exact ticket
-    // between the availability check above and now, the atomic updateMany
-    // below affects 0 rows and we throw -- rolling the just-created game
-    // back out too, instead of a manual delete() after the fact (which
-    // would leave a window where an unbacked game briefly exists). Image
-    // generation already happened before this point either way; a request
-    // that loses this race pays that cost without getting a game, same as
-    // if it had never found a ticket at all.
-    let game: { id: string };
-    try {
-      game = await prisma.$transaction(async (tx) => {
-        const created = await tx.puzzleDuJourGame.create({
-          data: {
-            userId,
-            date,
-            topic,
-            topicNormalized,
-            language,
-            difficulty: parsed.difficulty,
-            gridCols,
-            gridRows,
-            imageUrl,
-            status: "in_progress",
-          },
+    // Simultaneous requests take turns here, so each one sees the games and
+    // tickets the previous one used up. One that finds nothing left has paid
+    // for its image for nothing, but doesn't get a game.
+    const game = await prisma.$transaction(async (tx) => {
+      await lockUser(tx, userId);
+
+      if (isPro) {
+        if ((await countPlayedToday(tx, userId, date)) >= PUZZLE_DU_JOUR_DAILY_LIMIT) return null;
+      } else {
+        const ticket = await findTicket(tx, userId);
+        if (!ticket) return null;
+        await tx.neuronUnlock.update({
+          where: { id: ticket.id },
+          data: { status: "used", usedAt: new Date() },
         });
-
-        if (consumedUnlockId) {
-          const consumed = await tx.neuronUnlock.updateMany({
-            where: { id: consumedUnlockId, status: "available" },
-            data: { status: "used", usedAt: new Date() },
-          });
-          if (consumed.count !== 1) {
-            throw new TicketAlreadyConsumedError();
-          }
-        }
-
-        return created;
-      });
-    } catch (error) {
-      if (error instanceof TicketAlreadyConsumedError) {
-        return jsonError("PUZZLE_DU_JOUR_REQUIRES_PRO", 403);
       }
-      throw error;
+
+      return tx.puzzleDuJourGame.create({
+        data: {
+          userId,
+          date,
+          topic,
+          topicNormalized,
+          language,
+          difficulty: parsed.difficulty,
+          gridCols,
+          gridRows,
+          imageUrl,
+          status: "in_progress",
+        },
+      });
+    });
+    if (!game) {
+      return jsonError(isPro ? "PUZZLE_DU_JOUR_DAILY_LIMIT_REACHED" : "PUZZLE_DU_JOUR_REQUIRES_PRO", 403);
     }
 
     await trackFunnelEvent("account_game", userId);

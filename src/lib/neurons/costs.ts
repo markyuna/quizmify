@@ -15,8 +15,8 @@ export function isNeuronUnlockGameKey(value: string): value is NeuronUnlockGameK
 }
 
 // Direct per-play debit, not a purchasable ticket like NEURON_UNLOCK_COSTS
-// above -- Morpion charges this at game-creation time via its own
-// updateMany decrement (see /api/morpion/route.ts), never through
+// above -- Morpion charges this at game-creation time with spendNeurons()
+// (see /api/morpion/route.ts), never through
 // /api/neurons/unlock or a NeuronUnlock row. Kept out of
 // NEURON_UNLOCK_COSTS on purpose: adding it there would let a user "buy" a
 // NeuronUnlock ticket for morpion through the generic unlock endpoint that
@@ -25,22 +25,22 @@ export function isNeuronUnlockGameKey(value: string): value is NeuronUnlockGameK
 export const MORPION_COST_PER_GAME = 50;
 
 // Same kind of direct per-play debit as MORPION_COST_PER_GAME -- charged in
-// the game-creation transaction (POST /api/akinator) via an updateMany
-// decrement, logged as a `spend_akinator` NeuronTransaction. Not a
+// the game-creation transaction (POST /api/akinator) with
+// spendNeurons(), logged as a `spend_akinator` NeuronTransaction. Not a
 // NeuronUnlock ticket.
 export const AKINATOR_COST_PER_GAME = 50;
 
 // Same kind of direct per-play debit as MORPION_COST_PER_GAME /
 // AKINATOR_COST_PER_GAME -- charged in the game-creation transaction (POST
-// /api/crucigrama) via an updateMany decrement, logged as a
+// /api/crucigrama) with spendNeurons(), logged as a
 // `spend_crucigrama` NeuronTransaction. Not a NeuronUnlock ticket. FIXED
 // regardless of the chosen difficulty: difficulty only changes the number
 // and size of the words, never the price.
 export const CRUCIGRAMA_COST_PER_GAME = 50;
 
 // Same kind of direct per-play debit as MORPION / AKINATOR / CRUCIGRAMA --
-// charged in the game-creation transaction (POST /api/peintre) via an
-// updateMany decrement, logged as a `spend_peintre` NeuronTransaction. Not a
+// charged in the game-creation transaction (POST /api/peintre) with
+// spendNeurons(), logged as a `spend_peintre` NeuronTransaction. Not a
 // NeuronUnlock ticket. FIXED regardless of the chosen deck.
 export const PEINTRE_COST_PER_GAME = 50;
 

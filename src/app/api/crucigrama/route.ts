@@ -3,20 +3,30 @@ import { z } from "zod";
 
 import { getAuthSession } from "@/lib/nextauth";
 import { trackFunnelEvent } from "@/lib/traffic/events";
+import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/db";
 import { isEffectivelyPro } from "@/lib/paywall";
 import { getTodayDateKey } from "@/lib/guestPlay";
 import { getRequestLocale } from "@/i18n/get-locale";
 import { normalizeTopic } from "@/lib/topicUtils";
+import { spendNeurons } from "@/lib/neurons";
 import { CRUCIGRAMA_COST_PER_GAME } from "@/lib/neurons/costs";
 import { CRUCIGRAMA_GAME_KEY } from "@/lib/crucigrama";
 import { crucigramaCreateSchema } from "@/schemas/form/crucigrama";
 import { buildCrosswordPuzzle } from "@/lib/crucigrama/generate";
 import { reportRouteError } from "@/lib/errors/report";
+import { lockUser } from "@/lib/userLock";
 
 function jsonError(error: string, status: number) {
   return NextResponse.json({ error }, { status });
 }
+
+const findOpenGame = (client: Prisma.TransactionClient, userId: string) =>
+  client.crucigramaGame.findFirst({
+    where: { userId, status: "in_progress" },
+    orderBy: { createdAt: "desc" },
+    select: { id: true },
+  });
 
 /**
  * Create a Crucigrama game. Free users pay CRUCIGRAMA_COST_PER_GAME up front
@@ -44,11 +54,7 @@ export async function POST(req: Request) {
     const isPro = isEffectivelyPro(user);
 
     // One in-progress game at a time, Pro or not -- same guard as akinator/morpion.
-    const openGame = await prisma.crucigramaGame.findFirst({
-      where: { userId, status: "in_progress" },
-      orderBy: { createdAt: "desc" },
-      select: { id: true },
-    });
+    const openGame = await findOpenGame(prisma, userId);
     if (openGame) return NextResponse.json({ gameId: openGame.id });
 
     const parsed = crucigramaCreateSchema.parse(await req.json());
@@ -68,8 +74,8 @@ export async function POST(req: Request) {
       })) !== null;
     const chargeNeurons = !isPro || freeQuotaUsed;
 
-    // Cheap fail-fast before spending an OpenAI call. The atomic decrement in
-    // the transaction below is still the real guard against a race.
+    // Cheap fail-fast before spending an OpenAI call. spendNeurons() in the
+    // transaction below is the real check.
     if (chargeNeurons && user.neuronsBalance < CRUCIGRAMA_COST_PER_GAME) {
       return jsonError("INSUFFICIENT_NEURONS", 402);
     }
@@ -104,20 +110,20 @@ export async function POST(req: Request) {
     }
 
     const game = await prisma.$transaction(async (tx) => {
+      // A simultaneous request may have opened a game since the check above:
+      // hand that one back instead of charging twice.
+      await lockUser(tx, userId);
+      const justOpened = await findOpenGame(tx, userId);
+      if (justOpened) return justOpened;
+
       if (chargeNeurons) {
-        const debited = await tx.user.updateMany({
-          where: { id: userId, neuronsBalance: { gte: CRUCIGRAMA_COST_PER_GAME } },
-          data: { neuronsBalance: { decrement: CRUCIGRAMA_COST_PER_GAME } },
+        const paid = await spendNeurons(tx, {
+          userId,
+          type: "spend_crucigrama",
+          cost: CRUCIGRAMA_COST_PER_GAME,
+          gameKey: CRUCIGRAMA_GAME_KEY,
         });
-        if (debited.count === 0) throw new Error("INSUFFICIENT_NEURONS");
-        await tx.neuronTransaction.create({
-          data: {
-            userId,
-            type: "spend_crucigrama",
-            amount: -CRUCIGRAMA_COST_PER_GAME,
-            gameKey: CRUCIGRAMA_GAME_KEY,
-          },
-        });
+        if (!paid) throw new Error("INSUFFICIENT_NEURONS");
       }
       return tx.crucigramaGame.create({
         data: {

@@ -3,6 +3,7 @@ import { GuestGameKey } from "@/generated/prisma/client";
 
 import { prisma } from "@/lib/db";
 import { registerQuizActivity } from "@/lib/streak";
+import { lockUser } from "@/lib/userLock";
 import { calculateEarnedXpBreakdown, calculateLevel } from "@/lib/xp";
 import { FREE_LEVEL_CAP } from "@/lib/stripe";
 import { isEffectivelyPro } from "@/lib/pro";
@@ -273,11 +274,9 @@ export type ClaimGuestAttemptsResult = {
  * never gets claimed or paid out again, and calling with nothing left to
  * claim is a no-op.
  *
- * Race-safe against two concurrent claims for the same guestId (e.g. a
- * duplicate retry firing before the first one committed): the update is
- * scoped to claimedByUserId: null, so Postgres row locking guarantees only
- * one transaction can flip a given row from null, and XP is summed only
- * over the rows this call actually won.
+ * Race-safe against two simultaneous claims by one account (e.g. a
+ * duplicate retry firing before the first one committed): the second waits
+ * at lockUser(), then finds nothing left to claim.
  *
  * Per-row, this is also the other UserDailyAttempt integration point (see
  * submitGuestAttempt's for the first one): a guestId can carry a pending
@@ -297,11 +296,7 @@ export type ClaimGuestAttemptsResult = {
  * *this* loop for the same gameKey+day (e.g. the fr and es challenge both
  * played the same UTC day) are still handled safely -- a transaction sees
  * its own uncommitted writes, so the second candidate's findUnique sees
- * the first candidate's create. A genuinely concurrent second
- * claimGuestAttempts call landing at the exact same instant can still hit
- * the constraint and abort that whole call -- an accepted, safe failure
- * mode (nothing partially commits) that the next retry (GuestRoundClaim
- * already retries on every page load) resolves cleanly.
+ * the first candidate's create.
  */
 export async function claimGuestAttempts(
   userId: string,
@@ -309,6 +304,7 @@ export async function claimGuestAttempts(
   now: Date = new Date()
 ): Promise<ClaimGuestAttemptsResult> {
   return prisma.$transaction(async (tx) => {
+    await lockUser(tx, userId);
     const candidates = await tx.guestAttempt.findMany({
       where: { guestId, claimedByUserId: null },
       select: { id: true },
@@ -329,8 +325,7 @@ export async function claimGuestAttempts(
       return { claimedCount: 0, xpAwarded: 0 };
     }
 
-    // Only rows this call actually won the claim on (see the updateMany's
-    // claimedByUserId: null scoping) are eligible to be credited below.
+    // Only the rows this call claimed are eligible to be credited below.
     const claimedRows = await tx.guestAttempt.findMany({
       where: { id: { in: ids }, claimedByUserId: userId },
       select: { id: true, gameKey: true, date: true, challengeId: true, isCorrect: true, xpEarned: true },

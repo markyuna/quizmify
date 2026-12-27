@@ -18,6 +18,7 @@ import { normalizeTopic } from "@/lib/questionGeneration";
 import { findCuratedQuiz } from "@/lib/curatedQuizzes/registry";
 import { submitQuizSchema } from "@/schemas/form/quiz";
 import { reportRouteError } from "@/lib/errors/report";
+import { lockUser } from "@/lib/userLock";
 
 export type TrophyReason = "perfect" | "streak" | null;
 
@@ -214,6 +215,9 @@ export async function POST(req: Request) {
       }) + speedBonusXp;
 
     const result = await prisma.$transaction(async (tx) => {
+      // Two quizzes finished at once must not both claim the same Neurons.
+      await lockUser(tx, userId);
+
       const createdAttempt = await tx.attempt.create({
         data: {
           userId,

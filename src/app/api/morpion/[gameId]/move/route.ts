@@ -12,6 +12,7 @@ import { getComputerMove } from "@/lib/morpion/ai";
 import { MORPION_XP } from "@/lib/morpion/config";
 import type { Board, MorpionGameStatus } from "@/lib/morpion/logic";
 import { reportRouteError } from "@/lib/errors/report";
+import { lockUser } from "@/lib/userLock";
 
 type Params = { params: Promise<{ gameId: string }> };
 
@@ -81,15 +82,13 @@ export async function POST(request: Request, { params }: Params) {
     const xpEarned = status === "in_progress" ? 0 : MORPION_XP[status];
 
     const result = await prisma.$transaction(async (tx) => {
-      // Apply the move only while the row is still in_progress. updateMany
-      // (not update) puts that guard in the WHERE clause, so two concurrent
-      // requests for the same move can't both land: the first flips the
-      // row, the second matches nothing (count === 0). This is what stops a
-      // double-submitted closing move from crediting XP twice -- and also
-      // stops a stale intermediate move from writing over (resurrecting) an
-      // already-finished game. Same guard as the akinator guess route.
+      // Apply the move only to the board it was played on. Simultaneous
+      // requests wait at the lock, then match nothing (count === 0): a
+      // double-submitted closing move can't credit XP twice, and a stale
+      // move can't write over a newer board or a finished game.
+      await lockUser(tx, session.user.id);
       const applied = await tx.morpionGame.updateMany({
-        where: { id: gameId, status: "in_progress" },
+        where: { id: gameId, status: "in_progress", board: game.board },
         data: {
           board: JSON.stringify(board),
           status,

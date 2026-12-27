@@ -1,5 +1,6 @@
-import type { Prisma, PrismaClient } from "@/generated/prisma/client";
+import type { NeuronTransactionType, Prisma, PrismaClient } from "@/generated/prisma/client";
 import type { Difficulty } from "@/lib/topicUtils";
+import { lockUser } from "@/lib/userLock";
 
 // Deliberately its own module, never imported by src/lib/xp.ts or vice
 // versa -- Neurons and XP are two systems that must be able to evolve
@@ -147,16 +148,36 @@ export function withPersonalityBonus(baseData: { personalityAnimal: string; pers
 }
 
 /**
+ * Takes the price of a game or a ticket from the player's balance, with its
+ * ledger row. Returns false, and changes nothing, if they can't afford it.
+ */
+export async function spendNeurons(
+  tx: Prisma.TransactionClient,
+  params: { userId: string; type: NeuronTransactionType; cost: number; gameKey: string }
+): Promise<boolean> {
+  const { userId, type, cost, gameKey } = params;
+  await lockUser(tx, userId);
+  const debited = await tx.user.updateMany({
+    where: { id: userId, neuronsBalance: { gte: cost } },
+    data: { neuronsBalance: { decrement: cost } },
+  });
+  if (debited.count === 0) return false;
+
+  await tx.neuronTransaction.create({ data: { userId, type, amount: -cost, gameKey } });
+  return true;
+}
+
+/**
  * Credits the Neurons from a completed Stripe checkout for a shop package.
  * Called from the Stripe webhook (POST /api/stripe/webhook), which has no
  * surrounding transaction, so this opens its own.
  *
  * Idempotency (Stripe retries webhooks; a double credit here is real money):
  * the NeuronPurchase row -- created `pending` by POST /api/checkout/neurons
- * -- is flipped to `completed` with a conditional `updateMany` scoped to
- * `status: "pending"`. Only the call that actually flips the row (count === 1)
- * goes on to write the ledger row and bump the balance; a retry, or a
- * concurrent delivery that lost the race, sees count === 0 and no-ops.
+ * -- is flipped to `completed` once, with the buyer's row locked. Only the
+ * call that actually flips it (count === 1) goes on to write the ledger row
+ * and bump the balance; a retry, or a simultaneous delivery that had to wait
+ * for the lock, sees count === 0 and no-ops.
  *
  * `neuronAmount` / `packageKey` are read back from the pending row (written
  * server-side from the validated catalog), never trusted from Stripe
@@ -183,6 +204,7 @@ export async function creditNeuronsForPurchase(
       return { credited: false, userId: purchase.userId, neuronAmount: purchase.neuronAmount };
     }
 
+    await lockUser(tx, purchase.userId);
     const flipped = await tx.neuronPurchase.updateMany({
       where: { stripeSessionId: params.stripeSessionId, status: "pending" },
       data: {
