@@ -33,7 +33,6 @@ export default function DeleteAccountButton() {
     return (
       <Button
         variant="destructive"
-        size="sm"
         className="mt-3"
         onClick={() => setConfirming(true)}
       >
@@ -44,12 +43,11 @@ export default function DeleteAccountButton() {
 
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2">
-      <span className="text-sm text-rose-700 dark:text-rose-400">
+      <span role="alert" className="basis-full text-sm font-semibold text-rose-700 dark:text-rose-300">
         {t("areYouSure")}
       </span>
       <Button
         variant="destructive"
-        size="sm"
         disabled={loading}
         onClick={handleDelete}
       >
@@ -57,7 +55,6 @@ export default function DeleteAccountButton() {
       </Button>
       <Button
         variant="outline"
-        size="sm"
         disabled={loading}
         onClick={() => setConfirming(false)}
       >

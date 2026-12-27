@@ -57,15 +57,15 @@ export default function NeuronsShop({ showHeading = true }: { showHeading?: bool
         <>
           <h2
             id="neurons-shop-heading"
-            className="text-sm font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400"
+            className="text-base font-bold leading-tight text-slate-900 dark:text-white"
           >
             {t("title")}
           </h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">{t("subtitle")}</p>
+          <p className="mt-1 text-pretty text-sm leading-5 text-slate-600 dark:text-slate-300">{t("subtitle")}</p>
         </>
       )}
 
-      <div className={cn("grid grid-cols-2 gap-3 sm:grid-cols-4", showHeading && "mt-3")}>
+      <div className={cn("grid grid-cols-2 gap-3 sm:grid-cols-4", showHeading && "mt-4")}>
         {NEURON_PACKAGE_KEYS.map((key) => {
           const pkg = NEURON_PACKAGES[key];
           const popular = key === POPULAR_KEY;
@@ -74,19 +74,19 @@ export default function NeuronsShop({ showHeading = true }: { showHeading?: bool
             <div
               key={key}
               className={cn(
-                "relative flex flex-col items-center gap-2 rounded-2xl border p-4 text-center",
+                "card-lift relative flex flex-col items-center gap-2 rounded-2xl border p-3 pt-4 text-center",
                 popular
                   ? "border-violet-400 bg-violet-50 dark:border-violet-500/40 dark:bg-violet-500/10"
                   : "border-slate-200 bg-white/60 dark:border-white/10 dark:bg-white/5"
               )}
             >
               {popular && (
-                <span className="absolute -top-2 rounded-full bg-violet-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                <span className="absolute -top-2.5 rounded-full bg-violet-600 px-2.5 py-0.5 text-xs font-bold leading-4 text-white">
                   {t("popular")}
                 </span>
               )}
 
-              <span className="flex items-center gap-1 text-xl font-black text-violet-600 dark:text-violet-300">
+              <span className="flex items-center gap-1 text-xl font-black text-violet-700 dark:text-violet-300">
                 <Image src="/icono-neurona/neurona-hex-48.png" alt="" width={18} height={18} />
                 {pkg.neurons}
               </span>
@@ -96,16 +96,15 @@ export default function NeuronsShop({ showHeading = true }: { showHeading?: bool
 
               <Button
                 type="button"
-                size="sm"
                 variant={popular ? "default" : "outline"}
                 onClick={() => buy(key)}
                 disabled={pending !== null}
-                className="w-full"
+                className="w-full px-2"
               >
                 {pending === key ? (
                   <>
-                    <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
-                    {t("processing")}
+                    <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+                    <span className="sr-only">{t("processing")}</span>
                   </>
                 ) : (
                   t("buy")

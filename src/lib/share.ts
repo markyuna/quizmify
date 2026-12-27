@@ -11,6 +11,7 @@ export const SHARE_CAMPAIGNS = [
   "photo-of-day",
   "math-target",
   "animal-test",
+  "friend-invite",
 ] as const;
 export type ShareCampaign = (typeof SHARE_CAMPAIGNS)[number];
 

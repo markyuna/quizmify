@@ -1060,14 +1060,14 @@
     "typePurchase": "Compra de Neuronas",
     "fromQuiz": "quiz: {topic}",
     "quizUnavailable": "quiz ya no disponible",
-    "earnQuizNote": "Según tu progreso acumulado hasta este quiz — no solo este quiz.",
-    "previous": "Anterior",
-    "next": "Siguiente",
-    "pageOf": "Página {page} de {total}",
+    "earnQuizNote": "Cada ingreso cuenta las respuestas correctas acumuladas hasta ese quiz, no solo las de ese quiz.",
     "purchaseSuccessTitle": "¡Compra exitosa!",
     "purchaseSuccessBody": "Tus Neuronas ya están en tu cuenta.",
     "purchaseCanceledTitle": "Compra cancelada",
-    "purchaseCanceledBody": "No se completó la transacción."
+    "purchaseCanceledBody": "No se completó la transacción.",
+    "movementsTitle": "Movimientos",
+    "typeSpendCrucigrama": "Partida de Crucigrama",
+    "typeSpendPeintre": "Partida de «¿Quién es el pintor?»"
   },
   "NeuronsShop": {
     "title": "Tienda de Neuronas",
@@ -1091,8 +1091,6 @@
   "HistoryComponent": {
     "noAttemptsYet": "Todavía no hay intentos de quiz.",
     "untitledQuiz": "Quiz sin título",
-    "mcq": "Opción múltiple",
-    "openEnded": "Pregunta abierta",
     "correctCount": "{correct}/{total} correctas"
   },
   "Statistics": {
@@ -1112,9 +1110,11 @@
   },
   "HistoryPage": {
     "title": "Historial",
-    "backToDashboard": "Volver al panel",
     "tabQuizzes": "Quizzes",
-    "tabNeurons": "Neuronas"
+    "tabNeurons": "Neuronas",
+    "quizCount": "{count, plural, one {# quiz terminado} other {# quizzes terminados}}",
+    "emptyText": "Jugá un quiz: acá vas a encontrar cada resultado con sus correcciones.",
+    "playCta": "Jugar un quiz"
   },
   "Upgrade": {
     "title": "Pasate a Pro y progresá sin límites",
@@ -1203,7 +1203,6 @@
     "photoUpdated": "Foto de perfil actualizada",
     "photoTooLarge": "La imagen supera los 2 MB.",
     "photoInvalidType": "Formato no compatible. Usa JPG, PNG o WebP.",
-    "communityTitle": "Comunidad",
     "communityFeedLabel": "Aparecer en la actividad de la comunidad",
     "communityFeedDesc": "Tu nombre y la inicial de tu apellido, con las partidas que terminas, pueden mostrarse en la página de inicio.",
     "title": "Mi cuenta",
@@ -1241,14 +1240,20 @@
     "chatMessagesLabel": "Mensajes de tus amigos",
     "chatMessagesDesc": "Un aviso cuando un amigo te escribe por el chat",
     "skinSelectorTitle": "Skin del avatar",
-    "skinSelectorSubtitlePro": "Elegí un look para tu avatar -- se aplica en cualquier nivel.",
+    "skinSelectorSubtitlePro": "Elegí un look para tu avatar: se aplica en cualquier nivel.",
     "skinSelectorSubtitleFree": "Los miembros Pro pueden desbloquear looks alternativos para el avatar. Los miembros gratis pueden previsualizarlos acá.",
     "skinDefault": "Predeterminado",
     "skinUnlockCta": "Actualizá para desbloquear skins de avatar",
     "challengeResultsLabel": "Resultados de tus retos",
     "challengeResultsDesc": "Un aviso cuando alguien termina un reto tuyo",
     "challengeInvitesLabel": "Retos de tus amigos",
-    "challengeInvitesDesc": "Un aviso cuando un amigo te desafía"
+    "challengeInvitesDesc": "Un aviso cuando un amigo te desafía",
+    "profileTitle": "Perfil",
+    "privacyTitle": "Privacidad",
+    "planLabel": "Tu plan",
+    "planFreeText": "Progreso hasta el nivel {level}",
+    "planForever": "Acceso para siempre, sin renovaciones",
+    "planCta": "Ver Pro"
   },
   "ExportPdf": {
     "exportToPdf": "Exportar a PDF",
@@ -1528,26 +1533,37 @@
     "streakDays": "Racha de {days} días"
   },
   "Leaderboard": {
-    "badge": "Ranking",
     "title": "Ranking",
-    "global": "Global",
     "yourRank": "Estás en el puesto #{rank}",
-    "notRankedTopic": "Jugá un quiz de esta categoría para entrar al ranking",
+    "notRankedTopic": "Jugá un quiz de este tema para entrar al ranking",
     "notRankedGlobal": "Jugá un quiz para entrar al ranking",
     "empty": "Todavía nadie jugó",
     "you": "(vos)",
     "quizzesPlayed": "{count, plural, one {# quiz jugado} other {# quizzes jugados}}",
     "levelLabel": "Nivel {level}",
     "correctCount": "{count, plural, one {# correcta} other {# correctas}}",
-    "pageOf": "Página {page} de {totalPages}",
-    "viewLeaderboard": "Ver ranking"
+    "viewLeaderboard": "Ver ranking",
+    "subtitle": "Sumá XP jugando y pasá a tus amigos.",
+    "tabAll": "Todos",
+    "tabFriends": "Amigos",
+    "topicsLabel": "Ranking por tema",
+    "allTopics": "Todos los temas",
+    "yourPlace": "Tu puesto",
+    "gapXp": "Te faltan {gap} XP para subir un puesto",
+    "gapCorrect": "{gap, plural, one {Te falta # respuesta correcta} other {Te faltan # respuestas correctas}} para subir un puesto",
+    "atTop": "¡Estás en el primer puesto!",
+    "seeMyPlace": "Verme en la lista",
+    "rankLabel": "Puesto {rank}",
+    "playCta": "Jugar un quiz",
+    "noFriendsTitle": "Invitá a tus amigos a competir",
+    "noFriendsText": "Agregá amigos para compararse entre ustedes.",
+    "noFriendsCta": "Agregar amigos"
   },
   "Friends": {
     "badge": "Amigos",
     "title": "Tus amigos",
     "viewFriends": "Ver amigos",
     "friendCount": "{count, plural, =0 {Todavía no tenés amigos} one {# amigo} other {# amigos}}",
-    "inviteLinkLabel": "Tu link de invitación",
     "copyLink": "Copiar link",
     "linkCopied": "¡Link copiado!",
     "incomingRequests": "Solicitudes de amistad",
@@ -1557,7 +1573,7 @@
     "cancel": "Cancelar",
     "remove": "Quitar",
     "noFriendsYet": "Todavía no agregaste ningún amigo.",
-    "noFriendsHint": "Compartí tu link de invitación para que tus amigos se sumen y compares tu progreso con ellos.",
+    "noFriendsHint": "Compartí tu link: tus amigos van a aparecer acá cuando aceptes su solicitud.",
     "levelLabel": "Nivel {level}",
     "streakDays": "{count, plural, one {# día de racha} other {# días de racha}}",
     "you": "(vos)",
@@ -1571,7 +1587,15 @@
     "error": "Algo salió mal",
     "userNotFound": "Este link de invitación no es válido",
     "online": "En línea",
-    "lastSeenAgo": "Activo {time}"
+    "lastSeenAgo": "Activo {time}",
+    "subtitle": "Invitá a tus amigos, chateá con ellos y compará su progreso.",
+    "inviteTitle": "Invitá a un amigo",
+    "inviteText": "Quien abra tu link va a poder enviarte una solicitud de amistad.",
+    "shareText": "Sumame a tus amigos en Quizmify y comparemos progresos.",
+    "seeRanking": "Ranking de amigos",
+    "removeFriend": "Quitar a {name}",
+    "removeTitle": "¿Quitar a {name} de tus amigos?",
+    "removeText": "Ya no van a poder escribirse. Para volver a ser amigos, habrá que enviar otra solicitud."
   },
   "Notifications": {
     "title": "Notificaciones",
@@ -1662,7 +1686,6 @@
     },
     "reportSubmit": "Enviar reporte",
     "reportSentToast": "Gracias, enviamos tu reporte",
-    "privacyTitle": "Chat",
     "discoverableLabel": "Aparecer en la búsqueda del chat",
     "discoverableDesc": "Los jugadores que no son tus amigos pueden encontrarte en el chat (tu nombre y la inicial de tu apellido) y enviarte una solicitud de amistad. Tus amigos te ven siempre.",
     "errors": {
@@ -1738,7 +1761,7 @@
   },
   "ProStatus": {
     "activePermanent": "Pro activo",
-    "activeTemporary": "Pro activo hasta el {date} · quedan {days} días",
+    "activeTemporary": "Pro activo hasta el {date} · {days, plural, one {queda # día} other {quedan # días}}",
     "frozenTitle": "Tu nivel {level} está guardado",
     "frozenBody": "Tu progreso está pausado en el nivel 2 del plan gratuito. No perdiste nada: pasate a Pro y seguí donde lo dejaste.",
     "resumeCta": "Retomar progreso"
@@ -1813,7 +1836,8 @@
       "word-of-day": "Palabra del Día",
       "photo-of-day": "Foto del Día",
       "math-target": "Cuenta Perfecta",
-      "animal-test": "Test del animal"
+      "animal-test": "Test del animal",
+      "friend-invite": "Invitación de amigo"
     },
     "csvType": "Tipo",
     "csvValue": "Valor",
@@ -2177,5 +2201,11 @@
       "title": "Ranking",
       "description": "Mira cómo te comparas con los demás jugadores."
     }
+  },
+  "Pagination": {
+    "label": "Páginas",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "pageOf": "Página {page} de {total}"
   }
 }

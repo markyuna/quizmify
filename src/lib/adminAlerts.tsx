@@ -3,12 +3,12 @@ import { after } from "next/server";
 import { adminStrings } from "@/emails/adminStrings";
 import AlertEmail from "@/emails/AlertEmail";
 import { getAdminUserIds } from "@/lib/adminIds";
-import { formatPublicPlayerName } from "@/lib/community";
 import { prisma } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
 import { isErrorReportingEnabled, type ErrorSource } from "@/lib/errors/report";
 import type { ErrorSummary } from "@/lib/errors/sanitize";
 import { getUserPreferredLocale } from "@/lib/notifications";
+import { formatPublicPlayerName } from "@/lib/playerName";
 import { sendPushToUser } from "@/lib/push";
 import { getSiteUrl } from "@/lib/site";
 

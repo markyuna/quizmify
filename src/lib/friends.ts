@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db";
 import { getEffectiveStreak } from "@/lib/streak";
 import { checkFriendRequestRateLimit } from "@/lib/chatRateLimit";
+import { formatPublicPlayerName } from "@/lib/playerName";
 import { isBlockedEitherWay } from "@/lib/userBlocks";
 import {
   deleteFriendNotificationsBetween,
@@ -21,6 +22,22 @@ export async function getAcceptedFriendIds(userId: string): Promise<string[]> {
   return rows.map((row) => (row.requesterId === userId ? row.addresseeId : row.requesterId));
 }
 
+/** Friends and people already asked, by user id, for lists of players. */
+export type FriendState = "friend" | "requested";
+
+export async function getFriendStates(userId: string): Promise<Map<string, FriendState>> {
+  const rows = await prisma.friendship.findMany({
+    where: { OR: [{ requesterId: userId }, { addresseeId: userId, status: "accepted" }] },
+    select: { requesterId: true, addresseeId: true, status: true },
+  });
+  return new Map(
+    rows.map((row) => [
+      row.requesterId === userId ? row.addresseeId : row.requesterId,
+      row.status === "accepted" ? "friend" : "requested",
+    ])
+  );
+}
+
 export type FriendSummary = {
   friendshipId: string;
   userId: string;
@@ -39,7 +56,9 @@ export type FriendSummary = {
 export type FriendRequestSummary = {
   friendshipId: string;
   userId: string;
-  name: string;
+  // Shortened ("Marina F.") for someone this player asked: until they accept,
+  // asking must not reveal a full name. Null when there is none to show.
+  name: string | null;
   image: string | null;
 };
 
@@ -113,14 +132,14 @@ export async function getFriendsOverview(userId: string): Promise<FriendsOvervie
       overview.outgoingRequests.push({
         friendshipId: f.id,
         userId: other.id,
-        name: other.name ?? "Anonymous",
+        name: formatPublicPlayerName(other.name),
         image: other.image,
       });
     } else {
       overview.incomingRequests.push({
         friendshipId: f.id,
         userId: other.id,
-        name: other.name ?? "Anonymous",
+        name: other.name,
         image: other.image,
       });
     }

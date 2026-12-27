@@ -528,6 +528,18 @@ body {
   animation: bar-grow 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
+/* Leaderboard podium: each step rises from the ground. */
+@keyframes podium-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.animate-podium-rise {
+  transform-origin: bottom;
+  animation: podium-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
 /* Scroll reveal -- see src/components/Reveal.tsx, which sets the attribute
    only on blocks that start below the fold. */
 @keyframes reveal-up {
@@ -582,7 +594,8 @@ body {
   .animate-mark-in,
   .animate-piece-snap,
   .animate-win-pulse,
-  .animate-bar-grow {
+  .animate-bar-grow,
+  .animate-podium-rise {
     animation: none;
   }
   [data-reveal],

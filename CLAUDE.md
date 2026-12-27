@@ -207,6 +207,16 @@ Creation (`/quiz`, `QuizCreation.tsx`), play and result (`/play/mcq/[gameId]`, `
 - **Nothing here may generate the daily challenge**: use `getTodaysChallengeSummary()` (read-only), not `getOrCreateTodaysChallenge()`. The topic recommendation is the only OpenAI call, capped at 8 s with a plain fallback sentence.
 - Cards share `DASHBOARD_CARD` / `DashboardCard`; titles go through `SectionHeading`. Text wraps, it is never truncated.
 
+### Player pages
+
+`/history` (tabs: quizzes, Neurons), `/leaderboard`, `/friends` and `/account` share `PlayerPageHeader`, `DASHBOARD_CARD` surfaces and one `max-w-3xl` column. Tabs, filters and pages are addresses (`TabBar`, `Pagination`), rendered on the server; `/leaderboard` has no API route.
+
+- **Signed-out visitors go to `authPath("/login", <this address>)`**, never plain `/login`, so they come back to what they opened.
+- **Full names are for friends only.** Everyone else gets `formatPublicPlayerName()` (`src/lib/playerName.ts`), applied on the server so the full name never reaches the browser. That includes people the player has asked but who haven't accepted, `/friends/add/[userId]` and the "Invite to Pro" list.
+- **Ranking** (`getLeaderboardPage()`): equal figures share a place (1, 2, 2, 4), like `getUserGlobalRank()` on the dashboard. Recognise the player by id (`friendState === "self"`), never by rank.
+- **Neuron ledger**: a new `NeuronTransactionType` needs its label in `NeuronHistoryList.tsx`, or it doesn't compile. Dates use `User.timezone`.
+- On/off settings on `/account` use `SettingSwitch` (`src/components/account/`).
+
 ### Homepage layout
 
 `src/app/page.tsx`, in order: Hero (with the topic search) → daily challenge + community → games → categories → topics → why Quizmify → mascot CTA.
@@ -221,7 +231,7 @@ Creation (`/quiz`, `QuizCreation.tsx`), play and result (`/play/mcq/[gameId]`, `
 
 - **Anonymous aggregates for everyone** (`getCommunityStats`): players today, games today, games in the last hour — one raw-SQL query over `Attempt` (`createdAt` index), today's `DailyChallengeAttempt` and today's `GuestAttempt` (guests included), wrapped in `unstable_cache` (60 s, single global key, no cookies inside). Deliberately skips `User.lastSeenAt`, `Game.timeStarted` and the Pro game tables — none has an index a global time window can use — so figures are a floor. Players are deduped across sources (`UserDailyAttempt`/`claimedByUserId` map a daily guest game back to its account).
 - **Small-number guard**: any figure below `COMMUNITY_MIN_DISPLAY_COUNT` (5) is hidden; if all are, a generic line shows instead.
-- **Activity ticker for everyone** (`getRecentCommunityActivity`, `CommunityActivityTicker.tsx`): the last `COMMUNITY_ACTIVITY_LIMIT` (20) finished games over `COMMUNITY_ACTIVITY_WINDOW_DAYS` (3) across every game type, one line per player+game/topic, as a slow CSS `animate-marquee` strip linking to the topic/game. Same 60 s global cache and same small-number guard. The only place non-friends' identities appear: `formatPublicPlayerName` ("Marcos S.", never a full surname or an email-like name), and only for users with `User.showInCommunityFeed` on (default true, toggle in `/account` via `CommunityVisibilityCard` → `/api/user/community-visibility`); opted-out users' games are dropped entirely. Unlike the stats, it scans the Pro game tables (no global date index) — fine while they're small.
+- **Activity ticker for everyone** (`getRecentCommunityActivity`, `CommunityActivityTicker.tsx`): the last `COMMUNITY_ACTIVITY_LIMIT` (20) finished games over `COMMUNITY_ACTIVITY_WINDOW_DAYS` (3) across every game type, one line per player+game/topic, as a slow CSS `animate-marquee` strip linking to the topic/game. Same 60 s global cache and same small-number guard. The only place non-friends' identities appear: `formatPublicPlayerName` (`src/lib/playerName.ts`; "Marcos S.", never a full surname or an email-like name), and only for users with `User.showInCommunityFeed` on (default true, toggle in `/account` via `CommunityVisibilityCard` → `/api/user/community-visibility`); opted-out users' games are dropped entirely. Unlike the stats, it scans the Pro game tables (no global date index) — fine while they're small.
 - **Daily challenge block** (`DailyChallengeBand.tsx` + `getDailyChallengeSpotlight` in `community.ts`): today's challenge topic + the most recent finished attempt's score (name via `formatPublicPlayerName`, users with `showInCommunityFeed` off are skipped entirely), and a CTA to `/daily-challenge` (which presents the challenge to anonymous visitors). Read-only by design: it never calls `getOrCreateTodaysChallenge`, so a homepage visit can't trigger an OpenAI generation; before the challenge exists in that language it shows only the CTA. Cached 60 s per language via `unstable_cache`.
 - **Signed-in only** (`getOnlineFriendsSummary`): accepted friends online within `PRESENCE_ONLINE_WINDOW_MS`, max 5 avatars + "+N", link to `/friends`; no friends → invite to `/referrals`. Lighter than `getFriendsOverview` (2 queries, PK lookup), per-user and uncached. Never renders anyone outside the viewer's friends. No polling.
 

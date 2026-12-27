@@ -1,8 +1,8 @@
 import { prisma } from "@/lib/db";
 import type { Prisma, PrismaClient } from "@/generated/prisma/client";
-import { formatPublicPlayerName } from "@/lib/community";
 import { getAcceptedFriendIds } from "@/lib/friends";
 import { deleteFriendNotificationsBetween } from "@/lib/inAppNotifications";
+import { formatPublicPlayerName } from "@/lib/playerName";
 import { isOnline } from "@/lib/presence";
 import { checkChatMessageRateLimit } from "@/lib/chatRateLimit";
 import { getBlockDirection, getBlockedUserIds } from "@/lib/userBlocks";

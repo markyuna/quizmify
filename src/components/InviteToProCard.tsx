@@ -16,6 +16,7 @@ import { PRO_OFFER_REWARD_DAYS } from "@/lib/proOfferConstants";
 
 export default function InviteToProCard({ initialData }: { initialData: ProOfferCandidatesResponse }) {
   const t = useTranslations("Referrals");
+  const tChat = useTranslations("Chat");
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -103,15 +104,16 @@ export default function InviteToProCard({ initialData }: { initialData: ProOffer
           <ul className="divide-y divide-slate-100 dark:divide-white/5">
             {candidates.map((c) => {
               const isThisPending = isPending && variables === c.userId;
+              const name = c.name ?? tChat("anonymousPlayer");
               return (
                 <li key={c.userId} className="flex items-center gap-3 px-4 py-3">
                   <Avatar className="h-10 w-10 shrink-0">
-                    {c.image && <AvatarImage src={c.image} alt={c.name} />}
-                    <AvatarFallback>{c.name.charAt(0).toUpperCase()}</AvatarFallback>
+                    {c.image && <AvatarImage src={c.image} alt="" />}
+                    <AvatarFallback>{name.charAt(0).toUpperCase()}</AvatarFallback>
                   </Avatar>
 
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold leading-5 text-foreground [overflow-wrap:anywhere]">{c.name}</p>
+                    <p className="text-sm font-semibold leading-5 text-foreground [overflow-wrap:anywhere]">{name}</p>
                     <p className="text-xs text-muted-foreground">{c.xp} XP</p>
                   </div>
 

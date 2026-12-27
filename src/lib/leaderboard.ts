@@ -1,199 +1,146 @@
+import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/db";
+import { getFriendStates, type FriendState } from "@/lib/friends";
+import { formatPublicPlayerName } from "@/lib/playerName";
 
 export const LEADERBOARD_PAGE_SIZE = 20;
 
+export type LeaderboardScope = "global" | "friends";
+
 export type LeaderboardEntry = {
+  /** Players with the same figure share it: 1, 2, 2, 4. */
   rank: number;
   userId: string;
-  name: string;
+  /** Full for the player and their friends, "Marina F." for everyone else, null when unusable. */
+  name: string | null;
   image: string | null;
-  /** Total XP for the global board, total correct answers for a topic board. */
-  primaryValue: number;
-  /** Level for the global board, quiz count for a topic board. */
-  secondaryValue: number;
+  /** Total XP, or correct answers on a topic's board. */
+  value: number;
+  /** Level, or quizzes played on a topic's board. */
+  detail: number;
+  friendState: FriendState | "none" | "self";
 };
 
 export type LeaderboardPage = {
-  scope: "global" | "topic";
-  topic: string | null;
   page: number;
-  pageSize: number;
-  totalCount: number;
   totalPages: number;
   entries: LeaderboardEntry[];
-  currentUserRank: number | null;
+  /** The player's own place, wherever they are; null when they aren't ranked. */
+  self: {
+    entry: LeaderboardEntry;
+    page: number;
+    /** What separates them from the next place up; null at the top. */
+    gap: number | null;
+  } | null;
+  hasFriends: boolean;
 };
 
-function clampPage(page: number): number {
-  return Number.isFinite(page) && page > 0 ? Math.floor(page) : 1;
-}
-
-/**
- * Global leaderboard, ranked by total XP. `restrictToUserIds` is an
- * unexposed extension seam: today it's always undefined (everyone ranked
- * against everyone), but a future "friends" scope can filter to a specific
- * set of user IDs without changing this function's query shape or the
- * pagination/rank math below.
- */
-export async function getGlobalLeaderboardPage(params: {
-  userId: string;
-  page?: number;
-  pageSize?: number;
-  restrictToUserIds?: string[];
-}): Promise<LeaderboardPage> {
-  const page = clampPage(params.page ?? 1);
-  const pageSize = params.pageSize ?? LEADERBOARD_PAGE_SIZE;
-  const scopeFilter = params.restrictToUserIds
-    ? { id: { in: params.restrictToUserIds } }
-    : {};
-
-  const where = { xp: { gt: 0 }, ...scopeFilter };
-
-  const [rows, totalCount, currentUser] = await Promise.all([
-    prisma.user.findMany({
-      where,
-      orderBy: [{ xp: "desc" }, { id: "asc" }],
-      skip: (page - 1) * pageSize,
-      take: pageSize,
-      select: { id: true, name: true, image: true, xp: true, level: true },
-    }),
-    prisma.user.count({ where }),
-    prisma.user.findUnique({ where: { id: params.userId }, select: { xp: true } }),
-  ]);
-
-  const currentUserRank =
-    currentUser && currentUser.xp > 0
-      ? (await prisma.user.count({ where: { ...where, xp: { gt: currentUser.xp } } })) + 1
-      : null;
-
-  return {
-    scope: "global",
-    topic: null,
-    page,
-    pageSize,
-    totalCount,
-    totalPages: Math.max(1, Math.ceil(totalCount / pageSize)),
-    entries: rows.map((row, index) => ({
-      rank: (page - 1) * pageSize + index + 1,
-      userId: row.id,
-      name: row.name ?? "Anonymous",
-      image: row.image,
-      primaryValue: row.xp,
-      secondaryValue: row.level,
-    })),
-    currentUserRank,
-  };
-}
-
-type TopicAggregateRow = {
+type RankedRow = {
   userId: string;
   name: string | null;
   image: string | null;
-  correctAnswers: bigint | number;
-  quizCount: bigint | number;
+  value: number;
+  detail: number;
+  rank: number;
+  page: number;
+  totalPages: number;
+  nextValue: number | null;
 };
 
 /**
- * Per-topic leaderboard. XP isn't tracked per category, so this ranks by
- * total correct answers within the topic instead (an ever-growing, "more
- * play = higher rank" metric, matching the spirit of the global XP board
- * rather than a one-shot accuracy percentage that rewards playing once and
- * stopping). Aggregation happens in Postgres via raw SQL -- Prisma's
- * groupBy() can't group across a joined relation (Attempt -> Game.topic) in
- * one query, and pulling every attempt into JS to sum in memory would not
- * scale.
+ * One page of the ranking plus the player's own row. By total XP, or, on a
+ * topic's board, by correct answers in it: XP isn't tracked per topic, and a
+ * total that only grows rewards playing more, unlike an accuracy percentage.
  */
-export async function getTopicLeaderboardPage(params: {
-  topic: string;
+export async function getLeaderboardPage(params: {
   userId: string;
-  page?: number;
-  pageSize?: number;
+  scope: LeaderboardScope;
+  topic: string | null;
+  page: number;
 }): Promise<LeaderboardPage> {
-  const page = clampPage(params.page ?? 1);
-  const pageSize = params.pageSize ?? LEADERBOARD_PAGE_SIZE;
-  const offset = (page - 1) * pageSize;
-  const { topic, userId } = params;
+  const { userId, scope, topic } = params;
+  const friendStates = await getFriendStates(userId);
+  const friendIds = [...friendStates].filter(([, state]) => state === "friend").map(([id]) => id);
 
-  const [rows, totalCountRows, rankRows] = await Promise.all([
-    prisma.$queryRaw<TopicAggregateRow[]>`
-      SELECT a."userId" AS "userId",
-             u.name AS name,
-             u.image AS image,
-             SUM(a."correctAnswers")::int AS "correctAnswers",
-             COUNT(*)::int AS "quizCount"
-      FROM "Attempt" a
-      JOIN "Game" g ON g.id = a."gameId"
-      JOIN "User" u ON u.id = a."userId"
-      WHERE g.topic = ${topic}
-      GROUP BY a."userId", u.name, u.image
-      ORDER BY SUM(a."correctAnswers") DESC, a."userId" ASC
-      LIMIT ${pageSize} OFFSET ${offset}
-    `,
-    prisma.$queryRaw<Array<{ count: bigint | number }>>`
-      SELECT COUNT(DISTINCT a."userId")::int AS count
-      FROM "Attempt" a
-      JOIN "Game" g ON g.id = a."gameId"
-      JOIN "User" u ON u.id = a."userId"
-      WHERE g.topic = ${topic}
-    `,
-    prisma.$queryRaw<Array<{ rank: bigint | number | null }>>`
-      WITH totals AS (
-        SELECT a."userId" AS "userId", SUM(a."correctAnswers") AS total_correct
-        FROM "Attempt" a
-        JOIN "Game" g ON g.id = a."gameId"
-        JOIN "User" u ON u.id = a."userId"
-        WHERE g.topic = ${topic}
-        GROUP BY a."userId"
-      ),
-      me AS (
-        SELECT total_correct FROM totals WHERE "userId" = ${userId}
-      )
-      SELECT
-        (CASE
-          WHEN (SELECT total_correct FROM me) IS NULL THEN NULL
-          ELSE (
-            (SELECT COUNT(*) FROM totals WHERE total_correct > (SELECT total_correct FROM me)) + 1
-          )
-        END)::int AS rank
-    `,
-  ]);
+  const onlyFriends =
+    scope === "friends" ? Prisma.sql`AND u.id IN (${Prisma.join([userId, ...friendIds])})` : Prisma.empty;
+  const totals =
+    topic === null
+      ? Prisma.sql`
+          SELECT u.id AS "userId", u.name, u.image, u.xp AS value, u.level AS detail
+          FROM "User" u
+          WHERE u.xp > 0 ${onlyFriends}`
+      : Prisma.sql`
+          SELECT u.id AS "userId", u.name, u.image, SUM(a."correctAnswers")::int AS value, COUNT(*)::int AS detail
+          FROM "Attempt" a
+          JOIN "Game" g ON g.id = a."gameId"
+          JOIN "User" u ON u.id = a."userId"
+          WHERE g.topic = ${topic} ${onlyFriends}
+          GROUP BY u.id`;
 
-  const totalCount = Number(totalCountRows[0]?.count ?? 0);
-  const currentUserRankValue = rankRows[0]?.rank;
+  const rows = await prisma.$queryRaw<RankedRow[]>`
+    WITH totals AS (${totals}),
+    placed AS (
+      SELECT *,
+             RANK() OVER (ORDER BY value DESC)::int AS rank,
+             ROW_NUMBER() OVER (ORDER BY value DESC, "userId")::int AS position,
+             CEIL(COUNT(*) OVER () / ${LEADERBOARD_PAGE_SIZE}::numeric)::int AS "totalPages"
+      FROM totals
+    ),
+    paged AS (
+      SELECT *, CEIL(position / ${LEADERBOARD_PAGE_SIZE}::numeric)::int AS page FROM placed
+    )
+    SELECT p."userId", p.name, p.image, p.value, p.detail, p.rank, p.page, p."totalPages",
+           CASE WHEN p."userId" = ${userId}
+             THEN (SELECT MIN(t.value) FROM totals t WHERE t.value > p.value)
+           END AS "nextValue"
+    FROM paged p
+    WHERE p."userId" = ${userId} OR p.page = LEAST(${params.page}::int, p."totalPages")
+    ORDER BY p.position
+  `;
+
+  const totalPages = rows[0]?.totalPages ?? 1;
+  const page = Math.min(params.page, totalPages);
+  const toEntry = (row: RankedRow): LeaderboardEntry => {
+    const friendState = row.userId === userId ? "self" : (friendStates.get(row.userId) ?? "none");
+    const showFullName = friendState === "self" || friendState === "friend";
+    return {
+      rank: row.rank,
+      userId: row.userId,
+      name: showFullName ? row.name : formatPublicPlayerName(row.name),
+      image: row.image,
+      value: row.value,
+      detail: row.detail,
+      friendState,
+    };
+  };
+  const own = rows.find((row) => row.userId === userId);
 
   return {
-    scope: "topic",
-    topic,
     page,
-    pageSize,
-    totalCount,
-    totalPages: Math.max(1, Math.ceil(totalCount / pageSize)),
-    entries: rows.map((row, index) => ({
-      rank: offset + index + 1,
-      userId: row.userId,
-      name: row.name ?? "Anonymous",
-      image: row.image,
-      primaryValue: Number(row.correctAnswers),
-      secondaryValue: Number(row.quizCount),
-    })),
-    currentUserRank: currentUserRankValue != null ? Number(currentUserRankValue) : null,
+    totalPages,
+    entries: rows.filter((row) => row.page === page).map(toEntry),
+    self: own
+      ? { entry: toEntry(own), page: own.page, gap: own.nextValue === null ? null : own.nextValue - own.value }
+      : null,
+    hasFriends: friendIds.length > 0,
   };
 }
 
-/** Distinct topics with at least one completed attempt, most-played first -- powers the leaderboard's category filter. */
-export async function getLeaderboardTopics(limit = 20): Promise<Array<{ topic: string; players: number }>> {
-  const rows = await prisma.$queryRaw<Array<{ topic: string; players: bigint | number }>>`
-    SELECT g.topic AS topic, COUNT(DISTINCT a."userId")::int AS players
+/** Topics with at least one finished quiz, most players first, for the ranking's filter. */
+export async function getLeaderboardTopics(limit = 20): Promise<string[]> {
+  const rows = await prisma.$queryRaw<Array<{ topic: string }>>`
+    SELECT g.topic AS topic
     FROM "Attempt" a
     JOIN "Game" g ON g.id = a."gameId"
     JOIN "User" u ON u.id = a."userId"
     WHERE g.topic NOT IN ('', 'Practice Mistakes')
     GROUP BY g.topic
-    ORDER BY players DESC
+    ORDER BY COUNT(DISTINCT a."userId") DESC, g.topic
     LIMIT ${limit}
   `;
 
-  return rows.map((row) => ({ topic: row.topic, players: Number(row.players) }));
+  return rows.map((row) => row.topic);
 }
 
 /** Lean helper for dashboard teasers that only need the rank, not a full page. */

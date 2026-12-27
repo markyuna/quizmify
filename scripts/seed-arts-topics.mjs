@@ -23,7 +23,7 @@ const TOPICS = [
   { es: "Museos del mundo", fr: "Musées du monde", en: "Museums of the world", difficulty: "easy" },
   { es: "Obras de arte icónicas", fr: "Œuvres d'art emblématiques", en: "Iconic artworks", difficulty: "easy" },
   { es: "Street art y grafiti", fr: "Street art et graffiti", en: "Street art and graffiti", difficulty: "easy" },
-  { es: "Diseño y artes decorativas", fr: "Design et arts décoratives", en: "Design and decorative arts", difficulty: "hard" },
+  { es: "Diseño y artes decorativas", fr: "Design et arts décoratifs", en: "Design and decorative arts", difficulty: "hard" },
   { es: "Grandes artistas de la historia", fr: "Grands artistes de l'histoire", en: "Great artists in history", difficulty: "medium" },
   { es: "Arte egipcio y antiguo", fr: "Art égyptien et antique", en: "Ancient and Egyptian art", difficulty: "medium" },
   { es: "Pintores españoles", fr: "Peintres espagnols", en: "Spanish painters", difficulty: "medium" },

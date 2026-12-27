@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
-import { COMMUNITY_MIN_DISPLAY_COUNT, formatPublicPlayerName } from "@/lib/community";
+import { formatPublicPlayerName } from "@/lib/playerName";
+import { COMMUNITY_MIN_DISPLAY_COUNT } from "@/lib/community";
 
 /**
  * "Who already played today's Daily Challenge" context for the reminder

@@ -1060,14 +1060,14 @@
     "typePurchase": "Neuron purchase",
     "fromQuiz": "quiz: {topic}",
     "quizUnavailable": "quiz no longer available",
-    "earnQuizNote": "Based on your accumulated progress up to this quiz — not this quiz alone.",
-    "previous": "Previous",
-    "next": "Next",
-    "pageOf": "Page {page} of {total}",
+    "earnQuizNote": "Each credit counts the correct answers accumulated up to that quiz, not that quiz alone.",
     "purchaseSuccessTitle": "Purchase complete!",
     "purchaseSuccessBody": "Your Neurons are in your account.",
     "purchaseCanceledTitle": "Purchase canceled",
-    "purchaseCanceledBody": "The transaction didn't go through."
+    "purchaseCanceledBody": "The transaction didn't go through.",
+    "movementsTitle": "Activity",
+    "typeSpendCrucigrama": "Crossword game",
+    "typeSpendPeintre": "“Who's the painter?” game"
   },
   "NeuronsShop": {
     "title": "Neurons Shop",
@@ -1091,8 +1091,6 @@
   "HistoryComponent": {
     "noAttemptsYet": "No quiz attempts yet.",
     "untitledQuiz": "Untitled quiz",
-    "mcq": "MCQ",
-    "openEnded": "Open Ended",
     "correctCount": "{correct}/{total} correct"
   },
   "Statistics": {
@@ -1112,9 +1110,11 @@
   },
   "HistoryPage": {
     "title": "History",
-    "backToDashboard": "Back to Dashboard",
     "tabQuizzes": "Quizzes",
-    "tabNeurons": "Neurons"
+    "tabNeurons": "Neurons",
+    "quizCount": "{count, plural, one {# quiz finished} other {# quizzes finished}}",
+    "emptyText": "Play a quiz and you'll find every result here, with the answers.",
+    "playCta": "Play a quiz"
   },
   "Upgrade": {
     "title": "Go Pro, level up without limits",
@@ -1203,7 +1203,6 @@
     "photoUpdated": "Profile photo updated",
     "photoTooLarge": "The image is larger than 2 MB.",
     "photoInvalidType": "Unsupported format. Use JPG, PNG or WebP.",
-    "communityTitle": "Community",
     "communityFeedLabel": "Show me in the community activity",
     "communityFeedDesc": "Your first name and last initial, along with the games you finish, may appear on the homepage.",
     "title": "My Account",
@@ -1241,14 +1240,20 @@
     "chatMessagesLabel": "Messages from your friends",
     "chatMessagesDesc": "A heads-up when a friend messages you in the chat",
     "skinSelectorTitle": "Avatar skin",
-    "skinSelectorSubtitlePro": "Pick a look for your avatar -- it applies at any level.",
+    "skinSelectorSubtitlePro": "Pick a look for your avatar: it applies at any level.",
     "skinSelectorSubtitleFree": "Pro members can unlock alternate avatar looks. Free members can preview them here.",
     "skinDefault": "Default",
     "skinUnlockCta": "Upgrade to unlock avatar skins",
     "challengeResultsLabel": "Results of your challenges",
     "challengeResultsDesc": "A heads-up when someone finishes one of your challenges",
     "challengeInvitesLabel": "Challenges from friends",
-    "challengeInvitesDesc": "A heads-up when a friend challenges you"
+    "challengeInvitesDesc": "A heads-up when a friend challenges you",
+    "profileTitle": "Profile",
+    "privacyTitle": "Privacy",
+    "planLabel": "Your plan",
+    "planFreeText": "Progress up to level {level}",
+    "planForever": "Lifetime access, no renewals",
+    "planCta": "See Pro"
   },
   "ExportPdf": {
     "exportToPdf": "Export to PDF",
@@ -1528,26 +1533,37 @@
     "streakDays": "{days}-day streak"
   },
   "Leaderboard": {
-    "badge": "Leaderboard",
     "title": "Leaderboard",
-    "global": "Global",
     "yourRank": "You're #{rank}",
-    "notRankedTopic": "Play a quiz in this category to get ranked",
+    "notRankedTopic": "Play a quiz on this topic to get ranked",
     "notRankedGlobal": "Play a quiz to get ranked",
     "empty": "No one has played yet",
     "you": "(you)",
     "quizzesPlayed": "{count, plural, one {# quiz played} other {# quizzes played}}",
     "levelLabel": "Level {level}",
     "correctCount": "{count, plural, one {# correct} other {# correct}}",
-    "pageOf": "Page {page} of {totalPages}",
-    "viewLeaderboard": "View leaderboard"
+    "viewLeaderboard": "View leaderboard",
+    "subtitle": "Earn XP by playing and overtake your friends.",
+    "tabAll": "Everyone",
+    "tabFriends": "Friends",
+    "topicsLabel": "Leaderboard by topic",
+    "allTopics": "All topics",
+    "yourPlace": "Your place",
+    "gapXp": "{gap} XP to move up a place",
+    "gapCorrect": "{gap, plural, one {# correct answer} other {# correct answers}} to move up a place",
+    "atTop": "You're in the lead!",
+    "seeMyPlace": "Find me in the list",
+    "rankLabel": "Place {rank}",
+    "playCta": "Play a quiz",
+    "noFriendsTitle": "Invite your friends to compete",
+    "noFriendsText": "Add friends to see how you compare.",
+    "noFriendsCta": "Add friends"
   },
   "Friends": {
     "badge": "Friends",
     "title": "Your Friends",
     "viewFriends": "View friends",
     "friendCount": "{count, plural, =0 {No friends yet} one {# friend} other {# friends}}",
-    "inviteLinkLabel": "Your invite link",
     "copyLink": "Copy link",
     "linkCopied": "Link copied!",
     "incomingRequests": "Friend requests",
@@ -1557,7 +1573,7 @@
     "cancel": "Cancel",
     "remove": "Remove",
     "noFriendsYet": "You haven't added any friends yet.",
-    "noFriendsHint": "Share your invite link so friends can join and compare progress with you.",
+    "noFriendsHint": "Share your link: your friends will show up here once you accept their request.",
     "levelLabel": "Level {level}",
     "streakDays": "{count, plural, one {# day streak} other {# day streak}}",
     "you": "(you)",
@@ -1571,7 +1587,15 @@
     "error": "Something went wrong",
     "userNotFound": "This invite link isn't valid",
     "online": "Online",
-    "lastSeenAgo": "Active {time}"
+    "lastSeenAgo": "Active {time}",
+    "subtitle": "Invite friends, chat with them and compare your progress.",
+    "inviteTitle": "Invite a friend",
+    "inviteText": "Whoever opens your link can send you a friend request.",
+    "shareText": "Add me on Quizmify and let's compare our progress!",
+    "seeRanking": "Friends leaderboard",
+    "removeFriend": "Remove {name}",
+    "removeTitle": "Remove {name} from your friends?",
+    "removeText": "You won't be able to message each other. To be friends again, one of you will have to send a new request."
   },
   "Notifications": {
     "title": "Notifications",
@@ -1662,7 +1686,6 @@
     },
     "reportSubmit": "Send report",
     "reportSentToast": "Thanks, your report has been sent",
-    "privacyTitle": "Chat",
     "discoverableLabel": "Show me in chat search",
     "discoverableDesc": "Players who aren't your friends can find you in the chat (first name and last initial) and send you a friend request. Your friends always see you.",
     "errors": {
@@ -1738,7 +1761,7 @@
   },
   "ProStatus": {
     "activePermanent": "Pro active",
-    "activeTemporary": "Pro active until {date} · {days} days left",
+    "activeTemporary": "Pro active until {date} · {days, plural, one {# day left} other {# days left}}",
     "frozenTitle": "Level {level} is saved",
     "frozenBody": "Your progress is paused at level 2 on the free plan. Nothing was lost — go Pro to pick up where you left off.",
     "resumeCta": "Resume progress"
@@ -1813,7 +1836,8 @@
       "word-of-day": "Word of the Day",
       "photo-of-day": "Photo of the Day",
       "math-target": "Make the Target",
-      "animal-test": "Animal test"
+      "animal-test": "Animal test",
+      "friend-invite": "Friend invite"
     },
     "csvType": "Type",
     "csvValue": "Value",
@@ -2177,5 +2201,11 @@
       "title": "Leaderboard",
       "description": "See how you stack up against everyone else."
     }
+  },
+  "Pagination": {
+    "label": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {total}"
   }
 }
