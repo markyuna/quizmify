@@ -1,6 +1,6 @@
 // Static config for the category directory/hub pages (/quiz/categoria/[slug]).
 // `name`/`seoTitle`/`seoDescription` live in messages/*.json under `Categories.{slug}.*`
-// (see CategoriesSection.tsx, CategorySidebar.tsx, QuizCreation.tsx, and
+// (see CategoriesSection.tsx, CategoryGroupSection.tsx, QuizCreation.tsx, and
 // generateMetadata in quiz/categoria/[slug]/page.tsx for the consumers) --
 // this file only holds non-textual/structural data. `aiPrompt` is left as
 // plain text (not user-visible, sourceQuestions() already receives an
@@ -15,17 +15,13 @@ const CATEGORY_IMAGES_BASE_URL =
 
 // Stable ids, not display text -- labels live in messages/*.json under
 // `CategoryGroups.{key}` (shared across the categories in that group,
-// rather than repeating the label 18 times). Confirmed group is render-only
-// today (no persistence, no URL/query param, no analytics) before this
-// rename, so there's nothing else to update for the id change itself.
+// rather than repeating the label 18 times). Render-only: a group is never
+// stored nor part of an address. Keep them few and with several categories
+// each: a group of one leaves the rest of its row empty on /categories.
 export const CATEGORY_GROUP_KEYS = [
-  "culture-generale",
-  "culture-sciences",
-  "technologie",
+  "culture-savoir",
   "divertissement",
-  "sports",
-  "nature-animaux",
-  "langues",
+  "sports-nature",
   "vie-quotidienne",
 ] as const;
 
@@ -60,7 +56,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "culture-generale",
     icon: "📚",
-    group: "culture-generale",
+    group: "culture-savoir",
     heroImage: CATEGORY_IMAGES_BASE_URL + "/culture-generale-hero.webp",
     aiPrompt:
       "Génère des questions de culture générale variées, couvrant plusieurs domaines (histoire, géographie, sciences, actualité, littérature), de difficulté progressive.",
@@ -68,7 +64,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "histoire",
     icon: "👑",
-    group: "culture-sciences",
+    group: "culture-savoir",
     heroImage: CATEGORY_IMAGES_BASE_URL + "/histoire-hero.webp",
     aiPrompt:
       "Génère des questions d'histoire portant sur des événements, des personnages et des dates clés, de l'Antiquité à l'époque contemporaine.",
@@ -76,7 +72,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "geographie",
     icon: "🌍",
-    group: "culture-sciences",
+    group: "culture-savoir",
     heroImage: CATEGORY_IMAGES_BASE_URL + "/geographie-hero.webp",
     aiPrompt:
       "Génère des questions de géographie sur les pays, capitales, drapeaux, reliefs et cours d'eau du monde entier.",
@@ -84,7 +80,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "sciences",
     icon: "⚛️",
-    group: "culture-sciences",
+    group: "culture-savoir",
     heroImage: CATEGORY_IMAGES_BASE_URL + "/sciences-hero.webp",
     aiPrompt:
       "Génère des questions scientifiques couvrant la physique, la chimie, la biologie et l'astronomie, accessibles à un large public.",
@@ -92,7 +88,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "arts",
     icon: "🎨",
-    group: "culture-sciences",
+    group: "culture-savoir",
     heroImage: CATEGORY_IMAGES_BASE_URL + "/arts-hero.webp",
     aiPrompt:
       "Génère des questions sur l'histoire de l'art, les grands artistes, les courants artistiques et les œuvres célèbres.",
@@ -100,7 +96,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "france",
     icon: "🗼",
-    group: "culture-sciences",
+    group: "culture-savoir",
     heroImage: CATEGORY_IMAGES_BASE_URL + "/france-hero.webp",
     aiPrompt:
       "Génère des questions sur la France : géographie régionale, monuments, traditions, symboles et faits culturels.",
@@ -108,7 +104,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "informatica",
     icon: "💻",
-    group: "technologie",
+    group: "culture-savoir",
     heroImage: CATEGORY_IMAGES_BASE_URL + "/informatic-hero.webp",
     aiPrompt:
       "Génère des questions d'informatique : programmation, bases de données, réseaux, cybersécurité, développement web, structures de données et intelligence artificielle, de difficulté progressive.",
@@ -150,7 +146,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "sports",
     icon: "🏀",
-    group: "sports",
+    group: "sports-nature",
     heroImage: CATEGORY_IMAGES_BASE_URL + "/sports-hero.webp",
     aiPrompt:
       "Génère des questions sur le sport en général : records, règles, compétitions et athlètes emblématiques.",
@@ -158,7 +154,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "animaux",
     icon: "🦁",
-    group: "nature-animaux",
+    group: "sports-nature",
     heroImage: CATEGORY_IMAGES_BASE_URL + "/animaux-hero.webp",
     aiPrompt:
       "Génère des questions sur les animaux : espèces, comportements, habitats et records du règne animal.",
@@ -166,7 +162,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "nature",
     icon: "🌱",
-    group: "nature-animaux",
+    group: "sports-nature",
     heroImage: CATEGORY_IMAGES_BASE_URL + "/nature-hero.webp",
     aiPrompt:
       "Génère des questions sur la nature : écosystèmes, phénomènes naturels, climat et environnement.",
@@ -174,7 +170,7 @@ export const CATEGORIES: Category[] = [
   {
     slug: "langue-francaise",
     icon: "🔤",
-    group: "langues",
+    group: "culture-savoir",
     heroImage: CATEGORY_IMAGES_BASE_URL + "/langue-francaise-hero.webp",
     aiPrompt:
       "Génère des questions sur la langue française : orthographe, grammaire, conjugaison, expressions et étymologie.",
@@ -214,6 +210,9 @@ export const CATEGORIES: Category[] = [
   },
 ];
 
+/** The one category without topics: it leads to the "which animal are you?" test. */
+export const PERSONALITY_CATEGORY_SLUG = "tests-de-personnalite";
+
 export function getCategoryBySlug(slug: string): Category | undefined {
   return CATEGORIES.find((category) => category.slug === slug);
 }
@@ -223,8 +222,17 @@ export type CategoryGroupEntry = {
   categories: Category[];
 };
 
+/** Other categories to go on with: those of the same group first. */
+export function getOtherCategories(category: Category, limit: number): Category[] {
+  const others = CATEGORIES.filter((entry) => entry.slug !== category.slug);
+  return [
+    ...others.filter((entry) => entry.group === category.group),
+    ...others.filter((entry) => entry.group !== category.group),
+  ].slice(0, limit);
+}
+
 // Ordered per CATEGORY_GROUP_KEYS rather than first-appearance in
-// CATEGORIES, so the sidebar's group order stays stable regardless of how
+// CATEGORIES, so the group order stays stable regardless of how
 // CATEGORIES is sorted/extended later.
 export function getCategoriesGroupedByGroup(): CategoryGroupEntry[] {
   return CATEGORY_GROUP_KEYS.map((group) => ({

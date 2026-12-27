@@ -18,7 +18,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-// Computed once from static config -- same idiom as CategorySidebar.tsx.
+// Computed once from static config.
 const GROUPED_CATEGORIES = getCategoriesGroupedByGroup();
 
 type PrimaryNavProps = {

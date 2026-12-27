@@ -47,7 +47,7 @@ export default async function GameCarousel() {
         {ALL_GAMES.map((game) => (
           <div key={game.key} className="min-w-0 snap-start">
             {game.key === "puzzle-du-jour" ? (
-              <PuzzleDuJourGameCard game={game} initialIsPro={isPro} variant="tile" />
+              <PuzzleDuJourGameCard game={game} initialIsPro={isPro} />
             ) : (
               <GameCard game={game} isPro={isPro} variant="tile" />
             )}

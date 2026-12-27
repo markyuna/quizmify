@@ -531,22 +531,16 @@
     "heading": "Todas las categorías",
     "subtitle": "Explorá todas nuestras categorías de quiz, organizadas por temática, y encontrá tu próximo tema favorito.",
     "topicCount": "{count, plural, =0 {Próximamente} one {# tema} other {# temas}}",
-    "gamesHeading": "Todos los juegos",
-    "breadcrumbHome": "Inicio",
-    "breadcrumbCurrent": "Categorías",
     "searchHeading": "Buscar un tema",
     "searchPlaceholder": "Ej. Fotosíntesis...",
-    "searchFailed": "Error en la búsqueda. Intentá de nuevo."
+    "searchFailed": "Error en la búsqueda. Intentá de nuevo.",
+    "searchSubmit": "Buscar"
   },
   "CategoryGroups": {
-    "culture-generale": "Cultura General",
-    "culture-sciences": "Cultura y Ciencias",
-    "technologie": "Tecnología",
+    "culture-savoir": "Cultura y conocimiento",
     "divertissement": "Entretenimiento",
-    "sports": "Deportes",
-    "nature-animaux": "Naturaleza y Animales",
-    "langues": "Idiomas",
-    "vie-quotidienne": "Vida Cotidiana"
+    "sports-nature": "Deportes y naturaleza",
+    "vie-quotidienne": "Vida cotidiana"
   },
   "Categories": {
     "culture-generale": {
@@ -646,32 +640,32 @@
     }
   },
   "CategoryQuizList": {
+    "heading": "{count, plural, one {# tema para jugar} other {# temas para jugar}}",
     "filterPlaceholder": "Filtrar por palabra clave",
-    "trending": "Tendencias",
-    "publishDate": "Fecha de publicación",
+    "allDifficulties": "Todos",
+    "trending": "Tendencia",
+    "game": "Juego",
+    "noResults": "Ningún tema coincide con tu búsqueda.",
     "emptyState": "Todavía no hay quizzes de la comunidad para esta categoría. ¡Sé el primero en crear uno!",
-    "noResultsFor": "Sin resultados para «{query}».",
     "notFoundPrompt": "¿No encontrás lo que buscás?",
     "createCustomQuizCta": "Creá un quiz personalizado sobre este tema"
+  },
+  "CategoryPage": {
+    "playNow": "Jugar ahora",
+    "seeQuestions": "Ver {count} preguntas con respuestas",
+    "otherCategories": "Otras categorías"
   },
   "CategoryQuestions": {
     "heading": "{count} preguntas para ponerte a prueba",
     "subtitle": "Pensá tu respuesta y abrí la explicación para comprobarla.",
-    "jump": "Ver {count} preguntas con respuestas",
     "showAnswer": "Ver la respuesta",
     "playCta": "Jugar un quiz: {name}",
     "countryNote": "Las reglas de tránsito cambian de un país a otro. Estas preguntas valen en casi todas partes, pero los quizzes de esta categoría siguen las reglas de Francia. Para preparar el examen, usá el material oficial de tu país."
   },
-  "CategoryQuizCard": {
-    "publishedOn": "Publicado el {date}"
-  },
-  "CategorySidebar": {
-    "searchPlaceholder": "Buscar un quiz...",
-    "moreCategories": "Más categorías"
-  },
   "CategoryBreadcrumb": {
     "ariaLabel": "Ruta de navegación",
-    "quizLink": "Quiz"
+    "home": "Inicio",
+    "categories": "Categorías"
   },
   "Login": {
     "tagline": "Llevá tu conocimiento al siguiente nivel ⚡",

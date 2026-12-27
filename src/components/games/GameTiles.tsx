@@ -9,7 +9,7 @@ export default function GameTiles({ games, isPro = false }: { games: AllGamesEnt
       {games.map((game) => (
         <li key={game.key} className="min-w-0">
           {game.key === "puzzle-du-jour" ? (
-            <PuzzleDuJourGameCard game={game} initialIsPro={isPro} variant="tile" />
+            <PuzzleDuJourGameCard game={game} initialIsPro={isPro} />
           ) : (
             <GameCard game={game} isPro={isPro} variant="tile" />
           )}

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
-import { calculateLevel } from "@/lib/xp";
+import { getEffectiveLevel } from "@/lib/pro";
 import { PUZZLE_DU_JOUR_XP } from "@/lib/puzzleDuJour";
 import { lockUser } from "@/lib/userLock";
 
@@ -40,10 +40,12 @@ export async function POST(_req: Request, { params }: { params: Promise<{ gameId
     const updatedUser = await tx.user.update({
       where: { id: userId },
       data: { xp: { increment: xpEarned } },
-      select: { xp: true, level: true },
+      select: { xp: true, level: true, subscriptionStatus: true, premiumUntil: true },
     });
 
-    const newLevel = calculateLevel(updatedUser.xp);
+    // A free player can be here with a ticket: their XP accrues, but their
+    // level stays capped, as in every other game.
+    const newLevel = getEffectiveLevel(updatedUser);
     if (newLevel !== updatedUser.level) {
       await tx.user.update({ where: { id: userId }, data: { level: newLevel } });
     }

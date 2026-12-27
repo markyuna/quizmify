@@ -6,19 +6,15 @@ import { useLocale, useTranslations } from "next-intl";
 import { Search, Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useTopicSuggestions } from "@/hooks/useTopicSuggestions";
 import type { CategoryTopicLookupResponse } from "@/app/api/category-topics/lookup/route";
 import type { CategoryTopicSearchResult } from "@/app/api/category-topics/search/route";
 
-// The lookup-then-redirect resolution logic (handleSearch/handleCreateWithAi
-// below) is standalone, not shared with QuizSearchHero.tsx -- see the plan
-// discussion: that component's mascot/animation machinery is delicate and
-// already shipped on the home + /games, and this resolution logic is small
-// enough that duplicating it is lower risk than refactoring it in. The
-// typeahead suggestions below DO share logic with QuizSearchHero, via
-// useTopicSuggestions (no mascot coupling there to begin with) -- just
-// rendered as a plain, non-animated dropdown instead of the mascot card.
+/**
+ * Topic search of the /categories header, on its dark picture. Suggestions
+ * come from useTopicSuggestions, shared with QuizSearchHero; the lookup below
+ * is a small copy of that component's, whose mascot animations are tied to it.
+ */
 export default function CompactCategorySearch() {
   const t = useTranslations("CategoriesPage");
   const tGuestGames = useTranslations("GuestGames");
@@ -77,15 +73,16 @@ export default function CompactCategorySearch() {
   };
 
   return (
-    <div className="relative z-20 rounded-2xl border border-slate-200/80 bg-white/80 p-4 backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
-      <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-        {t("searchHeading")}
-      </h2>
-      <form onSubmit={handleSearch} className="flex gap-2">
+    <div className="mx-auto mt-5 max-w-xl text-left">
+      <form onSubmit={handleSearch} role="search" className="flex gap-2">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <Input
+          <Search
+            className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500"
+            aria-hidden="true"
+          />
+          <input
             type="text"
+            aria-label={t("searchHeading")}
             placeholder={t("searchPlaceholder")}
             value={searchTopic}
             onChange={(e) => {
@@ -98,27 +95,28 @@ export default function CompactCategorySearch() {
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
             disabled={isLoading}
-            className="h-10 pl-9"
+            autoComplete="off"
+            className="h-12 w-full rounded-2xl bg-white pl-12 pr-4 text-base text-slate-900 shadow-lg outline-none placeholder:text-slate-500 focus-visible:ring-2 focus-visible:ring-violet-400 disabled:opacity-70"
           />
 
           {isFocused && searchTopic.trim().length > 0 && (isSearchingSuggestions || suggestions.length > 0) && (
             <div className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg dark:border-white/10 dark:bg-slate-900">
               {isSearchingSuggestions && suggestions.length === 0 ? (
-                <p className="px-4 py-2.5 text-xs text-slate-500 dark:text-slate-400">
+                <p className="px-4 py-3 text-sm text-slate-600 dark:text-slate-300">
                   {tGuestGames("quizSearchSuggestionsLoading")}
                 </p>
               ) : (
-                <ul className="max-h-56 overflow-y-auto py-1">
+                <ul className="max-h-64 overflow-y-auto py-1">
                   {suggestions.map((suggestion) => (
                     <li key={suggestion.id}>
                       <button
                         type="button"
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => selectSuggestion(suggestion)}
-                        className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-slate-700 transition hover:bg-violet-50 dark:text-slate-200 dark:hover:bg-white/10"
+                        className="flex min-h-11 w-full items-center gap-2.5 px-4 py-2 text-left text-sm leading-5 text-slate-800 transition hover:bg-violet-50 dark:text-slate-100 dark:hover:bg-white/10"
                       >
-                        <Search className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                        <span className="truncate">{suggestion.topicDisplay}</span>
+                        <Search className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                        <span className="min-w-0 [overflow-wrap:anywhere]">{suggestion.topicDisplay}</span>
                       </button>
                     </li>
                   ))}
@@ -127,21 +125,33 @@ export default function CompactCategorySearch() {
             </div>
           )}
         </div>
-        <Button type="submit" size="sm" disabled={isLoading || !searchTopic.trim()} className="h-10 px-3">
-          {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
+        <Button
+          type="submit"
+          size="icon"
+          aria-label={t("searchSubmit")}
+          disabled={isLoading || !searchTopic.trim()}
+          className="h-12 w-12 shrink-0"
+        >
+          {isLoading ? (
+            <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+          ) : (
+            <Search className="h-5 w-5" aria-hidden="true" />
+          )}
         </Button>
       </form>
 
-      {error && <p className="mt-2 text-xs text-red-600 dark:text-red-300">{error}</p>}
+      <div role="status">
+        {error && <p className="mt-2 text-sm text-rose-200">{error}</p>}
 
-      {!error && notFoundTopic && (
-        <div className="mt-2 flex flex-col gap-2 rounded-lg border border-violet-200 bg-violet-50 px-3 py-2 text-xs text-slate-700 dark:border-violet-800 dark:bg-violet-500/10 dark:text-slate-200">
-          <p>{tGuestGames("topicNotFound", { topic: notFoundTopic })}</p>
-          <Button type="button" size="sm" onClick={handleCreateWithAi}>
-            {tGuestGames("createWithAiCta")}
-          </Button>
-        </div>
-      )}
+        {!error && notFoundTopic && (
+          <div className="mt-3 flex flex-col items-center gap-3 rounded-2xl bg-white/10 p-4 text-center text-sm leading-6 text-white backdrop-blur sm:flex-row sm:justify-between sm:text-left">
+            <p className="min-w-0 [overflow-wrap:anywhere]">{tGuestGames("topicNotFound", { topic: notFoundTopic })}</p>
+            <Button type="button" onClick={handleCreateWithAi} className="shrink-0">
+              {tGuestGames("createWithAiCta")}
+            </Button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

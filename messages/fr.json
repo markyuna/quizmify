@@ -531,22 +531,16 @@
     "heading": "Toutes les catégories",
     "subtitle": "Parcourez l'ensemble de nos catégories de quiz, classées par thème, et trouvez votre prochain sujet préféré.",
     "topicCount": "{count, plural, =0 {Bientôt disponible} one {# sujet} other {# sujets}}",
-    "gamesHeading": "Tous les Jeux",
-    "breadcrumbHome": "Accueil",
-    "breadcrumbCurrent": "Catégories",
     "searchHeading": "Rechercher un sujet",
     "searchPlaceholder": "Ex. Photosynthèse...",
-    "searchFailed": "Échec de la recherche. Réessayez."
+    "searchFailed": "Échec de la recherche. Réessayez.",
+    "searchSubmit": "Rechercher"
   },
   "CategoryGroups": {
-    "culture-generale": "Culture Générale",
-    "culture-sciences": "Culture & Sciences",
-    "technologie": "Technologie",
+    "culture-savoir": "Culture & Savoir",
     "divertissement": "Divertissement",
-    "sports": "Sports",
-    "nature-animaux": "Nature & Animaux",
-    "langues": "Langues",
-    "vie-quotidienne": "Vie Quotidienne"
+    "sports-nature": "Sports & Nature",
+    "vie-quotidienne": "Vie quotidienne"
   },
   "Categories": {
     "culture-generale": {
@@ -646,32 +640,32 @@
     }
   },
   "CategoryQuizList": {
+    "heading": "{count, plural, one {# sujet à jouer} other {# sujets à jouer}}",
     "filterPlaceholder": "Filtrer par mot-clé",
-    "trending": "Tendances",
-    "publishDate": "Date de publication",
+    "allDifficulties": "Tous",
+    "trending": "Tendance",
+    "game": "Jeu",
+    "noResults": "Aucun sujet ne correspond à votre recherche.",
     "emptyState": "Aucun quiz communautaire pour cette catégorie pour le moment. Soyez le premier à en créer un !",
-    "noResultsFor": "Aucun résultat pour « {query} ».",
     "notFoundPrompt": "Vous ne trouvez pas ce que vous cherchez ?",
     "createCustomQuizCta": "Créer un quiz personnalisé sur ce thème"
+  },
+  "CategoryPage": {
+    "playNow": "Jouer maintenant",
+    "seeQuestions": "Voir {count} questions avec réponses",
+    "otherCategories": "D'autres catégories"
   },
   "CategoryQuestions": {
     "heading": "{count} questions pour vous tester",
     "subtitle": "Trouvez la réponse, puis ouvrez l'explication pour vérifier.",
-    "jump": "Voir {count} questions avec réponses",
     "showAnswer": "Voir la réponse",
     "playCta": "Jouer un quiz : {name}",
     "countryNote": "Le code de la route change d'un pays à l'autre. Ces questions sont valables presque partout, mais les quiz de cette catégorie suivent les règles françaises. Pour préparer l'examen, utilisez les supports officiels de votre pays."
   },
-  "CategoryQuizCard": {
-    "publishedOn": "Publié le {date}"
-  },
-  "CategorySidebar": {
-    "searchPlaceholder": "Rechercher un quiz...",
-    "moreCategories": "Plus de catégories"
-  },
   "CategoryBreadcrumb": {
     "ariaLabel": "Fil d'Ariane",
-    "quizLink": "Quiz"
+    "home": "Accueil",
+    "categories": "Catégories"
   },
   "Login": {
     "tagline": "Faites progresser vos connaissances ⚡",

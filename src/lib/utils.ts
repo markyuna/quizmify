@@ -32,3 +32,8 @@ export function formatClock(totalSeconds: number) {
     ? `${hours}:${pad(minutes)}:${pad(seconds % 60)}`
     : `${minutes}:${pad(seconds % 60)}`;
 }
+
+/** Lower case and without accents, so "perou" finds "Pérou". */
+export function toSearchable(text: string): string {
+  return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+}

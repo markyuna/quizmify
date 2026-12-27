@@ -1,7 +1,7 @@
 import { NEURON_UNLOCK_COSTS } from "./costs";
 
 // Pure and Prisma-free on purpose -- shared as-is between server components
-// (GameCarousel.tsx) and client components (CategorySidebar.tsx,
+// (GameCarousel.tsx) and client components (PuzzleDuJourGameCard.tsx,
 // PuzzleDuJourCreation.tsx) without pulling any DB dependency into the
 // client bundle.
 export type PuzzleDuJourAccessState =

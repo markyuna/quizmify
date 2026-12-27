@@ -1,94 +1,90 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { Search, ArrowDownWideNarrow, Flame, Sparkles } from "lucide-react";
+import { Search } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import type { Category } from "@/lib/categories";
-import type { CategoryTopicWithTrending } from "@/lib/categoryTopics";
-import CategoryQuizCard from "./CategoryQuizCard";
+import { cn, toSearchable } from "@/lib/utils";
+import CategoryQuizCard, { DIFFICULTIES, type CategoryTopicItem } from "./CategoryQuizCard";
 
-type CategoryQuizListProps = {
-  category: Category;
-  items: CategoryTopicWithTrending[];
-};
-
-export default function CategoryQuizList({ category, items }: CategoryQuizListProps) {
+/** The category's topics, with a filter by word and by difficulty. */
+export default function CategoryQuizList({ items }: { items: CategoryTopicItem[] }) {
   const t = useTranslations("CategoryQuizList");
+  const tDifficulty = useTranslations("QuizCreation");
   const [query, setQuery] = React.useState("");
-  const [sortByTrending, setSortByTrending] = React.useState(false);
+  const [difficulty, setDifficulty] = React.useState<string | null>(null);
 
-  const filteredItems = React.useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    const base = normalized
-      ? items.filter((item) => item.displayLabel.toLowerCase().includes(normalized))
-      : items;
+  const available = DIFFICULTIES.filter((entry) => items.some((item) => item.difficulty === entry.key));
+  const needle = toSearchable(query.trim());
+  const visible = items.filter(
+    (item) =>
+      (!difficulty || item.difficulty === difficulty) && (!needle || toSearchable(item.label).includes(needle))
+  );
 
-    if (!sortByTrending) return base;
-
-    // Mirrors getCategoryTopics(sort: "trending") in src/lib/categoryTopics.ts
-    // -- resorting the already-fetched list client-side avoids a second
-    // server round-trip just to flip the toggle.
-    return [...base].sort((a, b) => {
-      if (a.trending !== b.trending) return a.trending ? -1 : 1;
-      return b.createdAt.getTime() - a.createdAt.getTime();
-    });
-  }, [items, query, sortByTrending]);
+  const chipClass = (active: boolean) =>
+    cn(
+      "inline-flex h-10 shrink-0 items-center rounded-full border px-3.5 text-sm font-semibold transition active:scale-95",
+      active
+        ? "border-violet-600 bg-violet-600 text-white"
+        : "border-slate-200 bg-white text-slate-700 hover:border-violet-300 hover:bg-violet-50 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-violet-500/15"
+    );
 
   return (
-    <div>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+    <>
+      <div className="mb-4 flex flex-col gap-2.5 md:flex-row md:items-center">
+        <div className="relative md:max-w-sm md:flex-1">
+          <Search
+            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-400"
+            aria-hidden="true"
+          />
           <Input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
+            aria-label={t("filterPlaceholder")}
             placeholder={t("filterPlaceholder")}
-            className="pl-11"
+            // 16px on phones: below it, iOS zooms into the focused field.
+            className="pl-11 text-base md:text-sm"
           />
         </div>
 
-        <Button
-          type="button"
-          variant={sortByTrending ? "secondary" : "outline"}
-          onClick={() => setSortByTrending((prev) => !prev)}
-          className="shrink-0"
-        >
-          {sortByTrending ? <Flame className="h-4 w-4" /> : <ArrowDownWideNarrow className="h-4 w-4" />}
-          {sortByTrending ? t("trending") : t("publishDate")}
-        </Button>
+        {available.length > 1 && (
+          <div role="group" aria-label={tDifficulty("difficultyLabel")} className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              aria-pressed={difficulty === null}
+              onClick={() => setDifficulty(null)}
+              className={chipClass(difficulty === null)}
+            >
+              {t("allDifficulties")}
+            </button>
+            {available.map((entry) => (
+              <button
+                key={entry.key}
+                type="button"
+                aria-pressed={difficulty === entry.key}
+                onClick={() => setDifficulty(entry.key)}
+                className={chipClass(difficulty === entry.key)}
+              >
+                {tDifficulty(entry.labelKey)}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
-      {filteredItems.length > 0 ? (
-        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredItems.map((item) => (
-            <CategoryQuizCard key={item.id} topic={item} category={category} />
+      {visible.length > 0 && (
+        <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {visible.map((item) => (
+            <li key={item.id} className="min-w-0">
+              <CategoryQuizCard topic={item} />
+            </li>
           ))}
-        </div>
-      ) : items.length === 0 ? (
-        <p className="mt-8 text-center text-sm text-slate-500 dark:text-slate-400">
-          {t("emptyState")}
-        </p>
-      ) : (
-        <p className="mt-8 text-center text-sm text-slate-500 dark:text-slate-400">
-          {t("noResultsFor", { query })}
-        </p>
+        </ul>
       )}
-
-      <div className="mt-8 rounded-2xl border border-dashed border-violet-300 bg-violet-50/60 p-5 text-center dark:border-violet-500/30 dark:bg-violet-500/10">
-        <p className="mb-3 text-sm font-medium text-slate-700 dark:text-slate-200">
-          {t("notFoundPrompt")}
-        </p>
-        <Button asChild>
-          <Link href={`/quiz?category=${category.slug}`}>
-            <Sparkles className="h-4 w-4" />
-            {t("createCustomQuizCta")}
-          </Link>
-        </Button>
-      </div>
-    </div>
+      <p role="status" className={cn("text-center text-sm text-slate-600 dark:text-slate-300", visible.length === 0 && "py-6")}>
+        {visible.length === 0 && t("noResults")}
+      </p>
+    </>
   );
 }
