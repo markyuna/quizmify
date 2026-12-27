@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { grantPremiumDays, FREE_TRIAL_DAYS } from "@/lib/premium";
 import { reportRouteError } from "@/lib/errors/report";
+import { lockUser } from "@/lib/userLock";
 
 export async function POST() {
   const session = await getAuthSession();
@@ -15,6 +16,7 @@ export async function POST() {
 
   try {
     const premiumUntil = await prisma.$transaction(async (tx) => {
+      await lockUser(tx, userId);
       const user = await tx.user.findUniqueOrThrow({
         where: { id: userId },
         select: { freeTrialUsedAt: true },

@@ -9,6 +9,7 @@ import { FREE_LEVEL_CAP, FREE_XP_CAP } from "@/lib/stripe";
 import { crucigramaSubmitSchema } from "@/schemas/form/crucigrama";
 import { CRUCIGRAMA_GAME_KEY, CRUCIGRAMA_XP, isCrucigramaDifficulty } from "@/lib/crucigrama";
 import { isEntryCorrect, normalizeCellInput, type CrosswordLayout } from "@/lib/crucigrama/grid";
+import { lockUser } from "@/lib/userLock";
 
 type Params = { params: Promise<{ gameId: string }> };
 
@@ -16,7 +17,7 @@ type Params = { params: Promise<{ gameId: string }> };
  * Grade the filled grid. Nothing is persisted until every cell is correct;
  * before that it just returns per-word feedback so the player can keep
  * working. On a full solve it flips the game to `completed` via a
- * conditional updateMany (so a double-submit can't double-credit XP) and
+ * locked transaction (so a double-submit can't double-credit XP) and
  * awards flat XP with the same "xp accrues, level capped for free users"
  * block as /api/akinator/[gameId]/guess.
  */
@@ -82,8 +83,9 @@ export async function POST(request: Request, { params }: Params) {
   const xpAward = CRUCIGRAMA_XP[difficulty];
 
   const result = await prisma.$transaction(async (tx) => {
-    // Conditional flip -- only the request that moves the row out of
-    // in_progress credits XP, so a double-submit can't double-pay.
+    // Only the request that moves the row out of in_progress credits XP:
+    // simultaneous ones wait at the lock, then match nothing.
+    await lockUser(tx, userId);
     const flipped = await tx.crucigramaGame.updateMany({
       where: { id: gameId, status: "in_progress" },
       data: {

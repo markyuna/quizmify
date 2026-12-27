@@ -16,6 +16,7 @@ import {
 } from "@/lib/peintre/config";
 import { findPeintreDeck, type PeintreDeck } from "@/lib/peintre/decks";
 import { peintreSubmitSchema } from "@/schemas/form/peintre";
+import { lockUser } from "@/lib/userLock";
 import type { Locale } from "@/i18n/locales";
 
 type Params = { params: Promise<{ gameId: string }> };
@@ -53,7 +54,7 @@ function buildResults(
 
 /**
  * Grade the 10 picks against the deck. On a full submit it flips the game to
- * `completed` via a conditional updateMany (so a double-submit can't
+ * `completed` in a locked transaction (so a double-submit can't
  * double-credit XP) and awards flat XP -- PEINTRE_XP_BASE for finishing, plus
  * PEINTRE_XP_PERFECT_BONUS for a 10/10 -- with the same "xp accrues, level
  * capped for free users" block as /api/crucigrama/[gameId]/submit.
@@ -118,8 +119,9 @@ export async function POST(request: Request, { params }: Params) {
   const xpAward = PEINTRE_XP_BASE + (perfect ? PEINTRE_XP_PERFECT_BONUS : 0);
 
   const result = await prisma.$transaction(async (tx) => {
-    // Conditional flip -- only the request that moves the row out of
-    // in_progress credits XP, so a double-submit can't double-pay.
+    // Only the request that moves the row out of in_progress credits XP:
+    // simultaneous ones wait at the lock, then match nothing.
+    await lockUser(tx, userId);
     const flipped = await tx.peintreGame.updateMany({
       where: { id: gameId, status: "in_progress" },
       data: {

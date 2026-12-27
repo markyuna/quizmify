@@ -1,4 +1,5 @@
-import type { Prisma, PrismaClient } from "@/generated/prisma/client";
+import type { Prisma } from "@/generated/prisma/client";
+import { lockUser } from "@/lib/userLock";
 
 /** Days of temporary Pro access granted to both sides of a successful referral. */
 export const REFERRAL_REWARD_DAYS = 7;
@@ -16,11 +17,13 @@ export const TRIAL_EXPIRY_WARNING_HOURS = 24;
  * is null or already in the past, the new window starts from `now`.
  */
 export async function grantPremiumDays(
-  tx: Prisma.TransactionClient | PrismaClient,
+  tx: Prisma.TransactionClient,
   userId: string,
   days: number,
   now: Date = new Date()
 ): Promise<Date> {
+  // Two rewards arriving at once must add up too.
+  await lockUser(tx, userId);
   const user = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { premiumUntil: true } });
   const base = user.premiumUntil && user.premiumUntil > now ? user.premiumUntil : now;
   const premiumUntil = new Date(base.getTime() + days * 24 * 60 * 60 * 1000);

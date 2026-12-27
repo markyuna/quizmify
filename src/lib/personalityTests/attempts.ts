@@ -3,6 +3,7 @@ import { PersonalityTestKey } from "@/generated/prisma/client";
 
 import { prisma } from "@/lib/db";
 import { withPersonalityBonus } from "@/lib/neurons";
+import { lockUser } from "@/lib/userLock";
 import { computeResult, type PersonalityTestAnswer } from "./scoring";
 
 export { PersonalityTestKey };
@@ -78,6 +79,7 @@ export async function createPersonalityTestAttempt({ testKey, guestId, answers, 
  */
 export async function confirmPersonalityTestAttempt(userId: string, attemptId: string) {
   return prisma.$transaction(async (tx) => {
+    await lockUser(tx, userId);
     const attempt = await tx.personalityTestAttempt.findUnique({ where: { id: attemptId } });
     if (!attempt || attempt.claimedByUserId !== userId) {
       throw new PersonalityTestAttemptNotFoundError(`Attempt ${attemptId} not found for user ${userId}`);
@@ -167,6 +169,7 @@ export async function claimPersonalityTestAttempts(
   now: Date = new Date()
 ): Promise<ClaimPersonalityTestAttemptsResult> {
   return prisma.$transaction(async (tx) => {
+    await lockUser(tx, userId);
     const candidates = await tx.personalityTestAttempt.findMany({
       where: { guestId, claimedByUserId: null },
       select: { id: true },

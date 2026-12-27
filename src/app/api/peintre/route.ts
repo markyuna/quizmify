@@ -4,18 +4,28 @@ import { z } from "zod";
 import { getAuthSession } from "@/lib/nextauth";
 import { trackFunnelEvent } from "@/lib/traffic/events";
 import { prisma } from "@/lib/db";
+import type { Prisma } from "@/generated/prisma/client";
 import { isEffectivelyPro } from "@/lib/paywall";
 import { getTodayDateKey } from "@/lib/guestPlay";
 import { getRequestLocale } from "@/i18n/get-locale";
+import { spendNeurons } from "@/lib/neurons";
 import { PEINTRE_COST_PER_GAME } from "@/lib/neurons/costs";
 import { PEINTRE_GAME_KEY } from "@/lib/peintre/config";
 import { findPeintreDeck } from "@/lib/peintre/decks";
+import { lockUser } from "@/lib/userLock";
 import { peintreCreateSchema } from "@/schemas/form/peintre";
 import { reportRouteError } from "@/lib/errors/report";
 
 function jsonError(error: string, status: number) {
   return NextResponse.json({ error }, { status });
 }
+
+const findOpenGame = (client: Prisma.TransactionClient, userId: string) =>
+  client.peintreGame.findFirst({
+    where: { userId, status: "in_progress" },
+    orderBy: { createdAt: "desc" },
+    select: { id: true },
+  });
 
 /**
  * Create a "Qui est le peintre?" game. Free users pay PEINTRE_COST_PER_GAME
@@ -46,11 +56,7 @@ export async function POST(req: Request) {
 
     // One in-progress game at a time, Pro or not -- same guard as
     // akinator/morpion/crucigrama.
-    const openGame = await prisma.peintreGame.findFirst({
-      where: { userId, status: "in_progress" },
-      orderBy: { createdAt: "desc" },
-      select: { id: true },
-    });
+    const openGame = await findOpenGame(prisma, userId);
     if (openGame) return NextResponse.json({ gameId: openGame.id });
 
     // Pro's first *completed* game of the day is free. FREE users always pay.
@@ -64,8 +70,7 @@ export async function POST(req: Request) {
       })) !== null;
     const chargeNeurons = !isPro || freeQuotaUsed;
 
-    // Cheap fail-fast; the atomic decrement in the transaction is the real
-    // guard against a race.
+    // Cheap fail-fast; spendNeurons() in the transaction is the real check.
     if (chargeNeurons && user.neuronsBalance < PEINTRE_COST_PER_GAME) {
       return jsonError("INSUFFICIENT_NEURONS", 402);
     }
@@ -73,20 +78,20 @@ export async function POST(req: Request) {
     const language = await getRequestLocale();
 
     const game = await prisma.$transaction(async (tx) => {
+      // A simultaneous request may have opened a game since the check above:
+      // hand that one back instead of charging twice.
+      await lockUser(tx, userId);
+      const justOpened = await findOpenGame(tx, userId);
+      if (justOpened) return justOpened;
+
       if (chargeNeurons) {
-        const debited = await tx.user.updateMany({
-          where: { id: userId, neuronsBalance: { gte: PEINTRE_COST_PER_GAME } },
-          data: { neuronsBalance: { decrement: PEINTRE_COST_PER_GAME } },
+        const paid = await spendNeurons(tx, {
+          userId,
+          type: "spend_peintre",
+          cost: PEINTRE_COST_PER_GAME,
+          gameKey: PEINTRE_GAME_KEY,
         });
-        if (debited.count === 0) throw new Error("INSUFFICIENT_NEURONS");
-        await tx.neuronTransaction.create({
-          data: {
-            userId,
-            type: "spend_peintre",
-            amount: -PEINTRE_COST_PER_GAME,
-            gameKey: PEINTRE_GAME_KEY,
-          },
-        });
+        if (!paid) throw new Error("INSUFFICIENT_NEURONS");
       }
       return tx.peintreGame.create({
         data: {

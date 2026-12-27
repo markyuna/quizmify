@@ -6,6 +6,7 @@ import { isEffectivelyPro } from "@/lib/paywall";
 import { getTodayDateKey } from "@/lib/guestPlay";
 import { CRUCIGRAMA_GAME_KEY } from "@/lib/crucigrama";
 import type { CrosswordLayout } from "@/lib/crucigrama/grid";
+import { lockUser } from "@/lib/userLock";
 
 type Params = { params: Promise<{ gameId: string }> };
 
@@ -41,8 +42,9 @@ export async function POST(_request: Request, { params }: Params) {
   for (const c of layout.cells) solution[`${c.row},${c.col}`] = c.letter;
 
   await prisma.$transaction(async (tx) => {
-    // Conditional flip -- only the request that moves the row out of
-    // in_progress marks the free-game slot, so a double-submit is a no-op.
+    // Only the request that moves the row out of in_progress marks the
+    // free-game slot: simultaneous ones wait at the lock, then match nothing.
+    await lockUser(tx, userId);
     const flipped = await tx.crucigramaGame.updateMany({
       where: { id: gameId, status: "in_progress" },
       data: { status: "revealed", completedAt: new Date() },

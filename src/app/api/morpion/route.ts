@@ -2,14 +2,23 @@ import { NextResponse } from "next/server";
 
 import { getAuthSession } from "@/lib/nextauth";
 import { trackFunnelEvent } from "@/lib/traffic/events";
+import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/db";
 import { isEffectivelyPro } from "@/lib/paywall";
 import { getTodayDateKey } from "@/lib/guestPlay";
 import { computeDifficulty } from "@/lib/morpion/ai";
+import { spendNeurons } from "@/lib/neurons";
 import { MORPION_COST_PER_GAME } from "@/lib/neurons/costs";
 import { createEmptyBoard } from "@/lib/morpion/logic";
 import { morpionCreateSchema } from "@/schemas/form/morpion";
 import { reportRouteError } from "@/lib/errors/report";
+import { lockUser } from "@/lib/userLock";
+
+const findOpenGame = (client: Prisma.TransactionClient, userId: string) =>
+  client.morpionGame.findFirst({
+    where: { userId, status: "in_progress" },
+    orderBy: { createdAt: "desc" },
+  });
 
 export async function POST(request: Request) {
   const session = await getAuthSession();
@@ -17,6 +26,7 @@ export async function POST(request: Request) {
   if (!session?.user?.id) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+  const userId = session.user.id;
 
   // Optional { difficulty } from the /morpion selector; anything invalid or
   // absent falls through to the adaptive auto-computation.
@@ -25,7 +35,7 @@ export async function POST(request: Request) {
 
   try {
     const user = await prisma.user.findUnique({
-      where: { id: session.user.id },
+      where: { id: userId },
       select: {
         subscriptionStatus: true,
         premiumUntil: true,
@@ -43,10 +53,7 @@ export async function POST(request: Request) {
     // POST while a game is still open just hands back that same game rather
     // than spawning a parallel one -- which, for Pro, would also let two
     // "first game of the day" both look free before either completes.
-    const openGame = await prisma.morpionGame.findFirst({
-      where: { userId: session.user.id, status: "in_progress" },
-      orderBy: { createdAt: "desc" },
-    });
+    const openGame = await findOpenGame(prisma, userId);
     if (openGame) {
       return NextResponse.json({
         gameId: openGame.id,
@@ -58,7 +65,7 @@ export async function POST(request: Request) {
 
     const recentGames = await prisma.morpionGame.findMany({
       where: {
-        userId: session.user.id,
+        userId,
         status: { in: ["won", "lost", "draw"] },
       },
       orderBy: { createdAt: "desc" },
@@ -77,7 +84,7 @@ export async function POST(request: Request) {
       (await prisma.userDailyFreeGame.findUnique({
         where: {
           userId_gameKey_date: {
-            userId: session.user.id,
+            userId,
             gameKey: "morpion",
             date: getTodayDateKey(),
           },
@@ -87,39 +94,26 @@ export async function POST(request: Request) {
     const chargeNeurons = !isPro || freeQuotaUsed;
 
     const game = await prisma.$transaction(async (tx) => {
+      // A simultaneous request may have opened a game since the check above:
+      // hand that one back instead of charging twice.
+      await lockUser(tx, userId);
+      const justOpened = await findOpenGame(tx, userId);
+      if (justOpened) return justOpened;
+
       if (chargeNeurons) {
-        const cost = MORPION_COST_PER_GAME;
-
-        // Descuento atómico condicionado
-        const updated = await tx.user.updateMany({
-          where: {
-            id: session.user.id,
-            neuronsBalance: { gte: cost },
-          },
-          data: {
-            neuronsBalance: { decrement: cost },
-          },
+        const paid = await spendNeurons(tx, {
+          userId,
+          type: "spend_morpion",
+          cost: MORPION_COST_PER_GAME,
+          gameKey: "morpion",
         });
-
-        if (updated.count === 0) {
-          throw new Error("INSUFFICIENT_NEURONS");
-        }
-
-        // Registrar transacción
-        await tx.neuronTransaction.create({
-          data: {
-            userId: session.user.id,
-            type: "spend_morpion",
-            amount: -cost,
-            gameKey: "morpion",
-          },
-        });
+        if (!paid) throw new Error("INSUFFICIENT_NEURONS");
       }
 
       // Crear partida
       return tx.morpionGame.create({
         data: {
-          userId: session.user.id,
+          userId,
           board: JSON.stringify(createEmptyBoard()),
           difficulty,
           playerSymbol: "X",
@@ -128,7 +122,7 @@ export async function POST(request: Request) {
       });
     });
 
-    await trackFunnelEvent("account_game", session.user.id);
+    await trackFunnelEvent("account_game", userId);
 
     return NextResponse.json({
       gameId: game.id,

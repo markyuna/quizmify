@@ -4,6 +4,7 @@ import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { isEffectivelyPro } from "@/lib/paywall";
+import { spendNeurons } from "@/lib/neurons";
 import { NEURON_UNLOCK_COSTS, isNeuronUnlockGameKey } from "@/lib/neurons/costs";
 
 const unlockSchema = z.object({ gameKey: z.string().min(1) });
@@ -47,20 +48,8 @@ export async function POST(req: Request) {
   const cost = NEURON_UNLOCK_COSTS[gameKey];
 
   const unlock = await prisma.$transaction(async (tx) => {
-    // Atomic, conditioned decrement -- updateMany (not update) so the
-    // WHERE clause can require sufficient balance in the same statement,
-    // instead of a read-then-write that could race with another spend.
-    // affected count of 0 means "insufficient balance", not an error.
-    const decrement = await tx.user.updateMany({
-      where: { id: userId, neuronsBalance: { gte: cost } },
-      data: { neuronsBalance: { decrement: cost } },
-    });
-
-    if (decrement.count === 0) return null;
-
-    await tx.neuronTransaction.create({
-      data: { userId, type: "spend_unlock", amount: -cost, gameKey },
-    });
+    const paid = await spendNeurons(tx, { userId, type: "spend_unlock", cost, gameKey });
+    if (!paid) return null;
 
     return tx.neuronUnlock.create({
       data: { userId, gameKey, status: "available" },

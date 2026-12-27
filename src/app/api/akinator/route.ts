@@ -2,12 +2,22 @@ import { NextResponse } from "next/server";
 
 import { getAuthSession } from "@/lib/nextauth";
 import { trackFunnelEvent } from "@/lib/traffic/events";
+import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/db";
 import { isEffectivelyPro } from "@/lib/paywall";
 import { getTodayDateKey } from "@/lib/guestPlay";
+import { spendNeurons } from "@/lib/neurons";
 import { AKINATOR_COST_PER_GAME } from "@/lib/neurons/costs";
 import { getImageUrl, getRandomCharacterKey } from "@/lib/akinator/characters";
 import { reportRouteError } from "@/lib/errors/report";
+import { lockUser } from "@/lib/userLock";
+
+const findOpenGame = (client: Prisma.TransactionClient, userId: string) =>
+  client.akinatorGame.findFirst({
+    where: { userId, status: "in_progress" },
+    orderBy: { createdAt: "desc" },
+    select: { id: true },
+  });
 
 /**
  * Create an Akinator game. Free users pay AKINATOR_COST_PER_GAME up front,
@@ -34,11 +44,7 @@ export async function POST() {
 
     // One in-progress game at a time, for every user (Pro or not) -- see
     // the equivalent guard in POST /api/morpion for the reasoning.
-    const openGame = await prisma.akinatorGame.findFirst({
-      where: { userId, status: "in_progress" },
-      orderBy: { createdAt: "desc" },
-      select: { id: true },
-    });
+    const openGame = await findOpenGame(prisma, userId);
     if (openGame) {
       return NextResponse.json({ gameId: openGame.id });
     }
@@ -56,22 +62,20 @@ export async function POST() {
     const chargeNeurons = !isPro || freeQuotaUsed;
 
     const game = await prisma.$transaction(async (tx) => {
+      // A simultaneous request may have opened a game since the check above:
+      // hand that one back instead of charging twice.
+      await lockUser(tx, userId);
+      const justOpened = await findOpenGame(tx, userId);
+      if (justOpened) return justOpened;
+
       if (chargeNeurons) {
-        const debited = await tx.user.updateMany({
-          where: { id: userId, neuronsBalance: { gte: AKINATOR_COST_PER_GAME } },
-          data: { neuronsBalance: { decrement: AKINATOR_COST_PER_GAME } },
+        const paid = await spendNeurons(tx, {
+          userId,
+          type: "spend_akinator",
+          cost: AKINATOR_COST_PER_GAME,
+          gameKey: "akinator",
         });
-        if (debited.count === 0) {
-          throw new Error("INSUFFICIENT_NEURONS");
-        }
-        await tx.neuronTransaction.create({
-          data: {
-            userId,
-            type: "spend_akinator",
-            amount: -AKINATOR_COST_PER_GAME,
-            gameKey: "akinator",
-          },
-        });
+        if (!paid) throw new Error("INSUFFICIENT_NEURONS");
       }
 
       const characterKey = getRandomCharacterKey();
