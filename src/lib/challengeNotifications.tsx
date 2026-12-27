@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
 import AlertEmail from "@/emails/AlertEmail";
+import type { Locale } from "@/i18n/locales";
 import { authPath } from "@/lib/callbackUrl";
 import { getChallenge, listFinishedPlays } from "@/lib/challenge";
 import { prisma } from "@/lib/db";
@@ -10,7 +11,7 @@ import { getUserPreferredLocale } from "@/lib/notifications";
 import { sendPushToUser } from "@/lib/push";
 import { getSiteUrl } from "@/lib/site";
 
-/** "win-money.com": mail apps turn it into a link, and a stranger typed it. */
+/** "win-money.com": mail apps turn it into a link, and someone else typed it. */
 const LOOKS_LIKE_LINK = /\S[./:]\S/;
 
 /**
@@ -29,6 +30,45 @@ export async function recordChallengeFinish(gameId: string): Promise<void> {
     if (count > 0) await notifyCreator(gameId, finishedAt);
   } catch (error) {
     reportError("Challenge result", error);
+  }
+}
+
+/** Tells someone a friend invited them to a challenge. Call it from after(); never throws. */
+export async function notifyChallengeInvite(challengeId: string, friendId: string): Promise<void> {
+  try {
+    const [friend, locale, alreadyPlayed] = await Promise.all([
+      prisma.user.findUnique({
+        where: { id: friendId },
+        select: { email: true, notificationPreference: { select: { challengeInviteNotifications: true } } },
+      }),
+      getUserPreferredLocale(friendId),
+      // Possible if they played signed out: the creator isn't told, so they can still invite them.
+      prisma.quizChallengePlay.count({
+        where: { challengeId, game: { userId: friendId, timeEnded: { not: null } } },
+      }),
+    ]);
+    if (!friend || alreadyPlayed > 0) return;
+    if (friend.notificationPreference?.challengeInviteNotifications === false) return;
+
+    const [challenge, t] = await Promise.all([
+      getChallenge(challengeId, locale),
+      getTranslations({ locale, namespace: "Challenge" }),
+    ]);
+    if (!challenge) return;
+
+    const { topic, correct, total } = challenge;
+    const name = LOOKS_LIKE_LINK.test(challenge.creatorName ?? "") ? null : challenge.creatorName;
+    await sendNotice(friendId, friend.email, locale, {
+      challengeId,
+      title: name ? t("title", { name }) : t("titleNoName"),
+      body: LOOKS_LIKE_LINK.test(topic)
+        ? t("notice.inviteNoTopic", { correct, total })
+        : t("notice.invite", { topic, correct, total }),
+      cta: t("accept"),
+      tag: `challenge-invite-${challengeId}`,
+    });
+  } catch (error) {
+    reportError("Challenge invite", error);
   }
 }
 
@@ -79,15 +119,32 @@ async function notifyCreator(gameId: string, finishedAt: Date): Promise<void> {
     total: challenge.total,
     topic: challenge.topic,
   });
+  await sendNotice(creatorId, creator.email, locale, {
+    challengeId,
+    title,
+    body,
+    cta: t("cta"),
+    tag: `challenge-${challengeId}`,
+  });
+}
+
+/** Web Push, or an email when they have none. */
+async function sendNotice(
+  userId: string,
+  email: string | null,
+  locale: Locale,
+  { challengeId, title, body, cta, tag }: { challengeId: string; title: string; body: string; cta: string; tag: string }
+): Promise<void> {
   // Through the login page, which goes straight on when they're signed in:
-  // signed out, the challenge page would invite them to play their own.
+  // signed out, the challenge page would have them play as a guest, and its
+  // creator play their own.
   const path = authPath("/login", `/challenge/${challengeId}`);
 
-  const delivered = await sendPushToUser(creatorId, { title, body, url: path, tag: `challenge-${challengeId}` });
-  if (delivered > 0 || !creator.email) return;
+  const delivered = await sendPushToUser(userId, { title, body, url: path, tag });
+  if (delivered > 0 || !email) return;
   await sendEmail({
-    to: creator.email,
+    to: email,
     subject: title,
-    react: <AlertEmail locale={locale} title={title} body={body} href={`${getSiteUrl()}${path}`} cta={t("cta")} />,
+    react: <AlertEmail locale={locale} title={title} body={body} href={`${getSiteUrl()}${path}`} cta={cta} />,
   });
 }

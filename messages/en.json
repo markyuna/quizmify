@@ -1040,6 +1040,8 @@
     "showLess": "Show less",
     "challengesTitle": "My challenges",
     "challengeNobodyYet": "Nobody has finished this one yet",
+    "challengeToBeat": "To beat: {correct}/{total}",
+    "challengePlay": "Play",
     "challengeNew": "{count, plural, one {# new} other {# new}}",
     "challengeOne": {
       "won": "{name}: {correct}/{total} · You won!",
@@ -1224,7 +1226,7 @@
     "notificationsTitle": "Notifications",
     "notificationsSubtitle": "Choose which reminders you'd like to receive.",
     "pushLabel": "Notifications on this device",
-    "pushDesc": "Reminders, messages from your friends and the results of your challenges arrive here instead of by email.",
+    "pushDesc": "Reminders, messages and challenges from your friends, and the results of your challenges arrive here instead of by email.",
     "pushEnabledToast": "Notifications turned on for this device",
     "pushTest": "Send a test notification",
     "pushTestSent": "Test notification sent",
@@ -1250,7 +1252,9 @@
     "skinDefault": "Default",
     "skinUnlockCta": "Upgrade to unlock avatar skins",
     "challengeResultsLabel": "Results of your challenges",
-    "challengeResultsDesc": "A heads-up when someone finishes one of your challenges"
+    "challengeResultsDesc": "A heads-up when someone finishes one of your challenges",
+    "challengeInvitesLabel": "Challenges from friends",
+    "challengeInvitesDesc": "A heads-up when a friend challenges you"
   },
   "ExportPdf": {
     "exportToPdf": "Export to PDF",
@@ -1478,12 +1482,25 @@
     "goneBody": "Its creator stopped sharing it, or the link is incomplete.",
     "playAnother": "Play another quiz",
     "seeYourChallenge": "See your challenge",
+    "friendsTitle": "Your friends on Quizmify",
+    "friendsSearch": "Search for a friend",
+    "friendsNoMatch": "No friend by that name.",
+    "inviteFriend": "Challenge",
+    "inviteFriendLabel": "Challenge {name}",
+    "invited": "Sent",
+    "played": "Played",
+    "friendInvited": "Challenge sent to {name}",
+    "inviteFailed": "The challenge couldn't be sent. Try again.",
+    "inviteLimit": "You've sent a lot of challenges today. Try tomorrow, or send the link.",
+    "inviteNotFriends": "You're no longer friends on Quizmify. You can send the link instead.",
     "notice": {
       "title": "{name} took your challenge",
       "titleNoName": "Someone took your challenge",
       "won": "You won! They got {theirs}/{total} and you got {yours}/{total} on \"{topic}\".",
       "lost": "They beat you: {theirs}/{total} to your {yours}/{total} on \"{topic}\".",
       "tied": "It's a tie! You both got {yours}/{total} on \"{topic}\".",
+      "invite": "They got {correct}/{total} on \"{topic}\". Can you do better?",
+      "inviteNoTopic": "They got {correct}/{total}. Can you do better?",
       "cta": "See the result"
     }
   },
@@ -1573,6 +1590,8 @@
     "proOfferReceived": "{name} invites you to Pro: you both get {days} days",
     "proOfferAccepted": "{name} accepted your invitation: you earned {days} days of Pro",
     "proOfferAcceptedToast": "You earned {days} days of Pro!",
+    "challengeReceived": "{name} challenges you: {topic}",
+    "play": "Play",
     "accept": "Accept",
     "ignore": "Ignore"
   },

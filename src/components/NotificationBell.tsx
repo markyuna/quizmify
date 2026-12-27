@@ -1,16 +1,17 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import axios from "axios";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
-import { Bell, Check, Sparkles, X } from "lucide-react";
+import { Bell, Check, Play, Sparkles, X } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { useToast } from "./ui/use-toast";
 import { formatRelativeTime } from "@/lib/relativeTime";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
-import type { NotificationsPage } from "@/lib/inAppNotifications";
+import type { NotificationsPage } from "@/lib/notificationFeed";
 // PRO_OFFER_REWARD_DAYS from the pure constants module, never from
 // @/lib/proOffers -- that one imports `{ prisma } from "@/lib/db"` and must
 // never be reachable from a "use client" component.
@@ -193,13 +194,14 @@ export default function NotificationBell({ initialUnreadCount }: Props) {
                   </Avatar>
 
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm text-slate-700 dark:text-slate-200">
+                    <p className="text-sm text-slate-700 [overflow-wrap:anywhere] dark:text-slate-200">
                       {n.type === "friend_request_received" && t("friendRequestReceived", { name: n.actorName })}
                       {n.type === "friend_request_accepted" && t("friendRequestAccepted", { name: n.actorName })}
                       {n.type === "referral_offer" &&
                         t("proOfferReceived", { name: n.actorName, days: PRO_OFFER_REWARD_DAYS })}
                       {n.type === "referral_offer_accepted" &&
                         t("proOfferAccepted", { name: n.actorName, days: PRO_OFFER_REWARD_DAYS })}
+                      {n.challenge && t("challengeReceived", { name: n.actorName, topic: n.challenge.topic })}
                     </p>
                     <p className="mt-0.5 text-[11px] text-muted-foreground">
                       {formatRelativeTime(n.createdAt, serverNow, locale)}
@@ -235,6 +237,20 @@ export default function NotificationBell({ initialUnreadCount }: Props) {
                         >
                           <X className="h-3.5 w-3.5" />
                           {tFriends("decline")}
+                        </DropdownMenuItem>
+                      </div>
+                    )}
+
+                    {n.challenge && (
+                      <div className="mt-2 flex">
+                        <DropdownMenuItem
+                          asChild
+                          className={`${itemButtonClass} bg-violet-600 text-white hover:bg-violet-700 hover:text-white focus:bg-violet-700 focus:text-white`}
+                        >
+                          <Link href={`/challenge/${n.challenge.id}`}>
+                            <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                            {t("play")}
+                          </Link>
                         </DropdownMenuItem>
                       </div>
                     )}

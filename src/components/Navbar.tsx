@@ -14,7 +14,7 @@ import UserAccountNav from "./UserAccountNav";
 import NotificationBell from "./NotificationBell";
 import PrimaryNav from "./nav/PrimaryNav";
 import MobileMenu from "./nav/MobileMenu";
-import { getUnreadNotificationCount } from "@/lib/inAppNotifications";
+import { getUnreadNotificationCount } from "@/lib/notificationFeed";
 
 export default async function Navbar() {
   const session = await getAuthSession();

@@ -475,6 +475,8 @@ export type UserWhereInput = {
   blocksMade?: Prisma.UserBlockListRelationFilter
   blocksReceived?: Prisma.UserBlockListRelationFilter
   chatReportsMade?: Prisma.ChatMessageReportListRelationFilter
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteListRelationFilter
+  challengeInvitesSent?: Prisma.QuizChallengeInviteListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -547,6 +549,8 @@ export type UserOrderByWithRelationInput = {
   blocksMade?: Prisma.UserBlockOrderByRelationAggregateInput
   blocksReceived?: Prisma.UserBlockOrderByRelationAggregateInput
   chatReportsMade?: Prisma.ChatMessageReportOrderByRelationAggregateInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteOrderByRelationAggregateInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -622,6 +626,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   blocksMade?: Prisma.UserBlockListRelationFilter
   blocksReceived?: Prisma.UserBlockListRelationFilter
   chatReportsMade?: Prisma.ChatMessageReportListRelationFilter
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteListRelationFilter
+  challengeInvitesSent?: Prisma.QuizChallengeInviteListRelationFilter
 }, "id" | "email" | "stripePaymentId">
 
 export type UserOrderByWithAggregationInput = {
@@ -768,6 +774,8 @@ export type UserCreateInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -840,6 +848,8 @@ export type UserUncheckedCreateInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUpdateInput = {
@@ -912,6 +922,8 @@ export type UserUpdateInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -984,6 +996,8 @@ export type UserUncheckedUpdateInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1280,6 +1294,34 @@ export type UserUpdateOneWithoutGamesNestedInput = {
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutGamesInput, Prisma.UserUpdateWithoutGamesInput>, Prisma.UserUncheckedUpdateWithoutGamesInput>
+}
+
+export type UserCreateNestedOneWithoutChallengeInvitesReceivedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChallengeInvitesReceivedInput, Prisma.UserUncheckedCreateWithoutChallengeInvitesReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChallengeInvitesReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutChallengeInvitesSentInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChallengeInvitesSentInput, Prisma.UserUncheckedCreateWithoutChallengeInvitesSentInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChallengeInvitesSentInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutChallengeInvitesReceivedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChallengeInvitesReceivedInput, Prisma.UserUncheckedCreateWithoutChallengeInvitesReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChallengeInvitesReceivedInput
+  upsert?: Prisma.UserUpsertWithoutChallengeInvitesReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChallengeInvitesReceivedInput, Prisma.UserUpdateWithoutChallengeInvitesReceivedInput>, Prisma.UserUncheckedUpdateWithoutChallengeInvitesReceivedInput>
+}
+
+export type UserUpdateOneRequiredWithoutChallengeInvitesSentNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutChallengeInvitesSentInput, Prisma.UserUncheckedCreateWithoutChallengeInvitesSentInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutChallengeInvitesSentInput
+  upsert?: Prisma.UserUpsertWithoutChallengeInvitesSentInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutChallengeInvitesSentInput, Prisma.UserUpdateWithoutChallengeInvitesSentInput>, Prisma.UserUncheckedUpdateWithoutChallengeInvitesSentInput>
 }
 
 export type UserCreateNestedOneWithoutAttemptsInput = {
@@ -1845,6 +1887,8 @@ export type UserCreateWithoutAccountsInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -1916,6 +1960,8 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -2003,6 +2049,8 @@ export type UserUpdateWithoutAccountsInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -2074,6 +2122,8 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -2145,6 +2195,8 @@ export type UserCreateWithoutSessionsInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -2216,6 +2268,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -2303,6 +2357,8 @@ export type UserUpdateWithoutSessionsInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -2374,6 +2430,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutPasswordResetTokensInput = {
@@ -2445,6 +2503,8 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
@@ -2516,6 +2576,8 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetTokensInput = {
@@ -2603,6 +2665,8 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
@@ -2674,6 +2738,8 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutGamesInput = {
@@ -2745,6 +2811,8 @@ export type UserCreateWithoutGamesInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutGamesInput = {
@@ -2816,6 +2884,8 @@ export type UserUncheckedCreateWithoutGamesInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutGamesInput = {
@@ -2903,6 +2973,8 @@ export type UserUpdateWithoutGamesInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGamesInput = {
@@ -2974,6 +3046,624 @@ export type UserUncheckedUpdateWithoutGamesInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+}
+
+export type UserCreateWithoutChallengeInvitesReceivedInput = {
+  id?: string
+  name?: string | null
+  email?: string | null
+  emailVerified?: Date | string | null
+  image?: string | null
+  googleImage?: string | null
+  password?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  subscriptionStatus?: string
+  stripeCustomerId?: string | null
+  stripePaymentId?: string | null
+  xp?: number
+  level?: number
+  currentStreak?: number
+  longestStreak?: number
+  lastQuizDate?: Date | string | null
+  streakProtectionsUsed?: number
+  streakProtectionMonth?: string | null
+  timezone?: string | null
+  premiumUntil?: Date | string | null
+  freeTrialUsedAt?: Date | string | null
+  showInCommunityFeed?: boolean
+  chatDiscoverable?: boolean
+  selectedSkinId?: string | null
+  personalityAnimal?: string | null
+  personalityAnimalSetAt?: Date | string | null
+  lastMascotNudgeDismissedAt?: Date | string | null
+  neuronsBalance?: number
+  lastSeenAt?: Date | string | null
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  games?: Prisma.GameCreateNestedManyWithoutUserInput
+  attempts?: Prisma.AttemptCreateNestedManyWithoutUserInput
+  questionProgress?: Prisma.UserQuestionProgressCreateNestedManyWithoutUserInput
+  trophies?: Prisma.TrophyCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  topicRecommendations?: Prisma.TopicRecommendationCreateNestedManyWithoutUserInput
+  dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
+  notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
+  notificationsTriggered?: Prisma.InAppNotificationCreateNestedManyWithoutActorInput
+  referralsMade?: Prisma.ReferralCreateNestedManyWithoutReferrerInput
+  referralReceived?: Prisma.ReferralCreateNestedOneWithoutReferredInput
+  guestAttemptsClaimed?: Prisma.GuestAttemptCreateNestedManyWithoutClaimedByInput
+  dailyAttempts?: Prisma.UserDailyAttemptCreateNestedManyWithoutUserInput
+  personalityTestAttemptsClaimed?: Prisma.PersonalityTestAttemptCreateNestedManyWithoutClaimedByInput
+  curatedQuizCompletions?: Prisma.CuratedQuizCompletionCreateNestedManyWithoutUserInput
+  categoryRecommendation?: Prisma.CategoryRecommendationMascotaCreateNestedOneWithoutUserInput
+  puzzleDuJourGames?: Prisma.PuzzleDuJourGameCreateNestedManyWithoutUserInput
+  neuronTransactions?: Prisma.NeuronTransactionCreateNestedManyWithoutUserInput
+  neuronUnlocks?: Prisma.NeuronUnlockCreateNestedManyWithoutUserInput
+  neuronPurchases?: Prisma.NeuronPurchaseCreateNestedManyWithoutUserInput
+  morpionGames?: Prisma.MorpionGameCreateNestedManyWithoutUserInput
+  akinatorGames?: Prisma.AkinatorGameCreateNestedManyWithoutUserInput
+  crucigramaGames?: Prisma.CrucigramaGameCreateNestedManyWithoutUserInput
+  peintreGames?: Prisma.PeintreGameCreateNestedManyWithoutUserInput
+  dailyFreeGames?: Prisma.UserDailyFreeGameCreateNestedManyWithoutUserInput
+  chatConversationsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
+}
+
+export type UserUncheckedCreateWithoutChallengeInvitesReceivedInput = {
+  id?: string
+  name?: string | null
+  email?: string | null
+  emailVerified?: Date | string | null
+  image?: string | null
+  googleImage?: string | null
+  password?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  subscriptionStatus?: string
+  stripeCustomerId?: string | null
+  stripePaymentId?: string | null
+  xp?: number
+  level?: number
+  currentStreak?: number
+  longestStreak?: number
+  lastQuizDate?: Date | string | null
+  streakProtectionsUsed?: number
+  streakProtectionMonth?: string | null
+  timezone?: string | null
+  premiumUntil?: Date | string | null
+  freeTrialUsedAt?: Date | string | null
+  showInCommunityFeed?: boolean
+  chatDiscoverable?: boolean
+  selectedSkinId?: string | null
+  personalityAnimal?: string | null
+  personalityAnimalSetAt?: Date | string | null
+  lastMascotNudgeDismissedAt?: Date | string | null
+  neuronsBalance?: number
+  lastSeenAt?: Date | string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  games?: Prisma.GameUncheckedCreateNestedManyWithoutUserInput
+  attempts?: Prisma.AttemptUncheckedCreateNestedManyWithoutUserInput
+  questionProgress?: Prisma.UserQuestionProgressUncheckedCreateNestedManyWithoutUserInput
+  trophies?: Prisma.TrophyUncheckedCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  topicRecommendations?: Prisma.TopicRecommendationUncheckedCreateNestedManyWithoutUserInput
+  dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
+  notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  notificationsTriggered?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutActorInput
+  referralsMade?: Prisma.ReferralUncheckedCreateNestedManyWithoutReferrerInput
+  referralReceived?: Prisma.ReferralUncheckedCreateNestedOneWithoutReferredInput
+  guestAttemptsClaimed?: Prisma.GuestAttemptUncheckedCreateNestedManyWithoutClaimedByInput
+  dailyAttempts?: Prisma.UserDailyAttemptUncheckedCreateNestedManyWithoutUserInput
+  personalityTestAttemptsClaimed?: Prisma.PersonalityTestAttemptUncheckedCreateNestedManyWithoutClaimedByInput
+  curatedQuizCompletions?: Prisma.CuratedQuizCompletionUncheckedCreateNestedManyWithoutUserInput
+  categoryRecommendation?: Prisma.CategoryRecommendationMascotaUncheckedCreateNestedOneWithoutUserInput
+  puzzleDuJourGames?: Prisma.PuzzleDuJourGameUncheckedCreateNestedManyWithoutUserInput
+  neuronTransactions?: Prisma.NeuronTransactionUncheckedCreateNestedManyWithoutUserInput
+  neuronUnlocks?: Prisma.NeuronUnlockUncheckedCreateNestedManyWithoutUserInput
+  neuronPurchases?: Prisma.NeuronPurchaseUncheckedCreateNestedManyWithoutUserInput
+  morpionGames?: Prisma.MorpionGameUncheckedCreateNestedManyWithoutUserInput
+  akinatorGames?: Prisma.AkinatorGameUncheckedCreateNestedManyWithoutUserInput
+  crucigramaGames?: Prisma.CrucigramaGameUncheckedCreateNestedManyWithoutUserInput
+  peintreGames?: Prisma.PeintreGameUncheckedCreateNestedManyWithoutUserInput
+  dailyFreeGames?: Prisma.UserDailyFreeGameUncheckedCreateNestedManyWithoutUserInput
+  chatConversationsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
+}
+
+export type UserCreateOrConnectWithoutChallengeInvitesReceivedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutChallengeInvitesReceivedInput, Prisma.UserUncheckedCreateWithoutChallengeInvitesReceivedInput>
+}
+
+export type UserCreateWithoutChallengeInvitesSentInput = {
+  id?: string
+  name?: string | null
+  email?: string | null
+  emailVerified?: Date | string | null
+  image?: string | null
+  googleImage?: string | null
+  password?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  subscriptionStatus?: string
+  stripeCustomerId?: string | null
+  stripePaymentId?: string | null
+  xp?: number
+  level?: number
+  currentStreak?: number
+  longestStreak?: number
+  lastQuizDate?: Date | string | null
+  streakProtectionsUsed?: number
+  streakProtectionMonth?: string | null
+  timezone?: string | null
+  premiumUntil?: Date | string | null
+  freeTrialUsedAt?: Date | string | null
+  showInCommunityFeed?: boolean
+  chatDiscoverable?: boolean
+  selectedSkinId?: string | null
+  personalityAnimal?: string | null
+  personalityAnimalSetAt?: Date | string | null
+  lastMascotNudgeDismissedAt?: Date | string | null
+  neuronsBalance?: number
+  lastSeenAt?: Date | string | null
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  games?: Prisma.GameCreateNestedManyWithoutUserInput
+  attempts?: Prisma.AttemptCreateNestedManyWithoutUserInput
+  questionProgress?: Prisma.UserQuestionProgressCreateNestedManyWithoutUserInput
+  trophies?: Prisma.TrophyCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateCreateNestedManyWithoutUserInput
+  topicRecommendations?: Prisma.TopicRecommendationCreateNestedManyWithoutUserInput
+  dailyChallengeAttempts?: Prisma.DailyChallengeAttemptCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceCreateNestedOneWithoutUserInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
+  friendshipsSent?: Prisma.FriendshipCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipCreateNestedManyWithoutAddresseeInput
+  notificationsReceived?: Prisma.InAppNotificationCreateNestedManyWithoutRecipientInput
+  notificationsTriggered?: Prisma.InAppNotificationCreateNestedManyWithoutActorInput
+  referralsMade?: Prisma.ReferralCreateNestedManyWithoutReferrerInput
+  referralReceived?: Prisma.ReferralCreateNestedOneWithoutReferredInput
+  guestAttemptsClaimed?: Prisma.GuestAttemptCreateNestedManyWithoutClaimedByInput
+  dailyAttempts?: Prisma.UserDailyAttemptCreateNestedManyWithoutUserInput
+  personalityTestAttemptsClaimed?: Prisma.PersonalityTestAttemptCreateNestedManyWithoutClaimedByInput
+  curatedQuizCompletions?: Prisma.CuratedQuizCompletionCreateNestedManyWithoutUserInput
+  categoryRecommendation?: Prisma.CategoryRecommendationMascotaCreateNestedOneWithoutUserInput
+  puzzleDuJourGames?: Prisma.PuzzleDuJourGameCreateNestedManyWithoutUserInput
+  neuronTransactions?: Prisma.NeuronTransactionCreateNestedManyWithoutUserInput
+  neuronUnlocks?: Prisma.NeuronUnlockCreateNestedManyWithoutUserInput
+  neuronPurchases?: Prisma.NeuronPurchaseCreateNestedManyWithoutUserInput
+  morpionGames?: Prisma.MorpionGameCreateNestedManyWithoutUserInput
+  akinatorGames?: Prisma.AkinatorGameCreateNestedManyWithoutUserInput
+  crucigramaGames?: Prisma.CrucigramaGameCreateNestedManyWithoutUserInput
+  peintreGames?: Prisma.PeintreGameCreateNestedManyWithoutUserInput
+  dailyFreeGames?: Prisma.UserDailyFreeGameCreateNestedManyWithoutUserInput
+  chatConversationsA?: Prisma.ChatConversationCreateNestedManyWithoutUserAInput
+  chatConversationsB?: Prisma.ChatConversationCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
+  blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
+  blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutChallengeInvitesSentInput = {
+  id?: string
+  name?: string | null
+  email?: string | null
+  emailVerified?: Date | string | null
+  image?: string | null
+  googleImage?: string | null
+  password?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  subscriptionStatus?: string
+  stripeCustomerId?: string | null
+  stripePaymentId?: string | null
+  xp?: number
+  level?: number
+  currentStreak?: number
+  longestStreak?: number
+  lastQuizDate?: Date | string | null
+  streakProtectionsUsed?: number
+  streakProtectionMonth?: string | null
+  timezone?: string | null
+  premiumUntil?: Date | string | null
+  freeTrialUsedAt?: Date | string | null
+  showInCommunityFeed?: boolean
+  chatDiscoverable?: boolean
+  selectedSkinId?: string | null
+  personalityAnimal?: string | null
+  personalityAnimalSetAt?: Date | string | null
+  lastMascotNudgeDismissedAt?: Date | string | null
+  neuronsBalance?: number
+  lastSeenAt?: Date | string | null
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  games?: Prisma.GameUncheckedCreateNestedManyWithoutUserInput
+  attempts?: Prisma.AttemptUncheckedCreateNestedManyWithoutUserInput
+  questionProgress?: Prisma.UserQuestionProgressUncheckedCreateNestedManyWithoutUserInput
+  trophies?: Prisma.TrophyUncheckedCreateNestedManyWithoutUserInput
+  certificates?: Prisma.CertificateUncheckedCreateNestedManyWithoutUserInput
+  topicRecommendations?: Prisma.TopicRecommendationUncheckedCreateNestedManyWithoutUserInput
+  dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedCreateNestedManyWithoutUserInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedCreateNestedOneWithoutUserInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  friendshipsSent?: Prisma.FriendshipUncheckedCreateNestedManyWithoutRequesterInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedCreateNestedManyWithoutAddresseeInput
+  notificationsReceived?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutRecipientInput
+  notificationsTriggered?: Prisma.InAppNotificationUncheckedCreateNestedManyWithoutActorInput
+  referralsMade?: Prisma.ReferralUncheckedCreateNestedManyWithoutReferrerInput
+  referralReceived?: Prisma.ReferralUncheckedCreateNestedOneWithoutReferredInput
+  guestAttemptsClaimed?: Prisma.GuestAttemptUncheckedCreateNestedManyWithoutClaimedByInput
+  dailyAttempts?: Prisma.UserDailyAttemptUncheckedCreateNestedManyWithoutUserInput
+  personalityTestAttemptsClaimed?: Prisma.PersonalityTestAttemptUncheckedCreateNestedManyWithoutClaimedByInput
+  curatedQuizCompletions?: Prisma.CuratedQuizCompletionUncheckedCreateNestedManyWithoutUserInput
+  categoryRecommendation?: Prisma.CategoryRecommendationMascotaUncheckedCreateNestedOneWithoutUserInput
+  puzzleDuJourGames?: Prisma.PuzzleDuJourGameUncheckedCreateNestedManyWithoutUserInput
+  neuronTransactions?: Prisma.NeuronTransactionUncheckedCreateNestedManyWithoutUserInput
+  neuronUnlocks?: Prisma.NeuronUnlockUncheckedCreateNestedManyWithoutUserInput
+  neuronPurchases?: Prisma.NeuronPurchaseUncheckedCreateNestedManyWithoutUserInput
+  morpionGames?: Prisma.MorpionGameUncheckedCreateNestedManyWithoutUserInput
+  akinatorGames?: Prisma.AkinatorGameUncheckedCreateNestedManyWithoutUserInput
+  crucigramaGames?: Prisma.CrucigramaGameUncheckedCreateNestedManyWithoutUserInput
+  peintreGames?: Prisma.PeintreGameUncheckedCreateNestedManyWithoutUserInput
+  dailyFreeGames?: Prisma.UserDailyFreeGameUncheckedCreateNestedManyWithoutUserInput
+  chatConversationsA?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserAInput
+  chatConversationsB?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserBInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
+  blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
+  blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutChallengeInvitesSentInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutChallengeInvitesSentInput, Prisma.UserUncheckedCreateWithoutChallengeInvitesSentInput>
+}
+
+export type UserUpsertWithoutChallengeInvitesReceivedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutChallengeInvitesReceivedInput, Prisma.UserUncheckedUpdateWithoutChallengeInvitesReceivedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutChallengeInvitesReceivedInput, Prisma.UserUncheckedCreateWithoutChallengeInvitesReceivedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutChallengeInvitesReceivedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutChallengeInvitesReceivedInput, Prisma.UserUncheckedUpdateWithoutChallengeInvitesReceivedInput>
+}
+
+export type UserUpdateWithoutChallengeInvitesReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subscriptionStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  xp?: Prisma.IntFieldUpdateOperationsInput | number
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastQuizDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  streakProtectionsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  streakProtectionMonth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  freeTrialUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  showInCommunityFeed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  chatDiscoverable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  selectedSkinId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalityAnimal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalityAnimalSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMascotNudgeDismissedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  neuronsBalance?: Prisma.IntFieldUpdateOperationsInput | number
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  games?: Prisma.GameUpdateManyWithoutUserNestedInput
+  attempts?: Prisma.AttemptUpdateManyWithoutUserNestedInput
+  questionProgress?: Prisma.UserQuestionProgressUpdateManyWithoutUserNestedInput
+  trophies?: Prisma.TrophyUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  topicRecommendations?: Prisma.TopicRecommendationUpdateManyWithoutUserNestedInput
+  dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
+  notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
+  notificationsTriggered?: Prisma.InAppNotificationUpdateManyWithoutActorNestedInput
+  referralsMade?: Prisma.ReferralUpdateManyWithoutReferrerNestedInput
+  referralReceived?: Prisma.ReferralUpdateOneWithoutReferredNestedInput
+  guestAttemptsClaimed?: Prisma.GuestAttemptUpdateManyWithoutClaimedByNestedInput
+  dailyAttempts?: Prisma.UserDailyAttemptUpdateManyWithoutUserNestedInput
+  personalityTestAttemptsClaimed?: Prisma.PersonalityTestAttemptUpdateManyWithoutClaimedByNestedInput
+  curatedQuizCompletions?: Prisma.CuratedQuizCompletionUpdateManyWithoutUserNestedInput
+  categoryRecommendation?: Prisma.CategoryRecommendationMascotaUpdateOneWithoutUserNestedInput
+  puzzleDuJourGames?: Prisma.PuzzleDuJourGameUpdateManyWithoutUserNestedInput
+  neuronTransactions?: Prisma.NeuronTransactionUpdateManyWithoutUserNestedInput
+  neuronUnlocks?: Prisma.NeuronUnlockUpdateManyWithoutUserNestedInput
+  neuronPurchases?: Prisma.NeuronPurchaseUpdateManyWithoutUserNestedInput
+  morpionGames?: Prisma.MorpionGameUpdateManyWithoutUserNestedInput
+  akinatorGames?: Prisma.AkinatorGameUpdateManyWithoutUserNestedInput
+  crucigramaGames?: Prisma.CrucigramaGameUpdateManyWithoutUserNestedInput
+  peintreGames?: Prisma.PeintreGameUpdateManyWithoutUserNestedInput
+  dailyFreeGames?: Prisma.UserDailyFreeGameUpdateManyWithoutUserNestedInput
+  chatConversationsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutChallengeInvitesReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subscriptionStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  xp?: Prisma.IntFieldUpdateOperationsInput | number
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastQuizDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  streakProtectionsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  streakProtectionMonth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  freeTrialUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  showInCommunityFeed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  chatDiscoverable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  selectedSkinId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalityAnimal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalityAnimalSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMascotNudgeDismissedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  neuronsBalance?: Prisma.IntFieldUpdateOperationsInput | number
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  games?: Prisma.GameUncheckedUpdateManyWithoutUserNestedInput
+  attempts?: Prisma.AttemptUncheckedUpdateManyWithoutUserNestedInput
+  questionProgress?: Prisma.UserQuestionProgressUncheckedUpdateManyWithoutUserNestedInput
+  trophies?: Prisma.TrophyUncheckedUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  topicRecommendations?: Prisma.TopicRecommendationUncheckedUpdateManyWithoutUserNestedInput
+  dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  notificationsTriggered?: Prisma.InAppNotificationUncheckedUpdateManyWithoutActorNestedInput
+  referralsMade?: Prisma.ReferralUncheckedUpdateManyWithoutReferrerNestedInput
+  referralReceived?: Prisma.ReferralUncheckedUpdateOneWithoutReferredNestedInput
+  guestAttemptsClaimed?: Prisma.GuestAttemptUncheckedUpdateManyWithoutClaimedByNestedInput
+  dailyAttempts?: Prisma.UserDailyAttemptUncheckedUpdateManyWithoutUserNestedInput
+  personalityTestAttemptsClaimed?: Prisma.PersonalityTestAttemptUncheckedUpdateManyWithoutClaimedByNestedInput
+  curatedQuizCompletions?: Prisma.CuratedQuizCompletionUncheckedUpdateManyWithoutUserNestedInput
+  categoryRecommendation?: Prisma.CategoryRecommendationMascotaUncheckedUpdateOneWithoutUserNestedInput
+  puzzleDuJourGames?: Prisma.PuzzleDuJourGameUncheckedUpdateManyWithoutUserNestedInput
+  neuronTransactions?: Prisma.NeuronTransactionUncheckedUpdateManyWithoutUserNestedInput
+  neuronUnlocks?: Prisma.NeuronUnlockUncheckedUpdateManyWithoutUserNestedInput
+  neuronPurchases?: Prisma.NeuronPurchaseUncheckedUpdateManyWithoutUserNestedInput
+  morpionGames?: Prisma.MorpionGameUncheckedUpdateManyWithoutUserNestedInput
+  akinatorGames?: Prisma.AkinatorGameUncheckedUpdateManyWithoutUserNestedInput
+  crucigramaGames?: Prisma.CrucigramaGameUncheckedUpdateManyWithoutUserNestedInput
+  peintreGames?: Prisma.PeintreGameUncheckedUpdateManyWithoutUserNestedInput
+  dailyFreeGames?: Prisma.UserDailyFreeGameUncheckedUpdateManyWithoutUserNestedInput
+  chatConversationsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
+}
+
+export type UserUpsertWithoutChallengeInvitesSentInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutChallengeInvitesSentInput, Prisma.UserUncheckedUpdateWithoutChallengeInvitesSentInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutChallengeInvitesSentInput, Prisma.UserUncheckedCreateWithoutChallengeInvitesSentInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutChallengeInvitesSentInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutChallengeInvitesSentInput, Prisma.UserUncheckedUpdateWithoutChallengeInvitesSentInput>
+}
+
+export type UserUpdateWithoutChallengeInvitesSentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subscriptionStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  xp?: Prisma.IntFieldUpdateOperationsInput | number
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastQuizDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  streakProtectionsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  streakProtectionMonth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  freeTrialUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  showInCommunityFeed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  chatDiscoverable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  selectedSkinId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalityAnimal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalityAnimalSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMascotNudgeDismissedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  neuronsBalance?: Prisma.IntFieldUpdateOperationsInput | number
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  games?: Prisma.GameUpdateManyWithoutUserNestedInput
+  attempts?: Prisma.AttemptUpdateManyWithoutUserNestedInput
+  questionProgress?: Prisma.UserQuestionProgressUpdateManyWithoutUserNestedInput
+  trophies?: Prisma.TrophyUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUpdateManyWithoutUserNestedInput
+  topicRecommendations?: Prisma.TopicRecommendationUpdateManyWithoutUserNestedInput
+  dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUpdateOneWithoutUserNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
+  friendshipsSent?: Prisma.FriendshipUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUpdateManyWithoutAddresseeNestedInput
+  notificationsReceived?: Prisma.InAppNotificationUpdateManyWithoutRecipientNestedInput
+  notificationsTriggered?: Prisma.InAppNotificationUpdateManyWithoutActorNestedInput
+  referralsMade?: Prisma.ReferralUpdateManyWithoutReferrerNestedInput
+  referralReceived?: Prisma.ReferralUpdateOneWithoutReferredNestedInput
+  guestAttemptsClaimed?: Prisma.GuestAttemptUpdateManyWithoutClaimedByNestedInput
+  dailyAttempts?: Prisma.UserDailyAttemptUpdateManyWithoutUserNestedInput
+  personalityTestAttemptsClaimed?: Prisma.PersonalityTestAttemptUpdateManyWithoutClaimedByNestedInput
+  curatedQuizCompletions?: Prisma.CuratedQuizCompletionUpdateManyWithoutUserNestedInput
+  categoryRecommendation?: Prisma.CategoryRecommendationMascotaUpdateOneWithoutUserNestedInput
+  puzzleDuJourGames?: Prisma.PuzzleDuJourGameUpdateManyWithoutUserNestedInput
+  neuronTransactions?: Prisma.NeuronTransactionUpdateManyWithoutUserNestedInput
+  neuronUnlocks?: Prisma.NeuronUnlockUpdateManyWithoutUserNestedInput
+  neuronPurchases?: Prisma.NeuronPurchaseUpdateManyWithoutUserNestedInput
+  morpionGames?: Prisma.MorpionGameUpdateManyWithoutUserNestedInput
+  akinatorGames?: Prisma.AkinatorGameUpdateManyWithoutUserNestedInput
+  crucigramaGames?: Prisma.CrucigramaGameUpdateManyWithoutUserNestedInput
+  peintreGames?: Prisma.PeintreGameUpdateManyWithoutUserNestedInput
+  dailyFreeGames?: Prisma.UserDailyFreeGameUpdateManyWithoutUserNestedInput
+  chatConversationsA?: Prisma.ChatConversationUpdateManyWithoutUserANestedInput
+  chatConversationsB?: Prisma.ChatConversationUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
+  blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
+  blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutChallengeInvitesSentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subscriptionStatus?: Prisma.StringFieldUpdateOperationsInput | string
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePaymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  xp?: Prisma.IntFieldUpdateOperationsInput | number
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  longestStreak?: Prisma.IntFieldUpdateOperationsInput | number
+  lastQuizDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  streakProtectionsUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  streakProtectionMonth?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  timezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  premiumUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  freeTrialUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  showInCommunityFeed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  chatDiscoverable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  selectedSkinId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalityAnimal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personalityAnimalSetAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastMascotNudgeDismissedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  neuronsBalance?: Prisma.IntFieldUpdateOperationsInput | number
+  lastSeenAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  games?: Prisma.GameUncheckedUpdateManyWithoutUserNestedInput
+  attempts?: Prisma.AttemptUncheckedUpdateManyWithoutUserNestedInput
+  questionProgress?: Prisma.UserQuestionProgressUncheckedUpdateManyWithoutUserNestedInput
+  trophies?: Prisma.TrophyUncheckedUpdateManyWithoutUserNestedInput
+  certificates?: Prisma.CertificateUncheckedUpdateManyWithoutUserNestedInput
+  topicRecommendations?: Prisma.TopicRecommendationUncheckedUpdateManyWithoutUserNestedInput
+  dailyChallengeAttempts?: Prisma.DailyChallengeAttemptUncheckedUpdateManyWithoutUserNestedInput
+  notificationPreference?: Prisma.NotificationPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  friendshipsSent?: Prisma.FriendshipUncheckedUpdateManyWithoutRequesterNestedInput
+  friendshipsReceived?: Prisma.FriendshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  notificationsReceived?: Prisma.InAppNotificationUncheckedUpdateManyWithoutRecipientNestedInput
+  notificationsTriggered?: Prisma.InAppNotificationUncheckedUpdateManyWithoutActorNestedInput
+  referralsMade?: Prisma.ReferralUncheckedUpdateManyWithoutReferrerNestedInput
+  referralReceived?: Prisma.ReferralUncheckedUpdateOneWithoutReferredNestedInput
+  guestAttemptsClaimed?: Prisma.GuestAttemptUncheckedUpdateManyWithoutClaimedByNestedInput
+  dailyAttempts?: Prisma.UserDailyAttemptUncheckedUpdateManyWithoutUserNestedInput
+  personalityTestAttemptsClaimed?: Prisma.PersonalityTestAttemptUncheckedUpdateManyWithoutClaimedByNestedInput
+  curatedQuizCompletions?: Prisma.CuratedQuizCompletionUncheckedUpdateManyWithoutUserNestedInput
+  categoryRecommendation?: Prisma.CategoryRecommendationMascotaUncheckedUpdateOneWithoutUserNestedInput
+  puzzleDuJourGames?: Prisma.PuzzleDuJourGameUncheckedUpdateManyWithoutUserNestedInput
+  neuronTransactions?: Prisma.NeuronTransactionUncheckedUpdateManyWithoutUserNestedInput
+  neuronUnlocks?: Prisma.NeuronUnlockUncheckedUpdateManyWithoutUserNestedInput
+  neuronPurchases?: Prisma.NeuronPurchaseUncheckedUpdateManyWithoutUserNestedInput
+  morpionGames?: Prisma.MorpionGameUncheckedUpdateManyWithoutUserNestedInput
+  akinatorGames?: Prisma.AkinatorGameUncheckedUpdateManyWithoutUserNestedInput
+  crucigramaGames?: Prisma.CrucigramaGameUncheckedUpdateManyWithoutUserNestedInput
+  peintreGames?: Prisma.PeintreGameUncheckedUpdateManyWithoutUserNestedInput
+  dailyFreeGames?: Prisma.UserDailyFreeGameUncheckedUpdateManyWithoutUserNestedInput
+  chatConversationsA?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserANestedInput
+  chatConversationsB?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserBNestedInput
+  chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
+  blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
+  blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAttemptsInput = {
@@ -3045,6 +3735,8 @@ export type UserCreateWithoutAttemptsInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutAttemptsInput = {
@@ -3116,6 +3808,8 @@ export type UserUncheckedCreateWithoutAttemptsInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutAttemptsInput = {
@@ -3203,6 +3897,8 @@ export type UserUpdateWithoutAttemptsInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttemptsInput = {
@@ -3274,6 +3970,8 @@ export type UserUncheckedUpdateWithoutAttemptsInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutCuratedQuizCompletionsInput = {
@@ -3345,6 +4043,8 @@ export type UserCreateWithoutCuratedQuizCompletionsInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutCuratedQuizCompletionsInput = {
@@ -3416,6 +4116,8 @@ export type UserUncheckedCreateWithoutCuratedQuizCompletionsInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutCuratedQuizCompletionsInput = {
@@ -3503,6 +4205,8 @@ export type UserUpdateWithoutCuratedQuizCompletionsInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCuratedQuizCompletionsInput = {
@@ -3574,6 +4278,8 @@ export type UserUncheckedUpdateWithoutCuratedQuizCompletionsInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutCertificatesInput = {
@@ -3645,6 +4351,8 @@ export type UserCreateWithoutCertificatesInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutCertificatesInput = {
@@ -3716,6 +4424,8 @@ export type UserUncheckedCreateWithoutCertificatesInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutCertificatesInput = {
@@ -3803,6 +4513,8 @@ export type UserUpdateWithoutCertificatesInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCertificatesInput = {
@@ -3874,6 +4586,8 @@ export type UserUncheckedUpdateWithoutCertificatesInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutTopicRecommendationsInput = {
@@ -3945,6 +4659,8 @@ export type UserCreateWithoutTopicRecommendationsInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutTopicRecommendationsInput = {
@@ -4016,6 +4732,8 @@ export type UserUncheckedCreateWithoutTopicRecommendationsInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutTopicRecommendationsInput = {
@@ -4103,6 +4821,8 @@ export type UserUpdateWithoutTopicRecommendationsInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTopicRecommendationsInput = {
@@ -4174,6 +4894,8 @@ export type UserUncheckedUpdateWithoutTopicRecommendationsInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutCategoryRecommendationInput = {
@@ -4245,6 +4967,8 @@ export type UserCreateWithoutCategoryRecommendationInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutCategoryRecommendationInput = {
@@ -4316,6 +5040,8 @@ export type UserUncheckedCreateWithoutCategoryRecommendationInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutCategoryRecommendationInput = {
@@ -4403,6 +5129,8 @@ export type UserUpdateWithoutCategoryRecommendationInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCategoryRecommendationInput = {
@@ -4474,6 +5202,8 @@ export type UserUncheckedUpdateWithoutCategoryRecommendationInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutTrophiesInput = {
@@ -4545,6 +5275,8 @@ export type UserCreateWithoutTrophiesInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutTrophiesInput = {
@@ -4616,6 +5348,8 @@ export type UserUncheckedCreateWithoutTrophiesInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutTrophiesInput = {
@@ -4703,6 +5437,8 @@ export type UserUpdateWithoutTrophiesInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTrophiesInput = {
@@ -4774,6 +5510,8 @@ export type UserUncheckedUpdateWithoutTrophiesInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutQuestionProgressInput = {
@@ -4845,6 +5583,8 @@ export type UserCreateWithoutQuestionProgressInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutQuestionProgressInput = {
@@ -4916,6 +5656,8 @@ export type UserUncheckedCreateWithoutQuestionProgressInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutQuestionProgressInput = {
@@ -5003,6 +5745,8 @@ export type UserUpdateWithoutQuestionProgressInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQuestionProgressInput = {
@@ -5074,6 +5818,8 @@ export type UserUncheckedUpdateWithoutQuestionProgressInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutDailyChallengeAttemptsInput = {
@@ -5145,6 +5891,8 @@ export type UserCreateWithoutDailyChallengeAttemptsInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutDailyChallengeAttemptsInput = {
@@ -5216,6 +5964,8 @@ export type UserUncheckedCreateWithoutDailyChallengeAttemptsInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutDailyChallengeAttemptsInput = {
@@ -5303,6 +6053,8 @@ export type UserUpdateWithoutDailyChallengeAttemptsInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDailyChallengeAttemptsInput = {
@@ -5374,6 +6126,8 @@ export type UserUncheckedUpdateWithoutDailyChallengeAttemptsInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutNotificationPreferenceInput = {
@@ -5445,6 +6199,8 @@ export type UserCreateWithoutNotificationPreferenceInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationPreferenceInput = {
@@ -5516,6 +6272,8 @@ export type UserUncheckedCreateWithoutNotificationPreferenceInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationPreferenceInput = {
@@ -5603,6 +6361,8 @@ export type UserUpdateWithoutNotificationPreferenceInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationPreferenceInput = {
@@ -5674,6 +6434,8 @@ export type UserUncheckedUpdateWithoutNotificationPreferenceInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutPushSubscriptionsInput = {
@@ -5745,6 +6507,8 @@ export type UserCreateWithoutPushSubscriptionsInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutPushSubscriptionsInput = {
@@ -5816,6 +6580,8 @@ export type UserUncheckedCreateWithoutPushSubscriptionsInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutPushSubscriptionsInput = {
@@ -5903,6 +6669,8 @@ export type UserUpdateWithoutPushSubscriptionsInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPushSubscriptionsInput = {
@@ -5974,6 +6742,8 @@ export type UserUncheckedUpdateWithoutPushSubscriptionsInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutNotificationLogsInput = {
@@ -6045,6 +6815,8 @@ export type UserCreateWithoutNotificationLogsInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationLogsInput = {
@@ -6116,6 +6888,8 @@ export type UserUncheckedCreateWithoutNotificationLogsInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationLogsInput = {
@@ -6203,6 +6977,8 @@ export type UserUpdateWithoutNotificationLogsInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationLogsInput = {
@@ -6274,6 +7050,8 @@ export type UserUncheckedUpdateWithoutNotificationLogsInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutFriendshipsSentInput = {
@@ -6345,6 +7123,8 @@ export type UserCreateWithoutFriendshipsSentInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutFriendshipsSentInput = {
@@ -6416,6 +7196,8 @@ export type UserUncheckedCreateWithoutFriendshipsSentInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutFriendshipsSentInput = {
@@ -6492,6 +7274,8 @@ export type UserCreateWithoutFriendshipsReceivedInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutFriendshipsReceivedInput = {
@@ -6563,6 +7347,8 @@ export type UserUncheckedCreateWithoutFriendshipsReceivedInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutFriendshipsReceivedInput = {
@@ -6650,6 +7436,8 @@ export type UserUpdateWithoutFriendshipsSentInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFriendshipsSentInput = {
@@ -6721,6 +7509,8 @@ export type UserUncheckedUpdateWithoutFriendshipsSentInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUpsertWithoutFriendshipsReceivedInput = {
@@ -6803,6 +7593,8 @@ export type UserUpdateWithoutFriendshipsReceivedInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFriendshipsReceivedInput = {
@@ -6874,6 +7666,8 @@ export type UserUncheckedUpdateWithoutFriendshipsReceivedInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutNotificationsReceivedInput = {
@@ -6945,6 +7739,8 @@ export type UserCreateWithoutNotificationsReceivedInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsReceivedInput = {
@@ -7016,6 +7812,8 @@ export type UserUncheckedCreateWithoutNotificationsReceivedInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsReceivedInput = {
@@ -7092,6 +7890,8 @@ export type UserCreateWithoutNotificationsTriggeredInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsTriggeredInput = {
@@ -7163,6 +7963,8 @@ export type UserUncheckedCreateWithoutNotificationsTriggeredInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsTriggeredInput = {
@@ -7250,6 +8052,8 @@ export type UserUpdateWithoutNotificationsReceivedInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsReceivedInput = {
@@ -7321,6 +8125,8 @@ export type UserUncheckedUpdateWithoutNotificationsReceivedInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUpsertWithoutNotificationsTriggeredInput = {
@@ -7403,6 +8209,8 @@ export type UserUpdateWithoutNotificationsTriggeredInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsTriggeredInput = {
@@ -7474,6 +8282,8 @@ export type UserUncheckedUpdateWithoutNotificationsTriggeredInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutReferralsMadeInput = {
@@ -7545,6 +8355,8 @@ export type UserCreateWithoutReferralsMadeInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutReferralsMadeInput = {
@@ -7616,6 +8428,8 @@ export type UserUncheckedCreateWithoutReferralsMadeInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutReferralsMadeInput = {
@@ -7692,6 +8506,8 @@ export type UserCreateWithoutReferralReceivedInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutReferralReceivedInput = {
@@ -7763,6 +8579,8 @@ export type UserUncheckedCreateWithoutReferralReceivedInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutReferralReceivedInput = {
@@ -7850,6 +8668,8 @@ export type UserUpdateWithoutReferralsMadeInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReferralsMadeInput = {
@@ -7921,6 +8741,8 @@ export type UserUncheckedUpdateWithoutReferralsMadeInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUpsertWithoutReferralReceivedInput = {
@@ -8003,6 +8825,8 @@ export type UserUpdateWithoutReferralReceivedInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReferralReceivedInput = {
@@ -8074,6 +8898,8 @@ export type UserUncheckedUpdateWithoutReferralReceivedInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutChatConversationsAInput = {
@@ -8145,6 +8971,8 @@ export type UserCreateWithoutChatConversationsAInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutChatConversationsAInput = {
@@ -8216,6 +9044,8 @@ export type UserUncheckedCreateWithoutChatConversationsAInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutChatConversationsAInput = {
@@ -8292,6 +9122,8 @@ export type UserCreateWithoutChatConversationsBInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutChatConversationsBInput = {
@@ -8363,6 +9195,8 @@ export type UserUncheckedCreateWithoutChatConversationsBInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutChatConversationsBInput = {
@@ -8450,6 +9284,8 @@ export type UserUpdateWithoutChatConversationsAInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChatConversationsAInput = {
@@ -8521,6 +9357,8 @@ export type UserUncheckedUpdateWithoutChatConversationsAInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUpsertWithoutChatConversationsBInput = {
@@ -8603,6 +9441,8 @@ export type UserUpdateWithoutChatConversationsBInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChatConversationsBInput = {
@@ -8674,6 +9514,8 @@ export type UserUncheckedUpdateWithoutChatConversationsBInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutChatMessagesSentInput = {
@@ -8745,6 +9587,8 @@ export type UserCreateWithoutChatMessagesSentInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutChatMessagesSentInput = {
@@ -8816,6 +9660,8 @@ export type UserUncheckedCreateWithoutChatMessagesSentInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutChatMessagesSentInput = {
@@ -8903,6 +9749,8 @@ export type UserUpdateWithoutChatMessagesSentInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChatMessagesSentInput = {
@@ -8974,6 +9822,8 @@ export type UserUncheckedUpdateWithoutChatMessagesSentInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutBlocksMadeInput = {
@@ -9045,6 +9895,8 @@ export type UserCreateWithoutBlocksMadeInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutBlocksMadeInput = {
@@ -9116,6 +9968,8 @@ export type UserUncheckedCreateWithoutBlocksMadeInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutBlocksMadeInput = {
@@ -9192,6 +10046,8 @@ export type UserCreateWithoutBlocksReceivedInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutBlocksReceivedInput = {
@@ -9263,6 +10119,8 @@ export type UserUncheckedCreateWithoutBlocksReceivedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutBlocksReceivedInput = {
@@ -9350,6 +10208,8 @@ export type UserUpdateWithoutBlocksMadeInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBlocksMadeInput = {
@@ -9421,6 +10281,8 @@ export type UserUncheckedUpdateWithoutBlocksMadeInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUpsertWithoutBlocksReceivedInput = {
@@ -9503,6 +10365,8 @@ export type UserUpdateWithoutBlocksReceivedInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBlocksReceivedInput = {
@@ -9574,6 +10438,8 @@ export type UserUncheckedUpdateWithoutBlocksReceivedInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutChatReportsMadeInput = {
@@ -9645,6 +10511,8 @@ export type UserCreateWithoutChatReportsMadeInput = {
   chatMessagesSent?: Prisma.ChatMessageCreateNestedManyWithoutSenderInput
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutChatReportsMadeInput = {
@@ -9716,6 +10584,8 @@ export type UserUncheckedCreateWithoutChatReportsMadeInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutSenderInput
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutChatReportsMadeInput = {
@@ -9803,6 +10673,8 @@ export type UserUpdateWithoutChatReportsMadeInput = {
   chatMessagesSent?: Prisma.ChatMessageUpdateManyWithoutSenderNestedInput
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChatReportsMadeInput = {
@@ -9874,6 +10746,8 @@ export type UserUncheckedUpdateWithoutChatReportsMadeInput = {
   chatMessagesSent?: Prisma.ChatMessageUncheckedUpdateManyWithoutSenderNestedInput
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutGuestAttemptsClaimedInput = {
@@ -9945,6 +10819,8 @@ export type UserCreateWithoutGuestAttemptsClaimedInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutGuestAttemptsClaimedInput = {
@@ -10016,6 +10892,8 @@ export type UserUncheckedCreateWithoutGuestAttemptsClaimedInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutGuestAttemptsClaimedInput = {
@@ -10103,6 +10981,8 @@ export type UserUpdateWithoutGuestAttemptsClaimedInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGuestAttemptsClaimedInput = {
@@ -10174,6 +11054,8 @@ export type UserUncheckedUpdateWithoutGuestAttemptsClaimedInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutDailyAttemptsInput = {
@@ -10245,6 +11127,8 @@ export type UserCreateWithoutDailyAttemptsInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutDailyAttemptsInput = {
@@ -10316,6 +11200,8 @@ export type UserUncheckedCreateWithoutDailyAttemptsInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutDailyAttemptsInput = {
@@ -10403,6 +11289,8 @@ export type UserUpdateWithoutDailyAttemptsInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDailyAttemptsInput = {
@@ -10474,6 +11362,8 @@ export type UserUncheckedUpdateWithoutDailyAttemptsInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutPersonalityTestAttemptsClaimedInput = {
@@ -10545,6 +11435,8 @@ export type UserCreateWithoutPersonalityTestAttemptsClaimedInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutPersonalityTestAttemptsClaimedInput = {
@@ -10616,6 +11508,8 @@ export type UserUncheckedCreateWithoutPersonalityTestAttemptsClaimedInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutPersonalityTestAttemptsClaimedInput = {
@@ -10703,6 +11597,8 @@ export type UserUpdateWithoutPersonalityTestAttemptsClaimedInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPersonalityTestAttemptsClaimedInput = {
@@ -10774,6 +11670,8 @@ export type UserUncheckedUpdateWithoutPersonalityTestAttemptsClaimedInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutPuzzleDuJourGamesInput = {
@@ -10845,6 +11743,8 @@ export type UserCreateWithoutPuzzleDuJourGamesInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutPuzzleDuJourGamesInput = {
@@ -10916,6 +11816,8 @@ export type UserUncheckedCreateWithoutPuzzleDuJourGamesInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutPuzzleDuJourGamesInput = {
@@ -11003,6 +11905,8 @@ export type UserUpdateWithoutPuzzleDuJourGamesInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPuzzleDuJourGamesInput = {
@@ -11074,6 +11978,8 @@ export type UserUncheckedUpdateWithoutPuzzleDuJourGamesInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutNeuronTransactionsInput = {
@@ -11145,6 +12051,8 @@ export type UserCreateWithoutNeuronTransactionsInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutNeuronTransactionsInput = {
@@ -11216,6 +12124,8 @@ export type UserUncheckedCreateWithoutNeuronTransactionsInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutNeuronTransactionsInput = {
@@ -11303,6 +12213,8 @@ export type UserUpdateWithoutNeuronTransactionsInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNeuronTransactionsInput = {
@@ -11374,6 +12286,8 @@ export type UserUncheckedUpdateWithoutNeuronTransactionsInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutNeuronPurchasesInput = {
@@ -11445,6 +12359,8 @@ export type UserCreateWithoutNeuronPurchasesInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutNeuronPurchasesInput = {
@@ -11516,6 +12432,8 @@ export type UserUncheckedCreateWithoutNeuronPurchasesInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutNeuronPurchasesInput = {
@@ -11603,6 +12521,8 @@ export type UserUpdateWithoutNeuronPurchasesInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNeuronPurchasesInput = {
@@ -11674,6 +12594,8 @@ export type UserUncheckedUpdateWithoutNeuronPurchasesInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutNeuronUnlocksInput = {
@@ -11745,6 +12667,8 @@ export type UserCreateWithoutNeuronUnlocksInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutNeuronUnlocksInput = {
@@ -11816,6 +12740,8 @@ export type UserUncheckedCreateWithoutNeuronUnlocksInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutNeuronUnlocksInput = {
@@ -11903,6 +12829,8 @@ export type UserUpdateWithoutNeuronUnlocksInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNeuronUnlocksInput = {
@@ -11974,6 +12902,8 @@ export type UserUncheckedUpdateWithoutNeuronUnlocksInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutMorpionGamesInput = {
@@ -12045,6 +12975,8 @@ export type UserCreateWithoutMorpionGamesInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutMorpionGamesInput = {
@@ -12116,6 +13048,8 @@ export type UserUncheckedCreateWithoutMorpionGamesInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutMorpionGamesInput = {
@@ -12203,6 +13137,8 @@ export type UserUpdateWithoutMorpionGamesInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMorpionGamesInput = {
@@ -12274,6 +13210,8 @@ export type UserUncheckedUpdateWithoutMorpionGamesInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutAkinatorGamesInput = {
@@ -12345,6 +13283,8 @@ export type UserCreateWithoutAkinatorGamesInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutAkinatorGamesInput = {
@@ -12416,6 +13356,8 @@ export type UserUncheckedCreateWithoutAkinatorGamesInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutAkinatorGamesInput = {
@@ -12503,6 +13445,8 @@ export type UserUpdateWithoutAkinatorGamesInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAkinatorGamesInput = {
@@ -12574,6 +13518,8 @@ export type UserUncheckedUpdateWithoutAkinatorGamesInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutCrucigramaGamesInput = {
@@ -12645,6 +13591,8 @@ export type UserCreateWithoutCrucigramaGamesInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutCrucigramaGamesInput = {
@@ -12716,6 +13664,8 @@ export type UserUncheckedCreateWithoutCrucigramaGamesInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutCrucigramaGamesInput = {
@@ -12803,6 +13753,8 @@ export type UserUpdateWithoutCrucigramaGamesInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCrucigramaGamesInput = {
@@ -12874,6 +13826,8 @@ export type UserUncheckedUpdateWithoutCrucigramaGamesInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutPeintreGamesInput = {
@@ -12945,6 +13899,8 @@ export type UserCreateWithoutPeintreGamesInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutPeintreGamesInput = {
@@ -13016,6 +13972,8 @@ export type UserUncheckedCreateWithoutPeintreGamesInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutPeintreGamesInput = {
@@ -13103,6 +14061,8 @@ export type UserUpdateWithoutPeintreGamesInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPeintreGamesInput = {
@@ -13174,6 +14134,8 @@ export type UserUncheckedUpdateWithoutPeintreGamesInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserCreateWithoutDailyFreeGamesInput = {
@@ -13245,6 +14207,8 @@ export type UserCreateWithoutDailyFreeGamesInput = {
   blocksMade?: Prisma.UserBlockCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserUncheckedCreateWithoutDailyFreeGamesInput = {
@@ -13316,6 +14280,8 @@ export type UserUncheckedCreateWithoutDailyFreeGamesInput = {
   blocksMade?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockerInput
   blocksReceived?: Prisma.UserBlockUncheckedCreateNestedManyWithoutBlockedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedCreateNestedManyWithoutReporterInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutUserInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedCreateNestedManyWithoutInvitedByInput
 }
 
 export type UserCreateOrConnectWithoutDailyFreeGamesInput = {
@@ -13403,6 +14369,8 @@ export type UserUpdateWithoutDailyFreeGamesInput = {
   blocksMade?: Prisma.UserBlockUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUpdateManyWithoutInvitedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDailyFreeGamesInput = {
@@ -13474,6 +14442,8 @@ export type UserUncheckedUpdateWithoutDailyFreeGamesInput = {
   blocksMade?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockerNestedInput
   blocksReceived?: Prisma.UserBlockUncheckedUpdateManyWithoutBlockedNestedInput
   chatReportsMade?: Prisma.ChatMessageReportUncheckedUpdateManyWithoutReporterNestedInput
+  challengeInvitesReceived?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutUserNestedInput
+  challengeInvitesSent?: Prisma.QuizChallengeInviteUncheckedUpdateManyWithoutInvitedByNestedInput
 }
 
 
@@ -13518,6 +14488,8 @@ export type UserCountOutputType = {
   blocksMade: number
   blocksReceived: number
   chatReportsMade: number
+  challengeInvitesReceived: number
+  challengeInvitesSent: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -13557,6 +14529,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   blocksMade?: boolean | UserCountOutputTypeCountBlocksMadeArgs
   blocksReceived?: boolean | UserCountOutputTypeCountBlocksReceivedArgs
   chatReportsMade?: boolean | UserCountOutputTypeCountChatReportsMadeArgs
+  challengeInvitesReceived?: boolean | UserCountOutputTypeCountChallengeInvitesReceivedArgs
+  challengeInvitesSent?: boolean | UserCountOutputTypeCountChallengeInvitesSentArgs
 }
 
 /**
@@ -13821,6 +14795,20 @@ export type UserCountOutputTypeCountChatReportsMadeArgs<ExtArgs extends runtime.
   where?: Prisma.ChatMessageReportWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountChallengeInvitesReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.QuizChallengeInviteWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountChallengeInvitesSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.QuizChallengeInviteWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -13892,6 +14880,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   blocksMade?: boolean | Prisma.User$blocksMadeArgs<ExtArgs>
   blocksReceived?: boolean | Prisma.User$blocksReceivedArgs<ExtArgs>
   chatReportsMade?: boolean | Prisma.User$chatReportsMadeArgs<ExtArgs>
+  challengeInvitesReceived?: boolean | Prisma.User$challengeInvitesReceivedArgs<ExtArgs>
+  challengeInvitesSent?: boolean | Prisma.User$challengeInvitesSentArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -14035,6 +15025,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   blocksMade?: boolean | Prisma.User$blocksMadeArgs<ExtArgs>
   blocksReceived?: boolean | Prisma.User$blocksReceivedArgs<ExtArgs>
   chatReportsMade?: boolean | Prisma.User$chatReportsMadeArgs<ExtArgs>
+  challengeInvitesReceived?: boolean | Prisma.User$challengeInvitesReceivedArgs<ExtArgs>
+  challengeInvitesSent?: boolean | Prisma.User$challengeInvitesSentArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -14082,6 +15074,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     blocksMade: Prisma.$UserBlockPayload<ExtArgs>[]
     blocksReceived: Prisma.$UserBlockPayload<ExtArgs>[]
     chatReportsMade: Prisma.$ChatMessageReportPayload<ExtArgs>[]
+    challengeInvitesReceived: Prisma.$QuizChallengeInvitePayload<ExtArgs>[]
+    challengeInvitesSent: Prisma.$QuizChallengeInvitePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -14547,6 +15541,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   blocksMade<T extends Prisma.User$blocksMadeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$blocksMadeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserBlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   blocksReceived<T extends Prisma.User$blocksReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$blocksReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserBlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   chatReportsMade<T extends Prisma.User$chatReportsMadeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$chatReportsMadeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatMessageReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  challengeInvitesReceived<T extends Prisma.User$challengeInvitesReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$challengeInvitesReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuizChallengeInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  challengeInvitesSent<T extends Prisma.User$challengeInvitesSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$challengeInvitesSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuizChallengeInvitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -15917,6 +16913,54 @@ export type User$chatReportsMadeArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.ChatMessageReportScalarFieldEnum | Prisma.ChatMessageReportScalarFieldEnum[]
+}
+
+/**
+ * User.challengeInvitesReceived
+ */
+export type User$challengeInvitesReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the QuizChallengeInvite
+   */
+  select?: Prisma.QuizChallengeInviteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the QuizChallengeInvite
+   */
+  omit?: Prisma.QuizChallengeInviteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuizChallengeInviteInclude<ExtArgs> | null
+  where?: Prisma.QuizChallengeInviteWhereInput
+  orderBy?: Prisma.QuizChallengeInviteOrderByWithRelationInput | Prisma.QuizChallengeInviteOrderByWithRelationInput[]
+  cursor?: Prisma.QuizChallengeInviteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.QuizChallengeInviteScalarFieldEnum | Prisma.QuizChallengeInviteScalarFieldEnum[]
+}
+
+/**
+ * User.challengeInvitesSent
+ */
+export type User$challengeInvitesSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the QuizChallengeInvite
+   */
+  select?: Prisma.QuizChallengeInviteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the QuizChallengeInvite
+   */
+  omit?: Prisma.QuizChallengeInviteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuizChallengeInviteInclude<ExtArgs> | null
+  where?: Prisma.QuizChallengeInviteWhereInput
+  orderBy?: Prisma.QuizChallengeInviteOrderByWithRelationInput | Prisma.QuizChallengeInviteOrderByWithRelationInput[]
+  cursor?: Prisma.QuizChallengeInviteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.QuizChallengeInviteScalarFieldEnum | Prisma.QuizChallengeInviteScalarFieldEnum[]
 }
 
 /**

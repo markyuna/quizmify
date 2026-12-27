@@ -58,6 +58,7 @@ export const ModelName = {
   Game: 'Game',
   QuizChallenge: 'QuizChallenge',
   QuizChallengePlay: 'QuizChallengePlay',
+  QuizChallengeInvite: 'QuizChallengeInvite',
   McqQuestion: 'McqQuestion',
   Question: 'Question',
   Attempt: 'Attempt',
@@ -234,6 +235,17 @@ export const QuizChallengePlayScalarFieldEnum = {
 } as const
 
 export type QuizChallengePlayScalarFieldEnum = (typeof QuizChallengePlayScalarFieldEnum)[keyof typeof QuizChallengePlayScalarFieldEnum]
+
+
+export const QuizChallengeInviteScalarFieldEnum = {
+  challengeId: 'challengeId',
+  userId: 'userId',
+  invitedById: 'invitedById',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type QuizChallengeInviteScalarFieldEnum = (typeof QuizChallengeInviteScalarFieldEnum)[keyof typeof QuizChallengeInviteScalarFieldEnum]
 
 
 export const McqQuestionScalarFieldEnum = {
@@ -426,6 +438,7 @@ export const NotificationPreferenceScalarFieldEnum = {
   neuronsReminderEmail: 'neuronsReminderEmail',
   chatMessageNotifications: 'chatMessageNotifications',
   challengeResultNotifications: 'challengeResultNotifications',
+  challengeInviteNotifications: 'challengeInviteNotifications',
   updatedAt: 'updatedAt'
 } as const
 

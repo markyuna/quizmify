@@ -6,12 +6,14 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import LoginButton from "@/components/LoginButton";
 import ShareActions from "@/components/ShareActions";
+import InviteFriends from "@/components/challenge/InviteFriends";
 import PlayChallengeButton from "@/components/challenge/PlayChallengeButton";
 import StopSharingButton from "@/components/challenge/StopSharingButton";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getRequestLocale } from "@/i18n/get-locale";
 import { getChallenge, getOwnPlay, listFinishedPlays, markResultsSeen, type Challenge } from "@/lib/challenge";
+import { listInvitableFriends } from "@/lib/challengeInvites";
 import { reportError } from "@/lib/errors/report";
 import { getGuestIdFromCookie } from "@/lib/guestQuiz";
 import { getAuthSession } from "@/lib/nextauth";
@@ -194,9 +196,13 @@ async function ResultView({
 }
 
 async function CreatorView({ challenge }: { challenge: Challenge }) {
-  const { id, topic, correct, total } = challenge;
+  const { id, creatorId, topic, correct, total } = challenge;
   const readAt = new Date();
-  const [t, plays] = await Promise.all([getTranslations("Challenge"), listFinishedPlays(id)]);
+  const [t, plays, friends] = await Promise.all([
+    getTranslations("Challenge"),
+    listFinishedPlays(id),
+    creatorId ? listInvitableFriends(id, creatorId) : [],
+  ]);
   after(() => markResultsSeen(id, readAt).catch((error) => reportError("Challenge results seen", error)));
 
   return (
@@ -239,12 +245,13 @@ async function CreatorView({ challenge }: { challenge: Challenge }) {
         )}
       </div>
 
-      <div className="mt-6 border-t border-slate-200 pt-6 dark:border-white/10">
+      <div className="mt-6 space-y-6 border-t border-slate-200 pt-6 dark:border-white/10">
+        <InviteFriends challengeId={id} friends={friends} />
         <ShareActions
           url={buildShareUrl(getSiteUrl(), `/challenge/${id}`, "challenge")}
           text={t("shareText", { topic, correct, total })}
         />
-        <div className="mt-4">
+        <div>
           <StopSharingButton challengeId={id} />
         </div>
       </div>

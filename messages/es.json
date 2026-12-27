@@ -1040,6 +1040,8 @@
     "showLess": "Mostrar menos",
     "challengesTitle": "Mis retos",
     "challengeNobodyYet": "Todavía nadie terminó este reto",
+    "challengeToBeat": "A superar: {correct}/{total}",
+    "challengePlay": "Jugar",
     "challengeNew": "{count, plural, one {# nuevo} other {# nuevos}}",
     "challengeOne": {
       "won": "{name}: {correct}/{total} · ¡Ganaste!",
@@ -1224,7 +1226,7 @@
     "notificationsTitle": "Notificaciones",
     "notificationsSubtitle": "Elegí qué recordatorios querés recibir.",
     "pushLabel": "Notificaciones en este dispositivo",
-    "pushDesc": "Los recordatorios, los mensajes de tus amigos y los resultados de tus retos llegan acá en lugar de por email.",
+    "pushDesc": "Los recordatorios, los mensajes y retos de tus amigos y los resultados de tus retos llegan acá en lugar de por email.",
     "pushEnabledToast": "Notificaciones activadas en este dispositivo",
     "pushTest": "Enviar notificación de prueba",
     "pushTestSent": "Notificación de prueba enviada",
@@ -1250,7 +1252,9 @@
     "skinDefault": "Predeterminado",
     "skinUnlockCta": "Actualizá para desbloquear skins de avatar",
     "challengeResultsLabel": "Resultados de tus retos",
-    "challengeResultsDesc": "Un aviso cuando alguien termina un reto tuyo"
+    "challengeResultsDesc": "Un aviso cuando alguien termina un reto tuyo",
+    "challengeInvitesLabel": "Retos de tus amigos",
+    "challengeInvitesDesc": "Un aviso cuando un amigo te desafía"
   },
   "ExportPdf": {
     "exportToPdf": "Exportar a PDF",
@@ -1478,12 +1482,25 @@
     "goneBody": "Quien lo creó dejó de compartirlo, o el enlace está incompleto.",
     "playAnother": "Jugar otro quiz",
     "seeYourChallenge": "Ver tu reto",
+    "friendsTitle": "Tus amigos en Quizmify",
+    "friendsSearch": "Buscar un amigo",
+    "friendsNoMatch": "Ningún amigo con ese nombre.",
+    "inviteFriend": "Desafiar",
+    "inviteFriendLabel": "Desafiar a {name}",
+    "invited": "Enviado",
+    "played": "Ya jugó",
+    "friendInvited": "Le mandaste el reto a {name}",
+    "inviteFailed": "No se pudo mandar el reto. Probá de nuevo.",
+    "inviteLimit": "Ya mandaste muchos retos hoy. Probá mañana o mandá el enlace.",
+    "inviteNotFriends": "Ya no son amigos en Quizmify. Podés mandarle el enlace.",
     "notice": {
       "title": "{name} jugó tu reto",
       "titleNoName": "Alguien jugó tu reto",
       "won": "¡Ganaste! Hizo {theirs}/{total} y vos {yours}/{total} en «{topic}».",
       "lost": "Te ganó: hizo {theirs}/{total} y vos {yours}/{total} en «{topic}».",
       "tied": "¡Empate! Los dos hicieron {yours}/{total} en «{topic}».",
+      "invite": "Hizo {correct}/{total} en «{topic}». ¿Podés superarlo?",
+      "inviteNoTopic": "Hizo {correct}/{total}. ¿Podés superarlo?",
       "cta": "Ver el resultado"
     }
   },
@@ -1573,6 +1590,8 @@
     "proOfferReceived": "{name} te invita a Pro: los dos reciben {days} días",
     "proOfferAccepted": "{name} aceptó tu invitación: ganaste {days} días de Pro",
     "proOfferAcceptedToast": "¡Ganaste {days} días de Pro!",
+    "challengeReceived": "{name} te desafía: {topic}",
+    "play": "Jugar",
     "accept": "Aceptar",
     "ignore": "Ignorar"
   },
