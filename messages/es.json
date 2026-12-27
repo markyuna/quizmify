@@ -1116,7 +1116,11 @@
     "buy": "Comprar",
     "processing": "Procesando…",
     "errorTitle": "Error",
-    "errorDescription": "No se pudo iniciar la compra. Probá de nuevo."
+    "errorDescription": "No se pudo iniciar la compra. Probá de nuevo.",
+    "terms": "Acepto los <link>términos de venta</link> y pido recibir mis Neuronas de inmediato. El pack se puede reembolsar durante {days} días mientras no se haya gastado ninguna de sus Neuronas.",
+    "termsRequired": "Marcá esta casilla para comprar un pack.",
+    "checkoutName": "{neurons} Neuronas",
+    "checkoutDescription": "Moneda virtual para jugar en Quizmify"
   },
   "NeuronsCta": {
     "message": "Te faltan {missing} Neuronas para jugar.",

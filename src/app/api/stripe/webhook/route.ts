@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import type Stripe from "stripe";
 
 import { prisma } from "@/lib/db";
@@ -7,6 +7,7 @@ import { getStripe } from "@/lib/stripe";
 import { creditNeuronsForPurchase } from "@/lib/neurons";
 import { reportError } from "@/lib/errors/report";
 import { alertProPayment } from "@/lib/adminAlerts";
+import { sendPurchaseConfirmation } from "@/lib/purchaseConfirmation";
 
 export async function POST(req: Request) {
   const body = await req.text();
@@ -44,7 +45,9 @@ export async function POST(req: Request) {
         stripeSessionId: session.id,
         amountTotalCents: session.amount_total,
       });
-      if (result.credited) {
+      if (result.credited && result.userId) {
+        const { userId, neuronAmount } = result;
+        after(() => sendPurchaseConfirmation(session, userId, neuronAmount ?? null));
         console.log(
           `Webhook: credited ${result.neuronAmount} neurons to ${result.userId} (session ${session.id})`
         );
@@ -78,7 +81,10 @@ export async function POST(req: Request) {
     });
 
     // Stripe can deliver the same event more than once.
-    if (before?.stripePaymentId !== session.id) alertProPayment(name);
+    if (before?.stripePaymentId !== session.id) {
+      alertProPayment(name);
+      after(() => sendPurchaseConfirmation(session, userId, null));
+    }
   }
 
   return NextResponse.json({ received: true });

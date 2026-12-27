@@ -77,6 +77,24 @@ export const emailStrings: Record<
       cta: string;
       ignore: string;
     };
+    /** Sent once per payment, for Pro and for Neuron packs. */
+    purchase: {
+      subject: (item: string) => string;
+      heading: string;
+      proName: string;
+      packName: (neurons: number) => string;
+      proIntro: string;
+      packIntro: string;
+      total: string;
+      date: string;
+      cta: string;
+      refundTitle: string;
+      proRefund: string;
+      packRefund: (days: number) => string;
+      howToRefund: (email: string) => string;
+      terms: string;
+      seller: string;
+    };
     premiumEndingSoon: {
       subject: string;
       preview: string;
@@ -179,6 +197,26 @@ export const emailStrings: Record<
       body: "Someone asked to change the password of your Quizmify account, but it doesn't have one: you created it with Google. Use the Google button to sign in.",
       cta: "Sign in",
       ignore: "Wasn't it you? Ignore this email: nothing has changed.",
+    },
+    purchase: {
+      subject: (item) => `Your purchase: ${item}`,
+      heading: "Thank you for your purchase",
+      proName: "Quizmify Pro",
+      packName: (neurons) => `${neurons} Neurons`,
+      proIntro: "Your account is now Pro, with no subscription and nothing to renew.",
+      packIntro: "Your Neurons are already in your account.",
+      total: "Total paid",
+      date: "Date",
+      cta: "Play now",
+      refundTitle: "Changed your mind?",
+      proRefund:
+        "When you paid, you asked for Pro to start immediately and gave up your 14-day right of withdrawal. We still refund you if you ask within 7 days of the purchase.",
+      packRefund: (days) =>
+        `When you paid, you asked to receive your Neurons immediately. You have ${days} days from the purchase to withdraw and get a refund, without giving any reason, as long as none of the pack's Neurons has been spent. Neurons you already had count as spent first. After that, the pack is non-refundable.`,
+      howToRefund: (email) =>
+        `To ask for a refund, reply to this email or write to ${email} with your name and the email of your account. You get it on the same payment method, within 14 days.`,
+      terms: "Read the terms of sale",
+      seller: "Seller",
     },
     premiumEndingSoon: {
       subject: "Your Pro access ends tomorrow",
@@ -293,6 +331,26 @@ export const emailStrings: Record<
       cta: "Iniciar sesión",
       ignore: "¿No fuiste vos? Ignorá este email: nada cambió.",
     },
+    purchase: {
+      subject: (item) => `Tu compra: ${item}`,
+      heading: "Gracias por tu compra",
+      proName: "Quizmify Pro",
+      packName: (neurons) => `${neurons} Neuronas`,
+      proIntro: "Tu cuenta ya es Pro, sin suscripción y sin nada que renovar.",
+      packIntro: "Tus Neuronas ya están en tu cuenta.",
+      total: "Total pagado",
+      date: "Fecha",
+      cta: "Jugar ahora",
+      refundTitle: "¿Cambiaste de opinión?",
+      proRefund:
+        "Al pagar pediste que Pro empezara de inmediato y renunciaste a tu derecho de retractación de 14 días. Igual te devolvemos el dinero si lo pedís dentro de los 7 días de la compra.",
+      packRefund: (days) =>
+        `Al pagar pediste recibir tus Neuronas de inmediato. Tenés ${days} días desde la compra para retractarte y recibir un reembolso, sin dar ningún motivo, mientras no se haya gastado ninguna Neurona del pack. Las Neuronas que ya tenías se consideran gastadas primero. Después, el pack no es reembolsable.`,
+      howToRefund: (email) =>
+        `Para pedir el reembolso, respondé a este email o escribí a ${email} con tu nombre y el email de tu cuenta. Lo recibís en el mismo medio de pago, en un máximo de 14 días.`,
+      terms: "Leer los términos de venta",
+      seller: "Vendedor",
+    },
     premiumEndingSoon: {
       subject: "Tu acceso Pro termina mañana",
       preview: "No pierdas tu progreso ilimitado.",
@@ -403,6 +461,26 @@ export const emailStrings: Record<
       body: "Quelqu'un a demandé à changer le mot de passe de votre compte Quizmify, mais il n'en a pas : vous l'avez créé avec Google. Pour vous connecter, utilisez le bouton Google.",
       cta: "Se connecter",
       ignore: "Ce n'était pas vous ? Ignorez cet email : rien n'a changé.",
+    },
+    purchase: {
+      subject: (item) => `Votre achat : ${item}`,
+      heading: "Merci pour votre achat",
+      proName: "Quizmify Pro",
+      packName: (neurons) => `${neurons} Neurones`,
+      proIntro: "Votre compte est maintenant Pro, sans abonnement et sans rien à renouveler.",
+      packIntro: "Vos Neurones sont déjà sur votre compte.",
+      total: "Total payé",
+      date: "Date",
+      cta: "Jouer maintenant",
+      refundTitle: "Vous avez changé d'avis ?",
+      proRefund:
+        "Au moment de payer, vous avez demandé que Pro commence immédiatement et renoncé à votre droit de rétractation de 14 jours. Nous vous remboursons quand même si vous le demandez dans les 7 jours suivant l'achat.",
+      packRefund: (days) =>
+        `Au moment de payer, vous avez demandé à recevoir vos Neurones immédiatement. Vous avez ${days} jours à compter de l'achat pour vous rétracter et être remboursé, sans donner de motif, tant qu'aucun Neurone du pack n'a été dépensé. Les Neurones que vous aviez déjà sont considérés comme dépensés en premier. Ensuite, le pack n'est pas remboursable.`,
+      howToRefund: (email) =>
+        `Pour demander un remboursement, répondez à cet email ou écrivez à ${email} en indiquant votre nom et l'email de votre compte. Vous le recevez sur le même moyen de paiement, sous 14 jours au maximum.`,
+      terms: "Lire les conditions de vente",
+      seller: "Vendeur",
     },
     premiumEndingSoon: {
       subject: "Votre accès Pro se termine demain",

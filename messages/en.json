@@ -1116,7 +1116,11 @@
     "buy": "Buy",
     "processing": "Processing…",
     "errorTitle": "Error",
-    "errorDescription": "Couldn't start checkout. Try again."
+    "errorDescription": "Couldn't start checkout. Try again.",
+    "terms": "I accept the <link>terms of sale</link> and ask to receive my Neurons right away. The pack can be refunded for {days} days as long as none of its Neurons has been spent.",
+    "termsRequired": "Tick this box to buy a pack.",
+    "checkoutName": "{neurons} Neurons",
+    "checkoutDescription": "Virtual currency to play on Quizmify"
   },
   "NeuronsCta": {
     "message": "You need {missing} more Neurons to play.",
