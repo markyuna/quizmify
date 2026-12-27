@@ -63,8 +63,6 @@ export type CategoryTopicWithTrending = CategoryTopic & {
   displayLabel: string;
 };
 
-export type CategoryTopicSort = "recent" | "trending";
-
 const translationResponseSchema = z.object({ translated: z.string().min(1).max(200) });
 
 /**
@@ -139,12 +137,11 @@ async function resolveDisplayLabel(topic: CategoryTopic, locale: Locale): Promis
  * locale with translated cards. Each row is flagged `trending` based on how
  * many Game rows finished playing that exact topic, in that row's OWN
  * language, in the last 7 days -- trending is per-language, not merged
- * across translations of the same underlying topic.
+ * across translations of the same underlying topic. Trending ones go first.
  */
 export async function getCategoryTopics(
   categorySlug: string,
-  locale: Locale,
-  sort: CategoryTopicSort = "recent"
+  locale: Locale
 ): Promise<CategoryTopicWithTrending[]> {
   const totalCount = await prisma.categoryTopic.count({ where: { categorySlug, hidden: false } });
 
@@ -209,12 +206,10 @@ export async function getCategoryTopics(
     }))
   );
 
-  if (sort !== "trending") return withTrendingAndLabel;
-
-  return [...withTrendingAndLabel].sort((a, b) => {
-    if (a.trending !== b.trending) return a.trending ? -1 : 1;
-    return b.createdAt.getTime() - a.createdAt.getTime();
-  });
+  return [
+    ...withTrendingAndLabel.filter((topic) => topic.trending),
+    ...withTrendingAndLabel.filter((topic) => !topic.trending),
+  ];
 }
 
 /**

@@ -531,22 +531,16 @@
     "heading": "All Categories",
     "subtitle": "Browse all of our quiz categories, organized by theme, and find your next favorite topic.",
     "topicCount": "{count, plural, =0 {Coming soon} one {# topic} other {# topics}}",
-    "gamesHeading": "All Games",
-    "breadcrumbHome": "Home",
-    "breadcrumbCurrent": "Categories",
     "searchHeading": "Search a topic",
     "searchPlaceholder": "E.g. Photosynthesis...",
-    "searchFailed": "Search failed. Please try again."
+    "searchFailed": "Search failed. Please try again.",
+    "searchSubmit": "Search"
   },
   "CategoryGroups": {
-    "culture-generale": "General Knowledge",
-    "culture-sciences": "Culture & Science",
-    "technologie": "Technology",
+    "culture-savoir": "Culture & Knowledge",
     "divertissement": "Entertainment",
-    "sports": "Sports",
-    "nature-animaux": "Nature & Animals",
-    "langues": "Languages",
-    "vie-quotidienne": "Everyday Life"
+    "sports-nature": "Sports & Nature",
+    "vie-quotidienne": "Everyday life"
   },
   "Categories": {
     "culture-generale": {
@@ -646,32 +640,32 @@
     }
   },
   "CategoryQuizList": {
+    "heading": "{count, plural, one {# topic to play} other {# topics to play}}",
     "filterPlaceholder": "Filter by keyword",
+    "allDifficulties": "All",
     "trending": "Trending",
-    "publishDate": "Publish date",
+    "game": "Game",
+    "noResults": "No topic matches your search.",
     "emptyState": "No community quizzes for this category yet. Be the first to create one!",
-    "noResultsFor": "No results for \"{query}\".",
     "notFoundPrompt": "Can't find what you're looking for?",
     "createCustomQuizCta": "Create a custom quiz on this topic"
+  },
+  "CategoryPage": {
+    "playNow": "Play now",
+    "seeQuestions": "See {count} questions with answers",
+    "otherCategories": "Other categories"
   },
   "CategoryQuestions": {
     "heading": "{count} questions to test yourself",
     "subtitle": "Pick your answer, then open the explanation to check it.",
-    "jump": "See {count} questions with answers",
     "showAnswer": "Show answer",
     "playCta": "Play a quiz: {name}",
     "countryNote": "Traffic rules change from one country to another. These questions hold almost everywhere, but the quizzes in this category follow French rules. To prepare for a test, use your own country's official material."
   },
-  "CategoryQuizCard": {
-    "publishedOn": "Published on {date}"
-  },
-  "CategorySidebar": {
-    "searchPlaceholder": "Search for a quiz...",
-    "moreCategories": "More categories"
-  },
   "CategoryBreadcrumb": {
     "ariaLabel": "Breadcrumb",
-    "quizLink": "Quiz"
+    "home": "Home",
+    "categories": "Categories"
   },
   "Login": {
     "tagline": "Level up your knowledge ⚡",

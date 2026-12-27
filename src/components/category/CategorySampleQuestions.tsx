@@ -31,7 +31,7 @@ export default async function CategorySampleQuestions({
   const headingId = `${SAMPLE_QUESTIONS_ID}-heading`;
 
   return (
-    <section id={SAMPLE_QUESTIONS_ID} aria-labelledby={headingId} className="mt-10 scroll-mt-24">
+    <section id={SAMPLE_QUESTIONS_ID} aria-labelledby={headingId} className="scroll-mt-24">
       <SectionHeading
         id={headingId}
         icon={Lightbulb}
@@ -39,7 +39,7 @@ export default async function CategorySampleQuestions({
         subtitle={t("subtitle")}
       />
 
-      <ol className="space-y-3">
+      <ol className="grid items-start gap-3 lg:grid-cols-2">
         {questions.map((item, index) => {
           const { question, options, why } = item[locale];
           return (

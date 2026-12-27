@@ -158,6 +158,11 @@ A standalone game (`src/lib/peintre/`, routes `src/app/api/peintre/*`, pages `sr
 
 `/quiz/categoria/[slug]`: `Categories.<slug>.seoTitle` is both the `<title>` and the `<h1>` (what people search for, ≤49 characters because the template adds the brand); `name` stays the short label used everywhere else and in AI prompts. `CategorySampleQuestions.tsx` shows ten questions with answers for the categories listed in `src/content/categoryQuestions/`. They are written and checked by hand in all three languages: never fill them from the AI question cache. Only promise "questions and answers" in the title of a category that has them.
 
+- Both pages (`/categories` and this one) are one column of sections, like the homepage: `CategoryBreadcrumb` → header on a picture → sections, ending with the shared `GameCarousel`. No padding or `<main>` of their own: the root layout's `<main>` pads the page.
+- `CATEGORY_GROUP_KEYS` (`src/lib/categories.ts`) also orders the header menus. Keep the groups few and with several categories each, or their rows on `/categories` stay half empty.
+- `CategoryQuizList` gets only what a card shows (`CategoryTopicItem`), never the whole rows. Don't print dates in it: server and browser can be on different days, which breaks hydration. Filters ignore accents with `toSearchable()` (`src/lib/utils.ts`).
+- `PERSONALITY_CATEGORY_SLUG` has no topics: it shows `PersonalityTestPromo` instead of the list. The old "Qui est le peintre?" topic links to `/peintre`.
+
 ### Public game pages
 
 Every game has a public, localized page (`GAME_PAGES`, `src/lib/games/gamePages.ts`): title and description in `PageMeta`, the title being also the `<h1>`; intro, steps and questions in `src/content/gamePages/{fr,es,en}.ts` (Server Components only, prices and XP interpolated from their config).
@@ -289,15 +294,15 @@ Server code that needs the current locale outside of a React tree (e.g. `/api/ga
 `PrimaryNav.tsx` (`src/components/nav/`) is the site header nav.
 
 - **Desktop**: Radix-based `DropdownMenu` for both Categories and Games. The Categories dropdown links straight to each `/quiz/categoria/{slug}` page, not to `/categories` — `/categories` (`src/app/categories/page.tsx`) is a fully built grouped-category index page, linked from the homepage's categories section and the installed app's bottom nav, but not from the header.
-- **Mobile**: a custom accordion (`MobileDisclosure`, plain `useState` + rotating `ChevronDown`) — same idiom as `CategorySidebar.tsx`'s `CategoryGroupDisclosure`. There is no Radix Accordion in the project; don't reach for one.
+- **Mobile**: a custom accordion (`MobileDisclosure`, plain `useState` + rotating `ChevronDown`). There is no Radix Accordion in the project; don't reach for one.
 
 - **Installed app** (`AppBottomNav.tsx`, mounted in the root layout): a five-tab bottom bar, shown by CSS alone through the `app-mobile` Tailwind variant (`display-mode: standalone`, below `lg`), so it never appears in a browser tab. It isn't rendered while a game is being played — **add new in-game routes to its `IN_GAME` pattern** — and slides away while the chat is open. `--app-nav-height` (`globals.css`) is its height, 0 when absent: anything pinned to the bottom edge must offset itself by it. `viewportFit: "cover"` in `layout.tsx` is what makes `env(safe-area-inset-*)` non-zero on iOS.
 
 ### Games catalog
 
-`ALL_GAMES` (`src/lib/games/allGames.ts`) is the single source of truth for **every** game the app lists in a "games" surface — the 3 free guest mini-games plus Puzzle du Jour, Morpion, and "Qui est le peintre?". Each entry carries `kind` (`guest` | `pro-neuron` | `curated` — `curated` unused today), `href`, an `(i18nNamespace, i18nKey)` title pair, image, and presentational hints (`neuronCost`, `showProBadge`). Add a game here once and it shows up in all four surfaces.
+`ALL_GAMES` (`src/lib/games/allGames.ts`) is the single source of truth for **every** game the app lists in a "games" surface — the 3 free guest mini-games plus Puzzle du Jour, Morpion, and "Qui est le peintre?". Each entry carries `kind` (`guest` | `pro-neuron` | `curated` — `curated` unused today), `href`, an `(i18nNamespace, i18nKey)` title pair, image, and presentational hints (`neuronCost`, `showProBadge`). Add a game here once and it shows up in every surface.
 
-The four surfaces all iterate `ALL_GAMES` and render `<GameCard>` (`src/components/games/GameCard.tsx`, a presentational, no-`"use client"`, no-fetch component with `grid`/`tile`/`list`/`dropdown` variants; `tile` is the homepage's): `GamesSidebarSection.tsx` (`/categories`), `CategorySidebar.tsx` (`/quiz/categoria/[slug]`), `GameCarousel.tsx` (homepage), and `PrimaryNav.tsx` (header, desktop + mobile). Puzzle du Jour's card in the three grid surfaces is `<PuzzleDuJourGameCard>` instead — a client island that owns the eligibility fetch + unlock-modal flow; the nav keeps a plain `<GameCard>`.
+The surfaces all iterate `ALL_GAMES` and render `<GameCard>` (`src/components/games/GameCard.tsx`, a presentational, no-`"use client"`, no-fetch component with `tile`/`list`/`dropdown` variants): `GameCarousel.tsx` (homepage, `/categories` and `/quiz/categoria/[slug]`), `GameTiles.tsx` (the pages about games), and the header (`PrimaryNav.tsx`, `MobileMenu.tsx`). Puzzle du Jour's tile is `<PuzzleDuJourGameCard>` instead — a client island that owns the eligibility fetch + unlock-modal flow; the nav keeps a plain `<GameCard>`.
 
 `GAMES_CATALOG` (`src/lib/games/catalog.ts`) still exists but is now **derived** — `ALL_GAMES.filter(kind === "guest")` remapped to the flatter `{ key, titleKey, teaserKey, image, icon }` shape — for the callers that only deal with guest games (`/games/[game]/page.tsx`, the guest-play plumbing). The Neuron price of a `pro-neuron` game lives in `neurons/costs.ts` (`NEURON_UNLOCK_COSTS`, `MORPION_COST_PER_GAME`) and is referenced from `ALL_GAMES` — see Neuronas above.
 

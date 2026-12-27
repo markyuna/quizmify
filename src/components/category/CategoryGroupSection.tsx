@@ -1,7 +1,17 @@
 import { getTranslations } from "next-intl/server";
+import { Clapperboard, Coffee, GraduationCap, Leaf, type LucideIcon } from "lucide-react";
 
-import CategoryCard from "@/components/category/CategoryCard";
-import type { CategoryGroupEntry } from "@/lib/categories";
+import CategoryPhotoCard from "@/components/category/CategoryPhotoCard";
+import SectionHeading from "@/components/home/SectionHeading";
+import Reveal from "@/components/Reveal";
+import { PERSONALITY_CATEGORY_SLUG, type CategoryGroupEntry, type CategoryGroupKey } from "@/lib/categories";
+
+const GROUP_ICONS: Record<CategoryGroupKey, LucideIcon> = {
+  "culture-savoir": GraduationCap,
+  divertissement: Clapperboard,
+  "sports-nature": Leaf,
+  "vie-quotidienne": Coffee,
+};
 
 type CategoryGroupSectionProps = {
   entry: CategoryGroupEntry;
@@ -9,29 +19,32 @@ type CategoryGroupSectionProps = {
 };
 
 export default async function CategoryGroupSection({ entry, countsBySlug }: CategoryGroupSectionProps) {
-  const tGroups = await getTranslations("CategoryGroups");
-  const tCategories = await getTranslations("Categories");
-  const t = await getTranslations("CategoriesPage");
+  const [t, tGroups, tCategories, tTest] = await Promise.all([
+    getTranslations("CategoriesPage"),
+    getTranslations("CategoryGroups"),
+    getTranslations("Categories"),
+    getTranslations("PersonalityTests.quelAnimalEsTu"),
+  ]);
+  const headingId = `category-group-${entry.group}`;
 
   return (
-    <section aria-labelledby={`category-group-${entry.group}`}>
-      <h2
-        id={`category-group-${entry.group}`}
-        className="mb-4 text-lg font-bold text-slate-900 dark:text-white md:text-xl"
-      >
-        {tGroups(entry.group)}
-      </h2>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+    <section aria-labelledby={headingId}>
+      <SectionHeading id={headingId} icon={GROUP_ICONS[entry.group]} title={tGroups(entry.group)} />
+      <Reveal stagger className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {entry.categories.map((category) => (
-          <CategoryCard
+          <CategoryPhotoCard
             key={category.slug}
-            icon={category.icon}
+            category={category}
             name={tCategories(`${category.slug}.name`)}
-            href={`/quiz/categoria/${category.slug}`}
-            count={t("topicCount", { count: countsBySlug[category.slug] ?? 0 })}
+            // It holds a test, not topics: "0 topics" would look unfinished.
+            label={
+              category.slug === PERSONALITY_CATEGORY_SLUG
+                ? tTest("pageTitle")
+                : t("topicCount", { count: countsBySlug[category.slug] ?? 0 })
+            }
           />
         ))}
-      </div>
+      </Reveal>
     </section>
   );
 }

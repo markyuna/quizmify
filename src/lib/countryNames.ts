@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/locales";
+import { toSearchable } from "@/lib/utils";
 import { getAllCountryNames } from "@/lib/geo-countries";
 
 /**
@@ -201,11 +202,6 @@ const COUNTRY_CODES: Record<string, string> = {
 export function localizedCountryName(country: string, locale: Locale): string {
   const code = COUNTRY_CODES[country];
   return (code && new Intl.DisplayNames(locale, { type: "region" }).of(code)) || country;
-}
-
-/** Lower case and without accents, so "perou" finds "Pérou". */
-function toSearchable(text: string): string {
-  return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 }
 
 export type CountryOption = { country: string; label: string };
