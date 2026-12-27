@@ -6,6 +6,7 @@ import "./globals.css";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageScroller from "@/components/PageScroller";
 import ThemeProvider from "@/components/ThemeProvider";
 import QueryProvider from "@/components/QueryProvider";
 import AuthSessionProvider from "@/components/AuthSessionProvider";
@@ -121,7 +122,7 @@ export default async function RootLayout({
               <QueryProvider>
                 <TooltipProvider delayDuration={200}>
                   <ChatProvider>
-                    <div className="relative isolate flex min-h-screen flex-col">
+                    <div className="relative isolate flex min-h-screen flex-col app-shell:h-full app-shell:min-h-0 app-shell:overflow-hidden">
                       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
                         <div className="absolute inset-0 bg-background" />
                         <div className="absolute left-[-10%] top-0 h-[420px] w-[420px] rounded-full bg-violet-500/15 blur-3xl" />
@@ -131,13 +132,15 @@ export default async function RootLayout({
                         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80" />
                       </div>
 
-                      <div className="relative z-10 flex min-h-screen flex-col pb-[calc(var(--app-nav-height)+var(--bottom-bar-height))]">
+                      <div className="relative z-10 flex min-h-screen flex-col app-shell:h-full app-shell:min-h-0">
                         <Navbar />
-                        <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-10 pt-24 sm:px-6 lg:px-8">
-                          <InstallAppBanner />
-                          {children}
-                        </main>
-                        <Footer />
+                        <PageScroller>
+                          <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-10 pt-24 sm:px-6 lg:px-8">
+                            <InstallAppBanner />
+                            {children}
+                          </main>
+                          <Footer />
+                        </PageScroller>
                       </div>
 
                       <Toaster />

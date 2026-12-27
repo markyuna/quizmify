@@ -39,7 +39,7 @@ export default async function Navbar() {
   const isAdmin = isAdminUserId(session?.user?.id);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] border-slate-200/80 bg-white/85 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/70">
+    <header className="fixed inset-x-0 top-0 z-50 app-shell:absolute border-b pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] border-slate-200/80 bg-white/85 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/70">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-3 py-3 sm:px-4 lg:px-8">
         <div className="flex min-w-0 items-center gap-2 lg:gap-5">
           <Link href="/" className="flex shrink-0 items-center" aria-label="Quizmify">

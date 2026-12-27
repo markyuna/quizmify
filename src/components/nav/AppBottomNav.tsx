@@ -79,7 +79,7 @@ export default function AppBottomNav() {
         data-app-nav
         aria-label={t("label")}
         className={cn(
-          "fixed inset-x-0 bottom-0 z-20 hidden border-t border-slate-200/80 bg-white/90 pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.25)] backdrop-blur-xl transition-[translate,visibility] duration-200 app-mobile:block dark:border-white/10 dark:bg-slate-950/90 motion-reduce:transition-none",
+          "fixed inset-x-0 bottom-0 z-20 hidden app-shell:absolute border-t border-slate-200/80 bg-white/90 pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.25)] backdrop-blur-xl transition-[translate,visibility] duration-200 app-mobile:block dark:border-white/10 dark:bg-slate-950/90 motion-reduce:transition-none",
           isChatOpen && "invisible translate-y-full"
         )}
       >
