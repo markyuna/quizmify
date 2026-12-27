@@ -761,7 +761,7 @@
     "timedModeLabel": "Against the clock",
     "timedModeDesc": "20s per question, with a speed XP bonus",
     "partyModeLabel": "Party mode",
-    "partyModeDesc": "Kahoot-style colors, streaks, and confetti",
+    "partyModeDesc": "Countdown, points, streaks and confetti",
     "puzzleModeLabel": "Puzzle mode",
     "puzzleModeDesc": "Every correct answer reveals a piece of an image of the topic",
     "puzzleModeProBadge": "Pro",
@@ -1746,18 +1746,24 @@
     "loggedOutTitle": "Signed out",
     "loggedOutBody": "You were signed out due to inactivity."
   },
-  "KahootQuiz": {
-    "title": "Final score",
-    "pointsLabel": "points",
-    "accuracyLabel": "Accuracy",
-    "correctLabel": "Correct",
+  "PartyMode": {
+    "name": "Party mode",
+    "getReady": "Get ready!",
+    "resuming": "Picking up where you left off",
+    "rules": "{seconds} seconds per question. The faster you answer, the more points you score.",
+    "correct": "Correct!",
+    "pointsWon": "+{points} points",
+    "streakBonus": "{count} in a row! The next one counts ×{multiplier, number}",
+    "seeResult": "See your result",
+    "pointsLabel": "Points",
+    "streakLabel": "Correct answers in a row",
     "bestStreakLabel": "Best streak",
-    "summaryTitle": "Question summary",
-    "playAgain": "Play again",
-    "questionAbbrev": "Q",
-    "saving": "Saving your results...",
-    "neuronsBatchProgress": "+{correctAnswers} correct answers toward your next 50 Neurons ({correctTowardNext}/10)",
-    "neuronsBatchEarned": "You earned {neuronsEarned} Neurons! ({correctTowardNext}/10 toward your next batch)"
+    "saveFailedTitle": "Your result isn't saved yet",
+    "saveFailedText": "Check your connection and try again: your answers are kept on this device.",
+    "retry": "Try again",
+    "finishHere": "Finish here",
+    "turnSoundOn": "Turn sound on",
+    "turnSoundOff": "Turn sound off"
   },
   "ProStatus": {
     "activePermanent": "Pro active",
@@ -2159,8 +2165,8 @@
     "mcq": {
       "title": "MCQ Game"
     },
-    "kahoot": {
-      "title": "Kahoot Mode"
+    "party": {
+      "title": "Party mode"
     },
     "peintre": {
       "title": "Who's the Painter? Famous Paintings Quiz",

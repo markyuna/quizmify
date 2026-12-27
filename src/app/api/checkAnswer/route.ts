@@ -133,7 +133,7 @@ export async function POST(req: Request) {
         });
       } catch (error) {
         // Two answers in the same game can share a trackedQuestionId (e.g.
-        // Practice Mistakes re-serving a question, or Kahoot mode's fast
+        // Practice Mistakes re-serving a question, or party mode's fast
         // auto-advance overlapping requests) -- the upsert's create/update
         // isn't atomic against a genuinely concurrent insert, so a race can
         // still hit the unique constraint after another request just created

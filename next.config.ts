@@ -60,6 +60,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/play/kahoot/:gameId",
+        destination: "/play/party/:gameId",
+        permanent: true,
+      },
+      {
         source: "/quiz/categoria/football",
         destination: "/quiz/categoria/sports",
         permanent: true,

@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 
 import FinishedQuizGuard from "@/components/FinishedQuizGuard";
-import QuizGame from "@/components/quiz-game/QuizGame";
+import PartyGame from "@/components/party/PartyGame";
+import RelatedTopics from "@/components/results/RelatedTopics";
 import { authPath } from "@/lib/callbackUrl";
+import { getChallengeIdOfGame } from "@/lib/challenge";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 
-type KahootPageProps = {
+type PartyPageProps = {
   params: Promise<{
     gameId: string;
   }>;
@@ -17,16 +20,16 @@ type KahootPageProps = {
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("PageMeta");
   return {
-    title: t("kahoot.title"),
+    title: t("party.title"),
   };
 }
 
-export default async function KahootPage({ params }: KahootPageProps) {
+export default async function PartyPage({ params }: PartyPageProps) {
   const session = await getAuthSession();
   const { gameId } = await params;
 
   if (!session?.user?.id) {
-    redirect(authPath("/login", `/play/kahoot/${gameId}`));
+    redirect(authPath("/login", `/play/party/${gameId}`));
   }
 
   if (!gameId) {
@@ -47,7 +50,6 @@ export default async function KahootPage({ params }: KahootPageProps) {
           answer: true,
           options: true,
           explanation: true,
-          country: true,
           imageUrl: true,
         },
         orderBy: {
@@ -69,7 +71,15 @@ export default async function KahootPage({ params }: KahootPageProps) {
 
   return (
     <FinishedQuizGuard gameId={game.id}>
-      <QuizGame game={game} />
+      <PartyGame
+        game={game}
+        challengeId={await getChallengeIdOfGame(game.id)}
+        relatedTopics={
+          <Suspense fallback={null}>
+            <RelatedTopics game={game} questionCount={game.questions.length} />
+          </Suspense>
+        }
+      />
     </FinishedQuizGuard>
   );
 }

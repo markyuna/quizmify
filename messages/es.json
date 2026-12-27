@@ -761,7 +761,7 @@
     "timedModeLabel": "Contrarreloj",
     "timedModeDesc": "20s por pregunta, con bonus de XP por velocidad",
     "partyModeLabel": "Modo fiesta",
-    "partyModeDesc": "Colores, rachas y confeti estilo Kahoot",
+    "partyModeDesc": "Cuenta regresiva, puntos, rachas y confeti",
     "puzzleModeLabel": "Modo rompecabezas",
     "puzzleModeDesc": "Cada respuesta correcta destapa una pieza de una imagen del tema",
     "puzzleModeProBadge": "Pro",
@@ -1746,18 +1746,24 @@
     "loggedOutTitle": "Sesión cerrada",
     "loggedOutBody": "Cerramos tu sesión por inactividad."
   },
-  "KahootQuiz": {
-    "title": "Puntaje final",
-    "pointsLabel": "puntos",
-    "accuracyLabel": "Precisión",
-    "correctLabel": "Correctas",
+  "PartyMode": {
+    "name": "Modo fiesta",
+    "getReady": "¡Preparate!",
+    "resuming": "Seguís donde estabas",
+    "rules": "{seconds} segundos por pregunta. Cuanto más rápido respondés, más puntos sumás.",
+    "correct": "¡Respuesta correcta!",
+    "pointsWon": "+{points} puntos",
+    "streakBonus": "¡{count} seguidas! La próxima vale ×{multiplier, number}",
+    "seeResult": "Ver el resultado",
+    "pointsLabel": "Puntos",
+    "streakLabel": "Respuestas correctas seguidas",
     "bestStreakLabel": "Mejor racha",
-    "summaryTitle": "Resumen de preguntas",
-    "playAgain": "Jugar de nuevo",
-    "questionAbbrev": "P",
-    "saving": "Guardando tus resultados...",
-    "neuronsBatchProgress": "+{correctAnswers} respuestas correctas hacia tus próximas 50 Neuronas ({correctTowardNext}/10)",
-    "neuronsBatchEarned": "¡Ganaste {neuronsEarned} Neuronas! ({correctTowardNext}/10 hacia tu próximo lote)"
+    "saveFailedTitle": "Tu resultado todavía no se guardó",
+    "saveFailedText": "Revisá tu conexión y probá de nuevo: tus respuestas quedan guardadas en este dispositivo.",
+    "retry": "Reintentar",
+    "finishHere": "Terminar acá",
+    "turnSoundOn": "Activar el sonido",
+    "turnSoundOff": "Silenciar"
   },
   "ProStatus": {
     "activePermanent": "Pro activo",
@@ -2159,8 +2165,8 @@
     "mcq": {
       "title": "Quiz de opción múltiple"
     },
-    "kahoot": {
-      "title": "Modo Kahoot"
+    "party": {
+      "title": "Modo fiesta"
     },
     "peintre": {
       "title": "¿Quién es el pintor? Quiz de cuadros famosos",

@@ -47,6 +47,12 @@
   }
 }
 
+/* A game against the clock: on phones the chat bubble would cover an answer. */
+@media (max-width: 639.98px) {
+  :root:has([data-hide-chat-bubble]) [data-chat-bubble] {
+    display: none;
+  }
+}
 
 @media (display-mode: standalone) and (max-width: 1023.98px) {
   :root:has([data-app-nav]) {
@@ -528,6 +534,19 @@ body {
   animation: bar-grow 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
+/* Party mode: the ring that fills until the next question comes by itself
+   (needs pathLength="1" and an inline animationDuration). */
+@keyframes ring-fill {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.animate-ring-fill {
+  stroke-dasharray: 1;
+  animation: ring-fill linear both;
+}
+
 /* Leaderboard podium: each step rises from the ground. */
 @keyframes podium-rise {
   from {
@@ -595,6 +614,7 @@ body {
   .animate-piece-snap,
   .animate-win-pulse,
   .animate-bar-grow,
+  .animate-ring-fill,
   .animate-podium-rise {
     animation: none;
   }
