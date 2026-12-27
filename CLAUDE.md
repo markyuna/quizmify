@@ -10,6 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Report before code**: for non-trivial changes, describe the investigation/plan and get a go-ahead before editing.
 - **Shared database**: local `npm run dev` and one-off scripts hit the same production Supabase DB — there is no separate dev database. Treat local runs with the same care as production.
 - **Restart after `prisma generate`**: `next dev` caches the old generated client; always restart the dev server after `npx prisma generate` or schema changes won't take effect.
+- **No Vercel previews for `claude/*` branches** (`git.deploymentEnabled` in `vercel.json`): they used up the Hobby plan's daily deployments. Only merges to `main` and other branches deploy, so check a change with a local build.
 - **Data-modification approval**: get explicit confirmation before any script-driven DB write or delete, even a single row.
 
 ## Commands
