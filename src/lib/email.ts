@@ -22,10 +22,13 @@ export async function sendEmail({
   to,
   subject,
   react,
+  replyTo,
 }: {
   to: string;
   subject: string;
   react: ReactElement;
+  /** Who gets the answer, when it isn't the address that sends. */
+  replyTo?: string;
 }): Promise<{ sent: boolean; error?: string }> {
   const resend = getClient();
 
@@ -39,6 +42,7 @@ export async function sendEmail({
     to,
     subject,
     react,
+    replyTo,
   });
 
   if (error) {

@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Clock, Loader2 } from "lucide-react";
 
+import Link from "@/components/LocaleLink";
 import { Button } from "@/components/ui/button";
 
 const CHECK_EVERY_MS = 2500;
@@ -56,7 +56,7 @@ export default function ProPaymentPending() {
             {t("checkAgain")}
           </Button>
           <Button asChild variant="outline" className="h-auto min-h-11 whitespace-normal py-2">
-            <Link href="/contact">{t("contactUs")}</Link>
+            <Link href="/contact?topic=payment">{t("contactUs")}</Link>
           </Button>
         </div>
       )}

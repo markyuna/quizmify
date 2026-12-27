@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/locales";
 import type { LegalContent } from "@/components/LegalPage";
+import { PUBLIC_CONTACT_EMAIL } from "./publisher";
 
 export const cguCgvContent: Record<Locale, LegalContent> = {
   fr: {
@@ -39,7 +40,7 @@ export const cguCgvContent: Record<Locale, LegalContent> = {
       {
         heading: "6. Politique de remboursement",
         paragraphs: [
-          "Indépendamment de la renonciation ci-dessus, Quizmify offre à titre commercial une garantie de remboursement de 7 jours à compter de l'achat. Pour en bénéficier, contactez marcossuarezr88@gmail.com en indiquant l'email associé à votre compte.",
+          `Indépendamment de la renonciation ci-dessus, Quizmify offre à titre commercial une garantie de remboursement de 7 jours à compter de l'achat. Pour en bénéficier, contactez ${PUBLIC_CONTACT_EMAIL} en indiquant l'email associé à votre compte.`,
         ],
       },
       {
@@ -99,7 +100,7 @@ export const cguCgvContent: Record<Locale, LegalContent> = {
       {
         heading: "6. Refund policy",
         paragraphs: [
-          "Regardless of the waiver above, Quizmify offers a voluntary 7-day money-back guarantee from the date of purchase. To use it, contact marcossuarezr88@gmail.com with the email associated with your account.",
+          `Regardless of the waiver above, Quizmify offers a voluntary 7-day money-back guarantee from the date of purchase. To use it, contact ${PUBLIC_CONTACT_EMAIL} with the email associated with your account.`,
         ],
       },
       {
@@ -159,7 +160,7 @@ export const cguCgvContent: Record<Locale, LegalContent> = {
       {
         heading: "6. Política de reembolso",
         paragraphs: [
-          "Independientemente de la renuncia anterior, Quizmify ofrece de forma voluntaria una garantía de reembolso de 7 días desde la compra. Para utilizarla, contactá a marcossuarezr88@gmail.com indicando el email asociado a tu cuenta.",
+          `Independientemente de la renuncia anterior, Quizmify ofrece de forma voluntaria una garantía de reembolso de 7 días desde la compra. Para utilizarla, contactá a ${PUBLIC_CONTACT_EMAIL} indicando el email asociado a tu cuenta.`,
         ],
       },
       {

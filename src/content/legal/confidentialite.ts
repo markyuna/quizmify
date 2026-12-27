@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/locales";
 import type { LegalContent } from "@/components/LegalPage";
+import { PUBLIC_CONTACT_EMAIL } from "./publisher";
 
 export const confidentialiteContent: Record<Locale, LegalContent> = {
   fr: {
@@ -9,11 +10,12 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
       {
         heading: "1. Responsable du traitement",
         paragraphs: [
-          "Marcos Suarez Romero, entrepreneur individuel (SIRET 897 513 065 00010), 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, France — marcossuarezr88@gmail.com — est responsable du traitement des données personnelles collectées sur Quizmify au sens du Règlement Général sur la Protection des Données (RGPD).",
+          `Marcos Suarez Romero, entrepreneur individuel (SIRET 897 513 065 00010), 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, France — ${PUBLIC_CONTACT_EMAIL} — est responsable du traitement des données personnelles collectées sur Quizmify au sens du Règlement Général sur la Protection des Données (RGPD).`,
         ],
       },
       {
         heading: "2. Données collectées",
+        list: "labelled",
         paragraphs: [
           "Données de compte via Google OAuth : nom, adresse email, photo de profil",
           "Données de compte par email : nom, adresse email, mot de passe — le mot de passe n'est jamais stocké en clair, uniquement sous forme hachée (bcrypt), que Quizmify lui-même ne peut pas déchiffrer",
@@ -31,6 +33,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
       },
       {
         heading: "3. Finalités et bases légales",
+        list: "plain",
         paragraphs: [
           "Fourniture du service (authentification, génération de quiz, suivi de progression, amis et messagerie) — exécution du contrat (art. 6.1.b RGPD)",
           "Traitement du paiement de l'offre Pro et avis de fin d'accès Pro — exécution du contrat (art. 6.1.b RGPD)",
@@ -70,7 +73,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
       {
         heading: "7. Durée de conservation",
         paragraphs: [
-          "Vos données sont conservées tant que votre compte est actif. Vous pouvez demander leur suppression à tout moment depuis la page Mon compte ou en écrivant à marcossuarezr88@gmail.com.",
+          `Vos données sont conservées tant que votre compte est actif. Vous pouvez demander leur suppression à tout moment depuis la page Mon compte ou en écrivant à ${PUBLIC_CONTACT_EMAIL}.`,
           "Les données de notre outil de mesure d'audience sont supprimées au bout de 25 mois, et le journal des erreurs au bout de 90 jours.",
           "Si vous demandez à changer votre mot de passe, la date de la demande et une empreinte du lien envoyé (jamais le lien lui-même) sont conservées 7 jours.",
         ],
@@ -78,7 +81,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
       {
         heading: "8. Vos droits",
         paragraphs: [
-          "Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition sur vos données. Vous pouvez exercer ces droits en écrivant à marcossuarezr88@gmail.com. Vous disposez également du droit d'introduire une réclamation auprès de la Commission Nationale de l'Informatique et des Libertés (CNIL) — www.cnil.fr.",
+          `Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition sur vos données. Vous pouvez exercer ces droits en écrivant à ${PUBLIC_CONTACT_EMAIL}. Vous disposez également du droit d'introduire une réclamation auprès de la Commission Nationale de l'Informatique et des Libertés (CNIL) — www.cnil.fr.`,
         ],
       },
       {
@@ -96,11 +99,12 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
       {
         heading: "1. Data controller",
         paragraphs: [
-          "Marcos Suarez Romero, sole trader (SIRET 897 513 065 00010), 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, France — marcossuarezr88@gmail.com — is the controller of personal data collected on Quizmify under the General Data Protection Regulation (GDPR).",
+          `Marcos Suarez Romero, sole trader (SIRET 897 513 065 00010), 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, France — ${PUBLIC_CONTACT_EMAIL} — is the controller of personal data collected on Quizmify under the General Data Protection Regulation (GDPR).`,
         ],
       },
       {
         heading: "2. Data collected",
+        list: "labelled",
         paragraphs: [
           "Account data via Google OAuth: name, email address, profile picture",
           "Account data via email sign-up: name, email address, password — the password is never stored in plain text, only as a bcrypt hash that Quizmify itself cannot reverse",
@@ -118,6 +122,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
       },
       {
         heading: "3. Purposes and legal bases",
+        list: "plain",
         paragraphs: [
           "Providing the service (authentication, quiz generation, progress tracking, friends and messaging) — performance of a contract (GDPR art. 6.1.b)",
           "Processing payment for the Pro plan and notices that Pro access is ending — performance of a contract (GDPR art. 6.1.b)",
@@ -157,7 +162,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
       {
         heading: "7. Retention period",
         paragraphs: [
-          "Your data is kept as long as your account is active. You can request its deletion at any time from the My Account page or by writing to marcossuarezr88@gmail.com.",
+          `Your data is kept as long as your account is active. You can request its deletion at any time from the My Account page or by writing to ${PUBLIC_CONTACT_EMAIL}.`,
           "Data from our own audience measurement tool is deleted after 25 months, and the error log after 90 days.",
           "If you ask to change your password, the date of the request and a fingerprint of the link we sent (never the link itself) are kept for 7 days.",
         ],
@@ -165,7 +170,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
       {
         heading: "8. Your rights",
         paragraphs: [
-          "Under the GDPR, you have the right to access, rectify, erase, restrict, port, and object to the processing of your data. You can exercise these rights by writing to marcossuarezr88@gmail.com. You also have the right to lodge a complaint with the French data protection authority (CNIL) — www.cnil.fr.",
+          `Under the GDPR, you have the right to access, rectify, erase, restrict, port, and object to the processing of your data. You can exercise these rights by writing to ${PUBLIC_CONTACT_EMAIL}. You also have the right to lodge a complaint with the French data protection authority (CNIL) — www.cnil.fr.`,
         ],
       },
       {
@@ -183,11 +188,12 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
       {
         heading: "1. Responsable del tratamiento",
         paragraphs: [
-          "Marcos Suarez Romero, autónomo (SIRET 897 513 065 00010), 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, Francia — marcossuarezr88@gmail.com — es responsable del tratamiento de los datos personales recopilados en Quizmify conforme al Reglamento General de Protección de Datos (RGPD).",
+          `Marcos Suarez Romero, autónomo (SIRET 897 513 065 00010), 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, Francia — ${PUBLIC_CONTACT_EMAIL} — es responsable del tratamiento de los datos personales recopilados en Quizmify conforme al Reglamento General de Protección de Datos (RGPD).`,
         ],
       },
       {
         heading: "2. Datos recopilados",
+        list: "labelled",
         paragraphs: [
           "Datos de cuenta vía Google OAuth: nombre, dirección de email, foto de perfil",
           "Datos de cuenta por email: nombre, dirección de email, contraseña — la contraseña nunca se guarda en texto plano, solo como un hash bcrypt que ni siquiera Quizmify puede revertir",
@@ -205,6 +211,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
       },
       {
         heading: "3. Finalidades y bases legales",
+        list: "plain",
         paragraphs: [
           "Prestación del servicio (autenticación, generación de quiz, seguimiento de progreso, amigos y mensajería) — ejecución del contrato (art. 6.1.b RGPD)",
           "Procesamiento del pago de la oferta Pro y avisos de fin del acceso Pro — ejecución del contrato (art. 6.1.b RGPD)",
@@ -244,7 +251,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
       {
         heading: "7. Período de conservación",
         paragraphs: [
-          "Tus datos se conservan mientras tu cuenta esté activa. Podés solicitar su eliminación en cualquier momento desde la página Mi cuenta o escribiendo a marcossuarezr88@gmail.com.",
+          `Tus datos se conservan mientras tu cuenta esté activa. Podés solicitar su eliminación en cualquier momento desde la página Mi cuenta o escribiendo a ${PUBLIC_CONTACT_EMAIL}.`,
           "Los datos de nuestra herramienta de medición de audiencia se eliminan a los 25 meses, y el registro de errores a los 90 días.",
           "Si pedís cambiar tu contraseña, la fecha del pedido y una huella del enlace enviado (nunca el enlace en sí) se conservan 7 días.",
         ],
@@ -252,7 +259,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
       {
         heading: "8. Tus derechos",
         paragraphs: [
-          "Conforme al RGPD, tenés derecho de acceso, rectificación, supresión, limitación, portabilidad y oposición sobre tus datos. Podés ejercer estos derechos escribiendo a marcossuarezr88@gmail.com. También tenés derecho a presentar una reclamación ante la autoridad francesa de protección de datos (CNIL) — www.cnil.fr.",
+          `Conforme al RGPD, tenés derecho de acceso, rectificación, supresión, limitación, portabilidad y oposición sobre tus datos. Podés ejercer estos derechos escribiendo a ${PUBLIC_CONTACT_EMAIL}. También tenés derecho a presentar una reclamación ante la autoridad francesa de protección de datos (CNIL) — www.cnil.fr.`,
         ],
       },
       {

@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import { CircleAlert } from "lucide-react";
 
 /** An error about the whole form, right above its button. */
-export default function AuthFormAlert({ children }: { children: string }) {
+export default function AuthFormAlert({ children }: { children: ReactNode }) {
   return (
     <p
       role="alert"

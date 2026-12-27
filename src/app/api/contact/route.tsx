@@ -1,41 +1,52 @@
-import { NextResponse } from "next/server";
+import { NextResponse, userAgent } from "next/server";
 
-import { contactSchema } from "@/schemas/form/contact";
-import { sendEmail } from "@/lib/email";
 import ContactFormEmail from "@/emails/ContactFormEmail";
+import { allowContactMessage } from "@/lib/contactLimit";
+import { sendEmail } from "@/lib/email";
+import { reportRouteError } from "@/lib/errors/report";
+import { isSameOriginRequest } from "@/lib/traffic/collect";
+import { looksAutomated } from "@/lib/traffic/normalize";
+import { contactRequestSchema, type ContactError } from "@/schemas/form/contact";
 
-const CONTACT_EMAIL_TO = process.env.CONTACT_EMAIL_TO;
+const SCOPE = "POST /api/contact";
+
+// Never answers that a message went out when it didn't: someone taken for a
+// bot by mistake has to be able to write some other way.
+function refuse(error: ContactError, status: number) {
+  return NextResponse.json({ error }, { status });
+}
 
 export async function POST(req: Request) {
-  const body = await req.json();
-  const parsed = contactSchema.safeParse(body);
+  const { isBot, ua } = userAgent(req);
+  if (!isSameOriginRequest(req) || isBot || looksAutomated(ua)) return refuse("blocked", 403);
 
-  if (!parsed.success) {
-    return NextResponse.json({ success: false, message: "Invalid form data" }, { status: 400 });
+  const parsed = contactRequestSchema.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return refuse("invalid", 400);
+
+  const { trap, ...message } = parsed.data;
+  if (trap) return refuse("blocked", 403);
+
+  // Vercel overwrites x-forwarded-for, so a client can't choose its value.
+  const visitor = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+  if (!allowContactMessage(visitor)) return refuse("tooMany", 429);
+
+  const to = process.env.CONTACT_EMAIL_TO;
+  if (!to) {
+    reportRouteError(SCOPE, new Error("CONTACT_EMAIL_TO is not configured"));
+    return refuse("failed", 500);
   }
 
-  // Honeypot tripped -- pretend success so a bot doesn't learn to retry
-  // without the hidden field.
-  if (parsed.data.website) {
-    return NextResponse.json({ success: true, message: "Message sent successfully" });
+  const email = <ContactFormEmail {...message} />;
+  try {
+    const { sent } = await sendEmail({
+      to,
+      subject: `[Contact: ${message.topic}] ${message.name.replace(/\s+/g, " ")}`,
+      react: email,
+      replyTo: message.email,
+    });
+    return sent ? NextResponse.json({ ok: true }) : refuse("failed", 502);
+  } catch (error) {
+    reportRouteError(SCOPE, error);
+    return refuse("failed", 500);
   }
-
-  if (!CONTACT_EMAIL_TO) {
-    console.error("CONTACT_EMAIL_TO is not configured -- contact form submission dropped.");
-    return NextResponse.json({ success: false, message: "Configuration error" }, { status: 500 });
-  }
-
-  const { name, email, subject, message } = parsed.data;
-
-  const result = await sendEmail({
-    to: CONTACT_EMAIL_TO,
-    subject: `[Contact] ${subject}`,
-    react: <ContactFormEmail name={name} email={email} subject={subject} message={message} />,
-  });
-
-  if (!result.sent) {
-    return NextResponse.json({ success: false, message: "Failed to send email" }, { status: 502 });
-  }
-
-  return NextResponse.json({ success: true, message: "Message sent successfully" });
 }

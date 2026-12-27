@@ -10,7 +10,7 @@ type PlayerPageHeaderProps = {
   subtitle?: ReactNode;
 };
 
-/** Title of the player's own pages: history, ranking, friends and account. */
+/** Title of the player's own pages, and of the contact, legal and about pages. */
 export default function PlayerPageHeader({ icon: Icon, iconClassName, title, subtitle }: PlayerPageHeaderProps) {
   return (
     <header className="flex items-center gap-3">

@@ -26,6 +26,10 @@ export const LOCALIZED_PATHS = [
   "/crucigrama",
   "/quel-animal-es-tu",
   "/about",
+  "/contact",
+  "/mentions-legales",
+  "/confidentialite",
+  "/cgu-cgv",
 ] as const;
 const CATEGORY_PATH = /^\/quiz\/categoria\/[^/]+$/;
 

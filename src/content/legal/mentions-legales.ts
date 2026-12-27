@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/locales";
 import type { LegalContent } from "@/components/LegalPage";
+import { PUBLIC_CONTACT_EMAIL } from "./publisher";
 
 export const mentionsLegalesContent: Record<Locale, LegalContent> = {
   fr: {
@@ -9,7 +10,7 @@ export const mentionsLegalesContent: Record<Locale, LegalContent> = {
       {
         heading: "Éditeur du site",
         paragraphs: [
-          "Le site Quizmify (https://quizmify.com) est édité par :\nMarcos Suarez Romero, entrepreneur individuel (auto-entrepreneur)\nSIREN : 897 513 065\nSIRET : 897 513 065 00010\nAdresse : 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, France\nContact : marcossuarezr88@gmail.com\nDirecteur de la publication : Marcos Suarez Romero",
+          `Le site Quizmify (https://quizmify.com) est édité par :\nMarcos Suarez Romero, entrepreneur individuel (auto-entrepreneur)\nSIREN : 897 513 065\nSIRET : 897 513 065 00010\nAdresse : 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, France\nContact : ${PUBLIC_CONTACT_EMAIL}\nDirecteur de la publication : Marcos Suarez Romero`,
         ],
       },
       {
@@ -28,7 +29,7 @@ export const mentionsLegalesContent: Record<Locale, LegalContent> = {
       {
         heading: "Contact",
         paragraphs: [
-          "Pour toute question relative au Site, à son contenu, ou à vos données personnelles, vous pouvez écrire à marcossuarezr88@gmail.com.",
+          `Pour toute question relative au Site, à son contenu, ou à vos données personnelles, vous pouvez écrire à ${PUBLIC_CONTACT_EMAIL}.`,
         ],
       },
     ],
@@ -40,7 +41,7 @@ export const mentionsLegalesContent: Record<Locale, LegalContent> = {
       {
         heading: "Site publisher",
         paragraphs: [
-          "The Quizmify website (https://quizmify.com) is published by:\nMarcos Suarez Romero, sole trader (auto-entrepreneur, France)\nSIREN: 897 513 065\nSIRET: 897 513 065 00010\nAddress: 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, France\nContact: marcossuarezr88@gmail.com\nPublication director: Marcos Suarez Romero",
+          `The Quizmify website (https://quizmify.com) is published by:\nMarcos Suarez Romero, sole trader (auto-entrepreneur, France)\nSIREN: 897 513 065\nSIRET: 897 513 065 00010\nAddress: 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, France\nContact: ${PUBLIC_CONTACT_EMAIL}\nPublication director: Marcos Suarez Romero`,
         ],
       },
       {
@@ -59,7 +60,7 @@ export const mentionsLegalesContent: Record<Locale, LegalContent> = {
       {
         heading: "Contact",
         paragraphs: [
-          "For any question regarding the Site, its content, or your personal data, you can write to marcossuarezr88@gmail.com.",
+          `For any question regarding the Site, its content, or your personal data, you can write to ${PUBLIC_CONTACT_EMAIL}.`,
         ],
       },
     ],
@@ -71,7 +72,7 @@ export const mentionsLegalesContent: Record<Locale, LegalContent> = {
       {
         heading: "Editor del sitio",
         paragraphs: [
-          "El sitio Quizmify (https://quizmify.com) está editado por:\nMarcos Suarez Romero, autónomo (auto-entrepreneur, Francia)\nSIREN: 897 513 065\nSIRET: 897 513 065 00010\nDirección: 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, Francia\nContacto: marcossuarezr88@gmail.com\nDirector de publicación: Marcos Suarez Romero",
+          `El sitio Quizmify (https://quizmify.com) está editado por:\nMarcos Suarez Romero, autónomo (auto-entrepreneur, Francia)\nSIREN: 897 513 065\nSIRET: 897 513 065 00010\nDirección: 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, Francia\nContacto: ${PUBLIC_CONTACT_EMAIL}\nDirector de publicación: Marcos Suarez Romero`,
         ],
       },
       {
@@ -90,7 +91,7 @@ export const mentionsLegalesContent: Record<Locale, LegalContent> = {
       {
         heading: "Contacto",
         paragraphs: [
-          "Para cualquier consulta relacionada con el Sitio, su contenido o tus datos personales, podés escribir a marcossuarezr88@gmail.com.",
+          `Para cualquier consulta relacionada con el Sitio, su contenido o tus datos personales, podés escribir a ${PUBLIC_CONTACT_EMAIL}.`,
         ],
       },
     ],
