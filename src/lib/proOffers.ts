@@ -2,7 +2,9 @@ import { prisma } from "@/lib/db";
 import type { Prisma, PrismaClient } from "@/generated/prisma/client";
 import { InAppNotificationType } from "@/generated/prisma/client";
 import { grantPremiumDays } from "@/lib/premium";
+import { getAcceptedFriendIds } from "@/lib/friends";
 import { LEADERBOARD_PAGE_SIZE } from "@/lib/leaderboard";
+import { formatPublicPlayerName } from "@/lib/playerName";
 import { PRO_OFFER_DAILY_LIMIT, PRO_OFFER_REWARD_DAYS } from "@/lib/proOfferConstants";
 
 type Client = Prisma.TransactionClient | PrismaClient;
@@ -11,7 +13,7 @@ export type OfferState = "invitable" | "invited" | "unavailable";
 
 export type ProOfferCandidate = {
   userId: string;
-  name: string;
+  name: string | null;
   image: string | null;
   level: number;
   xp: number;
@@ -89,8 +91,8 @@ export async function getOfferStatesForUsers(
  * Paginated candidate list for the "Invite to Pro" card: the same shape
  * (xp > 0, ordered by xp desc/id asc) and page size as the global
  * leaderboard's row query in src/lib/leaderboard.ts -- deliberately NOT
- * calling getGlobalLeaderboardPage() itself, which also runs a count() and a
- * current-user-rank query this feature never needs. If the leaderboard's
+ * calling getLeaderboardPage() itself, which also ranks everyone, something
+ * this feature never needs. If the leaderboard's
  * sort ever changes, this must be updated to match.
  */
 export async function getProOfferCandidates(senderId: string, page = 1): Promise<ProOfferCandidatesResponse> {
@@ -109,12 +111,16 @@ export async function getProOfferCandidates(senderId: string, page = 1): Promise
   const pageRows = hasMore ? rows.slice(0, LEADERBOARD_PAGE_SIZE) : rows;
 
   const userIds = pageRows.map((r) => r.id);
-  const { states, dailyLimitReached } = await getOfferStatesForUsers(senderId, userIds);
+  const [{ states, dailyLimitReached }, friendIds] = await Promise.all([
+    getOfferStatesForUsers(senderId, userIds),
+    getAcceptedFriendIds(senderId),
+  ]);
 
   return {
     candidates: pageRows.map((r) => ({
       userId: r.id,
-      name: r.name ?? "Anonymous",
+      // Same rule as the leaderboard: only friends see a full name.
+      name: friendIds.includes(r.id) ? r.name : formatPublicPlayerName(r.name),
       image: r.image,
       level: r.level,
       xp: r.xp,

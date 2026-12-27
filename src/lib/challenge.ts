@@ -2,11 +2,11 @@ import { randomBytes } from "node:crypto";
 
 import { Prisma } from "@/generated/prisma/client";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/i18n/locales";
-import { formatPublicPlayerName } from "@/lib/community";
 import { prisma } from "@/lib/db";
 import { peintreChallengeQuestions, peintreChallengeTopic } from "@/lib/peintre/challenge";
 import { PEINTRE_CHALLENGE_SLUG } from "@/lib/peintre/config";
 import { findPeintreDeck } from "@/lib/peintre/decks";
+import { formatPublicPlayerName } from "@/lib/playerName";
 import { isChallengeableTopic, type ChallengeKind } from "@/lib/share";
 
 /** Each play copies the questions, and guests are only told apart by a cookie. */

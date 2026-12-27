@@ -1,14 +1,13 @@
 "use client";
 
-import * as React from "react";
 import axios from "axios";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { Bell, Brain, Flame, HeartHandshake, MessageCircle, Swords, Trophy, UserPlus } from "lucide-react";
+import { Bell, Brain, Flame, HeartHandshake, MessageCircle, Swords, Trophy, UserPlus, type LucideIcon } from "lucide-react";
 
-import { cn } from "@/lib/utils";
-import { useToast } from "./ui/use-toast";
+import SettingSwitch from "./account/SettingSwitch";
 import PushNotificationsToggle from "./PushNotificationsToggle";
+import { useToast } from "./ui/use-toast";
 
 type NotificationPreferences = {
   streakReminderEmail: boolean;
@@ -23,7 +22,7 @@ type NotificationPreferences = {
 
 const TOGGLES: {
   key: keyof NotificationPreferences;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: LucideIcon;
   labelKey: string;
   descKey: string;
 }[] = [
@@ -57,6 +56,7 @@ const TOGGLES: {
   },
 ];
 
+/** What the player hears about; how it arrives depends on the switch for this device. */
 export default function NotificationPreferencesCard() {
   const t = useTranslations("Account");
   const { toast } = useToast();
@@ -95,53 +95,21 @@ export default function NotificationPreferencesCard() {
   });
 
   return (
-    <div className="rounded-2xl border border-slate-200 p-4 dark:border-white/10">
-      <p className="text-sm font-semibold text-slate-900 dark:text-white">{t("notificationsTitle")}</p>
-      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{t("notificationsSubtitle")}</p>
-
-      <div className="mt-3 space-y-2">
-        <PushNotificationsToggle />
-
-        {TOGGLES.map(({ key, icon: Icon, labelKey, descKey }) => {
-          const checked = data?.[key] ?? true;
-
-          return (
-            <button
-              key={key}
-              type="button"
-              disabled={isLoading || isPending}
-              onClick={() => updatePreference({ [key]: !checked } as Partial<NotificationPreferences>)}
-              className="flex w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/60 p-3 text-left transition disabled:opacity-60 dark:border-white/10 dark:bg-white/5"
-            >
-              <span className="flex items-center gap-2.5 min-w-0">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400">
-                  <Icon className="h-4 w-4" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-sm font-medium text-slate-800 dark:text-slate-100">
-                    {t(labelKey)}
-                  </span>
-                  <span className="block truncate text-xs text-slate-400">{t(descKey)}</span>
-                </span>
-              </span>
-
-              <span
-                className={cn(
-                  "relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200",
-                  checked ? "bg-violet-500" : "bg-slate-300 dark:bg-white/20"
-                )}
-              >
-                <span
-                  className={cn(
-                    "absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200",
-                    checked ? "translate-x-[22px]" : "translate-x-0.5"
-                  )}
-                />
-              </span>
-            </button>
-          );
-        })}
+    <>
+      <PushNotificationsToggle />
+      <div className="divide-y divide-slate-200/80 dark:divide-white/10">
+        {TOGGLES.map(({ key, icon, labelKey, descKey }) => (
+          <SettingSwitch
+            key={key}
+            icon={icon}
+            label={t(labelKey)}
+            description={t(descKey)}
+            checked={data?.[key] ?? true}
+            disabled={isLoading || isPending}
+            onChange={(checked) => updatePreference({ [key]: checked })}
+          />
+        ))}
       </div>
-    </div>
+    </>
   );
 }

@@ -1,74 +1,38 @@
-"use client";
-
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
-type TabItem = {
-  key: string;
-  label: string;
-  // A tab is either a navigation link (href) or an in-place toggle
-  // (onClick). Exactly one is expected per item.
-  href?: string;
-  onClick?: () => void;
-};
-
 type TabBarProps = {
-  items: TabItem[];
+  /** Each tab is its own address, so it can be linked to and reloaded. */
+  items: { key: string; label: string; href: string }[];
   activeKey: string;
-  size?: "sm" | "md";
-  ariaLabel?: string;
+  ariaLabel: string;
 };
 
-/**
- * Shared pill-style tab bar. Used both as query-param navigation (the
- * /history page passes `href` items) and as an in-place toggle (the
- * dashboard history card passes `onClick` items) so the two read the
- * same visually.
- */
-export default function TabBar({ items, activeKey, size = "md", ariaLabel }: TabBarProps) {
-  const itemClass = (active: boolean) =>
-    cn(
-      "rounded-xl font-semibold transition",
-      size === "sm" ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-sm",
-      active
-        ? "bg-violet-600 text-white shadow-sm"
-        : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
-    );
-
+export default function TabBar({ items, activeKey, ariaLabel }: TabBarProps) {
   return (
-    <div
+    <nav
       aria-label={ariaLabel}
-      className="flex w-fit gap-1 rounded-2xl border border-border/50 bg-muted/30 p-1"
+      className="grid auto-cols-fr grid-flow-col gap-1 rounded-2xl border border-slate-200/80 bg-white/80 p-1 dark:border-white/10 dark:bg-white/5"
     >
       {items.map((item) => {
         const active = item.key === activeKey;
-
-        if (item.href) {
-          return (
-            <Link
-              key={item.key}
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              className={itemClass(active)}
-            >
-              {item.label}
-            </Link>
-          );
-        }
-
         return (
-          <button
+          <Link
             key={item.key}
-            type="button"
-            onClick={item.onClick}
-            aria-pressed={active}
-            className={itemClass(active)}
+            href={item.href}
+            aria-current={active ? "page" : undefined}
+            className={cn(
+              "flex min-h-11 items-center justify-center rounded-xl px-3 text-center text-sm font-bold leading-tight transition active:scale-[0.98]",
+              active
+                ? "bg-violet-600 text-white shadow-sm"
+                : "text-slate-700 hover:bg-violet-50 dark:text-slate-200 dark:hover:bg-violet-500/15"
+            )}
           >
             {item.label}
-          </button>
+          </Link>
         );
       })}
-    </div>
+    </nav>
   );
 }

@@ -16,3 +16,18 @@ export function cleanPlayerName(value: string): string {
 export function isPlayerNameAllowed(value: string): boolean {
   return !value.includes("@");
 }
+
+/**
+ * Shortens an account name for public display: first word plus the
+ * initial of the second ("Marcos Suárez Ruiz" -> "Marcos S.", the first
+ * surname in Spanish naming), never a full surname. Names that look like an email address (some credentials
+ * sign-ups) are treated as unusable rather than leaking it.
+ */
+export function formatPublicPlayerName(name: string | null): string | null {
+  const words = name?.trim().split(/\s+/).filter(Boolean) ?? [];
+  if (words.length === 0 || words.some((word) => word.includes("@"))) return null;
+
+  const first = words[0];
+  if (words.length === 1) return first;
+  return `${first} ${words[1].charAt(0).toUpperCase()}.`;
+}

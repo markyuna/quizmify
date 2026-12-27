@@ -70,7 +70,7 @@ function OptionTile({
           </span>
         )}
       </div>
-      <span className="max-w-[6rem] truncate text-[11px] font-medium text-slate-600 dark:text-slate-300">{label}</span>
+      <span className="max-w-[6rem] text-center text-xs font-medium leading-4 text-slate-700 dark:text-slate-200">{label}</span>
     </button>
   );
 }
@@ -151,11 +151,11 @@ export default function ProfilePhotoCard({ name, currentImage, mascot, googleIma
   const initial = (name?.trim()[0] ?? "?").toUpperCase();
 
   return (
-    <div className="rounded-2xl border border-slate-200 p-4 dark:border-white/10">
-      <p className="text-sm font-semibold text-slate-900 dark:text-white">{t("photoTitle")}</p>
-      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{t("photoSubtitle")}</p>
+    <div>
+      <h3 className="text-base font-bold leading-tight text-slate-900 dark:text-white">{t("photoTitle")}</h3>
+      <p className="mt-1 text-pretty text-sm leading-5 text-slate-600 dark:text-slate-300">{t("photoSubtitle")}</p>
 
-      <div className="mt-4 flex flex-col items-center gap-4 sm:flex-row sm:items-center">
+      <div className="mt-3 flex items-center gap-4">
         {shownImage ? (
           <PhotoCircle src={shownImage} alt={t("photoCurrentAlt")} className="h-20 w-20" />
         ) : (
@@ -164,14 +164,14 @@ export default function ProfilePhotoCard({ name, currentImage, mascot, googleIma
           </div>
         )}
 
-        <div className="flex flex-col items-center gap-2 sm:items-start">
+        <div className="flex min-w-0 flex-col items-start gap-1.5">
           {pendingFile ? (
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 disabled={isPending}
                 onClick={() => applyPhoto({ kind: "upload", file: pendingFile })}
-                className="rounded-xl bg-violet-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-violet-600 disabled:opacity-60"
+                className="min-h-11 rounded-xl bg-violet-600 px-4 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:opacity-60"
               >
                 {isPending ? t("photoSaving") : t("photoSave")}
               </button>
@@ -179,7 +179,7 @@ export default function ProfilePhotoCard({ name, currentImage, mascot, googleIma
                 type="button"
                 disabled={isPending}
                 onClick={() => setPendingFile(null)}
-                className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-60 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/5"
+                className="min-h-11 rounded-xl border border-slate-200 px-4 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-60 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/5"
               >
                 {t("photoCancel")}
               </button>
@@ -189,13 +189,13 @@ export default function ProfilePhotoCard({ name, currentImage, mascot, googleIma
               type="button"
               disabled={isPending}
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-60 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/5"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-4 text-left text-sm font-medium leading-tight text-slate-700 transition hover:bg-slate-50 disabled:opacity-60 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/5"
             >
-              <ImageUp className="h-4 w-4" />
+              <ImageUp className="h-4 w-4 shrink-0" aria-hidden="true" />
               {t("photoUpload")}
             </button>
           )}
-          <p className="text-[11px] text-slate-400">{t("photoHint")}</p>
+          <p className="text-xs leading-4 text-slate-600 dark:text-slate-300">{t("photoHint")}</p>
           <input
             ref={fileInputRef}
             type="file"
@@ -206,7 +206,7 @@ export default function ProfilePhotoCard({ name, currentImage, mascot, googleIma
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap gap-1">
         {mascot ? (
           <OptionTile
             selected={!pendingFile && currentImage === mascot.image}
@@ -224,7 +224,7 @@ export default function ProfilePhotoCard({ name, currentImage, mascot, googleIma
             <div className="flex h-12 w-12 items-center justify-center rounded-full border border-dashed border-pink-300 text-pink-400 dark:border-pink-400/40">
               <PawPrint className="h-5 w-5" />
             </div>
-            <span className="max-w-[6rem] text-center text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            <span className="max-w-[6rem] text-center text-xs font-medium leading-4 text-slate-700 dark:text-slate-200">
               {t("photoMascotCta")}
             </span>
           </Link>

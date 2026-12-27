@@ -42,17 +42,18 @@ export default function AvatarSkinSelector({ isPro, selectedSkinId }: AvatarSkin
   });
 
   return (
-    <div className="rounded-2xl border border-slate-200 p-4 dark:border-white/10">
-      <p className="text-sm font-semibold text-slate-900 dark:text-white">{t("skinSelectorTitle")}</p>
-      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+    <div>
+      <h3 className="text-base font-bold leading-tight text-slate-900 dark:text-white">{t("skinSelectorTitle")}</h3>
+      <p className="mt-1 text-pretty text-sm leading-5 text-slate-600 dark:text-slate-300">
         {isPro ? t("skinSelectorSubtitlePro") : t("skinSelectorSubtitleFree")}
       </p>
 
-      <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-5">
+      <div className="mt-3 grid grid-cols-3 gap-1 sm:grid-cols-5 sm:gap-3">
         <button
           type="button"
           disabled={isPending}
           onClick={() => selectSkin(null)}
+          aria-pressed={optimisticSkinId === null}
           className={cn(
             "flex flex-col items-center gap-1.5 rounded-xl p-2 transition disabled:opacity-60",
             optimisticSkinId === null
@@ -63,7 +64,7 @@ export default function AvatarSkinSelector({ isPro, selectedSkinId }: AvatarSkin
           <div className="relative flex h-12 w-12 items-center justify-center rounded-full border border-dashed border-slate-300 dark:border-white/20">
             {optimisticSkinId === null && <Check className="h-4 w-4 text-violet-500" />}
           </div>
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{t("skinDefault")}</span>
+          <span className="text-center text-xs font-medium leading-4 text-slate-700 dark:text-slate-200">{t("skinDefault")}</span>
         </button>
 
         {AVATAR_SKINS.map((skin) => {
@@ -76,16 +77,16 @@ export default function AvatarSkinSelector({ isPro, selectedSkinId }: AvatarSkin
               type="button"
               disabled={isPending || locked}
               onClick={() => selectSkin(skin.id)}
-              aria-label={skin.name}
+              aria-pressed={isSelected}
               className={cn(
                 "flex flex-col items-center gap-1.5 rounded-xl p-2 transition disabled:cursor-not-allowed",
                 isSelected
                   ? "bg-violet-50 ring-2 ring-violet-400 dark:bg-violet-500/10"
                   : "hover:bg-slate-50 dark:hover:bg-white/5",
-                locked && "opacity-50 hover:bg-transparent dark:hover:bg-transparent"
+                locked && "hover:bg-transparent dark:hover:bg-transparent"
               )}
             >
-              <div className="relative">
+              <div className={cn("relative", locked && "opacity-60")}>
                 <SkinSwatch primaryColor={skin.primaryColor} accentColor={skin.accentColor} />
                 {locked && (
                   <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-slate-700 text-white shadow dark:bg-slate-600">
@@ -98,7 +99,7 @@ export default function AvatarSkinSelector({ isPro, selectedSkinId }: AvatarSkin
                   </span>
                 )}
               </div>
-              <span className="text-[11px] font-medium text-slate-600 dark:text-slate-300">{skin.name}</span>
+              <span className="text-center text-xs font-medium leading-4 text-slate-700 dark:text-slate-200">{skin.name}</span>
             </button>
           );
         })}
@@ -107,7 +108,7 @@ export default function AvatarSkinSelector({ isPro, selectedSkinId }: AvatarSkin
       {!isPro && (
         <Link
           href="/upgrade"
-          className="mt-3 inline-block text-xs font-semibold text-violet-600 hover:underline dark:text-violet-400"
+          className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-violet-700 underline-offset-4 hover:underline dark:text-violet-300"
         >
           {t("skinUnlockCta")}
         </Link>

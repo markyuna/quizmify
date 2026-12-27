@@ -1,11 +1,10 @@
 "use client";
 
-import * as React from "react";
 import { useTranslations } from "next-intl";
 import { BellRing, Loader2, Send } from "lucide-react";
 
-import { cn } from "@/lib/utils";
 import { PUSH_AVAILABLE, usePushSubscription } from "@/hooks/usePushSubscription";
+import SettingSwitch from "./account/SettingSwitch";
 import { useToast } from "./ui/use-toast";
 
 /**
@@ -49,57 +48,29 @@ export default function PushNotificationsToggle() {
           ? t("pushUnsupported")
           : null;
 
+  const loading = busy || state === "loading";
+
   return (
-    <div className="rounded-xl border border-violet-200 bg-violet-50/60 p-3 dark:border-violet-500/20 dark:bg-violet-500/10">
-      <button
-        type="button"
-        role="switch"
-        aria-checked={enabled}
+    <div className="mb-2 rounded-2xl border border-violet-300/60 bg-violet-50 px-3 py-1 dark:border-violet-400/30 dark:bg-violet-500/10">
+      <SettingSwitch
+        icon={loading ? Loader2 : BellRing}
+        iconClassName={loading ? "animate-spin" : undefined}
+        label={t("pushLabel")}
+        description={t("pushDesc")}
+        checked={enabled}
         disabled={!canToggle || busy}
-        onClick={enabled ? handleDisable : handleEnable}
-        className="flex w-full items-center justify-between gap-3 text-left disabled:cursor-default"
-      >
-        <span className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-600 dark:bg-violet-500/20 dark:text-violet-300">
-            {busy || state === "loading" ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <BellRing className="h-4 w-4" />
-            )}
-          </span>
-          <span className="min-w-0">
-            <span className="block text-sm font-medium text-slate-800 dark:text-slate-100">{t("pushLabel")}</span>
-            <span className="block text-xs text-slate-500 dark:text-slate-400">{t("pushDesc")}</span>
-          </span>
-        </span>
-
-        {canToggle && (
-          <span
-            className={cn(
-              "relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200",
-              enabled ? "bg-violet-500" : "bg-slate-300 dark:bg-white/20"
-            )}
-          >
-            <span
-              className={cn(
-                "absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200",
-                enabled ? "translate-x-[22px]" : "translate-x-0.5"
-              )}
-            />
-          </span>
-        )}
-      </button>
-
-      {hint && <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">{hint}</p>}
-
+        showSwitch={canToggle}
+        onChange={(checked) => (checked ? handleEnable() : handleDisable())}
+      />
+      {hint && <p className="pb-2 text-pretty text-xs leading-4 text-slate-700 dark:text-slate-200">{hint}</p>}
       {enabled && (
         <button
           type="button"
           onClick={handleTest}
           disabled={busy}
-          className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-violet-600 underline hover:text-violet-700 disabled:opacity-60 dark:text-violet-300 dark:hover:text-violet-200"
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-violet-700 underline underline-offset-4 disabled:opacity-60 dark:text-violet-300"
         >
-          <Send className="h-3 w-3" aria-hidden="true" />
+          <Send className="h-4 w-4" aria-hidden="true" />
           {t("pushTest")}
         </button>
       )}

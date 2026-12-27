@@ -30,7 +30,7 @@ export default function AddFriendButton({ targetUserId, currentUserId }: AddFrie
   });
 
   if (isSelf) {
-    return <p className="mt-4 text-sm text-slate-400">{t("cantAddSelf")}</p>;
+    return <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">{t("cantAddSelf")}</p>;
   }
 
   if (isSuccess) {
@@ -55,7 +55,7 @@ export default function AddFriendButton({ targetUserId, currentUserId }: AddFrie
   }
 
   return (
-    <Button onClick={() => sendRequest()} disabled={isPending} className="mt-4 rounded-2xl">
+    <Button onClick={() => sendRequest()} disabled={isPending} className="sheen mt-4">
       <UserPlus className="mr-2 h-4 w-4" />
       {t("addFriendCta")}
     </Button>

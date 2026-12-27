@@ -1060,23 +1060,23 @@
     "typePurchase": "Achat de Neurones",
     "fromQuiz": "quiz : {topic}",
     "quizUnavailable": "quiz plus disponible",
-    "earnQuizNote": "D'après votre progression cumulée jusqu'à ce quiz, pas seulement ce quiz.",
-    "previous": "Précédent",
-    "next": "Suivant",
-    "pageOf": "Page {page} sur {total}",
+    "earnQuizNote": "Un gain compte les bonnes réponses cumulées jusqu'à ce quiz, pas seulement les siennes.",
     "purchaseSuccessTitle": "Achat réussi !",
-    "purchaseSuccessBody": "Tes Neurones sont dans ton compte.",
+    "purchaseSuccessBody": "Vos Neurones sont sur votre compte.",
     "purchaseCanceledTitle": "Achat annulé",
-    "purchaseCanceledBody": "La transaction n'a pas abouti."
+    "purchaseCanceledBody": "La transaction n'a pas abouti.",
+    "movementsTitle": "Mouvements",
+    "typeSpendCrucigrama": "Partie de Mots croisés",
+    "typeSpendPeintre": "Partie de « Qui est le peintre ? »"
   },
   "NeuronsShop": {
     "title": "Boutique de Neurones",
-    "subtitle": "Achète des Neurones pour jouer sans limite.",
+    "subtitle": "Achetez des Neurones pour jouer sans limite.",
     "popular": "Populaire",
     "buy": "Acheter",
     "processing": "Traitement…",
     "errorTitle": "Erreur",
-    "errorDescription": "Impossible de démarrer l'achat. Réessaie."
+    "errorDescription": "Impossible de démarrer l'achat. Réessayez."
   },
   "NeuronsCta": {
     "message": "Il te manque {missing} Neurones pour jouer.",
@@ -1091,8 +1091,6 @@
   "HistoryComponent": {
     "noAttemptsYet": "Aucune tentative de quiz pour l'instant.",
     "untitledQuiz": "Quiz sans titre",
-    "mcq": "QCM",
-    "openEnded": "Question ouverte",
     "correctCount": "{correct}/{total} correctes"
   },
   "Statistics": {
@@ -1112,9 +1110,11 @@
   },
   "HistoryPage": {
     "title": "Historique",
-    "backToDashboard": "Retour au tableau de bord",
     "tabQuizzes": "Quiz",
-    "tabNeurons": "Neurones"
+    "tabNeurons": "Neurones",
+    "quizCount": "{count, plural, one {# quiz terminé} other {# quiz terminés}}",
+    "emptyText": "Jouez un quiz : vous retrouverez ici chaque résultat et ses corrections.",
+    "playCta": "Jouer un quiz"
   },
   "Upgrade": {
     "title": "Passez à Pro, progressez sans limite",
@@ -1203,7 +1203,6 @@
     "photoUpdated": "Photo de profil mise à jour",
     "photoTooLarge": "L'image dépasse 2 Mo.",
     "photoInvalidType": "Format non pris en charge. Utilisez JPG, PNG ou WebP.",
-    "communityTitle": "Communauté",
     "communityFeedLabel": "Apparaître dans l'activité de la communauté",
     "communityFeedDesc": "Votre prénom et l'initiale de votre nom, avec les parties que vous terminez, peuvent s'afficher sur la page d'accueil.",
     "title": "Mon compte",
@@ -1241,14 +1240,20 @@
     "chatMessagesLabel": "Messages de vos amis",
     "chatMessagesDesc": "Une alerte quand un ami vous écrit dans le chat",
     "skinSelectorTitle": "Apparence de l'avatar",
-    "skinSelectorSubtitlePro": "Choisissez un style pour votre avatar -- il s'applique à tout niveau.",
+    "skinSelectorSubtitlePro": "Choisissez un style pour votre avatar : il s'applique à tous les niveaux.",
     "skinSelectorSubtitleFree": "Les membres Pro peuvent débloquer d'autres styles d'avatar. Les membres gratuits peuvent les prévisualiser ici.",
     "skinDefault": "Par défaut",
     "skinUnlockCta": "Passez à Pro pour débloquer les styles d'avatar",
     "challengeResultsLabel": "Résultats de vos défis",
     "challengeResultsDesc": "Une alerte quand quelqu'un termine l'un de vos défis",
     "challengeInvitesLabel": "Défis de vos amis",
-    "challengeInvitesDesc": "Une alerte quand un ami vous lance un défi"
+    "challengeInvitesDesc": "Une alerte quand un ami vous lance un défi",
+    "profileTitle": "Profil",
+    "privacyTitle": "Confidentialité",
+    "planLabel": "Votre offre",
+    "planFreeText": "Progression jusqu'au niveau {level}",
+    "planForever": "Accès à vie, sans renouvellement",
+    "planCta": "Découvrir Pro"
   },
   "ExportPdf": {
     "exportToPdf": "Exporter en PDF",
@@ -1528,26 +1533,37 @@
     "streakDays": "Série de {days} jours"
   },
   "Leaderboard": {
-    "badge": "Classement",
     "title": "Classement",
-    "global": "Global",
     "yourRank": "Vous êtes #{rank}",
-    "notRankedTopic": "Jouez un quiz dans cette catégorie pour être classé",
+    "notRankedTopic": "Jouez un quiz sur ce sujet pour être classé",
     "notRankedGlobal": "Jouez un quiz pour être classé",
     "empty": "Personne n'a encore joué",
     "you": "(vous)",
     "quizzesPlayed": "{count, plural, one {# quiz joué} other {# quiz joués}}",
     "levelLabel": "Niveau {level}",
     "correctCount": "{count, plural, one {# correcte} other {# correctes}}",
-    "pageOf": "Page {page} sur {totalPages}",
-    "viewLeaderboard": "Voir le classement"
+    "viewLeaderboard": "Voir le classement",
+    "subtitle": "Gagnez de l'XP en jouant et dépassez vos amis.",
+    "tabAll": "Tous",
+    "tabFriends": "Amis",
+    "topicsLabel": "Classement par sujet",
+    "allTopics": "Tous les sujets",
+    "yourPlace": "Votre place",
+    "gapXp": "Encore {gap} XP pour gagner une place",
+    "gapCorrect": "{gap, plural, one {Encore # bonne réponse} other {Encore # bonnes réponses}} pour gagner une place",
+    "atTop": "Vous êtes en tête !",
+    "seeMyPlace": "Me voir dans la liste",
+    "rankLabel": "Place {rank}",
+    "playCta": "Jouer un quiz",
+    "noFriendsTitle": "Invitez vos amis à vous défier",
+    "noFriendsText": "Ajoutez des amis pour vous comparer entre vous.",
+    "noFriendsCta": "Ajouter des amis"
   },
   "Friends": {
     "badge": "Amis",
     "title": "Vos amis",
     "viewFriends": "Voir les amis",
     "friendCount": "{count, plural, =0 {Aucun ami pour l'instant} one {# ami} other {# amis}}",
-    "inviteLinkLabel": "Votre lien d'invitation",
     "copyLink": "Copier le lien",
     "linkCopied": "Lien copié !",
     "incomingRequests": "Demandes d'ami",
@@ -1557,7 +1573,7 @@
     "cancel": "Annuler",
     "remove": "Retirer",
     "noFriendsYet": "Vous n'avez pas encore ajouté d'amis.",
-    "noFriendsHint": "Partagez votre lien d'invitation pour que vos amis vous rejoignent et comparent leur progression avec vous.",
+    "noFriendsHint": "Partagez votre lien : vos amis apparaîtront ici dès que vous accepterez leur demande.",
     "levelLabel": "Niveau {level}",
     "streakDays": "{count, plural, one {# jour de série} other {# jours de série}}",
     "you": "(vous)",
@@ -1571,7 +1587,15 @@
     "error": "Une erreur est survenue",
     "userNotFound": "Ce lien d'invitation n'est pas valide",
     "online": "En ligne",
-    "lastSeenAgo": "Actif {time}"
+    "lastSeenAgo": "Actif {time}",
+    "subtitle": "Invitez vos amis, discutez avec eux et comparez votre progression.",
+    "inviteTitle": "Inviter un ami",
+    "inviteText": "La personne qui ouvre votre lien peut vous envoyer une demande d'ami.",
+    "shareText": "Ajoute-moi sur Quizmify et comparons nos progrès !",
+    "seeRanking": "Classement entre amis",
+    "removeFriend": "Retirer {name}",
+    "removeTitle": "Retirer {name} de vos amis ?",
+    "removeText": "Vous ne pourrez plus vous écrire. Pour redevenir amis, il faudra envoyer une nouvelle demande."
   },
   "Notifications": {
     "title": "Notifications",
@@ -1662,7 +1686,6 @@
     },
     "reportSubmit": "Envoyer le signalement",
     "reportSentToast": "Merci, votre signalement a été envoyé",
-    "privacyTitle": "Chat",
     "discoverableLabel": "Apparaître dans la recherche du chat",
     "discoverableDesc": "Les joueurs qui ne sont pas vos amis peuvent vous trouver dans le chat (prénom et initiale du nom) et vous envoyer une demande d'ami. Vos amis vous voient toujours.",
     "errors": {
@@ -1738,7 +1761,7 @@
   },
   "ProStatus": {
     "activePermanent": "Pro actif",
-    "activeTemporary": "Pro actif jusqu'au {date} · {days} jours restants",
+    "activeTemporary": "Pro actif jusqu'au {date} · {days, plural, one {# jour restant} other {# jours restants}}",
     "frozenTitle": "Votre niveau {level} est sauvegardé",
     "frozenBody": "Votre progression est en pause au niveau 2 avec l'offre gratuite. Rien n'est perdu : passez à Pro pour reprendre où vous en étiez.",
     "resumeCta": "Reprendre la progression"
@@ -1813,7 +1836,8 @@
       "word-of-day": "Mot du Jour",
       "photo-of-day": "Photo du Jour",
       "math-target": "Le Compte est Bon",
-      "animal-test": "Test de l'animal"
+      "animal-test": "Test de l'animal",
+      "friend-invite": "Invitation d'ami"
     },
     "csvType": "Type",
     "csvValue": "Valeur",
@@ -2177,5 +2201,11 @@
       "title": "Classement",
       "description": "Vois comment tu te situes face aux autres joueurs."
     }
+  },
+  "Pagination": {
+    "label": "Pages",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pageOf": "Page {page} sur {total}"
   }
 }
