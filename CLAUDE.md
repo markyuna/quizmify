@@ -12,6 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **Restart after `prisma generate`**: `next dev` caches the old generated client; always restart the dev server after `npx prisma generate` or schema changes won't take effect.
 - **No Vercel previews for `claude/*` branches** (`git.deploymentEnabled` in `vercel.json`): they used up the Hobby plan's daily deployments. Only merges to `main` and other branches deploy, so check a change with a local build.
 - **Data-modification approval**: get explicit confirmation before any script-driven DB write or delete, even a single row.
+- **No previews for `claude/**`**: `git.deploymentEnabled` in `vercel.json` stops Vercel from creating a deployment for these branches (the Hobby plan's daily limit counts canceled builds too, so an ignored build step wouldn't help). Run `npm run build` before merging. For a preview, the user can ask for the commit to be pushed to a `preview/<topic>` branch.
 
 ## Commands
 
