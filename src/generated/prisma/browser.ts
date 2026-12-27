@@ -53,6 +53,11 @@ export type QuizChallenge = Prisma.QuizChallengeModel
  */
 export type QuizChallengePlay = Prisma.QuizChallengePlayModel
 /**
+ * Model QuizChallengeInvite
+ * 
+ */
+export type QuizChallengeInvite = Prisma.QuizChallengeInviteModel
+/**
  * Model McqQuestion
  * 
  */

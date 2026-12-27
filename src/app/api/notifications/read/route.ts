@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { getAuthSession } from "@/lib/nextauth";
-import { markAllNotificationsRead } from "@/lib/inAppNotifications";
+import { markAllNotificationsRead } from "@/lib/notificationFeed";
 
 export async function POST() {
   const session = await getAuthSession();

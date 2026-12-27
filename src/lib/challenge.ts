@@ -82,7 +82,7 @@ async function findSharablePeintreGame(gameId: string, userId: string) {
   return game && findPeintreDeck(game.deckKey) ? game : null;
 }
 
-const CHALLENGE_SOURCE = {
+export const CHALLENGE_SOURCE = {
   id: true,
   game: {
     select: {
@@ -99,7 +99,7 @@ const CHALLENGE_SOURCE = {
   },
 } satisfies Prisma.QuizChallengeSelect;
 
-async function toChallenge(
+export async function toChallenge(
   { id, game, peintreGame }: Prisma.QuizChallengeGetPayload<{ select: typeof CHALLENGE_SOURCE }>,
   viewerLocale?: Locale
 ): Promise<Challenge | null> {
@@ -146,13 +146,17 @@ function ownedBy(userId: string): Prisma.QuizChallengeWhereInput {
   return { OR: [{ game: { userId } }, { peintreGame: { userId } }] };
 }
 
-/** Deleting it takes the page down; the games already played stay with their players. */
-export async function deleteChallenge(id: string, userId: string): Promise<boolean> {
+export async function isChallengeOwner(id: string, userId: string): Promise<boolean> {
   const owned = await prisma.quizChallenge.findFirst({
     where: { id, ...ownedBy(userId) },
     select: { id: true },
   });
-  if (!owned) return false;
+  return owned !== null;
+}
+
+/** Deleting it takes the page and the invites down; the games already played stay with their players. */
+export async function deleteChallenge(id: string, userId: string): Promise<boolean> {
+  if (!(await isChallengeOwner(id, userId))) return false;
   await prisma.quizChallenge.deleteMany({ where: { id } });
   return true;
 }

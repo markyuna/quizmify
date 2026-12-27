@@ -184,6 +184,8 @@ model User {
   blocksMade                     UserBlock[]                    @relation("BlocksMade")
   blocksReceived                 UserBlock[]                    @relation("BlocksReceived")
   chatReportsMade                ChatMessageReport[]            @relation("ChatReportsMade")
+  challengeInvitesReceived       QuizChallengeInvite[]          @relation("ChallengeInvitesReceived")
+  challengeInvitesSent           QuizChallengeInvite[]          @relation("ChallengeInvitesSent")
 
   @@index([xp])
 }
@@ -269,6 +271,7 @@ model QuizChallenge {
   // and while there are any no further notice is sent.
   resultsSeenAt DateTime?
   plays         QuizChallengePlay[]
+  invites       QuizChallengeInvite[]
 }
 
 // One player's go at a challenge: an ordinary Game holding a copy of the
@@ -293,6 +296,25 @@ model QuizChallengePlay {
   challenge   QuizChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
 
   @@unique([challengeId, player])
+}
+
+// A friend with an account its creator invited to a challenge
+// (src/lib/challengeInvites.ts): the bell and the dashboard read it directly.
+model QuizChallengeInvite {
+  challengeId String        @db.VarChar(16)
+  userId      String
+  // Always the challenge's creator, repeated here for the daily limit and for
+  // removing the invites between two people who stop being friends.
+  invitedById String
+  readAt      DateTime?
+  createdAt   DateTime      @default(now())
+  challenge   QuizChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+  user        User          @relation("ChallengeInvitesReceived", fields: [userId], references: [id], onDelete: Cascade)
+  invitedBy   User          @relation("ChallengeInvitesSent", fields: [invitedById], references: [id], onDelete: Cascade)
+
+  @@id([challengeId, userId])
+  @@index([userId, createdAt])
+  @@index([invitedById, createdAt])
 }
 
 model McqQuestion {
@@ -592,6 +614,8 @@ model NotificationPreference {
   // Someone finished a challenge this user created: a Web Push, else an email
   // (src/lib/challengeNotifications.tsx). One toggle for both, as above.
   challengeResultNotifications Boolean  @default(true)
+  // A friend invited this user to a challenge (same file, same rule).
+  challengeInviteNotifications Boolean  @default(true)
   updatedAt                    DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)

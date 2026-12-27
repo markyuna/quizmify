@@ -12,6 +12,7 @@ const preferencesSchema = z.object({
   neuronsReminderEmail: z.boolean().optional(),
   chatMessageNotifications: z.boolean().optional(),
   challengeResultNotifications: z.boolean().optional(),
+  challengeInviteNotifications: z.boolean().optional(),
 });
 
 const PREFERENCE_SELECT = {
@@ -22,6 +23,7 @@ const PREFERENCE_SELECT = {
   neuronsReminderEmail: true,
   chatMessageNotifications: true,
   challengeResultNotifications: true,
+  challengeInviteNotifications: true,
 } as const;
 
 export async function GET() {
@@ -47,6 +49,7 @@ export async function GET() {
       neuronsReminderEmail: true,
       chatMessageNotifications: true,
       challengeResultNotifications: true,
+      challengeInviteNotifications: true,
     }
   );
 }

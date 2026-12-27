@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { getAuthSession } from "@/lib/nextauth";
-import { getUnreadNotificationCount } from "@/lib/inAppNotifications";
+import { getUnreadNotificationCount } from "@/lib/notificationFeed";
 
 export async function GET() {
   const session = await getAuthSession();

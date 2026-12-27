@@ -4,7 +4,7 @@ import * as React from "react";
 import axios from "axios";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { Bell, Brain, Flame, HeartHandshake, MessageCircle, Swords, Trophy } from "lucide-react";
+import { Bell, Brain, Flame, HeartHandshake, MessageCircle, Swords, Trophy, UserPlus } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useToast } from "./ui/use-toast";
@@ -18,6 +18,7 @@ type NotificationPreferences = {
   neuronsReminderEmail: boolean;
   chatMessageNotifications: boolean;
   challengeResultNotifications: boolean;
+  challengeInviteNotifications: boolean;
 };
 
 const TOGGLES: {
@@ -41,6 +42,12 @@ const TOGGLES: {
     icon: MessageCircle,
     labelKey: "chatMessagesLabel",
     descKey: "chatMessagesDesc",
+  },
+  {
+    key: "challengeInviteNotifications",
+    icon: UserPlus,
+    labelKey: "challengeInvitesLabel",
+    descKey: "challengeInvitesDesc",
   },
   {
     key: "challengeResultNotifications",

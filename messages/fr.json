@@ -1034,6 +1034,8 @@
     "showLess": "Réduire",
     "challengesTitle": "Mes défis",
     "challengeNobodyYet": "Personne n'a encore terminé ce défi",
+    "challengeToBeat": "Score à battre : {correct}/{total}",
+    "challengePlay": "Jouer",
     "challengeNew": "{count, plural, one {# nouveau} other {# nouveaux}}",
     "challengeOne": {
       "won": "{name} : {correct}/{total} · Vous avez gagné !",
@@ -1218,7 +1220,7 @@
     "notificationsTitle": "Notifications",
     "notificationsSubtitle": "Choisissez les rappels que vous souhaitez recevoir.",
     "pushLabel": "Notifications sur cet appareil",
-    "pushDesc": "Les rappels, les messages de vos amis et les résultats de vos défis arrivent ici au lieu d'un email.",
+    "pushDesc": "Les rappels, les messages et défis de vos amis et les résultats de vos défis arrivent ici au lieu d'un email.",
     "pushEnabledToast": "Notifications activées sur cet appareil",
     "pushTest": "Envoyer une notification de test",
     "pushTestSent": "Notification de test envoyée",
@@ -1244,7 +1246,9 @@
     "skinDefault": "Par défaut",
     "skinUnlockCta": "Passez à Pro pour débloquer les styles d'avatar",
     "challengeResultsLabel": "Résultats de vos défis",
-    "challengeResultsDesc": "Une alerte quand quelqu'un termine l'un de vos défis"
+    "challengeResultsDesc": "Une alerte quand quelqu'un termine l'un de vos défis",
+    "challengeInvitesLabel": "Défis de vos amis",
+    "challengeInvitesDesc": "Une alerte quand un ami vous lance un défi"
   },
   "ExportPdf": {
     "exportToPdf": "Exporter en PDF",
@@ -1472,12 +1476,25 @@
     "goneBody": "La personne qui l'a créé a cessé de le partager, ou le lien est incomplet.",
     "playAnother": "Jouer un autre quiz",
     "seeYourChallenge": "Voir votre défi",
+    "friendsTitle": "Vos amis sur Quizmify",
+    "friendsSearch": "Rechercher un ami",
+    "friendsNoMatch": "Aucun ami de ce nom.",
+    "inviteFriend": "Défier",
+    "inviteFriendLabel": "Défier {name}",
+    "invited": "Envoyé",
+    "played": "A déjà joué",
+    "friendInvited": "Défi envoyé à {name}",
+    "inviteFailed": "Impossible d'envoyer le défi. Réessayez.",
+    "inviteLimit": "Vous avez envoyé beaucoup de défis aujourd'hui. Réessayez demain ou envoyez le lien.",
+    "inviteNotFriends": "Vous n'êtes plus amis sur Quizmify. Vous pouvez envoyer le lien.",
     "notice": {
       "title": "{name} a relevé votre défi",
       "titleNoName": "Quelqu'un a relevé votre défi",
       "won": "Vous avez gagné ! {theirs}/{total} contre {yours}/{total} pour vous, sur « {topic} ».",
       "lost": "Vous avez perdu : {theirs}/{total} contre {yours}/{total} pour vous, sur « {topic} ».",
       "tied": "Égalité ! {yours}/{total} chacun sur « {topic} ».",
+      "invite": "Son score : {correct}/{total} sur « {topic} ». Ferez-vous mieux ?",
+      "inviteNoTopic": "Son score : {correct}/{total}. Ferez-vous mieux ?",
       "cta": "Voir le résultat"
     }
   },
@@ -1567,6 +1584,8 @@
     "proOfferReceived": "{name} vous invite à Pro : vous recevez chacun {days} jours",
     "proOfferAccepted": "{name} a accepté votre invitation : vous avez gagné {days} jours de Pro",
     "proOfferAcceptedToast": "Vous avez gagné {days} jours de Pro !",
+    "challengeReceived": "{name} vous lance un défi : {topic}",
+    "play": "Jouer",
     "accept": "Accepter",
     "ignore": "Ignorer"
   },

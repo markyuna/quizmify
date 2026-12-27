@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { getOrCreateChallenge } from "@/lib/challenge";
+import { listInvitableFriends } from "@/lib/challengeInvites";
 import { reportRouteError } from "@/lib/errors/report";
 import { getAuthSession } from "@/lib/nextauth";
 import { buildShareUrl, CHALLENGE_KINDS, challengePreviewPath } from "@/lib/share";
@@ -21,7 +22,14 @@ export async function POST(req: Request) {
     const { gameId, kind } = createChallengeSchema.parse(await req.json());
     const id = await getOrCreateChallenge(kind, gameId, session.user.id);
     if (!id) return NextResponse.json({ error: "NOT_FOUND" }, { status: 404 });
+    // The link is worth having even if the friends can't be listed.
+    const friends = await listInvitableFriends(id, session.user.id).catch((error) => {
+      reportRouteError("POST /api/challenge", error);
+      return [];
+    });
     return NextResponse.json({
+      id,
+      friends,
       url: buildShareUrl(getSiteUrl(), `/challenge/${id}`, "challenge"),
       previewPath: challengePreviewPath(id),
     });
