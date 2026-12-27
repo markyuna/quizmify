@@ -94,6 +94,16 @@ export const emailStrings: Record<
       howToRefund: (email: string) => string;
       terms: string;
       seller: string;
+      /** Link to the return button, for packs. */
+      packOnline: string;
+    };
+    packReturn: {
+      subject: (neurons: number) => string;
+      heading: string;
+      intro: string;
+      amount: string;
+      received: string;
+      body: string;
     };
     premiumEndingSoon: {
       subject: string;
@@ -217,6 +227,15 @@ export const emailStrings: Record<
         `To ask for a refund, reply to this email or write to ${email} with your name and the email of your account. You get it on the same payment method, within 14 days.`,
       terms: "Read the terms of sale",
       seller: "Seller",
+      packOnline: "You can also do it yourself, in your Neuron history",
+    },
+    packReturn: {
+      subject: (neurons) => `Withdrawal received: ${neurons} Neurons`,
+      heading: "We received your withdrawal",
+      intro: "You withdrew from the purchase of this Neuron pack.",
+      amount: "Amount to refund",
+      received: "Received on",
+      body: "Its Neurons have been removed from your account. We refund you on the payment method you used, within 14 days of this date at the latest. Depending on your bank, it can take a few days to show.",
     },
     premiumEndingSoon: {
       subject: "Your Pro access ends tomorrow",
@@ -350,6 +369,15 @@ export const emailStrings: Record<
         `Para pedir el reembolso, respondé a este email o escribí a ${email} con tu nombre y el email de tu cuenta. Lo recibís en el mismo medio de pago, en un máximo de 14 días.`,
       terms: "Leer los términos de venta",
       seller: "Vendedor",
+      packOnline: "También podés hacerlo vos, en tu historial de Neuronas",
+    },
+    packReturn: {
+      subject: (neurons) => `Retractación recibida: ${neurons} Neuronas`,
+      heading: "Recibimos tu retractación",
+      intro: "Te retractaste de la compra de este pack de Neuronas.",
+      amount: "Importe a devolver",
+      received: "Recibida el",
+      body: "Sus Neuronas se quitaron de tu cuenta. Te devolvemos el dinero en el medio de pago que usaste, como máximo 14 días después de esta fecha. Según tu banco, puede tardar unos días en aparecer.",
     },
     premiumEndingSoon: {
       subject: "Tu acceso Pro termina mañana",
@@ -481,6 +509,15 @@ export const emailStrings: Record<
         `Pour demander un remboursement, répondez à cet email ou écrivez à ${email} en indiquant votre nom et l'email de votre compte. Vous le recevez sur le même moyen de paiement, sous 14 jours au maximum.`,
       terms: "Lire les conditions de vente",
       seller: "Vendeur",
+      packOnline: "Vous pouvez aussi le faire vous-même, dans votre historique de Neurones",
+    },
+    packReturn: {
+      subject: (neurons) => `Rétractation reçue : ${neurons} Neurones`,
+      heading: "Nous avons reçu votre rétractation",
+      intro: "Vous vous êtes rétracté de l'achat de ce pack de Neurones.",
+      amount: "Montant à rembourser",
+      received: "Reçue le",
+      body: "Ses Neurones ont été retirés de votre compte. Nous vous remboursons sur le moyen de paiement utilisé, au plus tard 14 jours après cette date. Selon votre banque, cela peut prendre quelques jours à apparaître.",
     },
     premiumEndingSoon: {
       subject: "Votre accès Pro se termine demain",

@@ -9,6 +9,7 @@ import { History } from "lucide-react";
 import { DASHBOARD_CARD } from "@/components/dashboard/DashboardCard";
 import NeuronHistoryList from "@/components/history/NeuronHistoryList";
 import PurchaseToast from "@/components/history/PurchaseToast";
+import RecentPacks from "@/components/history/RecentPacks";
 import QuizHistoryList from "@/components/history/QuizHistoryList";
 import { parsePage } from "@/components/Pagination";
 import PlayerPageHeader from "@/components/PlayerPageHeader";
@@ -76,6 +77,7 @@ export default async function HistoryPage({ searchParams }: PageProps<"/history"
           <div className={cn("p-4 sm:p-5", DASHBOARD_CARD)}>
             <NeuronsShop />
           </div>
+          <RecentPacks userId={userId} timeZone={timeZone} />
           <NeuronHistoryList
             userId={userId}
             timeZone={timeZone}

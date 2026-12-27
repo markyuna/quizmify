@@ -1221,8 +1221,10 @@ model NeuronPurchase {
   // client.
   amountCents     Int
   currency        String    @default("EUR")
-  // "pending" | "completed" | "failed" -- plain String, no enum, mirroring
-  // how the rest of this schema treats short lifecycle states.
+  // "pending" | "completed" | "refunding" (returned by the buyer, money not
+  // sent yet) | "refunded" -- plain String, no enum, mirroring how the rest of
+  // this schema treats short lifecycle states. A return also writes a negative
+  // `purchase` ledger row, whose relatedGameId is this id.
   status          String    @default("pending")
   createdAt       DateTime  @default(now())
   completedAt     DateTime?

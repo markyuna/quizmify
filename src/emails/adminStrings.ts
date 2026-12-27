@@ -9,6 +9,7 @@ export const adminStrings: Record<
     browserError: string;
     signup: { title: string; body: (name: string | null) => string };
     payment: { title: string; body: (name: string | null) => string };
+    packReturn: { title: string; body: (name: string | null, neurons: number, price: string, sent: boolean) => string };
     weekly: {
       subject: (from: string, to: string) => string;
       heading: string;
@@ -37,6 +38,11 @@ export const adminStrings: Record<
     browserError: "Error nuevo en el navegador de un visitante",
     signup: { title: "Cuenta nueva", body: (name) => `${name ?? "Alguien"} se registró en Quizmify.` },
     payment: { title: "Pago de Pro", body: (name) => `${name ?? "Alguien"} pagó Quizmify Pro.` },
+    packReturn: {
+      title: "Pack devuelto",
+      body: (name, neurons, price, sent) =>
+        `${name ?? "Alguien"} devolvió ${neurons} Neuronas (${price}). ${sent ? "Reembolso enviado." : "Haz el reembolso a mano en Stripe."}`,
+    },
     weekly: {
       subject: (from, to) => `Tu semana en Quizmify: ${from} – ${to}`,
       heading: "Resumen de la semana",
@@ -64,6 +70,11 @@ export const adminStrings: Record<
     browserError: "Nouvelle erreur dans le navigateur d'un visiteur",
     signup: { title: "Nouveau compte", body: (name) => `${name ?? "Quelqu'un"} s'est inscrit sur Quizmify.` },
     payment: { title: "Paiement Pro", body: (name) => `${name ?? "Quelqu'un"} a payé Quizmify Pro.` },
+    packReturn: {
+      title: "Pack retourné",
+      body: (name, neurons, price, sent) =>
+        `${name ?? "Quelqu'un"} a rendu ${neurons} Neurones (${price}). ${sent ? "Remboursement envoyé." : "Remboursez à la main dans Stripe."}`,
+    },
     weekly: {
       subject: (from, to) => `Votre semaine sur Quizmify : ${from} – ${to}`,
       heading: "Résumé de la semaine",
@@ -91,6 +102,11 @@ export const adminStrings: Record<
     browserError: "New error in a visitor's browser",
     signup: { title: "New account", body: (name) => `${name ?? "Someone"} signed up for Quizmify.` },
     payment: { title: "Pro payment", body: (name) => `${name ?? "Someone"} paid for Quizmify Pro.` },
+    packReturn: {
+      title: "Pack returned",
+      body: (name, neurons, price, sent) =>
+        `${name ?? "Someone"} returned ${neurons} Neurons (${price}). ${sent ? "Refund sent." : "Refund it by hand in Stripe."}`,
+    },
     weekly: {
       subject: (from, to) => `Your week on Quizmify: ${from} – ${to}`,
       heading: "Your week in numbers",

@@ -17,6 +17,8 @@ type PurchaseConfirmationEmailProps = {
   refundDays: number;
   href: string;
   termsHref: string;
+  /** Where a pack can be returned. Null for Pro. */
+  returnHref: string | null;
 };
 
 const TEXT = { fontSize: 15, lineHeight: "24px", color: "#334155", margin: "0 0 12px" };
@@ -35,6 +37,7 @@ export default function PurchaseConfirmationEmail({
   refundDays,
   href,
   termsHref,
+  returnHref,
 }: PurchaseConfirmationEmailProps) {
   const t = emailStrings[locale].purchase;
   const intro = neurons === null ? t.proIntro : t.packIntro;
@@ -69,6 +72,13 @@ export default function PurchaseConfirmationEmail({
       <Text style={{ ...SMALL, fontWeight: 700, color: "#0f172a" }}>{t.refundTitle}</Text>
       <Text style={SMALL}>{neurons === null ? t.proRefund : t.packRefund(refundDays)}</Text>
       <Text style={SMALL}>{t.howToRefund(PUBLIC_CONTACT_EMAIL)}</Text>
+      {returnHref && (
+        <Text style={SMALL}>
+          <Link href={returnHref} style={{ color: BRAND_PURPLE, textDecoration: "underline" }}>
+            {t.packOnline}
+          </Link>
+        </Text>
+      )}
       <Text style={SMALL}>
         <Link href={termsHref} style={{ color: BRAND_PURPLE, textDecoration: "underline" }}>
           {t.terms}
