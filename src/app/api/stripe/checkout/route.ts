@@ -4,7 +4,7 @@ import { getRequestLocale } from "@/i18n/get-locale";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { trackFunnelEvent } from "@/lib/traffic/events";
-import { getStripe } from "@/lib/stripe";
+import { createCheckoutSession } from "@/lib/stripeCheckout";
 import { getSiteUrl } from "@/lib/site";
 import { reportRouteError } from "@/lib/errors/report";
 
@@ -43,26 +43,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Already a Pro user" }, { status: 400 });
     }
 
-    let customerId = user.stripeCustomerId;
-
-    if (!customerId) {
-      const customer = await getStripe().customers.create({
-        email: user.email ?? undefined,
-        name: user.name ?? undefined,
-        metadata: { userId: user.id },
-      });
-      customerId = customer.id;
-
-      await prisma.user.update({
-        where: { id: user.id },
-        data: { stripeCustomerId: customerId },
-      });
-    }
-
     const baseUrl = getSiteUrl();
 
-    const checkoutSession = await getStripe().checkout.sessions.create({
-      customer: customerId,
+    const checkoutSession = await createCheckoutSession(user, {
       mode: "payment",
       line_items: [
         {

@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { getRequestLocale } from "@/i18n/get-locale";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
-import { getStripe } from "@/lib/stripe";
+import { createCheckoutSession } from "@/lib/stripeCheckout";
 import { getSiteUrl } from "@/lib/site";
 import { getNeuronPackage, isNeuronPackageKey } from "@/lib/neurons/shop";
 import { reportRouteError } from "@/lib/errors/report";
@@ -48,27 +48,10 @@ export async function POST(request: Request) {
     // Pro accounts can buy too: only their first game of the day in each game
     // is free, the next ones cost Neurons like everyone else's.
 
-    // Reuse the same Stripe customer the Pro flow creates, so a user's
-    // purchases and subscription live under one customer.
-    let customerId = user.stripeCustomerId;
-    if (!customerId) {
-      const customer = await getStripe().customers.create({
-        email: user.email ?? undefined,
-        name: user.name ?? undefined,
-        metadata: { userId: user.id },
-      });
-      customerId = customer.id;
-      await prisma.user.update({
-        where: { id: user.id },
-        data: { stripeCustomerId: customerId },
-      });
-    }
-
     const baseUrl = getSiteUrl();
     const [locale, t] = await Promise.all([getRequestLocale(), getTranslations("NeuronsShop")]);
 
-    const checkoutSession = await getStripe().checkout.sessions.create({
-      customer: customerId,
+    const checkoutSession = await createCheckoutSession(user, {
       mode: "payment",
       line_items: [
         {

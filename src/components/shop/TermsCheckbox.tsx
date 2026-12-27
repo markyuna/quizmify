@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode, Ref } from "react";
+import { useEffect, useRef, type ReactNode, type Ref } from "react";
 import { CircleAlert } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -29,9 +29,17 @@ export default function TermsCheckbox({
   children,
 }: TermsCheckboxProps) {
   const errorId = `${id}-error`;
+  const blockRef = useRef<HTMLDivElement>(null);
+
+  // Focusing the box only brings the box itself on screen, not the message
+  // under it, which on a phone stayed below the fold.
+  const reveal = () => blockRef.current?.scrollIntoView({ block: "nearest" });
+  useEffect(() => {
+    if (error) reveal();
+  }, [error]);
 
   return (
-    <div>
+    <div ref={blockRef} className="scroll-my-24">
       <label
         className={cn(
           "flex cursor-pointer items-start gap-3 rounded-2xl border p-3 text-xs leading-5 transition-colors",
@@ -46,6 +54,7 @@ export default function TermsCheckbox({
           type="checkbox"
           checked={checked}
           onChange={(event) => onCheckedChange(event.target.checked)}
+          onFocus={error ? reveal : undefined}
           aria-invalid={error !== null}
           aria-describedby={error ? errorId : undefined}
           className={cn("mt-0.5 h-5 w-5 shrink-0", onDark ? "accent-violet-500" : "accent-violet-600 dark:accent-violet-500")}

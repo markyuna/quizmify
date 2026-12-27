@@ -57,6 +57,7 @@ NextAuth v4 with the Prisma adapter and both Google and Credentials (bcrypt) pro
 `/upgrade` (server component) shows signed-out visitors a way to sign up and come back, free accounts the checkout (also during a trial, with the days left), and buyers their plan. `hasBoughtPro()` tells a purchase from a grant, only for deciding whether to offer the purchase. After paying, `ProPaymentPending` waits for the webhook: "welcome" is only ever shown to an account that is Pro in the database.
 
 - **Price**: `getProPrice()` (`src/lib/proPrice.ts`) reads it from the Stripe price the checkout charges (cached 1 h, 5,99 € if Stripe can't be asked). Never write it in a catalog; the terms of sale (`src/content/legal/cgu-cgv.ts`) state it and must match.
+- **Opening a payment** always goes through `createCheckoutSession()` (`src/lib/stripeCheckout.ts`), for Pro and Neuron packs: it replaces a saved Stripe customer that Stripe no longer knows (made in test mode, or deleted), which otherwise blocks every payment of that account.
 - **Benefits**: one list, `ProPerks` (`src/components/pro/`), used by the page and the paywall modal. Only list what the code really does.
 - Pro accounts can buy Neurons: just their first game of the day in each game is free.
 - A button that sends the visitor to another site (Stripe, Google) resets itself with `usePageRestored()`, or it stays on "redirecting…" when they press Back.
