@@ -12,6 +12,13 @@ export const NEURON_PACKAGES = {
   XL: { neurons: 1000, amountCents: 999 },
 } as const;
 
+/**
+ * How long a pack can be returned, while none of its Neurons has been spent.
+ * It's the legal right of withdrawal: buyers of a virtual currency keep it
+ * until they use it. The terms of sale, the shop and the email state it.
+ */
+export const NEURON_PACK_REFUND_DAYS = 14;
+
 /** Display order, cheapest first. */
 export const NEURON_PACKAGE_KEYS = ["SMALL", "MEDIUM", "LARGE", "XL"] as const;
 

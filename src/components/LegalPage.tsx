@@ -32,14 +32,17 @@ const RELATED_PAGES = [
 const MIN_SECTIONS_FOR_CONTENTS = 6;
 
 const LINK = "font-semibold text-violet-700 underline underline-offset-2 [overflow-wrap:anywhere] dark:text-violet-300";
-const ADDRESS = /(https?:\/\/[\w-]+(?:\.[\w-]+)+|www(?:\.[\w-]+)+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/;
+const ADDRESS = /(https?:\/\/[\w-]+(?:\.[\w-]+)+|www(?:\.[\w-]+)+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\+\d+(?: \d+)+)/;
 
-/** Text with its web and email addresses as links. */
+/** Text with its web and email addresses and phone numbers as links. */
 function Linked({ text }: { text: string }) {
   // split() with a group keeps the addresses, at the odd positions.
   return text.split(ADDRESS).map((part, index) => {
     if (index % 2 === 0) return part;
-    const href = part.includes("@") ? `mailto:${part}` : part.startsWith("www") ? `https://${part}` : part;
+    let href = part;
+    if (part.includes("@")) href = `mailto:${part}`;
+    else if (part.startsWith("+")) href = `tel:${part.replaceAll(" ", "")}`;
+    else if (part.startsWith("www")) href = `https://${part}`;
     return (
       <a key={index} href={href} className={LINK}>
         {part}

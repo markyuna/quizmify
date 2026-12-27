@@ -6,11 +6,18 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Loader2 } from "lucide-react";
 
+import Link from "@/components/LocaleLink";
+import TermsCheckbox from "@/components/shop/TermsCheckbox";
 import { usePageRestored } from "@/hooks/usePageRestored";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/components/ui/use-toast";
 import { Button } from "@/components/ui/button";
-import { NEURON_PACKAGES, NEURON_PACKAGE_KEYS, type NeuronPackageKey } from "@/lib/neurons/shop";
+import {
+  NEURON_PACK_REFUND_DAYS,
+  NEURON_PACKAGES,
+  NEURON_PACKAGE_KEYS,
+  type NeuronPackageKey,
+} from "@/lib/neurons/shop";
 
 const POPULAR_KEY: NeuronPackageKey = "LARGE";
 
@@ -27,6 +34,9 @@ export default function NeuronsShop({ showHeading = true }: { showHeading?: bool
   const locale = useLocale();
   const { toast } = useToast();
   const [pending, setPending] = React.useState<NeuronPackageKey | null>(null);
+  const termsRef = React.useRef<HTMLInputElement>(null);
+  const [accepted, setAccepted] = React.useState(false);
+  const [termsMissing, setTermsMissing] = React.useState(false);
   usePageRestored(() => setPending(null));
 
   const eur = React.useMemo(
@@ -35,9 +45,18 @@ export default function NeuronsShop({ showHeading = true }: { showHeading?: bool
   );
 
   async function buy(key: NeuronPackageKey) {
+    if (!accepted) {
+      setTermsMissing(true);
+      termsRef.current?.focus();
+      return;
+    }
+
     setPending(key);
     try {
-      const res = await axios.post<{ url?: string }>("/api/checkout/neurons", { packageKey: key });
+      const res = await axios.post<{ url?: string }>("/api/checkout/neurons", {
+        packageKey: key,
+        termsAccepted: true,
+      });
       if (res.data.url) {
         // Keep the spinner up through the redirect.
         window.location.href = res.data.url;
@@ -113,6 +132,32 @@ export default function NeuronsShop({ showHeading = true }: { showHeading?: bool
             </div>
           );
         })}
+      </div>
+
+      <div className="mt-3">
+        <TermsCheckbox
+          id="neurons-shop-terms"
+          inputRef={termsRef}
+          checked={accepted}
+          onCheckedChange={(checked) => {
+            setAccepted(checked);
+            setTermsMissing(false);
+          }}
+          error={termsMissing ? t("termsRequired") : null}
+        >
+          {t.rich("terms", {
+            days: NEURON_PACK_REFUND_DAYS,
+            link: (chunks) => (
+              <Link
+                href="/cgu-cgv"
+                target="_blank"
+                className="font-semibold text-violet-700 underline underline-offset-2 dark:text-violet-300"
+              >
+                {chunks}
+              </Link>
+            ),
+          })}
+        </TermsCheckbox>
       </div>
     </section>
   );

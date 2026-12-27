@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { getRequestLocale } from "@/i18n/get-locale";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { trackFunnelEvent } from "@/lib/traffic/events";
@@ -76,6 +77,7 @@ export async function POST(request: Request) {
         // webhook (POST /api/stripe/webhook).
         kind: "pro",
         userId: user.id,
+        locale: await getRequestLocale(),
         withdrawalWaiverAcceptedAt: new Date().toISOString(),
       },
     });

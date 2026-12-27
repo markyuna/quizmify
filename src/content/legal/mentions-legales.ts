@@ -1,22 +1,22 @@
 import type { Locale } from "@/i18n/locales";
 import type { LegalContent } from "@/components/LegalPage";
-import { PUBLIC_CONTACT_EMAIL } from "./publisher";
+import { PUBLIC_CONTACT_EMAIL, PUBLIC_CONTACT_PHONE } from "./publisher";
 
 export const mentionsLegalesContent: Record<Locale, LegalContent> = {
   fr: {
     title: "Mentions légales",
-    updated: "Dernière mise à jour : 10 juillet 2026",
+    updated: "Dernière mise à jour : 27 décembre 2026",
     sections: [
       {
         heading: "Éditeur du site",
         paragraphs: [
-          `Le site Quizmify (https://quizmify.com) est édité par :\nMarcos Suarez Romero, entrepreneur individuel (auto-entrepreneur)\nSIREN : 897 513 065\nSIRET : 897 513 065 00010\nAdresse : 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, France\nContact : ${PUBLIC_CONTACT_EMAIL}\nDirecteur de la publication : Marcos Suarez Romero`,
+          `Le site Quizmify (https://quizmify.com) est édité par :\nMarcos Suarez Romero, entrepreneur individuel (auto-entrepreneur)\nSIREN : 897 513 065\nSIRET : 897 513 065 00010\nAdresse : 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, France\nContact : ${PUBLIC_CONTACT_EMAIL}\nTéléphone : ${PUBLIC_CONTACT_PHONE}\nDirecteur de la publication : Marcos Suarez Romero`,
         ],
       },
       {
         heading: "Hébergement",
         paragraphs: [
-          "Le Site est hébergé par :\nVercel Inc. — 340 S Lemon Ave #4133, Walnut, CA 91789, États-Unis\nhttps://vercel.com",
+          "Le Site est hébergé par :\nVercel Inc. — 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis\nhttps://vercel.com",
           "Les données sont stockées par :\nSupabase Inc. (infrastructure PostgreSQL) — https://supabase.com",
         ],
       },
@@ -36,18 +36,18 @@ export const mentionsLegalesContent: Record<Locale, LegalContent> = {
   },
   en: {
     title: "Legal Notice",
-    updated: "Last updated: July 10, 2026",
+    updated: "Last updated: December 27, 2026",
     sections: [
       {
         heading: "Site publisher",
         paragraphs: [
-          `The Quizmify website (https://quizmify.com) is published by:\nMarcos Suarez Romero, sole trader (auto-entrepreneur, France)\nSIREN: 897 513 065\nSIRET: 897 513 065 00010\nAddress: 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, France\nContact: ${PUBLIC_CONTACT_EMAIL}\nPublication director: Marcos Suarez Romero`,
+          `The Quizmify website (https://quizmify.com) is published by:\nMarcos Suarez Romero, sole trader (auto-entrepreneur, France)\nSIREN: 897 513 065\nSIRET: 897 513 065 00010\nAddress: 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, France\nContact: ${PUBLIC_CONTACT_EMAIL}\nPhone: ${PUBLIC_CONTACT_PHONE}\nPublication director: Marcos Suarez Romero`,
         ],
       },
       {
         heading: "Hosting",
         paragraphs: [
-          "The Site is hosted by:\nVercel Inc. — 340 S Lemon Ave #4133, Walnut, CA 91789, USA\nhttps://vercel.com",
+          "The Site is hosted by:\nVercel Inc. — 440 N Barranca Ave #4133, Covina, CA 91723, USA\nhttps://vercel.com",
           "Data is stored by:\nSupabase Inc. (PostgreSQL infrastructure) — https://supabase.com",
         ],
       },
@@ -67,18 +67,18 @@ export const mentionsLegalesContent: Record<Locale, LegalContent> = {
   },
   es: {
     title: "Aviso legal",
-    updated: "Última actualización: 10 de julio de 2026",
+    updated: "Última actualización: 27 de diciembre de 2026",
     sections: [
       {
         heading: "Editor del sitio",
         paragraphs: [
-          `El sitio Quizmify (https://quizmify.com) está editado por:\nMarcos Suarez Romero, autónomo (auto-entrepreneur, Francia)\nSIREN: 897 513 065\nSIRET: 897 513 065 00010\nDirección: 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, Francia\nContacto: ${PUBLIC_CONTACT_EMAIL}\nDirector de publicación: Marcos Suarez Romero`,
+          `El sitio Quizmify (https://quizmify.com) está editado por:\nMarcos Suarez Romero, autónomo (auto-entrepreneur, Francia)\nSIREN: 897 513 065\nSIRET: 897 513 065 00010\nDirección: 2 Rue Pierre Curie, 94270 Le Kremlin-Bicêtre, Francia\nContacto: ${PUBLIC_CONTACT_EMAIL}\nTeléfono: ${PUBLIC_CONTACT_PHONE}\nDirector de publicación: Marcos Suarez Romero`,
         ],
       },
       {
         heading: "Alojamiento",
         paragraphs: [
-          "El Sitio está alojado por:\nVercel Inc. — 340 S Lemon Ave #4133, Walnut, CA 91789, EE. UU.\nhttps://vercel.com",
+          "El Sitio está alojado por:\nVercel Inc. — 440 N Barranca Ave #4133, Covina, CA 91723, EE. UU.\nhttps://vercel.com",
           "Los datos se almacenan en:\nSupabase Inc. (infraestructura PostgreSQL) — https://supabase.com",
         ],
       },

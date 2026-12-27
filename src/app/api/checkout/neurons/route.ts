@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { getTranslations } from "next-intl/server";
 
+import { getRequestLocale } from "@/i18n/get-locale";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { getStripe } from "@/lib/stripe";
@@ -23,6 +25,9 @@ export async function POST(request: Request) {
     const body = await request.json().catch(() => ({}));
     if (!isNeuronPackageKey(body?.packageKey)) {
       return NextResponse.json({ error: "Invalid package" }, { status: 400 });
+    }
+    if (body.termsAccepted !== true) {
+      return NextResponse.json({ error: "You must accept the terms of sale" }, { status: 400 });
     }
     const packageKey = body.packageKey;
     const pkg = getNeuronPackage(packageKey);
@@ -60,6 +65,7 @@ export async function POST(request: Request) {
     }
 
     const baseUrl = getSiteUrl();
+    const [locale, t] = await Promise.all([getRequestLocale(), getTranslations("NeuronsShop")]);
 
     const checkoutSession = await getStripe().checkout.sessions.create({
       customer: customerId,
@@ -69,8 +75,8 @@ export async function POST(request: Request) {
           price_data: {
             currency: "eur",
             product_data: {
-              name: `${pkg.neurons} Neuronas 🧠`,
-              description: "Moneda virtual para juegos en Quizmify",
+              name: t("checkoutName", { neurons: pkg.neurons }),
+              description: t("checkoutDescription"),
             },
             unit_amount: pkg.amountCents,
           },
@@ -84,6 +90,8 @@ export async function POST(request: Request) {
         userId: user.id,
         packageKey,
         neurons: String(pkg.neurons),
+        locale,
+        termsAcceptedAt: new Date().toISOString(),
       },
     });
 

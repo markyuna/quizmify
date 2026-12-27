@@ -3,13 +3,13 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { CircleAlert, Loader2, Zap } from "lucide-react";
+import { Loader2, Zap } from "lucide-react";
 
 import Link from "@/components/LocaleLink";
+import TermsCheckbox, { CheckoutError } from "@/components/shop/TermsCheckbox";
 import { Button } from "@/components/ui/button";
 import { usePageRestored } from "@/hooks/usePageRestored";
 import { authPath } from "@/lib/callbackUrl";
-import { cn } from "@/lib/utils";
 
 /**
  * The withdrawal waiver and the button that opens Stripe Checkout. Every way
@@ -64,42 +64,24 @@ export default function ProCheckout({ price }: { price: string }) {
 
   return (
     <div>
-      <label
-        className={cn(
-          "flex cursor-pointer items-start gap-3 rounded-2xl border bg-white/5 p-3 text-xs leading-5 text-white/80 transition-colors hover:bg-white/10",
-          error === "consent" ? "border-amber-300" : "border-white/15"
-        )}
+      <TermsCheckbox
+        id="pro-checkout"
+        inputRef={waiverRef}
+        checked={accepted}
+        onCheckedChange={(checked) => {
+          setAccepted(checked);
+          if (error === "consent") setError(null);
+        }}
+        error={error === "consent" ? t("consentRequired") : null}
+        onDark
       >
-        <input
-          ref={waiverRef}
-          type="checkbox"
-          checked={accepted}
-          onChange={(event) => {
-            setAccepted(event.target.checked);
-            if (error === "consent") setError(null);
-          }}
-          aria-describedby={error === "consent" ? "pro-checkout-error" : undefined}
-          className="mt-0.5 h-5 w-5 shrink-0 accent-violet-500"
-        />
-        <span className="min-w-0 text-pretty">
-          {t("acceptPrefix")}{" "}
-          <Link href="/cgu-cgv" target="_blank" className="font-semibold text-white underline underline-offset-2">
-            {t("termsOfSale")}
-          </Link>{" "}
-          {t("waiverText")}
-        </span>
-      </label>
-
-      {error && (
-        <p
-          id="pro-checkout-error"
-          role="alert"
-          className="animate-answer-shake mt-3 flex items-start gap-2 text-sm font-medium leading-5 text-amber-200"
-        >
-          <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span className="min-w-0 text-pretty">{error === "consent" ? t("consentRequired") : t("payError")}</span>
-        </p>
-      )}
+        {t("acceptPrefix")}{" "}
+        <Link href="/cgu-cgv" target="_blank" className="font-semibold text-white underline underline-offset-2">
+          {t("termsOfSale")}
+        </Link>{" "}
+        {t("waiverText")}
+      </TermsCheckbox>
+      {error === "payment" && <CheckoutError message={t("payError")} onDark />}
 
       <Button
         onClick={pay}
