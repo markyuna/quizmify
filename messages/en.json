@@ -35,23 +35,63 @@
     "admin": "Admin"
   },
   "Footer": {
+    "ariaLabel": "Site links",
     "rights": "Quizmify — Marcos Suarez Romero (EI)",
+    "groups": {
+      "play": "Play",
+      "help": "Quizmify",
+      "legal": "Legal"
+    },
+    "games": "All games",
+    "categories": "Categories",
+    "dailyChallenge": "Daily challenge",
     "about": "About",
+    "pro": "Pro plan",
+    "contact": "Contact",
     "mentionsLegales": "Legal Notice",
     "confidentialite": "Privacy Policy",
-    "cguCgv": "Terms of Use & Sale",
-    "contact": "Contact"
+    "cguCgv": "Terms of Use & Sale"
   },
   "ContactPage": {
     "title": "Contact",
+    "subtitle": "A question, a problem, an idea? Write to us and we'll reply by email.",
+    "topicLabel": "What is it about?",
+    "topics": {
+      "question": "A question",
+      "payment": "A payment",
+      "bug": "An error",
+      "account": "My account and data",
+      "idea": "An idea"
+    },
+    "hints": {
+      "question": "About a game, Neurons, levels or anything else.",
+      "payment": "Tell us the email of your Quizmify account and the date of the purchase, so we can find it faster.",
+      "bug": "Tell us which page it happened on. If it's a quiz question, copy its text.",
+      "account": "You can change your settings or delete your account yourself on the <account>My account</account> page.",
+      "idea": "A topic, a game or an improvement you'd like to see."
+    },
     "name": "Name",
     "email": "Email",
-    "subject": "Subject",
     "message": "Message",
     "submit": "Send",
-    "sending": "Sending...",
-    "success": "Message sent successfully",
-    "error": "Error sending message"
+    "sending": "Sending…",
+    "errors": {
+      "messageTooShort": "Write at least 10 characters.",
+      "messageTooLong": "This message is too long: 2000 characters at most.",
+      "invalid": "Check the form: one of the fields isn't valid.",
+      "blocked": "Your message wasn't sent: it was taken for an automated one.",
+      "tooMany": "Too many messages in a short time. Try again in a few minutes.",
+      "failed": "Your message wasn't sent. It's still in the form, so you can try again.",
+      "writeInstead": "You can also write to <address></address>."
+    },
+    "sentTitle": "Message sent!",
+    "sentText": "We'll reply to {email}.",
+    "backHome": "Back to home",
+    "writeAgain": "Write another message"
+  },
+  "LegalPage": {
+    "contents": "Contents",
+    "related": "More information"
   },
   "MorpionPage": {
     "title": "Tic-Tac-Toe",
@@ -1783,15 +1823,37 @@
   },
   "About": {
     "title": "About Quizmify",
-    "intro": "Discover how Quizmify is transforming the way people learn through AI-powered quiz generation and intelligent performance tracking.",
-    "descriptionEnglish": "Quizmify is an AI-powered quiz platform that generates quizzes on any topic in seconds, tracks your performance, and turns your mistakes into practice opportunities.",
-    "descriptionSpanish": "Quizmify es una plataforma de quizzes potenciada por IA que genera preguntas sobre cualquier tema en segundos, registra tu desempeño y convierte tus errores en oportunidades de práctica.",
-    "dataUsageTitle": "How we use your data",
-    "dataUsageDesc": "Quizmify processes your quiz responses and learning data to personalize your experience and improve the platform. Your data is used for:",
-    "dataPoint1": "Generating personalized quizzes tailored to your learning level and interests",
-    "dataPoint2": "Tracking your performance metrics and progress over time",
-    "dataPoint3": "Identifying topics where you need more practice and creating targeted review sessions",
-    "dataPoint4": "Improving our AI models to deliver better quiz generation and recommendations"
+    "subtitle": "Quizzes on anything you're curious about.",
+    "intro": "Quizmify is an AI-powered quiz platform: it writes a quiz on the topic of your choice in seconds. You play, you understand your mistakes thanks to the explanations, and you see your progress game after game.",
+    "createQuiz": "Create a quiz",
+    "seeGames": "See the games",
+    "featuresTitle": "What you can do",
+    "features": {
+      "quizzes": {
+        "title": "Create a quiz on any topic",
+        "text": "Write a subject, pick the difficulty and play. The questions are written by an AI and may contain errors: let us know if you spot one."
+      },
+      "games": {
+        "title": "Play every day",
+        "text": "The word, the photo and the math target of the day are free to play, even without an account."
+      },
+      "mistakes": {
+        "title": "Learn from your mistakes",
+        "text": "Every answer is explained, and you can replay the questions you got wrong."
+      },
+      "friends": {
+        "title": "Challenge your friends",
+        "text": "Share a quiz you've finished: your friends answer the same questions and you see who wins."
+      }
+    },
+    "dataTitle": "How we use your data",
+    "data": {
+      "questions": "To create a quiz, the topic you write is sent to OpenAI, which writes the questions.",
+      "progress": "Your answers and scores are used to work out your level, your streak and your statistics.",
+      "suggestions": "Your games are also used to suggest topics and questions to review.",
+      "ads": "No advertising cookies are set."
+    },
+    "more": "Everything is explained in the <privacy>privacy policy</privacy>. The <legal>legal notice</legal> says who publishes the site, and you can <contact>write to us</contact> with any question."
   },
   "TrafficOptOut": {
     "label": "Audience measurement in this browser",
@@ -2156,7 +2218,8 @@
       "description": "Quizmify legal notice."
     },
     "cgu": {
-      "title": "Terms and Conditions"
+      "title": "Terms and Conditions",
+      "description": "Quizmify's terms of use and sale: the service, the Pro plan, payment and refunds."
     },
     "confidentialite": {
       "title": "Privacy Policy",
@@ -2177,7 +2240,8 @@
       "description": "Name a topic and get a crossword made for you, with three levels of difficulty."
     },
     "contact": {
-      "title": "Contact"
+      "title": "Contact",
+      "description": "Write to Quizmify: a question, a payment, an error in a quiz or an idea. We reply by email."
     },
     "wordOfDay": {
       "title": "Word of the Day: Guess It in 6 Tries",

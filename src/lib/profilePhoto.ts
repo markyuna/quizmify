@@ -95,7 +95,22 @@ export async function uploadAvatar(userId: string, bytes: Uint8Array, type: Avat
   return storage.getPublicUrl(path).data.publicUrl;
 }
 
-/** Best-effort cleanup of a replaced upload -- a leftover file is harmless. */
+/**
+ * Every photo the user has uploaded, for when the account goes away: the files
+ * are public, so none may stay behind. Throws if it can't be sure of that.
+ */
+export async function deleteAllAvatarFiles(userId: string): Promise<void> {
+  const storage = getSupabaseAdmin().storage.from(AVATAR_BUCKET);
+
+  const { data: files, error: listError } = await storage.list(userId, { limit: 1000 });
+  if (listError) throw new Error(`[profilePhoto] could not list uploads: ${listError.message}`);
+  if (files.length === 0) return;
+
+  const { error } = await storage.remove(files.map((file) => `${userId}/${file.name}`));
+  if (error) throw new Error(`[profilePhoto] could not delete uploads: ${error.message}`);
+}
+
+/** Best-effort cleanup of a replaced upload -- a leftover file goes with the account. */
 export async function deleteAvatarFile(path: string | null): Promise<void> {
   if (!path) return;
   const { error } = await getSupabaseAdmin().storage.from(AVATAR_BUCKET).remove([path]);

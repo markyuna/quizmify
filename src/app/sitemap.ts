@@ -6,7 +6,7 @@ import { CATEGORIES } from "@/lib/categories";
 import { getSiteUrl } from "@/lib/site";
 
 /** Public pages with a single address. */
-const OTHER_PATHS = ["/upgrade", "/contact", "/cgu-cgv", "/confidentialite", "/mentions-legales"];
+const OTHER_PATHS = ["/upgrade"];
 
 // No `lastModified`: we don't track it, and search engines stop trusting a
 // date that changes on every request.

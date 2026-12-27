@@ -35,23 +35,63 @@
     "admin": "Administración"
   },
   "Footer": {
+    "ariaLabel": "Enlaces del sitio",
     "rights": "Quizmify — Marcos Suarez Romero (EI)",
+    "groups": {
+      "play": "Jugar",
+      "help": "Quizmify",
+      "legal": "Información legal"
+    },
+    "games": "Todos los juegos",
+    "categories": "Categorías",
+    "dailyChallenge": "Desafío del día",
     "about": "Acerca de",
+    "pro": "Plan Pro",
+    "contact": "Contacto",
     "mentionsLegales": "Aviso legal",
     "confidentialite": "Política de privacidad",
-    "cguCgv": "Términos de uso y venta",
-    "contact": "Contacto"
+    "cguCgv": "Términos de uso y venta"
   },
   "ContactPage": {
     "title": "Contacto",
+    "subtitle": "¿Una pregunta, un problema, una idea? Escribinos y te respondemos por email.",
+    "topicLabel": "¿Sobre qué nos escribís?",
+    "topics": {
+      "question": "Una pregunta",
+      "payment": "Un pago",
+      "bug": "Un error",
+      "account": "Mi cuenta y mis datos",
+      "idea": "Una idea"
+    },
+    "hints": {
+      "question": "Sobre un juego, las Neuronas, los niveles o cualquier otro tema.",
+      "payment": "Indicá el email de tu cuenta de Quizmify y la fecha de la compra: así la encontramos más rápido.",
+      "bug": "Contanos en qué página pasó. Si es una pregunta de un quiz, copiá su texto.",
+      "account": "Podés cambiar tus ajustes o eliminar tu cuenta desde la página <account>Mi cuenta</account>.",
+      "idea": "Un tema, un juego o una mejora que te gustaría ver."
+    },
     "name": "Nombre",
     "email": "Email",
-    "subject": "Asunto",
     "message": "Mensaje",
     "submit": "Enviar",
-    "sending": "Enviando...",
-    "success": "Mensaje enviado correctamente",
-    "error": "Error al enviar el mensaje"
+    "sending": "Enviando…",
+    "errors": {
+      "messageTooShort": "Escribí al menos 10 caracteres.",
+      "messageTooLong": "El mensaje es demasiado largo: 2000 caracteres como máximo.",
+      "invalid": "Revisá el formulario: uno de los campos no es válido.",
+      "blocked": "Tu mensaje no se envió: se tomó por un envío automático.",
+      "tooMany": "Demasiados mensajes en poco tiempo. Probá de nuevo en unos minutos.",
+      "failed": "Tu mensaje no se envió. Sigue en el formulario: podés intentarlo de nuevo.",
+      "writeInstead": "También podés escribir a <address></address>."
+    },
+    "sentTitle": "¡Mensaje enviado!",
+    "sentText": "Te responderemos a {email}.",
+    "backHome": "Volver al inicio",
+    "writeAgain": "Escribir otro mensaje"
+  },
+  "LegalPage": {
+    "contents": "Índice",
+    "related": "Más información"
   },
   "MorpionPage": {
     "title": "Morpión",
@@ -1783,15 +1823,37 @@
   },
   "About": {
     "title": "Acerca de Quizmify",
-    "intro": "Descubre cómo Quizmify está transformando la forma en que las personas aprenden a través de la generación de quizzes potenciada por IA y el seguimiento inteligente del desempeño.",
-    "descriptionEnglish": "Quizmify is an AI-powered quiz platform that generates quizzes on any topic in seconds, tracks your performance, and turns your mistakes into practice opportunities.",
-    "descriptionSpanish": "Quizmify es una plataforma de quizzes potenciada por IA que genera preguntas sobre cualquier tema en segundos, registra tu desempeño y convierte tus errores en oportunidades de práctica.",
-    "dataUsageTitle": "Cómo usamos tus datos",
-    "dataUsageDesc": "Quizmify procesa tus respuestas de quiz y datos de aprendizaje para personalizar tu experiencia y mejorar la plataforma. Tus datos se utilizan para:",
-    "dataPoint1": "Generar quizzes personalizados adaptados a tu nivel de aprendizaje e intereses",
-    "dataPoint2": "Registrar tus métricas de desempeño y progreso a lo largo del tiempo",
-    "dataPoint3": "Identificar temas donde necesitas más práctica y crear sesiones de revisión específicas",
-    "dataPoint4": "Mejorar nuestros modelos de IA para proporcionar una mejor generación de preguntas y recomendaciones"
+    "subtitle": "Quizzes sobre todo lo que te interesa.",
+    "intro": "Quizmify crea en segundos un quiz sobre el tema que elijas, con ayuda de la inteligencia artificial. Jugás, entendés tus errores gracias a las explicaciones y ves tu progreso partida tras partida.",
+    "createQuiz": "Crear un quiz",
+    "seeGames": "Ver los juegos",
+    "featuresTitle": "Qué podés hacer",
+    "features": {
+      "quizzes": {
+        "title": "Crear un quiz sobre cualquier tema",
+        "text": "Escribí un tema, elegí la dificultad y jugá. Las preguntas las escribe una IA y pueden contener errores: si ves uno, avisanos."
+      },
+      "games": {
+        "title": "Jugar todos los días",
+        "text": "La palabra, la foto y el cálculo del día son gratis, incluso sin cuenta."
+      },
+      "mistakes": {
+        "title": "Aprender de tus errores",
+        "text": "Cada respuesta tiene su explicación y podés volver a jugar las preguntas que fallaste."
+      },
+      "friends": {
+        "title": "Desafiar a tus amigos",
+        "text": "Compartí un quiz terminado: tus amigos responden las mismas preguntas y ves quién gana."
+      }
+    },
+    "dataTitle": "Cómo usamos tus datos",
+    "data": {
+      "questions": "Para crear un quiz, el tema que escribís se envía a OpenAI, que redacta las preguntas.",
+      "progress": "Tus respuestas y puntajes sirven para calcular tu nivel, tu racha y tus estadísticas.",
+      "suggestions": "Tus partidas también sirven para sugerirte temas y preguntas para repasar.",
+      "ads": "No se instala ninguna cookie publicitaria."
+    },
+    "more": "Todo está explicado en la <privacy>política de privacidad</privacy>. El <legal>aviso legal</legal> dice quién edita el sitio, y podés <contact>escribirnos</contact> por cualquier duda."
   },
   "TrafficOptOut": {
     "label": "Medición de audiencia en este navegador",
@@ -2090,7 +2152,7 @@
     },
     "about": {
       "title": "Sobre Quizmify | Generador de quizzes con IA",
-      "description": "Descubre Quizmify, una plataforma con IA que genera quizzes personalizados y sigue tu progreso."
+      "description": "Descubrí Quizmify, una plataforma con IA que genera quizzes personalizados y sigue tu progreso."
     },
     "login": {
       "title": "Iniciar sesión"
@@ -2156,7 +2218,8 @@
       "description": "Aviso legal de Quizmify."
     },
     "cgu": {
-      "title": "Términos y condiciones"
+      "title": "Términos y condiciones",
+      "description": "Términos de uso y venta de Quizmify: el servicio, el plan Pro, el pago y los reembolsos."
     },
     "confidentialite": {
       "title": "Política de privacidad",
@@ -2177,7 +2240,8 @@
       "description": "Escribí un tema y recibí un crucigrama creado para vos, con tres niveles de dificultad."
     },
     "contact": {
-      "title": "Contacto"
+      "title": "Contacto",
+      "description": "Escribile a Quizmify: una pregunta, un pago, un error en un quiz o una idea. Respondemos por email."
     },
     "wordOfDay": {
       "title": "Palabra del día: adivinala en 6 intentos",

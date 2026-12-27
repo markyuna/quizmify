@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { CircleAlert, Loader2, Zap } from "lucide-react";
 
+import Link from "@/components/LocaleLink";
 import { Button } from "@/components/ui/button";
 import { usePageRestored } from "@/hooks/usePageRestored";
 import { authPath } from "@/lib/callbackUrl";
@@ -82,9 +83,9 @@ export default function ProCheckout({ price }: { price: string }) {
         />
         <span className="min-w-0 text-pretty">
           {t("acceptPrefix")}{" "}
-          <a href="/cgu-cgv" target="_blank" className="font-semibold text-white underline underline-offset-2">
+          <Link href="/cgu-cgv" target="_blank" className="font-semibold text-white underline underline-offset-2">
             {t("termsOfSale")}
-          </a>{" "}
+          </Link>{" "}
           {t("waiverText")}
         </span>
       </label>

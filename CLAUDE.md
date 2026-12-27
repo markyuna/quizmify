@@ -227,6 +227,14 @@ One player against the clock, chosen on `/quiz` (`?mode=party` turns it on, whic
 - **Neuron ledger**: a new `NeuronTransactionType` needs its label in `NeuronHistoryList.tsx`, or it doesn't compile. Dates use `User.timezone`.
 - On/off settings on `/account` use `SettingSwitch` (`src/components/account/`).
 
+### Contact, legal and about pages
+
+`/contact`, `/mentions-legales`, `/confidentialite`, `/cgu-cgv` and `/about` share `PlayerPageHeader`, `DASHBOARD_CARD` surfaces and one narrow column. All have an address per language.
+
+- **Contact** (`ContactForm.tsx`, `/api/contact`, schema in `src/schemas/form/contact.ts`): the sender picks a topic (`CONTACT_TOPICS`), which another page can choose with `/contact?topic=payment`. **A message that didn't go out is never reported as sent**, not even to a suspected bot: the form keeps the text and shows the public address (`PUBLIC_CONTACT_EMAIL`). The hidden anti-bot field stays out of the form's own validation and has a name browsers don't autofill. `contactLimit.ts` counts in memory, so nothing about the sender is stored, as the privacy policy says. The email's `replyTo` is the sender.
+- **Legal texts** live in `src/content/legal/` and `LegalPage.tsx` lays them out: numbered index from 6 sections, `list: "labelled"` for "Label: text" bullets, web and email addresses turned into links. Change the "updated" date with the text.
+- **Deleting an account** removes its uploaded photos first (`deleteAllAvatarFiles()`) and stops if it can't: they are public files that nothing leads to afterwards. Anything new stored outside the database for a player must be deleted there too.
+
 ### Homepage layout
 
 `src/app/page.tsx`, in order: Hero (with the topic search) → daily challenge + community → games → categories → topics → why Quizmify → mascot CTA.
