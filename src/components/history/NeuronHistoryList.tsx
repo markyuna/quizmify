@@ -100,7 +100,7 @@ export default async function NeuronHistoryList({
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold leading-5 text-slate-900 dark:text-white">
-                  {t(TYPE_LABEL_KEY[row.type])}
+                  {t(row.type === "purchase" && !isCredit ? "typePackReturn" : TYPE_LABEL_KEY[row.type])}
                 </span>
                 <span className="block text-xs leading-4 text-slate-600 [overflow-wrap:anywhere] dark:text-slate-300">
                   {[dateFormat.format(row.createdAt), source(row)].filter(Boolean).join(" · ")}

@@ -56,6 +56,7 @@ export async function sendPurchaseConfirmation(
           refundDays={NEURON_PACK_REFUND_DAYS}
           href={neurons === null ? `${site}/dashboard` : `${site}/games`}
           termsHref={`${site}${localizePath("/cgu-cgv", locale)}`}
+          returnHref={neurons === null ? null : `${site}/history?tab=neurons`}
         />
       ),
     });

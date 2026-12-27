@@ -97,6 +97,19 @@ export function alertNewSignup(name: string | null | undefined): void {
   });
 }
 
+export function alertPackReturn(name: string | null, neurons: number, price: string, sent: boolean): void {
+  later(() =>
+    alertAdmins(
+      ({ packReturn }) => ({
+        title: packReturn.title,
+        body: packReturn.body(formatPublicPlayerName(name), neurons, price, sent),
+      }),
+      "/admin/users",
+      "admin-pack-return"
+    )
+  );
+}
+
 export function alertProPayment(name: string | null): void {
   later(() =>
     alertAdmins(

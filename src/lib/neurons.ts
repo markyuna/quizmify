@@ -200,7 +200,8 @@ export async function creditNeuronsForPurchase(
       return { credited: false };
     }
 
-    if (purchase.status === "completed") {
+    // Also "refunding" and "refunded": a late retry must not credit them again.
+    if (purchase.status !== "pending") {
       return { credited: false, userId: purchase.userId, neuronAmount: purchase.neuronAmount };
     }
 
