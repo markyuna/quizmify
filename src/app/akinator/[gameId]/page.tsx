@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { Loader2 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { authPath } from "@/lib/callbackUrl";
 import { getBlurLevel } from "@/lib/akinator/characters";
 import { useToast } from "@/components/ui/use-toast";
 import { Button } from "@/components/ui/button";
@@ -72,12 +73,12 @@ export default function AkinatorGamePage() {
 
   useEffect(() => {
     if (sessionStatus === "unauthenticated") {
-      router.push("/login");
+      router.replace(authPath("/login", `/akinator/${gameId}`));
       return;
     }
     if (sessionStatus !== "authenticated") return;
     load().finally(() => setLoading(false));
-  }, [sessionStatus, router, load]);
+  }, [sessionStatus, router, load, gameId]);
 
   const verdictLabel = (v: Verdict) =>
     v === "yes" ? t("verdictYes") : v === "no" ? t("verdictNo") : t("verdictPartial");

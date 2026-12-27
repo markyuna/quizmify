@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 
 import FinishedQuizGuard from "@/components/FinishedQuizGuard";
 import QuizGame from "@/components/quiz-game/QuizGame";
+import { authPath } from "@/lib/callbackUrl";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 
@@ -22,12 +23,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function KahootPage({ params }: KahootPageProps) {
   const session = await getAuthSession();
+  const { gameId } = await params;
 
   if (!session?.user?.id) {
-    redirect("/");
+    redirect(authPath("/login", `/play/kahoot/${gameId}`));
   }
-
-  const { gameId } = await params;
 
   if (!gameId) {
     redirect("/quiz");

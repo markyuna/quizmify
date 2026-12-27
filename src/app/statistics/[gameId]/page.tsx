@@ -7,6 +7,7 @@ import RelatedTopics from "@/components/results/RelatedTopics";
 import ResultActions from "@/components/results/ResultActions";
 import ScoreSummary from "@/components/results/ScoreSummary";
 import QuestionsList from "@/components/statistics/QuestionsList";
+import { authPath } from "@/lib/callbackUrl";
 import { getChallengeIdMadeFrom, getChallengeIdOfGame } from "@/lib/challenge";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
@@ -31,12 +32,11 @@ export default async function StatisticsPage({
 }: StatisticsPageProps) {
   const session = await getAuthSession();
   const t = await getTranslations("Statistics");
+  const { gameId } = await params;
 
   if (!session?.user?.id) {
-    redirect("/");
+    redirect(authPath("/login", `/statistics/${gameId}`));
   }
-
-  const { gameId } = await params;
 
   if (!gameId) {
     redirect("/quiz");

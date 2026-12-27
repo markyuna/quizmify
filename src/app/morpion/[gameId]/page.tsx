@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
+import { authPath } from "@/lib/callbackUrl";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/components/ui/use-toast";
 import GameResult, { type GameResultTone } from "@/components/games/GameResult";
@@ -66,8 +67,8 @@ export default function MorpionGamePage() {
   // Only once the session has resolved: status starts as "loading" on every
   // full page load, for signed-in users too.
   useEffect(() => {
-    if (sessionStatus === "unauthenticated") router.push("/login");
-  }, [sessionStatus, router]);
+    if (sessionStatus === "unauthenticated") router.replace(authPath("/login", `/morpion/${gameId}`));
+  }, [sessionStatus, router, gameId]);
 
   // Keyed on the user id, not on status: the idle-timeout hook's update()
   // calls flip status back to "loading" now and then, and a refetch each time
