@@ -308,6 +308,7 @@ Server code that needs the current locale outside of a React tree (e.g. `/api/ga
 - **UI components**: shadcn/ui primitives in `src/components/ui/`. Custom components in `src/components/` and `src/components/dashboard/`.
 - **Styling**: Tailwind CSS v4 (PostCSS plugin, no `tailwind.config.js`).
 - **Animations**: Framer Motion.
+- **Halos in the background**: the `glow` utility (`globals.css`), never `blur-3xl` on a coloured disc. Safari redraws a blurred element wrongly when only part of the page changes: pressing a button left a dark rectangle behind it.
 - **Forms**: react-hook-form + Zod via `@hookform/resolvers`.
 - **Data fetching**: TanStack Query v5 for client-side fetching in quiz play components.
 - **Theme**: custom `ThemeProvider.tsx` (`src/components/ThemeProvider.tsx`) — no `next-themes` dependency. `defaultTheme = "dark"`. Toggles the `dark` class + `colorScheme` on `document.documentElement`, persists to `localStorage`, and syncs across tabs via the `storage` event; a blocking inline script in `layout.tsx` applies the class before hydration to avoid a flash of the wrong theme.

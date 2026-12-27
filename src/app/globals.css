@@ -396,6 +396,26 @@ body {
   }
 }
 
+/* A soft round halo in the element's text colour, as wide as its box. Drawn as
+   a gradient with the profile of a blurred disc, never with `blur-*`: when
+   only part of the page is redrawn (a button being pressed), Safari blurs just
+   that part, without what surrounds it, and leaves a dark rectangle there. */
+@utility glow {
+  background-image: radial-gradient(
+    closest-side,
+    currentColor,
+    color-mix(in srgb, currentColor 98%, transparent) 15%,
+    color-mix(in srgb, currentColor 91%, transparent) 30%,
+    color-mix(in srgb, currentColor 78%, transparent) 40%,
+    color-mix(in srgb, currentColor 59%, transparent) 50%,
+    color-mix(in srgb, currentColor 37%, transparent) 60%,
+    color-mix(in srgb, currentColor 18%, transparent) 70%,
+    color-mix(in srgb, currentColor 7%, transparent) 80%,
+    color-mix(in srgb, currentColor 2%, transparent) 90%,
+    transparent
+  );
+}
+
 /* Shared interaction feedback. In the components layer, so a utility on the
    element still wins (e.g. `absolute` over .sheen's `relative`). Uses the standalone `translate`/`scale` properties,
    leaving `transform` free for the reveal animation below. */
