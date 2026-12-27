@@ -40,6 +40,7 @@ type QuizCreationProps = {
   // validated against quizCreationSchema by /quiz/page.tsx.
   difficultyParam?: QuizCreationInput["difficulty"];
   amountParam?: number;
+  partyModeParam?: boolean;
   isGuest: boolean;
   // As known when the page was rendered; re-checked on mount below.
   initialIsPro: boolean;
@@ -82,6 +83,7 @@ export default function QuizCreation({
   categoryParam = "",
   difficultyParam,
   amountParam,
+  partyModeParam = false,
   isGuest,
   initialIsPro,
   topicSuggestionsPromise,
@@ -109,8 +111,8 @@ export default function QuizCreation({
   // creation) -- not part of quizCreationSchema, so it isn't sent to the
   // backend and doesn't affect how the game/questions are generated.
   // Mutually exclusive with puzzleMode: party mode always lands on the
-  // Kahoot-style screen, which doesn't render the puzzle reveal.
-  const [partyMode, setPartyMode] = React.useState(false);
+  // party screen, which doesn't render the puzzle reveal.
+  const [partyMode, setPartyMode] = React.useState(partyModeParam && !isGuest);
   const [selectedCategorySlug, setSelectedCategorySlug] = React.useState("");
   // True only while selectedCategorySlug came from the similarity fallback
   // below, not a real catalog match or a manual pick -- drives the
@@ -312,7 +314,7 @@ export default function QuizCreation({
       setFinished(true);
 
       const destination =
-        partyMode && !puzzleMode ? `/play/kahoot/${data.gameId}` : `/play/mcq/${data.gameId}`;
+        partyMode && !puzzleMode ? `/play/party/${data.gameId}` : `/play/mcq/${data.gameId}`;
       navigationTimeoutRef.current = setTimeout(() => {
         router.push(destination);
       }, 800);

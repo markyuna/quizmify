@@ -27,6 +27,7 @@ export default function ChatBubble({ restoreFocus, onPreload }: Props) {
     <button
       ref={buttonRef}
       type="button"
+      data-chat-bubble
       onClick={open}
       onPointerEnter={onPreload}
       onFocus={onPreload}

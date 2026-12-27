@@ -4,6 +4,7 @@ import * as React from "react";
 import { useTranslations } from "next-intl";
 import { Timer, Trophy } from "lucide-react";
 
+import QuizProgress from "@/components/quiz-play/QuizProgress";
 import { cn, formatClock } from "@/lib/utils";
 
 type QuizPlayHeaderProps = {
@@ -71,29 +72,13 @@ export default function QuizPlayHeader({
         </div>
       </div>
 
-      <div
-        role="progressbar"
-        aria-label={t("question")}
-        aria-valuemin={1}
-        aria-valuemax={totalQuestions}
-        aria-valuenow={questionIndex + 1}
-        className="mt-2.5 flex gap-1"
-      >
-        {Array.from({ length: totalQuestions }, (_, index) => (
-          <span
-            key={index}
-            className={cn(
-              "h-1.5 min-w-0 flex-1 rounded-full transition-colors duration-300",
-              results[index] === true
-                ? "bg-emerald-500"
-                : results[index] === false
-                  ? "bg-rose-500"
-                  : index === questionIndex
-                    ? "bg-gradient-to-r from-violet-500 to-cyan-500"
-                    : "bg-slate-200 dark:bg-white/10"
-            )}
-          />
-        ))}
+      <div className="mt-2.5">
+        <QuizProgress
+          label={t("question")}
+          questionIndex={questionIndex}
+          totalQuestions={totalQuestions}
+          results={results}
+        />
       </div>
 
       {timeLeft && (

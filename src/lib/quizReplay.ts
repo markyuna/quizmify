@@ -3,7 +3,7 @@ import { PEINTRE_CHALLENGE_SLUG } from "@/lib/peintre/config";
 
 /**
  * "Rejouer" link for a finished MCQ game: back to /quiz with the same topic,
- * category, difficulty and question count prefilled, so a replay doesn't
+ * category, difficulty, question count (and party mode) prefilled, so a replay doesn't
  * silently fall back to QuizCreation's defaults (easy, 5 questions, no
  * category scope). The questions themselves are always fresh -- /api/game
  * excludes everything this player already saw on the topic (see
@@ -11,7 +11,8 @@ import { PEINTRE_CHALLENGE_SLUG } from "@/lib/peintre/config";
  */
 export function buildQuizReplayHref(
   game: Pick<Game, "topic" | "categorySlug" | "difficulty" | "plannedQuestionCount">,
-  servedQuestionCount: number
+  servedQuestionCount: number,
+  { partyMode = false }: { partyMode?: boolean } = {}
 ): string {
   if (game.categorySlug === PEINTRE_CHALLENGE_SLUG) return "/peintre";
 
@@ -21,5 +22,6 @@ export function buildQuizReplayHref(
   // An adaptive game only holds its first batch until next-batch runs, so
   // plannedQuestionCount is the real requested amount when it's set.
   params.set("amount", String(game.plannedQuestionCount ?? servedQuestionCount));
+  if (partyMode) params.set("mode", "party");
   return `/quiz?${params.toString()}`;
 }

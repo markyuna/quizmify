@@ -5,7 +5,7 @@ import { splitLocale } from "@/i18n/localized-paths";
 /** Routes whose next segment is a record id (a game, or a user to add). */
 const ID_ROUTES = [
   "/play/mcq",
-  "/play/kahoot",
+  "/play/party",
   "/statistics",
   "/crucigrama",
   "/puzzle-du-jour",

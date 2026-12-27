@@ -1,7 +1,7 @@
 /**
  * Per-tab marker for "this game was already submitted", read by
  * FinishedQuizGuard. Needed on top of the server-side `timeEnded` redirect in
- * /play/mcq and /play/kahoot because browser back/forward reuses the page's
+ * /play/mcq and /play/party because browser back/forward reuses the page's
  * cached RSC payload from the client cache without a server round-trip -- so
  * after finishing a quiz and visiting /statistics, "Back" would otherwise
  * remount the play component from that stale payload, at question 1.

@@ -193,11 +193,21 @@ What the boards share, so a change to one doesn't undo it:
 
 ### Quiz screens
 
-Creation (`/quiz`, `QuizCreation.tsx`), play and result (`/play/mcq/[gameId]`, `MCQ.tsx`) and statistics (`/statistics/[gameId]`). Party mode (`/play/kahoot/[gameId]`, `src/components/quiz-game/`) has its own screens.
+Creation (`/quiz`, `QuizCreation.tsx`), play and result (`/play/mcq/[gameId]`, `MCQ.tsx`) and statistics (`/statistics/[gameId]`). Party mode (`/play/party/[gameId]`) has its own play screen, below.
 
 - **Pinned action bars** ("Generate" below `lg`, "Next" on phones): mark the element with `data-bottom-bar="lg"|"sm"` and give it `h-[var(--bottom-bar-height)]`; `globals.css` then makes the page leave room for it and moves the chat bubble above it. It must be outside any `backdrop-blur` ancestor, which would capture its `fixed` position, and `sticky` doesn't work here (`body` is `overflow-x: hidden`).
 - **Result and statistics share** `src/components/results/`: `ScoreSummary` (score ring), `ResultActions` (three labelled actions, the rest as icons) and `RelatedTopics` (server component: up to 3 topics of the same category, `getRelatedTopics()`, never calls OpenAI). `/quiz/mistakes` creates a game when opened, so links to it need `prefetch={false}`.
 - After an answer `MCQ.tsx` scrolls the feedback into view, clear of the bar. Anything rendered from the current time must start from a fixed value (see `now`) or hydration breaks.
+- `QuizRewards` (XP, level, free limit, Neurons) and `QuizCelebrations` (level up, trophy) show what `/api/quiz/submit` answered, in both modes.
+
+### Party mode
+
+One player against the clock, chosen on `/quiz` (`?mode=party` turns it on, which is what "play again" uses). Screens in `src/components/party/`, pace in `src/hooks/usePartyGame.ts`, rules in `src/lib/partyMode.ts` (tested). Points are for show: XP comes from `/api/quiz/submit` like any quiz. Never call it "Kahoot" in a text: it's someone else's brand.
+
+- **Pace**: 3-2-1, then each question. A right answer moves on by itself; a wrong one or a timeout waits for "next" with the explanation.
+- **The clock, the question and its four answers fit on a phone without scrolling** (from 320×568): keep new things off that screen. The chat bubble hides there (`data-hide-chat-bubble`), and each colour keeps a 4.5 contrast with its text.
+- **Nothing gets lost**: the answers are kept in localStorage (`partyProgress.ts`) until the server has saved the game, so a reload goes on, or saves again. The final save also resends the answers `/api/checkAnswer` didn't get.
+- **Sounds** (`partySounds.ts`) are made with Web Audio: no files. Muted per device.
 
 ### Dashboard
 

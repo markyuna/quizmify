@@ -761,7 +761,7 @@
     "timedModeLabel": "Contre la montre",
     "timedModeDesc": "20s par question, avec un bonus d'XP de vitesse",
     "partyModeLabel": "Mode fête",
-    "partyModeDesc": "Couleurs, séries et confettis façon Kahoot",
+    "partyModeDesc": "Compte à rebours, points, séries et confettis",
     "puzzleModeLabel": "Mode puzzle",
     "puzzleModeDesc": "Chaque bonne réponse révèle une pièce d'une image du sujet",
     "puzzleModeProBadge": "Pro",
@@ -1746,18 +1746,24 @@
     "loggedOutTitle": "Déconnecté",
     "loggedOutBody": "Vous avez été déconnecté en raison d'inactivité."
   },
-  "KahootQuiz": {
-    "title": "Score final",
-    "pointsLabel": "points",
-    "accuracyLabel": "Précision",
-    "correctLabel": "Correctes",
+  "PartyMode": {
+    "name": "Mode fête",
+    "getReady": "Préparez-vous !",
+    "resuming": "On reprend où vous en étiez",
+    "rules": "{seconds} secondes par question. Plus vous répondez vite, plus vous marquez de points.",
+    "correct": "Bonne réponse !",
+    "pointsWon": "+{points} points",
+    "streakBonus": "{count} à la suite ! La prochaine vaut ×{multiplier, number}",
+    "seeResult": "Voir le résultat",
+    "pointsLabel": "Points",
+    "streakLabel": "Bonnes réponses à la suite",
     "bestStreakLabel": "Meilleure série",
-    "summaryTitle": "Résumé des questions",
-    "playAgain": "Rejouer",
-    "questionAbbrev": "Q",
-    "saving": "Enregistrement de vos résultats...",
-    "neuronsBatchProgress": "+{correctAnswers} bonnes réponses vers vos prochains 50 Neurones ({correctTowardNext}/10)",
-    "neuronsBatchEarned": "Vous avez gagné {neuronsEarned} Neurones ! ({correctTowardNext}/10 vers votre prochain lot)"
+    "saveFailedTitle": "Votre résultat n'est pas encore enregistré",
+    "saveFailedText": "Vérifiez votre connexion et réessayez : vos réponses sont gardées sur cet appareil.",
+    "retry": "Réessayer",
+    "finishHere": "Terminer ici",
+    "turnSoundOn": "Activer le son",
+    "turnSoundOff": "Couper le son"
   },
   "ProStatus": {
     "activePermanent": "Pro actif",
@@ -2159,8 +2165,8 @@
     "mcq": {
       "title": "Quiz QCM"
     },
-    "kahoot": {
-      "title": "Mode Kahoot"
+    "party": {
+      "title": "Mode fête"
     },
     "peintre": {
       "title": "Qui est le peintre ? Quiz de tableaux célèbres",

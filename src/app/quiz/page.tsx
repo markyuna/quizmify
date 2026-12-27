@@ -42,6 +42,8 @@ type QuizPageProps = {
     // replay keeps the previous game's settings.
     difficulty?: string;
     amount?: string;
+    // "party" when the replayed game was played in party mode.
+    mode?: string;
   }>;
 };
 
@@ -59,7 +61,7 @@ export default async function QuizPage({ searchParams }: QuizPageProps) {
     redirect("/upgrade?limit=true");
   }
 
-  const { topic, category, difficulty, amount } = await searchParams;
+  const { topic, category, difficulty, amount, mode } = await searchParams;
 
   const topicParam =
     typeof topic === "string" && topic !== "undefined" && topic !== "null"
@@ -83,6 +85,7 @@ export default async function QuizPage({ searchParams }: QuizPageProps) {
       categoryParam={categoryParam}
       difficultyParam={parsedDifficulty.success ? parsedDifficulty.data : undefined}
       amountParam={parsedAmount.success ? parsedAmount.data : undefined}
+      partyModeParam={mode === "party"}
       isGuest={!userId}
       initialIsPro={isPro}
       // Not awaited: streamed into the form, which doesn't wait for it.

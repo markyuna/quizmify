@@ -5,11 +5,16 @@ import type { Question } from "@/generated/prisma/client";
 import { TIMEOUT_ANSWER_SENTINEL } from "@/lib/timedMode";
 import { cn } from "@/lib/utils";
 
+export type ReviewedQuestion = Pick<
+  Question,
+  "id" | "question" | "answer" | "explanation" | "userAnswer" | "isCorrect"
+>;
+
 type QuestionsListProps = {
-  questions: Question[];
+  questions: ReviewedQuestion[];
 };
 
-type NumberedQuestion = { question: Question; number: number };
+type NumberedQuestion = { question: ReviewedQuestion; number: number };
 
 /**
  * The review of a finished quiz: the mistakes first, open, with the right
@@ -100,7 +105,7 @@ function QuestionRows({ items }: { items: NumberedQuestion[] }) {
                 {!isCorrect && (
                   <div>
                     <dt className="inline text-slate-500 dark:text-slate-400">{t("yourAnswer")}: </dt>
-                    <dd className={cn("inline font-medium", isWrong && "text-rose-600 dark:text-rose-400")}>
+                    <dd className={cn("inline font-medium", isWrong && "text-rose-700 dark:text-rose-400")}>
                       {q.userAnswer && q.userAnswer !== TIMEOUT_ANSWER_SENTINEL ? q.userAnswer : "-"}
                     </dd>
                   </div>
