@@ -35,32 +35,34 @@ export default function HeroSection({ isAuthenticated, popularTopics }: HeroSect
       {/* No top padding: layout.tsx's <main> already clears the fixed
           Navbar. z-20 keeps the search suggestions above the next section. */}
       <section className="relative isolate z-20 lg:py-4">
-        {/* Background depth: subtle dot grid + slow-drifting blurred blobs,
-            all behind the content and never competing with it. */}
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <div
-            className="absolute inset-0 opacity-40 dark:opacity-[0.12]"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle, rgba(100,116,139,0.35) 1px, transparent 1px)",
-              backgroundSize: "28px 28px",
-            }}
-          />
-          <motion.div
-            animate={{ x: [0, 30, 0], y: [0, 18, 0] }}
-            transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-violet-400/20 blur-3xl dark:bg-violet-500/20"
-          />
-          <motion.div
-            animate={{ x: [0, -25, 0], y: [0, 22, 0] }}
-            transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute right-10 top-24 h-72 w-72 rounded-full bg-cyan-400/20 blur-3xl dark:bg-cyan-500/20"
-          />
-          <motion.div
-            animate={{ x: [0, 20, 0], y: [0, -18, 0] }}
-            transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute bottom-0 left-10 h-72 w-72 rounded-full bg-fuchsia-400/15 blur-3xl dark:bg-fuchsia-500/15"
-          />
+        {/* Background depth: subtle dot grid + slow-drifting halos, all behind
+            the content and never competing with it. */}
+        <div
+          className="pointer-events-none absolute inset-0 -z-10 opacity-40 dark:opacity-[0.12]"
+          style={{
+            backgroundImage: "radial-gradient(circle, rgba(100,116,139,0.35) 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
+          }}
+        />
+        {/* As wide as the window and clipped there: the halos are wider than a phone. */}
+        <div className="pointer-events-none absolute -inset-x-[calc(50vw-50%)] inset-y-0 -z-10 [overflow-x:clip]">
+          <div className="relative mx-auto h-full max-w-7xl">
+            <motion.div
+              animate={{ x: [0, 30, 0], y: [0, 18, 0] }}
+              transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+              className="glow absolute -top-30 left-1/2 h-132 w-132 -translate-x-1/2 text-violet-400/18 dark:text-violet-500/18"
+            />
+            <motion.div
+              animate={{ x: [0, -25, 0], y: [0, 22, 0] }}
+              transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+              className="glow absolute -right-16 -top-6 h-132 w-132 text-cyan-400/18 dark:text-cyan-500/18"
+            />
+            <motion.div
+              animate={{ x: [0, 20, 0], y: [0, -18, 0] }}
+              transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+              className="glow absolute -bottom-30 -left-16 h-132 w-132 text-fuchsia-400/14 dark:text-fuchsia-500/14"
+            />
+          </div>
         </div>
 
         <motion.div

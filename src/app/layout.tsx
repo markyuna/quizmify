@@ -125,9 +125,9 @@ export default async function RootLayout({
                     <div className="relative isolate flex min-h-screen flex-col app-shell:h-full app-shell:min-h-0 app-shell:overflow-hidden">
                       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
                         <div className="absolute inset-0 bg-background" />
-                        <div className="absolute left-[-10%] top-0 h-[420px] w-[420px] rounded-full bg-violet-500/15 blur-3xl" />
-                        <div className="absolute right-[-10%] top-[10%] h-[360px] w-[360px] rounded-full bg-cyan-500/15 blur-3xl" />
-                        <div className="absolute bottom-[-10%] left-1/2 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-fuchsia-500/10 blur-3xl" />
+                        <div className="glow absolute left-[calc(-10%-160px)] top-[-160px] h-[740px] w-[740px] text-violet-500/15" />
+                        <div className="glow absolute right-[calc(-10%-129px)] top-[calc(10%-129px)] h-[618px] w-[618px] text-cyan-500/15" />
+                        <div className="glow absolute bottom-[calc(-10%-160px)] left-1/2 h-[740px] w-[740px] -translate-x-1/2 text-fuchsia-500/10" />
                         <div className="grid-overlay absolute inset-0 opacity-30 dark:opacity-20" />
                         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/80" />
                       </div>

@@ -43,7 +43,7 @@ export default async function DailyChallengeBand({
       )}
     >
       <div
-        className="pointer-events-none absolute -right-10 -top-10 -z-10 h-32 w-32 rounded-full bg-amber-400/25 blur-3xl"
+        className="glow pointer-events-none absolute -right-34 -top-34 -z-10 h-80 w-80 text-amber-400/10"
         aria-hidden="true"
       />
       <div className="min-w-0">
