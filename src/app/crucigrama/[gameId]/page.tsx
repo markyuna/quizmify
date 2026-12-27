@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 import CrucigramaBoard from "@/components/CrucigramaBoard";
+import { authPath } from "@/lib/callbackUrl";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 import { toClientCrossword, type CrosswordLayout } from "@/lib/crucigrama/grid";
@@ -17,10 +18,9 @@ export default async function CrucigramaGamePage({
 }: {
   params: Promise<{ gameId: string }>;
 }) {
-  const session = await getAuthSession();
-  if (!session?.user?.id) redirect("/login");
+  const [session, { gameId }] = await Promise.all([getAuthSession(), params]);
+  if (!session?.user?.id) redirect(authPath("/login", `/crucigrama/${gameId}`));
 
-  const { gameId } = await params;
   const game = await prisma.crucigramaGame.findUnique({ where: { id: gameId } });
   if (!game || game.userId !== session.user.id) redirect("/crucigrama");
 

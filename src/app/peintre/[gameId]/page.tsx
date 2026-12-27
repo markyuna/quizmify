@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 import PeintreGameBoard from "@/components/PeintreGameBoard";
+import { authPath } from "@/lib/callbackUrl";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 
@@ -16,10 +17,9 @@ export default async function PeintreGamePage({
 }: {
   params: Promise<{ gameId: string }>;
 }) {
-  const session = await getAuthSession();
-  if (!session?.user?.id) redirect("/login");
+  const [session, { gameId }] = await Promise.all([getAuthSession(), params]);
+  if (!session?.user?.id) redirect(authPath("/login", `/peintre/${gameId}`));
 
-  const { gameId } = await params;
   const game = await prisma.peintreGame.findUnique({ where: { id: gameId } });
   if (!game || game.userId !== session.user.id) redirect("/peintre");
 

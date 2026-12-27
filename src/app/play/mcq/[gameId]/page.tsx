@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import FinishedQuizGuard from "@/components/FinishedQuizGuard";
 import MCQ from "@/components/MCQ";
 import RelatedTopics from "@/components/results/RelatedTopics";
+import { authPath } from "@/lib/callbackUrl";
 import { getChallengeIdOfGame } from "@/lib/challenge";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
@@ -30,11 +31,12 @@ export default async function MCQPage({ params }: MCQPageProps) {
   const userId = session?.user?.id ?? null;
   const guestId = userId ? null : await getGuestIdFromCookie();
 
-  if (!userId && !guestId) {
-    redirect("/");
-  }
-
   const { gameId } = await params;
+  const signInPath = authPath("/login", `/play/mcq/${gameId}`);
+
+  if (!userId && !guestId) {
+    redirect(signInPath);
+  }
 
   if (!gameId) {
     redirect("/quiz");
@@ -67,7 +69,9 @@ export default async function MCQPage({ params }: MCQPageProps) {
   });
 
   if (!game) {
-    redirect("/quiz");
+    // Signed out, it may well be their own game: a browser keeps the guest
+    // cookie after signing up.
+    redirect(userId ? "/quiz" : signInPath);
   }
 
   // Already submitted (back button, reload, old link): show the results

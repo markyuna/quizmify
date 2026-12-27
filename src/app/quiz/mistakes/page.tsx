@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
+import { authPath } from "@/lib/callbackUrl";
 import { prisma } from "@/lib/db";
 import { getAuthSession } from "@/lib/nextauth";
 
@@ -18,7 +19,7 @@ export default async function PracticeMistakesPage() {
   const session = await getAuthSession();
 
   if (!session?.user?.id) {
-    redirect("/login");
+    redirect(authPath("/login", "/quiz/mistakes"));
   }
 
   const userId = session.user.id;
