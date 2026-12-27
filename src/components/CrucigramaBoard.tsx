@@ -18,6 +18,7 @@ import {
 import { useToast } from "@/components/ui/use-toast";
 import GameResult from "@/components/games/GameResult";
 import { entryCellKeys, type ClientCrossword } from "@/lib/crucigrama/grid";
+import { scrollPageBy } from "@/lib/pageScroll";
 
 type WordResult = { number: number; direction: "across" | "down"; correct: boolean };
 
@@ -197,7 +198,7 @@ export default function CrucigramaBoard({ gameId, topic, initialStatus, xpEarned
     if (barTop >= top) return;
     const viewport = window.visualViewport?.height ?? window.innerHeight;
     if (cell.getBoundingClientRect().bottom - barTop + top > viewport) return;
-    window.scrollBy({ top: barTop - top });
+    scrollPageBy(barTop - top);
   }, []);
 
   function handleFocus(r: number, c: number, cell: HTMLElement) {

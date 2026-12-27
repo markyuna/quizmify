@@ -297,6 +297,7 @@ Server code that needs the current locale outside of a React tree (e.g. `/api/ga
 - **Mobile**: a custom accordion (`MobileDisclosure`, plain `useState` + rotating `ChevronDown`). There is no Radix Accordion in the project; don't reach for one.
 
 - **Installed app** (`AppBottomNav.tsx`, mounted in the root layout): a five-tab bottom bar, shown by CSS alone through the `app-mobile` Tailwind variant (`display-mode: standalone`, below `lg`), so it never appears in a browser tab. It isn't rendered while a game is being played — **add new in-game routes to its `IN_GAME` pattern** — and slides away while the chat is open. `--app-nav-height` (`globals.css`) is its height, 0 when absent: anything pinned to the bottom edge must offset itself by it. `viewportFit: "cover"` in `layout.tsx` is what makes `env(safe-area-inset-*)` non-zero on iOS.
+- **Home-screen app on iPhone/iPad** (`app-shell` variant, `globals.css`; `PageScroller.tsx`): the document never scrolls there, the box below the header does, because iOS can leave `fixed` elements behind when the document scrolls. So scroll the page with `scrollPageBy()` / `scrollIntoView()`, never `window.scroll*`, and give anything new that is pinned to the screen from the root layout `app-shell:absolute`. `PageScroller` also restores the position on back/forward. Chromium can't reproduce the iOS bug: it needs an iPhone to confirm.
 
 ### Games catalog
 
