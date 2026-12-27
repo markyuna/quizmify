@@ -706,6 +706,7 @@
     "passwordHint": "8 caractères minimum",
     "showPassword": "Afficher le mot de passe",
     "hidePassword": "Masquer le mot de passe",
+    "forgotPassword": "Mot de passe oublié ?",
     "errors": {
       "nameRequired": "Indiquez votre nom.",
       "nameTooLong": "Ce nom est trop long.",
@@ -716,6 +717,31 @@
       "passwordTooLong": "72 caractères maximum.",
       "emailInUse": "Cet email est déjà utilisé. Connectez-vous ou choisissez-en un autre."
     }
+  },
+  "PasswordReset": {
+    "requestTitle": "Mot de passe oublié ?",
+    "requestSubtitle": "Indiquez l'email de votre compte : nous vous enverrons un lien pour en choisir un nouveau.",
+    "sendLink": "Recevoir le lien",
+    "sending": "Envoi…",
+    "requestError": "L'envoi n'a pas fonctionné. Réessayez dans un instant.",
+    "sentTitle": "Regardez vos emails",
+    "sentText": "Si {email} correspond à un compte, un lien vient de partir. Il fonctionne pendant {minutes} minutes.",
+    "sentHelp": "Rien reçu ? Regardez dans les indésirables, ou réessayez un peu plus tard.",
+    "tryAgain": "Renvoyer ou changer d'email",
+    "rememberQuestion": "Vous vous en souvenez ?",
+    "signIn": "Se connecter",
+    "newTitle": "Nouveau mot de passe",
+    "newSubtitle": "Choisissez celui que vous utiliserez à partir de maintenant.",
+    "newPasswordLabel": "Nouveau mot de passe",
+    "save": "Enregistrer et entrer",
+    "saving": "Enregistrement…",
+    "saveError": "Le mot de passe n'a pas pu être enregistré. Réessayez dans un instant.",
+    "checking": "Vérification du lien…",
+    "invalidTitle": "Ce lien ne fonctionne plus",
+    "invalidText": "Il a expiré, il a déjà servi ou il est incomplet. Demandez-en un nouveau : cela prend quelques secondes.",
+    "requestNew": "Demander un nouveau lien",
+    "doneTitle": "Mot de passe enregistré",
+    "doneText": "Connectez-vous avec votre nouveau mot de passe."
   },
   "QuizCreation": {
     "title": "Créez votre quiz",
@@ -2028,6 +2054,12 @@
     },
     "register": {
       "title": "Créer un compte"
+    },
+    "forgotPassword": {
+      "title": "Mot de passe oublié"
+    },
+    "resetPassword": {
+      "title": "Nouveau mot de passe"
     },
     "upgrade": {
       "title": "Passer à Pro : paiement unique, sans abonnement",

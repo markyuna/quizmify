@@ -19,8 +19,8 @@ export function safeCallbackUrl(value: string | string[] | undefined): string {
   }
 }
 
-/** /login or /register, coming back to `callbackUrl` (already sanitised) afterwards. */
-export function authPath(page: "/login" | "/register", callbackUrl: string): string {
+/** A sign-in page, coming back to `callbackUrl` (already sanitised) afterwards. */
+export function authPath(page: "/login" | "/register" | "/forgot-password", callbackUrl: string): string {
   return callbackUrl === DEFAULT_CALLBACK_URL
     ? page
     : `${page}?callbackUrl=${encodeURIComponent(callbackUrl)}`;

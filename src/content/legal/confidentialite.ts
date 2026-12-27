@@ -4,7 +4,7 @@ import type { LegalContent } from "@/components/LegalPage";
 export const confidentialiteContent: Record<Locale, LegalContent> = {
   fr: {
     title: "Politique de confidentialité",
-    updated: "Dernière mise à jour : 26 décembre 2026",
+    updated: "Dernière mise à jour : 27 décembre 2026",
     sections: [
       {
         heading: "1. Responsable du traitement",
@@ -72,6 +72,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
         paragraphs: [
           "Vos données sont conservées tant que votre compte est actif. Vous pouvez demander leur suppression à tout moment depuis la page Mon compte ou en écrivant à marcossuarezr88@gmail.com.",
           "Les données de notre outil de mesure d'audience sont supprimées au bout de 25 mois, et le journal des erreurs au bout de 90 jours.",
+          "Si vous demandez à changer votre mot de passe, la date de la demande et une empreinte du lien envoyé (jamais le lien lui-même) sont conservées 7 jours.",
         ],
       },
       {
@@ -90,7 +91,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
   },
   en: {
     title: "Privacy Policy",
-    updated: "Last updated: December 26, 2026",
+    updated: "Last updated: December 27, 2026",
     sections: [
       {
         heading: "1. Data controller",
@@ -158,6 +159,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
         paragraphs: [
           "Your data is kept as long as your account is active. You can request its deletion at any time from the My Account page or by writing to marcossuarezr88@gmail.com.",
           "Data from our own audience measurement tool is deleted after 25 months, and the error log after 90 days.",
+          "If you ask to change your password, the date of the request and a fingerprint of the link we sent (never the link itself) are kept for 7 days.",
         ],
       },
       {
@@ -176,7 +178,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
   },
   es: {
     title: "Política de privacidad",
-    updated: "Última actualización: 26 de diciembre de 2026",
+    updated: "Última actualización: 27 de diciembre de 2026",
     sections: [
       {
         heading: "1. Responsable del tratamiento",
@@ -244,6 +246,7 @@ export const confidentialiteContent: Record<Locale, LegalContent> = {
         paragraphs: [
           "Tus datos se conservan mientras tu cuenta esté activa. Podés solicitar su eliminación en cualquier momento desde la página Mi cuenta o escribiendo a marcossuarezr88@gmail.com.",
           "Los datos de nuestra herramienta de medición de audiencia se eliminan a los 25 meses, y el registro de errores a los 90 días.",
+          "Si pedís cambiar tu contraseña, la fecha del pedido y una huella del enlace enviado (nunca el enlace en sí) se conservan 7 días.",
         ],
       },
       {

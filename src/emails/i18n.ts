@@ -62,6 +62,21 @@ export const emailStrings: Record<
       droppedBy: (points: number) => string;
       cta: string;
     };
+    passwordReset: {
+      subject: string;
+      heading: string;
+      body: (minutes: number) => string;
+      cta: string;
+      ignore: string;
+    };
+    /** Same request, from an account that has no password: it signs in with Google. */
+    passwordResetGoogle: {
+      subject: string;
+      heading: string;
+      body: string;
+      cta: string;
+      ignore: string;
+    };
     premiumEndingSoon: {
       subject: string;
       preview: string;
@@ -149,6 +164,21 @@ export const emailStrings: Record<
       improvedBy: (points) => `+${points} pts vs last week`,
       droppedBy: (points) => `-${points} pts vs last week`,
       cta: "Play a quiz",
+    },
+    passwordReset: {
+      subject: "Choose a new password",
+      heading: "Choose a new password",
+      body: (minutes) =>
+        `Someone asked to change the password of your Quizmify account. Use this button to choose a new one. The link works once, for ${minutes} minutes.`,
+      cta: "Choose a new password",
+      ignore: "Wasn't it you? Ignore this email: your password stays the same.",
+    },
+    passwordResetGoogle: {
+      subject: "Your account uses Google",
+      heading: "Your account uses Google",
+      body: "Someone asked to change the password of your Quizmify account, but it doesn't have one: you created it with Google. Use the Google button to sign in.",
+      cta: "Sign in",
+      ignore: "Wasn't it you? Ignore this email: nothing has changed.",
     },
     premiumEndingSoon: {
       subject: "Your Pro access ends tomorrow",
@@ -248,6 +278,21 @@ export const emailStrings: Record<
       droppedBy: (points) => `-${points} pts vs. la semana pasada`,
       cta: "Jugar un quiz",
     },
+    passwordReset: {
+      subject: "Elegí una contraseña nueva",
+      heading: "Elegí una contraseña nueva",
+      body: (minutes) =>
+        `Alguien pidió cambiar la contraseña de tu cuenta de Quizmify. Usá este botón para elegir una nueva. El enlace sirve una sola vez, durante ${minutes} minutos.`,
+      cta: "Elegir una contraseña nueva",
+      ignore: "¿No fuiste vos? Ignorá este email: tu contraseña no cambia.",
+    },
+    passwordResetGoogle: {
+      subject: "Tu cuenta usa Google",
+      heading: "Tu cuenta usa Google",
+      body: "Alguien pidió cambiar la contraseña de tu cuenta de Quizmify, pero no tiene ninguna: la creaste con Google. Para entrar, usá el botón de Google.",
+      cta: "Iniciar sesión",
+      ignore: "¿No fuiste vos? Ignorá este email: nada cambió.",
+    },
     premiumEndingSoon: {
       subject: "Tu acceso Pro termina mañana",
       preview: "No pierdas tu progreso ilimitado.",
@@ -343,6 +388,21 @@ export const emailStrings: Record<
       improvedBy: (points) => `+${points} pts vs la semaine dernière`,
       droppedBy: (points) => `-${points} pts vs la semaine dernière`,
       cta: "Jouer à un quiz",
+    },
+    passwordReset: {
+      subject: "Choisissez un nouveau mot de passe",
+      heading: "Choisissez un nouveau mot de passe",
+      body: (minutes) =>
+        `Quelqu'un a demandé à changer le mot de passe de votre compte Quizmify. Utilisez ce bouton pour en choisir un nouveau. Le lien fonctionne une seule fois, pendant ${minutes} minutes.`,
+      cta: "Choisir un nouveau mot de passe",
+      ignore: "Ce n'était pas vous ? Ignorez cet email : votre mot de passe ne change pas.",
+    },
+    passwordResetGoogle: {
+      subject: "Votre compte utilise Google",
+      heading: "Votre compte utilise Google",
+      body: "Quelqu'un a demandé à changer le mot de passe de votre compte Quizmify, mais il n'en a pas : vous l'avez créé avec Google. Pour vous connecter, utilisez le bouton Google.",
+      cta: "Se connecter",
+      ignore: "Ce n'était pas vous ? Ignorez cet email : rien n'a changé.",
     },
     premiumEndingSoon: {
       subject: "Votre accès Pro se termine demain",

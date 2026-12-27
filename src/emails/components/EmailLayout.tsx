@@ -21,6 +21,8 @@ type EmailLayoutProps = {
   previewText: string;
   locale: Locale;
   children: React.ReactNode;
+  /** Off for emails that aren't notifications, so no preference stops them. */
+  preferencesLink?: boolean;
 };
 
 /**
@@ -29,7 +31,7 @@ type EmailLayoutProps = {
  * an unsubscribe-adjacent footer pointing at /account where notification
  * preferences live.
  */
-export default function EmailLayout({ previewText, locale, children }: EmailLayoutProps) {
+export default function EmailLayout({ previewText, locale, children, preferencesLink = true }: EmailLayoutProps) {
   const appUrl = getSiteUrl();
   const t = emailStrings[locale];
 
@@ -56,13 +58,15 @@ export default function EmailLayout({ previewText, locale, children }: EmailLayo
             {children}
           </Section>
 
-          <Section style={{ textAlign: "center", marginTop: 24 }}>
-            <Text style={{ fontSize: 12, color: "#94a3b8", margin: 0 }}>
-              <Link href={`${appUrl}/account`} style={{ color: "#94a3b8", textDecoration: "underline" }}>
-                {t.footerLink}
-              </Link>
-            </Text>
-          </Section>
+          {preferencesLink && (
+            <Section style={{ textAlign: "center", marginTop: 24 }}>
+              <Text style={{ fontSize: 12, color: "#94a3b8", margin: 0 }}>
+                <Link href={`${appUrl}/account`} style={{ color: "#94a3b8", textDecoration: "underline" }}>
+                  {t.footerLink}
+                </Link>
+              </Text>
+            </Section>
+          )}
           <Hr style={{ borderColor: "#e2e8f0", marginTop: 16 }} />
         </Container>
       </Body>

@@ -706,6 +706,7 @@
     "passwordHint": "At least 8 characters",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
+    "forgotPassword": "Forgot your password?",
     "errors": {
       "nameRequired": "Enter your name.",
       "nameTooLong": "That name is too long.",
@@ -716,6 +717,31 @@
       "passwordTooLong": "72 characters at most.",
       "emailInUse": "This email is already registered. Sign in or use another one."
     }
+  },
+  "PasswordReset": {
+    "requestTitle": "Forgot your password?",
+    "requestSubtitle": "Enter your account's email and we'll send you a link to choose a new one.",
+    "sendLink": "Get the link",
+    "sending": "Sending…",
+    "requestError": "It couldn't be sent. Try again in a moment.",
+    "sentTitle": "Check your email",
+    "sentText": "If {email} has an account, a link is on its way. It works for {minutes} minutes.",
+    "sentHelp": "Nothing there? Look in your spam folder, or try again a little later.",
+    "tryAgain": "Resend or change email",
+    "rememberQuestion": "Remembered it?",
+    "signIn": "Sign in",
+    "newTitle": "New password",
+    "newSubtitle": "Choose the one you'll use from now on.",
+    "newPasswordLabel": "New password",
+    "save": "Save and sign in",
+    "saving": "Saving…",
+    "saveError": "The password couldn't be saved. Try again in a moment.",
+    "checking": "Checking the link…",
+    "invalidTitle": "This link no longer works",
+    "invalidText": "It has expired, was already used or is incomplete. Ask for a new one: it only takes a few seconds.",
+    "requestNew": "Get a new link",
+    "doneTitle": "Password saved",
+    "doneText": "Sign in with your new password."
   },
   "QuizCreation": {
     "title": "Create your quiz",
@@ -2028,6 +2054,12 @@
     },
     "register": {
       "title": "Create Account"
+    },
+    "forgotPassword": {
+      "title": "Forgot password"
+    },
+    "resetPassword": {
+      "title": "New password"
     },
     "upgrade": {
       "title": "Go Pro: one-time payment, no subscription",

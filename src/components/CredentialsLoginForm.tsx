@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
@@ -11,7 +12,7 @@ import { Loader2, Lock, Mail } from "lucide-react";
 
 import AuthField from "@/components/auth/AuthField";
 import AuthFormAlert from "@/components/auth/AuthFormAlert";
-import { DEFAULT_CALLBACK_URL } from "@/lib/callbackUrl";
+import { authPath, DEFAULT_CALLBACK_URL } from "@/lib/callbackUrl";
 import { loginSchema } from "@/schemas/form/auth";
 import { Button } from "./ui/button";
 import type { z } from "zod";
@@ -85,6 +86,12 @@ export default function CredentialsLoginForm({
         autoComplete="current-password"
         error={errors.password?.message}
       />
+      <Link
+        href={authPath("/forgot-password", callbackUrl)}
+        className="-my-1 ml-auto flex min-h-8 w-fit items-center text-sm font-semibold text-violet-700 hover:underline dark:text-violet-300"
+      >
+        {t("forgotPassword")}
+      </Link>
 
       {/* Deliberately generic: never confirm/deny whether an email is
           registered, to avoid account enumeration on the login form. */}

@@ -37,6 +37,25 @@ model Session {
   @@index([userId], map: "session_userId_idx")
 }
 
+// One row per "forgot my password" email (src/lib/passwordReset.tsx). Only
+// the SHA-256 of the link's token is stored, so reading this table is not
+// enough to reset anyone's password. Rows also count the emails sent to an
+// account, which is why a Google-only account gets one too, already expired:
+// its email holds no link. Deleted after PASSWORD_RESET_RETENTION_DAYS.
+model PasswordResetToken {
+  tokenHash String    @id @db.VarChar(64)
+  userId    String
+  createdAt DateTime  @default(now())
+  expiresAt DateTime
+  // Set once the link has done its job, or when another link of the same
+  // account did: a link works a single time.
+  usedAt    DateTime?
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+}
+
 model User {
   id                             String                         @id @default(cuid())
   name                           String?
@@ -127,6 +146,7 @@ model User {
   // friend lists actually query.
   lastSeenAt                     DateTime?
   accounts                       Account[]
+  passwordResetTokens            PasswordResetToken[]
   sessions                       Session[]
   games                          Game[]
   attempts                       Attempt[]

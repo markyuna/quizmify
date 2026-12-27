@@ -21,8 +21,7 @@ import TrafficTracker from "@/components/TrafficTracker";
 import ReferralCapture from "@/components/ReferralCapture";
 import GuestRoundClaim from "@/components/GuestRoundClaim";
 import InstallAppBanner from "@/components/InstallAppBanner";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Analytics } from "@vercel/analytics/next";
+import VercelInsights from "@/components/VercelInsights";
 import { getThemeInitScript } from "@/lib/themeInitScript";
 import { THEME_STORAGE_KEY } from "@/lib/themeConfig";
 import { cn } from "@/lib/utils";
@@ -144,8 +143,7 @@ export default async function RootLayout({
                       <Toaster />
                       <AppBottomNav />
                       <ChatRoot />
-                      <SpeedInsights />
-                      <Analytics />
+                      <VercelInsights />
                       <TrafficTracker />
                       <TimezoneSync />
                       <ReferralCapture />

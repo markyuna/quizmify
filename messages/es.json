@@ -706,6 +706,7 @@
     "passwordHint": "Mínimo 8 caracteres",
     "showPassword": "Mostrar la contraseña",
     "hidePassword": "Ocultar la contraseña",
+    "forgotPassword": "¿Olvidaste tu contraseña?",
     "errors": {
       "nameRequired": "Escribí tu nombre.",
       "nameTooLong": "Ese nombre es demasiado largo.",
@@ -716,6 +717,31 @@
       "passwordTooLong": "Máximo 72 caracteres.",
       "emailInUse": "Este email ya está registrado. Iniciá sesión o usá otro."
     }
+  },
+  "PasswordReset": {
+    "requestTitle": "¿Olvidaste tu contraseña?",
+    "requestSubtitle": "Escribí el email de tu cuenta y te mandamos un enlace para elegir una nueva.",
+    "sendLink": "Recibir el enlace",
+    "sending": "Enviando…",
+    "requestError": "No se pudo enviar. Probá de nuevo en un momento.",
+    "sentTitle": "Revisá tu email",
+    "sentText": "Si {email} tiene una cuenta, le acabamos de mandar un enlace. Sirve durante {minutes} minutos.",
+    "sentHelp": "¿No llegó nada? Mirá en el correo no deseado o probá de nuevo un poco más tarde.",
+    "tryAgain": "Reenviar o cambiar el email",
+    "rememberQuestion": "¿Te acordaste?",
+    "signIn": "Iniciar sesión",
+    "newTitle": "Contraseña nueva",
+    "newSubtitle": "Elegí la que vas a usar a partir de ahora.",
+    "newPasswordLabel": "Contraseña nueva",
+    "save": "Guardar y entrar",
+    "saving": "Guardando…",
+    "saveError": "No se pudo guardar la contraseña. Probá de nuevo en un momento.",
+    "checking": "Comprobando el enlace…",
+    "invalidTitle": "Este enlace ya no sirve",
+    "invalidText": "Caducó, ya se usó o está incompleto. Pedí uno nuevo: son unos segundos.",
+    "requestNew": "Pedir un enlace nuevo",
+    "doneTitle": "Contraseña guardada",
+    "doneText": "Iniciá sesión con tu contraseña nueva."
   },
   "QuizCreation": {
     "title": "Creá tu quiz",
@@ -2028,6 +2054,12 @@
     },
     "register": {
       "title": "Crear una cuenta"
+    },
+    "forgotPassword": {
+      "title": "Contraseña olvidada"
+    },
+    "resetPassword": {
+      "title": "Contraseña nueva"
     },
     "upgrade": {
       "title": "Pasate a Pro: pago único, sin suscripción",

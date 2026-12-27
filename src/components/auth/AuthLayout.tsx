@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { RotateCcw, Trophy, Zap } from "lucide-react";
 
+import { AuthCard, AuthSwitch, type AuthSwitchProps } from "@/components/auth/AuthCard";
 import LoginButton from "@/components/LoginButton";
 import HeroMascot from "@/components/HeroMascot";
 
@@ -15,8 +15,7 @@ type AuthLayoutProps = {
   notice?: ReactNode;
   /** The email form, below the Google button. */
   children: ReactNode;
-  /** The way to the other page, for someone who came to the wrong one. */
-  switchTo: { question: string; label: string; href: string };
+  switchTo: AuthSwitchProps;
 };
 
 /** Shared by /login and /register: the form, and what an account is for. */
@@ -31,12 +30,7 @@ export default async function AuthLayout({ title, subtitle, callbackUrl, notice,
 
   return (
     <div className="mx-auto grid w-full max-w-md items-center gap-5 lg:max-w-5xl lg:grid-cols-[1fr_27rem] lg:gap-14 lg:py-6">
-      <section className="animate-result-in rounded-3xl border border-slate-200/80 bg-white/80 p-4 shadow-xl shadow-violet-500/5 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:shadow-none sm:p-6 lg:order-2">
-        <h1 className="text-balance text-center text-2xl font-black leading-tight tracking-tight text-slate-900 dark:text-white">
-          {title}
-        </h1>
-        <p className="mt-1 text-pretty text-center text-sm leading-5 text-slate-600 dark:text-slate-300">{subtitle}</p>
-
+      <AuthCard title={title} subtitle={subtitle} className="lg:order-2">
         {notice && <div className="mt-3">{notice}</div>}
 
         <div className="mt-4">
@@ -51,16 +45,8 @@ export default async function AuthLayout({ title, subtitle, callbackUrl, notice,
 
         {children}
 
-        <p className="mt-3 text-center text-sm text-slate-600 dark:text-slate-300">
-          {switchTo.question}{" "}
-          <Link
-            href={switchTo.href}
-            className="inline-block py-1 font-semibold text-violet-700 hover:underline dark:text-violet-300"
-          >
-            {switchTo.label}
-          </Link>
-        </p>
-      </section>
+        <AuthSwitch {...switchTo} />
+      </AuthCard>
 
       <aside className="lg:order-1">
         <div className="hidden lg:block">
