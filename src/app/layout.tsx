@@ -23,6 +23,8 @@ import ReferralCapture from "@/components/ReferralCapture";
 import GuestRoundClaim from "@/components/GuestRoundClaim";
 import InstallAppBanner from "@/components/InstallAppBanner";
 import VercelInsights from "@/components/VercelInsights";
+import SplashScreen from "@/components/SplashScreen";
+import { getSplashInitScript } from "@/lib/splashInitScript";
 import { getThemeInitScript } from "@/lib/themeInitScript";
 import { THEME_STORAGE_KEY } from "@/lib/themeConfig";
 import { cn } from "@/lib/utils";
@@ -108,6 +110,7 @@ export default async function RootLayout({
           // creating this script node on the client (see ThemeProvider.tsx).
           dangerouslySetInnerHTML={{ __html: getThemeInitScript(THEME_STORAGE_KEY, "dark") }}
         />
+        <script dangerouslySetInnerHTML={{ __html: getSplashInitScript() }} />
       </head>
       <body
         className={cn(
@@ -116,6 +119,7 @@ export default async function RootLayout({
           "min-h-screen overflow-x-hidden bg-background font-sans text-foreground antialiased transition-colors duration-300"
         )}
       >
+        <SplashScreen />
         <NextIntlClientProvider>
           <ThemeProvider defaultTheme="dark" disableTransitionOnChange>
             <AuthSessionProvider>
