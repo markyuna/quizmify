@@ -2302,5 +2302,8 @@
     "previous": "Anterior",
     "next": "Siguiente",
     "pageOf": "Página {page} de {total}"
+  },
+  "Splash": {
+    "loading": "Cargando…"
   }
 }

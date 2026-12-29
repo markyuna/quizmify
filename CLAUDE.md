@@ -325,6 +325,10 @@ Server code that needs the current locale outside of a React tree (e.g. `/api/ga
 - **Data fetching**: TanStack Query v5 for client-side fetching in quiz play components.
 - **Theme**: custom `ThemeProvider.tsx` (`src/components/ThemeProvider.tsx`) — no `next-themes` dependency. `defaultTheme = "dark"`. Toggles the `dark` class + `colorScheme` on `document.documentElement`, persists to `localStorage`, and syncs across tabs via the `storage` event; a blocking inline script in `layout.tsx` applies the class before hydration to avoid a flash of the wrong theme.
 
+### Loading splash
+
+`SplashScreen.tsx` (root layout): 3 s animated logo on phones and iPad, never on desktop, once per session. `getSplashInitScript()` decides before the first paint (`data-splash` on `<html>`); the animation and its removal are CSS alone (`globals.css`).
+
 ### Navigation
 
 `PrimaryNav.tsx` (`src/components/nav/`) is the site header nav.
