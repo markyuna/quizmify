@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import axios from "axios";
+import { useSession } from "next-auth/react";
 import Link from "@/components/LocaleLink";
 import { useTranslations } from "next-intl";
 
@@ -57,9 +58,11 @@ export default function PuzzleDuJourGameCard({
     []
   );
 
+  // A visitor has nothing to fetch: the initial state is already theirs.
+  const { status } = useSession();
   React.useEffect(() => {
-    refetch();
-  }, [refetch]);
+    if (status === "authenticated") refetch();
+  }, [status, refetch]);
 
   const access = resolvePuzzleDuJourAccess(eligibility);
   const title = t(`${game.i18nNamespace}.${game.i18nKey}`);

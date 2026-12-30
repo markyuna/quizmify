@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { usePathname } from "next/navigation";
+import { useSession } from "next-auth/react";
 
 const COOKIE_NAME = "quizmify_ref";
 const CLAIM_ATTEMPTED_FLAG = "quizmify:referral-claim-attempted";
@@ -36,6 +37,7 @@ function clearCookie(name: string) {
  */
 export default function ReferralCapture() {
   const pathname = usePathname();
+  const { status } = useSession();
 
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -46,6 +48,7 @@ export default function ReferralCapture() {
   }, []);
 
   React.useEffect(() => {
+    if (status !== "authenticated") return;
     if (sessionStorage.getItem(CLAIM_ATTEMPTED_FLAG)) return;
 
     const referrerId = getCookie(COOKIE_NAME);
@@ -71,7 +74,7 @@ export default function ReferralCapture() {
       .catch(() => {
         /* network hiccup -- leave everything alone, retry on next page */
       });
-  }, [pathname]);
+  }, [pathname, status]);
 
   return null;
 }
