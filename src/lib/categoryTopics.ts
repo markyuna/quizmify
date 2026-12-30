@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { z } from "zod";
 
 import { prisma } from "@/lib/db";
@@ -15,6 +16,9 @@ const TRENDING_THRESHOLD = 3;
 // other languages (translated on demand) rather than showing a near-empty
 // category page just because this locale hasn't been played much yet.
 const MIN_NATIVE_RESULTS = 6;
+// Category pages and their counts are the same for every visitor, so they are
+// read from Next's data cache: a new or hidden topic shows up this much later.
+const CATALOG_REVALIDATE_SECONDS = 10 * 60;
 // A category with this many rows or fewer (any language combined) shows its
 // full catalog in every locale instead of being capped at MIN_NATIVE_RESULTS
 // -- a hand-seeded batch (e.g. animaux, cinema: 12-13 rows, all fr) would
@@ -139,7 +143,7 @@ async function resolveDisplayLabel(topic: CategoryTopic, locale: Locale): Promis
  * language, in the last 7 days -- trending is per-language, not merged
  * across translations of the same underlying topic. Trending ones go first.
  */
-export async function getCategoryTopics(
+async function readCategoryTopics(
   categorySlug: string,
   locale: Locale
 ): Promise<CategoryTopicWithTrending[]> {
@@ -212,6 +216,22 @@ export async function getCategoryTopics(
   ];
 }
 
+export const getCategoryTopics = unstable_cache(
+  async (categorySlug: string, locale: Locale) =>
+    // Only what a card needs: the cache stores JSON, so dates would come back as strings.
+    (await readCategoryTopics(categorySlug, locale)).map(
+      ({ id, topicNormalized, difficulty, displayLabel, trending }) => ({
+        id,
+        topicNormalized,
+        difficulty,
+        displayLabel,
+        trending,
+      })
+    ),
+  ["category-topics"],
+  { revalidate: CATALOG_REVALIDATE_SECONDS }
+);
+
 /**
  * Visible topic count per category for `locale`, for the /categories overview
  * grid -- i.e. the number getCategoryTopics() would actually render for each
@@ -225,7 +245,7 @@ export async function getCategoryTopics(
  * from the result; callers treat a missing key as 0 (the "Coming soon"
  * plural branch).
  */
-export async function getCategoryTopicCountsByLocale(locale: Locale): Promise<Record<string, number>> {
+async function readCategoryTopicCountsByLocale(locale: Locale): Promise<Record<string, number>> {
   const [nativeRows, totalRows] = await Promise.all([
     prisma.categoryTopic.groupBy({
       by: ["categorySlug"],
@@ -250,6 +270,12 @@ export async function getCategoryTopicCountsByLocale(locale: Locale): Promise<Re
     ])
   );
 }
+
+export const getCategoryTopicCountsByLocale = unstable_cache(
+  readCategoryTopicCountsByLocale,
+  ["category-topic-counts"],
+  { revalidate: CATALOG_REVALIDATE_SECONDS }
+);
 
 const RELATED_TOPICS_POOL = 40;
 
