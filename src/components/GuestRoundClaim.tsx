@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 
 import { useToast } from "@/components/ui/use-toast";
@@ -43,15 +44,18 @@ type ClaimPersonalityTestResponse = ClaimResponse;
  * this depends on `pathname` (not a one-shot effect) to get a fresh chance
  * to claim on every route change until the server stops saying
  * "unauthenticated" -- which covers a guest closing the ConversionModal and
- * completing signup on a later page load entirely.
+ * completing signup on a later page load entirely. Nothing is sent while the
+ * visitor is signed out: the server could only answer "unauthenticated".
  */
 export default function GuestRoundClaim() {
   const pathname = usePathname();
   const router = useRouter();
   const { toast } = useToast();
   const t = useTranslations("GuestGames.claim");
+  const { status } = useSession();
 
   React.useEffect(() => {
+    if (status !== "authenticated") return;
     if (sessionStorage.getItem(CLAIM_ATTEMPTED_FLAG)) return;
 
     const guestId = getCookie(GUEST_ID_COOKIE);
@@ -112,7 +116,7 @@ export default function GuestRoundClaim() {
       .catch(() => {
         /* network hiccup -- leave everything alone, retry on next page */
       });
-  }, [pathname, toast, t, router]);
+  }, [pathname, status, toast, t, router]);
 
   return null;
 }
