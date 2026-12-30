@@ -1,6 +1,12 @@
+import { unstable_cache } from "next/cache";
+
 import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { prisma } from "@/lib/db";
 import type { Locale } from "@/i18n/locales";
+
+// The topic lists are the same for every visitor and change slowly, so pages
+// read them from Next's data cache instead of querying on every render.
+const TOPICS_REVALIDATE_SECONDS = 10 * 60;
 
 const POPULAR_TOPICS_LIMIT = 10;
 
@@ -16,7 +22,7 @@ type TopicUsageRow = { topic: string; usage_count: number | null };
  * the highest usage_count, since that's the "canonical" spelling most
  * requests actually used.
  */
-export async function getPopularTopics(language: Locale): Promise<string[]> {
+async function readPopularTopics(language: Locale): Promise<string[]> {
   const { data, error } = await getSupabaseAdmin()
     .from("mcq_questions")
     .select("topic, usage_count")
@@ -54,6 +60,10 @@ export async function getPopularTopics(language: Locale): Promise<string[]> {
     .map((entry) => entry.topic);
 }
 
+export const getPopularTopics = unstable_cache(readPopularTopics, ["popular-topics"], {
+  revalidate: TOPICS_REVALIDATE_SECONDS,
+});
+
 const LATEST_TOPICS_LIMIT = 6;
 // Rows fetched before dedup, not cards shown. Needs to be generous, not just
 // a small multiple of LATEST_TOPICS_LIMIT: sourceQuestions() grows a topic's
@@ -70,12 +80,9 @@ const LATEST_TOPICS_FETCH_LIMIT = 200;
  * accumulates whatever casing each request happened to send; a plain Set()
  * over raw strings would list "javascript" and "JavaScript" as two separate
  * cards), keeping whichever casing was seen first -- which, since rows
- * already arrive newest-first, is also the most recent casing. Swallows
- * Supabase errors into an empty list rather than throwing, since callers
- * use this for a homepage shelf that should just render nothing on failure
- * rather than take the page down with it.
+ * already arrive newest-first, is also the most recent casing.
  */
-export async function getLatestTopics(language: Locale): Promise<string[]> {
+async function readLatestTopics(language: Locale): Promise<string[]> {
   const { data, error } = await getSupabaseAdmin()
     .from("mcq_questions")
     .select("topic, created_at, language")
@@ -84,9 +91,9 @@ export async function getLatestTopics(language: Locale): Promise<string[]> {
     .order("created_at", { ascending: false })
     .limit(LATEST_TOPICS_FETCH_LIMIT);
 
+  // Thrown, not returned as an empty list: a failure must not be cached.
   if (error) {
-    console.error(`Supabase fetch error for language ${language}: ${error.message}`);
-    return [];
+    throw new Error(`Supabase fetch error for language ${language}: ${error.message}`);
   }
 
   const seen = new Set<string>();
@@ -113,6 +120,24 @@ export async function getLatestTopics(language: Locale): Promise<string[]> {
   return topics;
 }
 
+const readCachedLatestTopics = unstable_cache(readLatestTopics, ["latest-topics"], {
+  revalidate: TOPICS_REVALIDATE_SECONDS,
+});
+
+/**
+ * Swallows errors into an empty list, since callers use this for a homepage
+ * shelf that should just render nothing on failure rather than take the page
+ * down with it.
+ */
+export async function getLatestTopics(language: Locale): Promise<string[]> {
+  try {
+    return await readCachedLatestTopics(language);
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
+}
+
 /**
  * Best-effort topic -> categorySlug lookup for TopicCarousel's card
  * background art (see getTopicAccent in topicImages.ts). `topics` are plain
@@ -125,12 +150,10 @@ export async function getLatestTopics(language: Locale): Promise<string[]> {
  * fall back to their own generic image for those, same as before this
  * lookup existed.
  */
-export async function getTopicCategorySlugs(
+async function readTopicCategorySlugs(
   topics: string[],
   language: Locale
-): Promise<Map<string, string>> {
-  if (topics.length === 0) return new Map();
-
+): Promise<[string, string][]> {
   const result = new Map<string, string>();
 
   const categoryTopics = await prisma.categoryTopic.findMany({
@@ -160,5 +183,18 @@ export async function getTopicCategorySlugs(
     }
   }
 
-  return result;
+  // As pairs: the cache stores JSON, which has no Map.
+  return [...result];
+}
+
+const readCachedTopicCategorySlugs = unstable_cache(readTopicCategorySlugs, ["topic-category-slugs"], {
+  revalidate: TOPICS_REVALIDATE_SECONDS,
+});
+
+export async function getTopicCategorySlugs(
+  topics: string[],
+  language: Locale
+): Promise<Map<string, string>> {
+  if (topics.length === 0) return new Map();
+  return new Map(await readCachedTopicCategorySlugs(topics, language));
 }
