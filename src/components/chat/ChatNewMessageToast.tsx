@@ -11,7 +11,7 @@ import { useChatUnreadSummary } from "@/hooks/chat/useChatUnreadCount";
 
 /**
  * In-app "X wrote to you" toast, with a button that opens the conversation.
- * Rides the chat bubble's existing 30 s unread poll (no extra requests): a
+ * Rides the chat bubble's existing 60 s unread poll (no extra requests): a
  * toast fires when the newest unread message is newer than the one seen at
  * the previous poll. The first poll only sets the baseline, so already
  * unread messages don't toast on page load. Nothing while the chat panel is

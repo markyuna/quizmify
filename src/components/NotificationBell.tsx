@@ -36,7 +36,8 @@ export default function NotificationBell({ initialUnreadCount }: Props) {
     queryKey: ["notifications-unread-count"],
     queryFn: async () => (await axios.get<{ count: number }>("/api/notifications/unread-count")).data,
     initialData: { count: initialUnreadCount },
-    refetchInterval: 30_000,
+    // Every poll is a server request, and focus already refreshes the count.
+    refetchInterval: 120_000,
     // Overrides QueryProvider.tsx's global refetchOnWindowFocus: false --
     // this is small, always-mounted chrome, so refreshing the count right
     // when someone tabs back in is worth the extra request. FriendsManager's
@@ -61,7 +62,7 @@ export default function NotificationBell({ initialUnreadCount }: Props) {
   const { mutate: markRead } = useMutation({
     mutationFn: async () => axios.post("/api/notifications/read"),
     onSettled: () => {
-      // Guards against the 30s poll (or this mutation's own race with it)
+      // Guards against the poll (or this mutation's own race with it)
       // reporting a stale pre-read count right after this resolves.
       queryClient.invalidateQueries({ queryKey: ["notifications-unread-count"] });
     },
@@ -137,7 +138,7 @@ export default function NotificationBell({ initialUnreadCount }: Props) {
     setOpen(nextOpen);
     if (nextOpen && unreadCount > 0) {
       // Optimistic: reset the badge immediately instead of waiting for the
-      // POST round-trip or the next 30s poll.
+      // POST round-trip or the next poll.
       queryClient.setQueryData(["notifications-unread-count"], { count: 0 });
       markRead();
     }
