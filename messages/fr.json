@@ -787,6 +787,8 @@
     "categoryLabel": "Catégorie",
     "categoryPlaceholder": "Sélectionnez une catégorie",
     "categoryRequiredHint": "Choisissez une catégorie pour créer le quiz",
+    "topicRequired": "Indiquez un thème pour créer le quiz",
+    "topicTooLong": "Ce thème est trop long : 200 caractères au maximum",
     "categoryNone": "Aucune",
     "categoryAlreadyIn": "Déjà dans « {category} »",
     "categorySuggestedHint": "Suggéré d'après votre sujet — changez-la si elle n'est pas correcte",

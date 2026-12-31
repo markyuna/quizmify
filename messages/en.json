@@ -787,6 +787,8 @@
     "categoryLabel": "Category",
     "categoryPlaceholder": "Select a category",
     "categoryRequiredHint": "Choose a category to create the quiz",
+    "topicRequired": "Enter a topic to create the quiz",
+    "topicTooLong": "This topic is too long: 200 characters at most",
     "categoryNone": "None",
     "categoryAlreadyIn": "Already in \"{category}\"",
     "categorySuggestedHint": "Suggested based on your topic — change it if it's not right",
