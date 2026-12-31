@@ -225,6 +225,8 @@
     "backToStart": "Volver al inicio",
     "error": "Error",
     "failedToAsk": "No pudimos procesar tu pregunta. Probá de nuevo.",
+    "tooManyQuestionsTitle": "¡Más despacio!",
+    "tooManyQuestions": "Estás preguntando muy rápido. Esperá unos segundos y probá de nuevo.",
     "failedToGuess": "No pudimos procesar tu intento. Probá de nuevo.",
     "gameNotFound": "Partida no encontrada",
     "imageAlt": "Retrato borroso del personaje misterioso"
@@ -820,6 +822,8 @@
     "guestNotice": "Vas a poder ver tu resultado al crear tu cuenta.",
     "guestLimitTitle": "Ya jugaste tu quiz gratis",
     "guestLimitDescription": "Creá una cuenta para seguir jugando y guardar tu progreso.",
+    "tooManyQuizzesTitle": "¡Vas muy rápido!",
+    "tooManyQuizzesDescription": "Creaste muchos quizzes seguidos. Probá de nuevo en un rato.",
     "topicSuggestions": "Temas populares",
     "topicFallbacks": ["Astronomía", "Historia", "Cine", "Biología", "Geografía", "Matemáticas"],
     "fewerQuestions": "Menos preguntas",

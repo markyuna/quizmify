@@ -344,6 +344,15 @@ export default function QuizCreation({
           return;
         }
 
+        if (errorCode === "TOO_MANY_QUIZZES") {
+          toast({
+            title: t("tooManyQuizzesTitle"),
+            description: t("tooManyQuizzesDescription"),
+            variant: "destructive",
+          });
+          return;
+        }
+
         if (error.response?.status === 403 && errorCode === "PUZZLE_REQUIRES_PRO") {
           toast({
             title: t("puzzleRequiresProTitle"),

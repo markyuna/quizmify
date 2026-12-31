@@ -95,6 +95,10 @@ export default function AkinatorGamePage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: trimmed }),
       });
+      if (res.status === 429) {
+        toast({ title: t("tooManyQuestionsTitle"), description: t("tooManyQuestions"), variant: "destructive" });
+        return;
+      }
       if (!res.ok) throw new Error("ask failed");
       const data = (await res.json()) as { turn: Turn; questionsAsked: number };
       setGame((g) =>

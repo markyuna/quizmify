@@ -7,6 +7,7 @@ import { akinatorQuestionSchema } from "@/schemas/form/akinator";
 import { answerQuestion, type AkinatorTurn } from "@/lib/akinator/ai";
 import { getCharacterName } from "@/lib/akinator/characters";
 import { MAX_QUESTIONS } from "@/lib/akinator/config";
+import { allowAkinatorQuestion } from "@/lib/requestLimit";
 import { lockUser } from "@/lib/userLock";
 
 type Params = { params: Promise<{ gameId: string }> };
@@ -36,6 +37,12 @@ export async function POST(request: Request, { params }: Params) {
   }
   if (game.questionsAsked >= MAX_QUESTIONS) {
     return NextResponse.json({ error: "MAX_QUESTIONS" }, { status: 400 });
+  }
+
+  // MAX_QUESTIONS is only enforced for good when the answer is saved, after
+  // the OpenAI call: this stops many questions sent at once.
+  if (!allowAkinatorQuestion(userId)) {
+    return NextResponse.json({ error: "TOO_MANY_QUESTIONS" }, { status: 429 });
   }
 
   const locale = await getRequestLocale();
