@@ -25,6 +25,7 @@ import { generatePuzzleImage, PuzzleImageError } from "@/lib/puzzleImage";
 import { getGuestIdFromCookie } from "@/lib/guestQuiz";
 import { trackFunnelEvent } from "@/lib/traffic/events";
 import { reportError, reportRouteError } from "@/lib/errors/report";
+import { allowGuestQuiz, allowQuiz, HOUR_MS, QUIZZES_PER_HOUR } from "@/lib/requestLimit";
 
 // CuratedQuizQuestion.titleKey resolved into actual sentences (see the
 // curated branch below) -- the rest of this route (createMany, the
@@ -41,6 +42,25 @@ function jsonError(message: string, status: number, details?: unknown) {
     details ? { error: message, details } : { error: message },
     { status }
   );
+}
+
+/**
+ * Hourly brake on quiz generation. A player's quizzes are counted in the
+ * database, which every server instance shares; the count in memory adds the
+ * requests still generating, which have no Game row yet. A guest can drop the
+ * cookie that holds their one quiz, so they are counted by IP address.
+ */
+async function isOverHourlyLimit(req: Request, userId: string | null): Promise<boolean> {
+  if (!userId) {
+    // Vercel overwrites x-forwarded-for, so a client can't choose its value.
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+    return !allowGuestQuiz(ip);
+  }
+  const recent = await prisma.game.count({
+    // A friend's challenge generates nothing.
+    where: { userId, timeStarted: { gt: new Date(Date.now() - HOUR_MS) }, challengePlay: { is: null } },
+  });
+  return recent >= QUIZZES_PER_HOUR || !allowQuiz(userId);
 }
 
 export async function POST(req: Request) {
@@ -132,6 +152,11 @@ export async function POST(req: Request) {
 
     if (puzzleMode && (!userId || !(await isUserPro(userId)))) {
       return jsonError("PUZZLE_REQUIRES_PRO", 403);
+    }
+
+    // Last check, so a request refused above doesn't use up the allowance.
+    if (!curated && (await isOverHourlyLimit(req, userId))) {
+      return jsonError("TOO_MANY_QUIZZES", 429);
     }
 
     // Long enough quizzes generate only the first half of questions now,

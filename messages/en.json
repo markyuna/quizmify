@@ -225,6 +225,8 @@
     "backToStart": "Back to start",
     "error": "Error",
     "failedToAsk": "We couldn't process your question. Try again.",
+    "tooManyQuestionsTitle": "Slow down!",
+    "tooManyQuestions": "You're asking questions very quickly. Wait a few seconds and try again.",
     "failedToGuess": "We couldn't process your guess. Try again.",
     "gameNotFound": "Game not found",
     "imageAlt": "Blurred portrait of the mystery character"
@@ -820,6 +822,8 @@
     "guestNotice": "You'll be able to see your result once you create an account.",
     "guestLimitTitle": "You've already played your free quiz",
     "guestLimitDescription": "Create an account to keep playing and save your progress.",
+    "tooManyQuizzesTitle": "You're going too fast!",
+    "tooManyQuizzesDescription": "You've created a lot of quizzes in a row. Try again in a while.",
     "topicSuggestions": "Popular topics",
     "topicFallbacks": ["Astronomy", "History", "Movies", "Biology", "Geography", "Maths"],
     "fewerQuestions": "Fewer questions",
