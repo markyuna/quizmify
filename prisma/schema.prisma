@@ -1,6 +1,9 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider      = "prisma-client"
+  output        = "../src/generated/prisma"
+  // Half the size to load the first time each server uses the database, which
+  // is what most requests pay for with few visitors (Vercel bills that CPU).
+  compilerBuild = "small"
 }
 
 datasource db {
