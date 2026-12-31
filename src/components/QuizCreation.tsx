@@ -479,7 +479,7 @@ export default function QuizCreation({
               <FormField
                 control={form.control}
                 name="topic"
-                render={({ field }) => (
+                render={({ field, fieldState }) => (
                   <FormItem>
                     <FormLabel className={LABEL_CLASS}>{t("topicLabel")}</FormLabel>
                     <FormControl>
@@ -498,7 +498,9 @@ export default function QuizCreation({
                         }
                       />
                     </React.Suspense>
-                    <FormMessage />
+                    <FormMessage>
+                      {fieldState.error && t(fieldState.error.type === "too_big" ? "topicTooLong" : "topicRequired")}
+                    </FormMessage>
                   </FormItem>
                 )}
               />
