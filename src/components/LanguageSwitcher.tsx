@@ -5,15 +5,27 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Globe } from "lucide-react";
 
-import { setLocale } from "@/i18n/actions";
 import { isLocalizedPath, localizePath, splitLocale } from "@/i18n/localized-paths";
-import { LOCALES, LOCALE_LABELS, type Locale } from "@/i18n/locales";
+import {
+  LOCALES,
+  LOCALE_COOKIE,
+  LOCALE_COOKIE_OPTIONS,
+  LOCALE_LABELS,
+  type Locale,
+} from "@/i18n/locales";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
+
+// Written in the browser, without asking the server: a request that failed on a
+// weak connection replaced the whole page with the error one.
+function saveLocale(locale: Locale) {
+  const { path, maxAge, sameSite } = LOCALE_COOKIE_OPTIONS;
+  document.cookie = `${LOCALE_COOKIE}=${locale}; Path=${path}; Max-Age=${maxAge}; SameSite=${sameSite}`;
+}
 
 export default function LanguageSwitcher() {
   const locale = useLocale();
@@ -23,8 +35,8 @@ export default function LanguageSwitcher() {
 
   function handleSelect(next: Locale) {
     if (next === locale) return;
-    startTransition(async () => {
-      await setLocale(next);
+    saveLocale(next);
+    startTransition(() => {
       const { pathname } = splitLocale(window.location.pathname);
       if (isLocalizedPath(pathname)) {
         // A full load: the header and footer are shared between both
