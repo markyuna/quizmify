@@ -261,7 +261,7 @@ One player against the clock, chosen on `/quiz` (`?mode=party` turns it on, whic
 
 ### Friends chat
 
-Text-only 1:1 chat between accepted friends (panel UI in `src/components/chat/`, see `ChatRoot.tsx`); new-message push/email: see Notifications. Logic in `src/lib/chat.ts`, routes under `src/app/api/chat/*` (`contacts`, `conversations/[userId]/messages` GET+POST, `conversations/[userId]/read`, `unread-count`, `blocks/[userId]` POST/DELETE, `messages/[messageId]/report`).
+Text-only 1:1 chat between accepted friends (panel UI in `src/components/chat/`, see `ChatRoot.tsx`: a floating glass window, never full screen; on phones it is modal over a dimmed page); new-message push/email: see Notifications. Logic in `src/lib/chat.ts`, routes under `src/app/api/chat/*` (`contacts`, `conversations/[userId]/messages` GET+POST, `conversations/[userId]/read`, `unread-count`, `blocks/[userId]` POST/DELETE, `messages/[messageId]/report`).
 
 - **Access is never stored**: every read and send re-runs `canChat()` (accepted friendship + no `UserBlock` either way). `ChatConversation` is keyed on the ordered user pair (`orderedUserPair`), not on `Friendship.id`, so history survives unfriend/re-friend while access doesn't.
 - **Blocks** (`src/lib/userBlocks.ts`, a leaf module to avoid a `chat → community → friends` import cycle): `blockUser` deletes the pair's `Friendship` + friend bell notifications in one transaction; `sendFriendRequest` refuses blocked pairs. A blocked user gets `NOT_FRIENDS`, never `BLOCKED` — a block looks like an unfriend from their side.

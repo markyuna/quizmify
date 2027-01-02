@@ -36,7 +36,7 @@ export default function ChatContactsView() {
     others.length === 0;
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div className="relative flex min-h-0 flex-1 flex-col">
       <div className="px-3 py-2.5">
         <div className="relative">
           <Search
@@ -50,14 +50,14 @@ export default function ChatContactsView() {
             placeholder={t("searchPlaceholder")}
             aria-label={t("searchPlaceholder")}
             maxLength={50}
-            className="h-10 pl-9"
+            className="h-10 rounded-full border-slate-900/10 bg-white/60 pl-9 dark:border-white/10 dark:bg-white/5"
           />
         </div>
       </div>
 
       <ChatPushBanner />
 
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-3">
         {contacts.isPending ? (
           <p className={mutedLine}>{t("loading")}</p>
         ) : contacts.isError && !contacts.data ? (

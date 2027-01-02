@@ -499,6 +499,19 @@ body {
   animation: answer-shake 0.4s ease-in-out;
 }
 
+/* The chat window rises from its bubble's corner. No opacity: fading an
+   element with backdrop-filter shows it without the blur until it ends. */
+@keyframes chat-in {
+  from {
+    transform: translateY(24px) scale(0.96);
+  }
+}
+
+.animate-chat-in {
+  transform-origin: bottom right;
+  animation: chat-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* End-of-game panel: slides up into place once, when it first renders. */
 @keyframes result-in {
   from {
@@ -635,6 +648,7 @@ body {
   .animate-answer-pop,
   .animate-answer-shake,
   .animate-result-in,
+  .animate-chat-in,
   .animate-mark-in,
   .animate-piece-snap,
   .animate-win-pulse,
