@@ -130,7 +130,7 @@ export default function ChatComposer({ userId }: { userId: string }) {
         event.preventDefault();
         submit();
       }}
-      className="relative border-t border-slate-200/80 px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] dark:border-white/10"
+      className="relative border-t border-slate-900/10 px-3 pb-3 pt-2.5 dark:border-white/10"
     >
       {pickerOpen && <ChatEmojiPicker id={pickerId} onPick={insertEmoji} onClose={closePicker} />}
       <div className="flex items-end gap-2">
@@ -162,7 +162,7 @@ export default function ChatComposer({ userId }: { userId: string }) {
           rows={1}
           // 16px on mobile: iOS Safari zooms the whole page on focus for any
           // input under 16px, pushing the send button off screen.
-          className="field-sizing-content max-h-32 min-h-11 resize-none py-2.5 text-base sm:text-sm"
+          className="field-sizing-content max-h-32 min-h-11 resize-none rounded-[22px] border-slate-900/10 bg-white/60 py-2.5 text-base dark:border-white/10 dark:bg-white/5 sm:text-sm"
         />
         <Button type="submit" size="icon" className="h-11 w-11 shrink-0" disabled={!canSend} aria-label={t("send")}>
           <SendHorizontal className="h-5 w-5" aria-hidden="true" />

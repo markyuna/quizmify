@@ -16,7 +16,7 @@ import { describePresence } from "@/components/chat/chatFormat";
 import { chatKeys } from "@/hooks/chat/chatKeys";
 import { useChatContacts } from "@/hooks/chat/useChatContacts";
 
-// Below Tailwind's sm: the panel is full screen and behaves as a modal.
+// Below Tailwind's sm: the panel floats over a dimmed page and behaves as a modal.
 const MOBILE_QUERY = "(max-width: 639px)";
 
 const FOCUSABLE =
@@ -53,7 +53,7 @@ function useIsMobile(): boolean {
 /**
  * On mobile, iOS doesn't shrink 100dvh when the virtual keyboard opens (and
  * Chrome on Android no longer resizes the layout viewport by default): the
- * full-screen panel would extend under the keyboard and hide the composer.
+ * panel, pinned to the bottom, would sit under the keyboard and hide the composer.
  * Track the visual viewport instead -- its height excludes the keyboard and
  * offsetTop is how far the browser scrolled to reveal the focused field.
  * Returns null on desktop and where visualViewport doesn't exist, so the
@@ -123,7 +123,7 @@ export default function ChatPanel() {
     panelRef.current?.focus();
   }, []);
 
-  // Full screen on mobile: lock the page scroll behind it.
+  // Modal on mobile: lock the page scroll behind it.
   React.useEffect(() => {
     if (!isMobile) return;
     const previous = document.body.style.overflow;
@@ -133,8 +133,8 @@ export default function ChatPanel() {
     };
   }, [isMobile]);
 
-  // Desktop / tablet only: on mobile the panel is full screen, there is no
-  // "outside". The panel only mounts while open, so this listener only
+  // Desktop / tablet only: on mobile the backdrop below takes the taps
+  // outside, so they don't also reach the page. The panel only mounts while open, so this listener only
   // exists while open; the click that opened it already went by (the bubble
   // opens on `click`, after pointerdown). pointerdown, not click, so ending
   // a text selection outside doesn't close it. Capture phase so a handler
@@ -157,7 +157,7 @@ export default function ChatPanel() {
     return () => document.removeEventListener("pointerdown", onPointerDown, { capture: true });
   }, [isMobile, close]);
 
-  // Esc closes; on mobile (full screen = modal) Tab wraps inside the panel.
+  // Esc closes; on mobile (modal) Tab wraps inside the panel.
   // Only for keys pressed inside the panel's own DOM: React events bubble
   // through the component tree even out of a portal, so an Escape meant for
   // a Radix dialog opened from here must not close the panel too. Never
@@ -205,58 +205,74 @@ export default function ChatPanel() {
   const presence = active ? describePresence(active.friend, active.serverNow, locale) : null;
 
   return (
+    // Below sm, a screen-sized layer that holds the backdrop and the panel;
+    // from sm it has no box of its own.
     <div
-      ref={panelRef}
-      role="dialog"
-      aria-modal={isMobile || undefined}
-      aria-label={t("title")}
-      tabIndex={-1}
-      onKeyDown={onKeyDown}
       // Mobile + visualViewport only: top + height over-constrain inset-0,
-      // so `bottom` is ignored and the panel ends where the keyboard starts.
+      // so `bottom` is ignored and the layer ends where the keyboard starts.
       style={viewportBox ? { top: viewportBox.top, height: viewportBox.height } : undefined}
-      className="fixed inset-0 z-30 flex h-[100dvh] flex-col bg-white outline-none dark:bg-slate-950 sm:inset-auto sm:bottom-4 sm:right-4 sm:h-[520px] sm:max-h-[calc(100dvh-2rem)] sm:w-[360px] sm:overflow-hidden sm:rounded-3xl sm:border sm:border-slate-200/80 sm:shadow-2xl sm:shadow-violet-500/10 sm:dark:border-white/10"
+      className="max-sm:fixed max-sm:inset-0 max-sm:z-30 max-sm:flex max-sm:h-[100dvh] max-sm:flex-col max-sm:justify-end max-sm:px-2.5 max-sm:pb-[max(0.625rem,env(safe-area-inset-bottom))] max-sm:pt-[max(0.625rem,env(safe-area-inset-top))] sm:contents"
     >
-      <header className="flex items-center gap-2 border-b border-slate-200/80 px-3 pb-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] dark:border-white/10">
-        {activeUserId ? (
-          <>
-            <Button variant="ghost" size="icon" className="h-9 w-9 rounded-xl" onClick={handleBack} aria-label={t("back")}>
-              <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-            </Button>
-            <Avatar className="h-8 w-8 shrink-0">
-              {identity?.image && <AvatarImage src={identity.image} alt="" />}
-              <AvatarFallback>{activeName.charAt(0).toUpperCase()}</AvatarFallback>
-            </Avatar>
-            <div className="min-w-0 flex-1">
-              <h2 className="truncate text-sm font-bold text-slate-900 dark:text-white">{activeName}</h2>
-              {presence && (
-                <p
-                  className={cn(
-                    "truncate text-xs",
-                    presence.key === "online" ? "text-emerald-600 dark:text-emerald-400" : "text-slate-500 dark:text-slate-400"
-                  )}
-                >
-                  {presence.key === "lastSeen" ? t("lastSeen", { time: presence.time }) : t(presence.key)}
-                </p>
-              )}
-            </div>
-          </>
-        ) : (
-          <h2 className="flex-1 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 bg-clip-text px-1 text-lg font-bold text-transparent">
-            {t("title")}
-          </h2>
-        )}
-        <Button variant="ghost" size="icon" className="h-9 w-9 rounded-xl" onClick={() => close()} aria-label={t("close")}>
-          <X className="h-5 w-5" aria-hidden="true" />
-        </Button>
-      </header>
+      <div
+        aria-hidden="true"
+        onClick={() => close({ restoreFocus: false })}
+        className="absolute inset-0 touch-none bg-slate-950/25 dark:bg-slate-950/50 sm:hidden"
+      />
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal={isMobile || undefined}
+        aria-label={t("title")}
+        tabIndex={-1}
+        onKeyDown={onKeyDown}
+        // 75dvh, or less once the keyboard leaves less room than that.
+        className="animate-chat-in relative flex h-[min(75dvh,100%)] flex-col overflow-hidden rounded-[28px] border border-white/60 bg-white/75 shadow-2xl shadow-violet-950/25 outline-none backdrop-blur-2xl backdrop-saturate-150 dark:border-white/15 dark:bg-slate-900/60 sm:fixed sm:bottom-4 sm:right-4 sm:z-30 sm:h-[560px] sm:max-h-[calc(100dvh-2rem)] sm:w-[370px]"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-violet-500/15 via-fuchsia-500/5 to-transparent"
+        />
+        <header className="relative flex items-center gap-2 border-b border-slate-900/10 px-3 py-2.5 dark:border-white/10">
+          {activeUserId ? (
+            <>
+              <Button variant="ghost" size="icon" className="h-9 w-9 rounded-xl" onClick={handleBack} aria-label={t("back")}>
+                <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+              </Button>
+              <Avatar className="h-8 w-8 shrink-0">
+                {identity?.image && <AvatarImage src={identity.image} alt="" />}
+                <AvatarFallback>{activeName.charAt(0).toUpperCase()}</AvatarFallback>
+              </Avatar>
+              <div className="min-w-0 flex-1">
+                <h2 className="truncate text-sm font-bold text-slate-900 dark:text-white">{activeName}</h2>
+                {presence && (
+                  <p
+                    className={cn(
+                      "truncate text-xs",
+                      presence.key === "online" ? "text-emerald-600 dark:text-emerald-400" : "text-slate-500 dark:text-slate-400"
+                    )}
+                  >
+                    {presence.key === "lastSeen" ? t("lastSeen", { time: presence.time }) : t(presence.key)}
+                  </p>
+                )}
+              </div>
+            </>
+          ) : (
+            <h2 className="flex-1 bg-gradient-to-r from-violet-600 via-fuchsia-500 to-cyan-500 bg-clip-text px-1 text-lg font-bold text-transparent">
+              {t("title")}
+            </h2>
+          )}
+          <Button variant="ghost" size="icon" className="h-9 w-9 rounded-xl" onClick={() => close()} aria-label={t("close")}>
+            <X className="h-5 w-5" aria-hidden="true" />
+          </Button>
+        </header>
 
-      {/* Keyed by user: switching conversation resets scroll and read tracking. */}
-      {activeUserId ? (
-        <ChatConversationView key={activeUserId} userId={activeUserId} name={activeName} />
-      ) : (
-        <ChatContactsView />
-      )}
+        {/* Keyed by user: switching conversation resets scroll and read tracking. */}
+        {activeUserId ? (
+          <ChatConversationView key={activeUserId} userId={activeUserId} name={activeName} />
+        ) : (
+          <ChatContactsView />
+        )}
+      </div>
     </div>
   );
 }
